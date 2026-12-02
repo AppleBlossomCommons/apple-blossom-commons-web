@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HeroVideo } from "@/components/home/HeroVideo";
 import { buttonClass } from "@/components/site/buttons";
+import { homeVideoSrc } from "@/lib/home-video";
 import heroStill from "@/public/images/home/hero-still.jpg";
 
 // Copy from docs/10-content-v2.md, Home section 1.
@@ -27,6 +28,7 @@ export function Hero() {
         className="relative isolate flex h-[max(540px,calc(100svh-64px-clamp(8px,1.2vw,16px)))] flex-col justify-end overflow-hidden rounded-[clamp(24px,2.4vw,32px)] px-[clamp(20px,4.5vw,64px)] pb-[clamp(28px,4.5vw,64px)]"
       >
         <HeroVideo
+          src={homeVideoSrc}
           // Decorative: the headline carries the message, so the image has empty alt text.
           still={
             <Image src={heroStill} alt="" fill preload sizes="100vw" placeholder="blur" className="object-cover" />

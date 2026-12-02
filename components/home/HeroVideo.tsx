@@ -1,7 +1,7 @@
 "use client";
 
+import { motion, type MotionStyle } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { homeVideoSrc } from "@/lib/home-video";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Status = "idle" | "playing" | "paused" | "ended";
@@ -9,7 +9,7 @@ type Status = "idle" | "playing" | "paused" | "ended";
 const noop = () => () => {};
 
 /**
- * The Home hero drone clip, laid over the still image (its first frame). It plays once, muted,
+ * A hero drone clip (Home, and district pages that have one), laid over the still image (its first frame). It plays once, muted,
  * and holds on its last frame: no loop (docs/04-design-direction.md, "Motion"). It starts once
  * the Home intro has finished, so it isn't half over by the time the hero is revealed.
  * With reduced motion it never starts on its own; the still stays until someone presses Play.
@@ -18,7 +18,19 @@ const noop = () => () => {};
  * Renders the hero's whole media layer: `still` and the video take the intro's blur-in
  * (data-intro-el="media"); the button stays put.
  */
-export function HeroVideo({ still }: { still: ReactNode }) {
+export function HeroVideo({
+  src,
+  still,
+  frameClassName = "absolute inset-0 -z-10",
+  frameStyle,
+}: {
+  /** The clip's address; empty shows the still only. */
+  src: string;
+  still: ReactNode;
+  /** The media layer's box (the district hero makes it taller for its parallax drift). */
+  frameClassName?: string;
+  frameStyle?: MotionStyle;
+}) {
   const video = useRef<HTMLVideoElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [ready, setReady] = useState(false);
@@ -46,7 +58,7 @@ export function HeroVideo({ still }: { still: ReactNode }) {
     return () => observer.disconnect();
   }, [reduce, isClient]);
 
-  const showVideo = isClient && !!homeVideoSrc && !failed;
+  const showVideo = isClient && !!src && !failed;
 
   const toggle = () => {
     const v = video.current;
@@ -61,13 +73,13 @@ export function HeroVideo({ still }: { still: ReactNode }) {
 
   return (
     <>
-      <div className="absolute inset-0 -z-10">
+      <motion.div style={frameStyle} className={frameClassName}>
         <div data-intro-el="media" className="absolute inset-0 bg-[#DDF1FC]">
           {still}
           {showVideo && (
             <video
               ref={video}
-              src={homeVideoSrc}
+              src={src}
               muted
               playsInline
               preload={reduce ? "none" : "auto"}
@@ -85,7 +97,7 @@ export function HeroVideo({ still }: { still: ReactNode }) {
             />
           )}
         </div>
-      </div>
+      </motion.div>
       {showVideo && (
         <button
           type="button"

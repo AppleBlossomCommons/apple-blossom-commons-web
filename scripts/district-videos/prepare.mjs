@@ -1,0 +1,51 @@
+// Prepares the district hero videos for the web.
+// Each entry in VIDEOS is an already-cut clip (usually a district render from
+// scripts/drone-districts). This re-encodes it as H.264 at 1080p, removes any audio, and moves the
+// file index to the front ("faststart") so playback can begin before the whole file downloads.
+// It also saves the first frame as the still image (poster, the transition image, and what people
+// see with reduced motion on), which is committed with the site.
+//
+// Usage (from the repo root):
+//   node scripts/district-videos/prepare.mjs
+// Output, per district:
+//   public/local-video/districts/<slug>.mp4      (git-ignored; served by the dev server, uploaded by upload.mjs)
+//   public/images/districts/<slug>-still.jpg     (committed)
+//
+// ffmpeg comes from the ffmpeg-static dev dependency, or set FFMPEG_PATH to use your own.
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, statSync } from "node:fs";
+import { createRequire } from "node:module";
+
+/** District slug → source clip in drone-videos/. Add a district here and to lib/district-video.ts. */
+export const VIDEOS = {
+  // Owner choice, Dec 2, 2026: DJI_0171 with the districts painted on, 0:06–0:13 and 0:33–0:42.
+  "summit-recreation-park": "drone-videos/districts/DJI_0171_districts_6-13s_33-42s.mp4",
+};
+export const videoOut = (slug) => `public/local-video/districts/${slug}.mp4`;
+const stillOut = (slug) => `public/images/districts/${slug}-still.jpg`;
+
+let ffmpeg = process.env.FFMPEG_PATH;
+if (!ffmpeg) {
+  try { ffmpeg = createRequire(import.meta.url)("ffmpeg-static"); }
+  catch { console.error("ffmpeg not found. Run: npm install --save-dev ffmpeg-static (or set FFMPEG_PATH)."); process.exit(1); }
+}
+const run = (args) => {
+  const r = spawnSync(ffmpeg, ["-v", "error", "-y", ...args], { stdio: "inherit" });
+  if (r.status !== 0) process.exit(1);
+};
+mkdirSync("public/local-video/districts", { recursive: true });
+mkdirSync("public/images/districts", { recursive: true });
+
+for (const [slug, source] of Object.entries(VIDEOS)) {
+  if (!existsSync(source)) {
+    console.error(`Missing ${source}. Put the clip in drone-videos/.`);
+    process.exit(1);
+  }
+  const video = videoOut(slug);
+  const still = stillOut(slug);
+  run(["-i", source, "-vf", "scale=1920:-2,format=yuv420p", "-an",
+    "-c:v", "libx264", "-preset", "slow", "-crf", "27",
+    "-profile:v", "high", "-pix_fmt", "yuv420p", "-movflags", "+faststart", video]);
+  run(["-i", video, "-frames:v", "1", "-q:v", "4", still]);
+  for (const f of [video, still]) console.log(`ok  ${f.padEnd(52)} ${(statSync(f).size / 1e6).toFixed(1)} MB`);
+}

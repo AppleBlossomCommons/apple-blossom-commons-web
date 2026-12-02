@@ -4,6 +4,7 @@ import { animate, type AnimationPlaybackControls } from "motion/react";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { districtImage } from "@/lib/district-image";
+import { districtVideo } from "@/lib/district-video";
 import { ease } from "@/lib/motion";
 
 export type DistrictRef = { slug: string; color: string };
@@ -88,10 +89,12 @@ export function SiteTransition({ children }: { children: React.ReactNode }) {
     return `circle(${Math.hypot(r.width, r.height)}px at 50% 50%)`;
   };
 
-  const show = (color: string) => {
+  const show = ({ slug, color }: DistrictRef) => {
     stop();
     const ov = overlay.current!;
-    media.current!.style.background = districtImage(color);
+    // A district with a drone clip: its first frame (the hero's still), over the flat color.
+    const still = districtVideo(slug)?.still.src;
+    media.current!.style.background = still ? `url(${still}) center / cover no-repeat, ${districtImage(color)}` : districtImage(color);
     media.current!.style.transform = "";
     ov.style.opacity = "1";
     ov.style.visibility = "visible";
@@ -119,7 +122,7 @@ export function SiteTransition({ children }: { children: React.ReactNode }) {
       async toDistrict(district, origin) {
         if (busy.current || !overlay.current) return;
         busy.current = true;
-        show(district.color);
+        show(district);
         const ov = overlay.current;
         if (!origin || reducedMotion()) {
           // Reduced motion: no circle, a quick cross-fade.
@@ -155,7 +158,7 @@ export function SiteTransition({ children }: { children: React.ReactNode }) {
           await wait(200);
         }
         const atTop = window.scrollY < 40;
-        show(district.color);
+        show(district);
         overlay.current.style.clipPath = fullCircle();
         if (!atTop || reduce) {
           run(animate(overlay.current, { opacity: [0, 1] }, { duration: 0.26, ease: ease.css }));
@@ -217,7 +220,7 @@ export function SiteTransition({ children }: { children: React.ReactNode }) {
       const district = current.current;
       if (!district || busy.current || window.location.pathname !== "/" || !overlay.current) return;
       busy.current = true;
-      show(district.color);
+      show(district);
       overlay.current.style.clipPath = fullCircle();
       setReturning(district);
       setTimeout(() => {
