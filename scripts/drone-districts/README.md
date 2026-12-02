@@ -64,3 +64,17 @@ Keys: `wine`, `wellness`, `orchardgrove`, `heritage`, `abr`, `harvest`, `summit`
 - Districts near the horizon flatten into thin strips; leave them out with `--districts` if they distract.
 - The output is high quality (about 1 MB per second at 1080p). Encode a smaller web version
   before it goes on the site.
+
+## Flight paths for the Site Tour map
+
+`solve-path.py` works out where the drone was and which way the camera faced at each keyframe of a
+project, using `data/plan-georeference.json` (where the masterplan sits on the map). Its output is
+the `anchors` list for an aerial clip in `data/tours.json`:
+
+```bash
+scripts/drone-labels/.venv/bin/python scripts/drone-districts/solve-path.py scripts/drone-districts/projects/DJI_0155.json
+```
+
+Any clip traced for districts gets an accurate path for free. `DJI_0147-path.json` and
+`DJI_0153-path.json` hold points matched by hand for the path only (no districts ticked). Open them
+in the tracer to refine the points or add districts. Positions are good to tens of metres.

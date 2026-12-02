@@ -1,0 +1,197 @@
+{
+ "format": "abc-drone-tracer",
+ "version": 1,
+ "savedAt": "2026-12-02T00:00:00.000Z",
+ "note": "Path only: points matched by hand between video frames and satellite imagery (Claude, Dec 2, 2026) for scripts/drone-districts/solve-path.py. No districts are ticked. Open in the tracer to refine the points or add districts.",
+ "plan": {
+  "frame": [
+   1023,
+   694
+  ],
+  "geometry": "data/district-geometry-v1.json (y flipped to match the masterplan drawing)"
+ },
+ "stills": [
+  {
+   "id": "hand-2",
+   "source": {
+    "kind": "video",
+    "name": "DJI_0153.MP4"
+   },
+   "t": 2,
+   "w": 3840,
+   "h": 2160,
+   "shapes": [],
+   "pairs": [
+    {
+     "plan": [
+      304.62,
+      177.67
+     ],
+     "img": [
+      1060,
+      1332
+     ],
+     "label": "small white-roofed building west of the Walmart lot"
+    },
+    {
+     "plan": [
+      226.89,
+      227.84
+     ],
+     "img": [
+      2120,
+      1300
+     ],
+     "label": "cul-de-sac west of North Apple Blossom Drive"
+    },
+    {
+     "plan": [
+      323.08,
+      232.93
+     ],
+     "img": [
+      1200,
+      1120
+     ],
+     "label": "Highway 97A at Apple Blossom Drive"
+    },
+    {
+     "plan": [
+      372.1,
+      237.75
+     ],
+     "img": [
+      880,
+      1150
+     ],
+     "label": "office building south of 97A"
+    }
+   ]
+  },
+  {
+   "id": "hand-30",
+   "source": {
+    "kind": "video",
+    "name": "DJI_0153.MP4"
+   },
+   "t": 30,
+   "w": 3840,
+   "h": 2160,
+   "shapes": [],
+   "pairs": [
+    {
+     "plan": [
+      304.62,
+      177.67
+     ],
+     "img": [
+      1990,
+      1532
+     ],
+     "label": "small white-roofed building west of the Walmart lot"
+    },
+    {
+     "plan": [
+      226.89,
+      227.84
+     ],
+     "img": [
+      2620,
+      1352
+     ],
+     "label": "cul-de-sac west of North Apple Blossom Drive"
+    },
+    {
+     "plan": [
+      323.08,
+      232.93
+     ],
+     "img": [
+      1680,
+      1424
+     ],
+     "label": "Highway 97A at Apple Blossom Drive"
+    },
+    {
+     "plan": [
+      372.1,
+      237.75
+     ],
+     "img": [
+      1160,
+      1424
+     ],
+     "label": "office building south of 97A"
+    },
+    {
+     "plan": [
+      360.12,
+      366.06
+     ],
+     "img": [
+      1260,
+      1160
+     ],
+     "label": "hospital main building"
+    }
+   ]
+  },
+  {
+   "id": "hand-55",
+   "source": {
+    "kind": "video",
+    "name": "DJI_0153.MP4"
+   },
+   "t": 55,
+   "w": 3840,
+   "h": 2160,
+   "shapes": [],
+   "pairs": [
+    {
+     "plan": [
+      304.62,
+      177.67
+     ],
+     "img": [
+      2200,
+      1590
+     ],
+     "label": "small white-roofed building west of the Walmart lot"
+    },
+    {
+     "plan": [
+      226.89,
+      227.84
+     ],
+     "img": [
+      2120,
+      1336
+     ],
+     "label": "cul-de-sac west of North Apple Blossom Drive"
+    },
+    {
+     "plan": [
+      323.08,
+      232.93
+     ],
+     "img": [
+      1500,
+      1584
+     ],
+     "label": "Highway 97A at Apple Blossom Drive"
+    },
+    {
+     "plan": [
+      372.1,
+      237.75
+     ],
+     "img": [
+      1020,
+      1700
+     ],
+     "label": "office building south of 97A"
+    }
+   ]
+  }
+ ]
+}

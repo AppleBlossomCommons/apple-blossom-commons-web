@@ -50,6 +50,8 @@ export function TourMapLeaflet(props: TourMapProps) {
   const active = useRef<Active | null>(null);
   // The active route, and whether the view is still the automatic fit (true until the visitor pans or zooms).
   const routeRef = useRef<LatLng[]>([]);
+  // A drone sees far: aerial clips fit a wider view than the ground routes.
+  const maxZoomRef = useRef(18);
   const autoView = useRef(true);
   // Latest callbacks and settings, read inside Leaflet's own event handlers.
   const live = useRef(props);
@@ -120,7 +122,7 @@ export function TourMapLeaflet(props: TourMapProps) {
     // The map's box changes size with the video's shape and the window: keep the route fitted.
     const ro = new ResizeObserver(() => {
       map.invalidateSize({ animate: false });
-      if (autoView.current) fitToRoute(map, routeRef.current, true);
+      if (autoView.current) fitToRoute(map, routeRef.current, true, maxZoomRef.current);
     });
     ro.observe(node);
 
@@ -172,8 +174,9 @@ export function TourMapLeaflet(props: TourMapProps) {
       L.circleMarker(route[route.length - 1], { radius: 6, color: C.linen, weight: 2, fillColor: C.hearth, fillOpacity: 1, interactive: false }).addTo(layer);
     }
 
-    // Landmarks: orange dots that jump to their moment.
-    tour.landmarks.forEach((l) => {
+    // Landmarks: orange dots that jump to their moment. Aerial clips skip them: a drone barely moves
+    // while it films, so the dots would pile up on the marker. Their chips under the video still work.
+    if (tour.kind !== "flight") tour.landmarks.forEach((l) => {
       const pos = timeline.positionAt(l.t);
       if (!pos) return;
       L.circleMarker(pos.ll, { radius: 5.5, color: C.hearth, weight: 1.5, fillColor: C.orange, fillOpacity: 1 })
@@ -182,6 +185,13 @@ export function TourMapLeaflet(props: TourMapProps) {
         .addTo(layer);
     });
 
+    // Aerial clips: a wedge shows which way the camera faces (pinned per clip), in place of the travel arrow.
+    const aerial = tour.kind === "flight";
+    const look0 = timeline.lookAt(0);
+    const view =
+      aerial && look0 !== null
+        ? `<svg class="tour-marker-view" viewBox="-64 -64 128 128" aria-hidden="true" style="transform:rotate(${look0}deg)"><path d="M0 0 L-35.8 -51.1 A62.4 62.4 0 0 1 35.8 -51.1 Z"/></svg>`
+        : "";
     const first = timeline.positionAt(0);
     const marker = first
       ? L.marker(first.ll, {
@@ -192,15 +202,16 @@ export function TourMapLeaflet(props: TourMapProps) {
             className: "tour-marker-icon",
             iconSize: [36, 36],
             iconAnchor: [18, 18],
-            html: `<span class="tour-marker"><span class="tour-marker-arrow"${path.length > 0 ? "" : " hidden"}></span><span class="tour-marker-dot"></span></span>`,
+            html: `<span class="tour-marker">${view}<span class="tour-marker-arrow"${path.length > 0 && !aerial ? "" : " hidden"}></span><span class="tour-marker-dot"></span></span>`,
           }),
         }).addTo(layer)
       : null;
     active.current = { travelled, marker };
 
     routeRef.current = route;
+    maxZoomRef.current = aerial ? 15 : 18;
     autoView.current = true;
-    fitToRoute(map, route, live.current.reduce);
+    fitToRoute(map, route, live.current.reduce, maxZoomRef.current);
   }, [tours, index, tour, timeline]);
 
   // Follow the video: move the marker, grow the travelled line, keep the marker in view.
@@ -211,8 +222,12 @@ export function TourMapLeaflet(props: TourMapProps) {
     const pos = timeline.positionAt(time);
     if (!pos) return;
     a.marker?.setLatLng(pos.ll);
-    const arrow = a.marker?.getElement()?.querySelector<HTMLElement>(".tour-marker-arrow");
+    const icon = a.marker?.getElement();
+    const arrow = icon?.querySelector<HTMLElement>(".tour-marker-arrow");
     if (arrow) arrow.style.transform = `rotate(${pos.heading}deg)`;
+    const look = timeline.lookAt(time);
+    const view = icon?.querySelector<SVGElement>(".tour-marker-view");
+    if (view && look !== null) view.style.transform = `rotate(${look}deg)`;
     if (timeline.path.pts.length >= 2) a.travelled.setLatLngs(timeline.path.slice(0, pos.m));
     // Pan only when the marker nears the edge, so pressing Play doesn't move a freshly fitted view.
     if (follow && playing && !map.getBounds().pad(-0.08).contains(pos.ll)) {
@@ -224,14 +239,14 @@ export function TourMapLeaflet(props: TourMapProps) {
   useEffect(() => {
     if (fitRequest > 0 && mapRef.current) {
       autoView.current = true;
-      fitToRoute(mapRef.current, timeline.path.pts as LatLng[], live.current.reduce);
+      fitToRoute(mapRef.current, timeline.path.pts as LatLng[], live.current.reduce, maxZoomRef.current);
     }
   }, [fitRequest, timeline]);
 
   return <div ref={el} role="region" aria-label="Map of the tour route" className="tour-map size-full min-h-[380px] lg:min-h-[320px]" />;
 }
 
-function fitToRoute(map: L.Map, route: LatLng[], reduce: boolean) {
-  if (route.length >= 2) map.fitBounds(L.latLngBounds(route), { padding: [40, 40], maxZoom: 18, animate: !reduce });
-  else if (route.length === 1) map.setView(route[0], 18, { animate: !reduce });
+function fitToRoute(map: L.Map, route: LatLng[], reduce: boolean, maxZoom = 18) {
+  if (route.length >= 2) map.fitBounds(L.latLngBounds(route), { padding: [40, 40], maxZoom, animate: !reduce });
+  else if (route.length === 1) map.setView(route[0], maxZoom, { animate: !reduce });
 }

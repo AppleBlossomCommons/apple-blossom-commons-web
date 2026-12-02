@@ -1,13 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { type SyntheticEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { buttonClass } from "@/components/site/buttons";
 import { ChevronLeft, ChevronRight, Collapse, Expand, Pause, Play } from "@/components/site/icons";
 import { scrollToElement } from "@/lib/smooth-scroll";
 import { fmt, type LatLng } from "@/lib/tour-core";
-import type { Tour } from "@/lib/tours";
+import { modeOf, type Tour, type TourMode } from "@/lib/tours";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
-import { KindTag, TourList } from "./TourList";
+import { DistrictsTag, KindTag, TourList } from "./TourList";
 import { TourMap } from "./TourMap";
 import { TourProgress } from "./TourProgress";
 
@@ -53,10 +53,47 @@ const chipTints = ["bg-tint-pink", "bg-tint-lime", "bg-tint-sky", "bg-tint-butte
 /** How a tour was chosen: from the list or Previous/Next (plays unless reduced motion), "Up next" (plays), or just shown. */
 type SelectHow = "autoplay" | "play" | "show";
 
+const modes: { id: TourMode; label: string }[] = [
+  { id: "above", label: "From above" },
+  { id: "ground", label: "On the ground" },
+];
+
+/** How long the districts layer takes to fade in or out (none under reduced motion). */
+const FADE_MS = 450;
+
 /**
- * The Site Tour stage (docs/13 §5, §7, §8, §10): full-bleed sand, the current clip's heading and
- * Previous/Next, the video with custom controls beside the map, landmark chips, the caption and
- * the list of all clips. Only the selected clip loads, and it plays muted.
+ * Resolves once `v` has the frame at time t ready to show, loading the file first if needed.
+ * Used to line up the hidden layer before the districts crossfade, so nothing blank ever shows.
+ */
+function frameAt(v: HTMLVideoElement, t: number): Promise<void> {
+  return new Promise((resolve, reject) => {
+    // Give up after a few seconds (a stalled network), so the switch never gets stuck.
+    const timer = window.setTimeout(() => reject(new Error("video too slow")), 6000);
+    const settle = () => {
+      window.clearTimeout(timer);
+      resolve();
+    };
+    const seek = () => {
+      if (Math.abs(v.currentTime - t) < 0.02 && v.readyState >= 2) return settle();
+      v.addEventListener("seeked", settle, { once: true });
+      v.currentTime = t;
+    };
+    if (v.readyState >= 1) return seek();
+    v.addEventListener("loadedmetadata", seek, { once: true });
+    v.addEventListener("error", () => reject(new Error("video failed")), { once: true });
+    v.preload = "auto";
+    v.load();
+  });
+}
+
+/** The line every districts render carries (CLAUDE.md rule 3), repeated as text beside the switch. */
+const ILLUSTRATIVE = "Illustrative interpretation of the July 2026 masterplan. Not a survey or final design.";
+
+/**
+ * The Site Tour stage (docs/13 §5, §7, §8, §10): full-bleed sand, the From above / On the ground
+ * switch, the current clip's heading and Previous/Next, the video with custom controls beside the
+ * map, landmark chips, the caption and the list of the mode's clips. Only the selected clip loads,
+ * and it plays muted. Aerial clips with a districts version get a Show districts switch.
  */
 export function TourExperience({
   tours,
@@ -69,14 +106,27 @@ export function TourExperience({
 }) {
   const reduce = usePrefersReducedMotion();
   const hash = useSyncExternalStore(subscribeHash, readHash, () => "");
-  const index = Math.max(0, tours.findIndex((t) => t.id === hash));
-  const tour = tours[index];
+  // The clip in the address decides the mode; with none, the page opens on the first aerial clip.
+  const current = tours[Math.max(0, tours.findIndex((t) => t.id === hash))];
+  const mode = modeOf(current.kind);
+  const modeTours = useMemo(() => tours.filter((t) => modeOf(t.kind) === mode), [tours, mode]);
+  const index = modeTours.indexOf(current);
+  const tour = current;
 
-  const videoRef = useRef<HTMLVideoElement>(null);
+  // Two stacked players: the clean clip, and (for some aerial clips) the districts version on top.
+  // videoRef is whichever one is showing; the controls, the progress bar and the map follow it.
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const cleanRef = useRef<HTMLVideoElement>(null);
+  const paintedRef = useRef<HTMLVideoElement>(null);
+  const swapping = useRef(false);
   const playerRef = useRef<HTMLDivElement>(null);
   const stageTopRef = useRef<HTMLDivElement>(null);
   const autoplay = useRef(false);
   const pendingSeek = useRef<number | null>(null);
+  // Show districts stays on from clip to clip; it only applies to clips that have a districts version.
+  const [districts, setDistricts] = useState(false);
+  // Which layer is showing for this clip. It changes only once the crossfade has started.
+  const [layer, setLayer] = useState<{ id: string; painted: boolean }>({ id: "", painted: false });
 
   // Nothing downloads until the visitor chooses a tour or presses play (preload="none" before that).
   const [activated, setActivated] = useState(false);
@@ -91,7 +141,18 @@ export function TourExperience({
   const playing = playingId === tour.id;
   const duration = clip.duration ?? tour.duration;
   const time = Math.min(clip.time, duration);
+  const painted = !!tour.districtsVideo && (layer.id === tour.id ? layer.painted : districts);
   const src = videoBase ? videoBase + encodeURIComponent(tour.video) : undefined;
+  const paintedSrc = videoBase && tour.districtsVideo ? videoBase + encodeURIComponent(tour.districtsVideo) : undefined;
+
+  // Point the controls at the layer that is showing (before any effect below calls play()).
+  const shownId = useRef(tour.id);
+  useLayoutEffect(() => {
+    videoRef.current = (painted ? paintedRef : cleanRef).current;
+    shownId.current = tour.id;
+  }, [painted, tour.id]);
+  // Events from the hidden layer are ignored: only the showing one drives the player.
+  const isShown = (e: { currentTarget: HTMLVideoElement }) => e.currentTarget === videoRef.current;
 
   const canFullscreen = useSyncExternalStore(
     noSubscribe,
@@ -130,7 +191,7 @@ export function TourExperience({
 
   const select = useCallback(
     (i: number, how: SelectHow) => {
-      const next = tours[i];
+      const next = modeTours[i];
       if (!next) return;
       setActivated(true);
       const play = how === "play" || (how === "autoplay" && !reduce);
@@ -142,8 +203,57 @@ export function TourExperience({
       pendingSeek.current = null;
       writeHash(next.id);
     },
-    [tours, tour.id, reduce],
+    [modeTours, tour.id, reduce],
   );
+
+  // Switching modes shows that mode's first clip; nothing plays until the visitor asks.
+  const chooseMode = (m: TourMode) => {
+    if (m === mode) return;
+    const first = tours.find((t) => modeOf(t.kind) === m);
+    if (!first) return;
+    autoplay.current = false;
+    pendingSeek.current = null;
+    writeHash(first.id);
+  };
+
+  /*
+   * Show districts: line the hidden layer up at the same moment (and set it playing if the clip is
+   * playing), then crossfade the districts layer in or out over the clean one. The clean clip sits
+   * underneath, so the fade never reveals anything blank. Under reduced motion the swap is instant.
+   */
+  const toggleDistricts = async () => {
+    if (swapping.current) return;
+    const next = !painted;
+    setDistricts(next);
+    const from = videoRef.current;
+    const to = (next ? paintedRef : cleanRef).current;
+    if (!from || !to || from.readyState === 0) {
+      // Nothing has loaded yet: just change which layer will show.
+      setLayer({ id: tour.id, painted: next });
+      return;
+    }
+    swapping.current = true;
+    const id = tour.id;
+    const wasPlaying = !from.paused;
+    try {
+      await frameAt(to, from.currentTime);
+      if (wasPlaying) {
+        await to.play();
+        // It started a moment behind; line it up again while it is still hidden.
+        if (Math.abs(to.currentTime - from.currentTime) > 0.06) await frameAt(to, from.currentTime);
+      }
+      // Commit only if the visitor is still on the same clip.
+      if (id === shownId.current) {
+        videoRef.current = to;
+        setLayer({ id, painted: next });
+        window.setTimeout(() => from.pause(), reduce ? 0 : FADE_MS + 50);
+      }
+    } catch {
+      setDistricts(!next); // the other file couldn't load: stay on the layer that works
+    } finally {
+      swapping.current = false;
+    }
+  };
 
   const chooseFromList = useCallback(
     (i: number) => {
@@ -190,10 +300,38 @@ export function TourExperience({
     else v?.webkitEnterFullscreen?.(); // iPhone: the system player is the only full-screen option
   };
 
-  const n = tours.length;
+  const playerEvents = {
+    onClick: togglePlay,
+    onPlay: (e: SyntheticEvent<HTMLVideoElement>) => {
+      if (!isShown(e)) return;
+      setPlayingId(tour.id);
+      patchClip(tour.id, { ended: false });
+    },
+    onPause: (e: SyntheticEvent<HTMLVideoElement>) => isShown(e) && setPlayingId(null),
+    onLoadedMetadata: (e: SyntheticEvent<HTMLVideoElement>) => {
+      if (!isShown(e)) return;
+      const v = e.currentTarget;
+      if (Number.isFinite(v.duration) && v.duration > 0) patchClip(tour.id, { duration: v.duration });
+      if (pendingSeek.current !== null) {
+        v.currentTime = pendingSeek.current;
+        pendingSeek.current = null;
+      }
+    },
+    onSeeked: (e: SyntheticEvent<HTMLVideoElement>) => isShown(e) && patchClip(tour.id, { time: e.currentTarget.currentTime }),
+    onTimeUpdate: (e: SyntheticEvent<HTMLVideoElement>) =>
+      isShown(e) && !playing && patchClip(tour.id, { time: e.currentTarget.currentTime }),
+    onEnded: (e: SyntheticEvent<HTMLVideoElement>) => {
+      if (!isShown(e)) return;
+      setPlayingId(null);
+      patchClip(tour.id, { ended: true });
+    },
+    onError: (e: SyntheticEvent<HTMLVideoElement>) => isShown(e) && patchClip(tour.id, { failed: true }),
+  };
+
+  const n = modeTours.length;
   const prev = index > 0 ? index - 1 : null;
   const next = index < n - 1 ? index + 1 : null;
-  const upNext = clip.ended && next !== null ? tours[next] : null;
+  const upNext = clip.ended && next !== null ? modeTours[next] : null;
   // The landmark whose moment is playing: the last one reached.
   const activeLandmark = tour.landmarks.reduce((found, l, i) => (l.t <= time + 0.05 ? i : found), -1);
 
@@ -204,6 +342,23 @@ export function TourExperience({
   return (
     <section aria-label="Tour player" className="bg-sand px-5 py-10 sm:px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter) sm:py-16">
       <div className="mx-auto max-w-[1600px]">
+        {/* From above / On the ground */}
+        <div role="group" aria-label="Choose how to see the land" className="mb-8 inline-flex gap-1 rounded-full bg-linen p-1 sm:mb-10">
+          {modes.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              aria-pressed={m.id === mode}
+              onClick={() => chooseMode(m.id)}
+              className={`h-11 rounded-full px-[18px] text-base text-hearth transition-colors duration-150 ease-out ${
+                m.id === mode ? "bg-gold font-bold" : "font-medium hover:bg-sand"
+              }`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+
         {/* Current clip */}
         <div ref={stageTopRef} className="flex flex-col gap-5 min-[900px]:flex-row min-[900px]:items-end min-[900px]:justify-between min-[900px]:gap-10">
           <div className="min-w-0">
@@ -213,6 +368,7 @@ export function TourExperience({
             </p>
             <p className="mt-3 flex items-center gap-2 text-[0.9375rem] tabular text-muted">
               <KindTag kind={tour.kind} />
+              {tour.districtsVideo && <DistrictsTag />}
               {fmt(tour.duration)}
             </p>
           </div>
@@ -257,39 +413,40 @@ export function TourExperience({
               style={{ aspectRatio: isFullscreen ? undefined : ratio }}
             >
               <video
-                ref={videoRef}
+                ref={cleanRef}
                 key={tour.id}
                 src={src}
                 poster={tour.poster}
                 muted
                 playsInline
                 preload={activated ? "metadata" : "none"}
-                aria-label={tour.title}
+                aria-hidden={painted || undefined}
+                aria-label={painted ? undefined : tour.title}
                 // The clips are silent: the subtitle (and the landmark list) is their text description.
-                aria-describedby="tour-clip-description"
-                onClick={togglePlay}
-                onPlay={() => {
-                  setPlayingId(tour.id);
-                  patchClip(tour.id, { ended: false });
-                }}
-                onPause={() => setPlayingId(null)}
-                onLoadedMetadata={(e) => {
-                  const v = e.currentTarget;
-                  if (Number.isFinite(v.duration) && v.duration > 0) patchClip(tour.id, { duration: v.duration });
-                  if (pendingSeek.current !== null) {
-                    v.currentTime = pendingSeek.current;
-                    pendingSeek.current = null;
-                  }
-                }}
-                onSeeked={(e) => patchClip(tour.id, { time: e.currentTarget.currentTime })}
-                onTimeUpdate={(e) => !playing && patchClip(tour.id, { time: e.currentTarget.currentTime })}
-                onEnded={() => {
-                  setPlayingId(null);
-                  patchClip(tour.id, { ended: true });
-                }}
-                onError={() => patchClip(tour.id, { failed: true })}
+                aria-describedby={painted ? undefined : "tour-clip-description"}
+                {...playerEvents}
                 className="absolute inset-0 size-full cursor-pointer object-contain"
               />
+              {tour.districtsVideo && (
+                // The districts version, stacked on top: it fades in and out over the clean clip.
+                <video
+                  ref={paintedRef}
+                  key={`${tour.id}-districts`}
+                  src={paintedSrc}
+                  poster={tour.poster}
+                  muted
+                  playsInline
+                  preload={activated && painted ? "metadata" : "none"}
+                  aria-hidden={!painted || undefined}
+                  aria-label={painted ? `${tour.title}, with the masterplan districts painted on` : undefined}
+                  aria-describedby={painted ? "tour-clip-description" : undefined}
+                  {...playerEvents}
+                  style={{ opacity: painted ? 1 : 0, transitionDuration: reduce ? "0ms" : `${FADE_MS}ms` }}
+                  className={`absolute inset-0 size-full cursor-pointer object-contain transition-opacity ease-in-out ${
+                    painted ? "" : "pointer-events-none"
+                  }`}
+                />
+              )}
 
               {/* A large play mark over the poster: a mouse shortcut; the Play button below is the control. */}
               {!playing && !upNext && !(clip.failed || !src) && (
@@ -353,11 +510,28 @@ export function TourExperience({
                 </button>
               )}
             </div>
+
+            {tour.districtsVideo && (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <button
+                  type="button"
+                  aria-pressed={painted}
+                  aria-describedby="tour-districts-note"
+                  onClick={toggleDistricts}
+                  className={`${buttonClass("secondary", "sm")} aria-pressed:bg-gold aria-pressed:hover:bg-gold/80`}
+                >
+                  Show districts
+                </button>
+                <p id="tour-districts-note" className="min-w-0 flex-1 basis-[28ch] text-[0.875rem] leading-snug text-muted">
+                  {ILLUSTRATIVE}
+                </p>
+              </div>
+            )}
           </div>
 
           <div className="flex min-h-[320px] min-w-0 flex-col">
             <TourMap
-              tours={tours}
+              tours={modeTours}
               index={index}
               time={time}
               playing={playing}
@@ -392,14 +566,15 @@ export function TourExperience({
         )}
 
         <p className="mt-6 max-w-[80ch] text-[0.875rem] leading-relaxed text-muted">
-          Filmed September 27, 2026. Routes are matched to the footage by hand; between pinned moments the map marker&apos;s position is
-          approximate. Clips play without sound.
+          {mode === "above"
+            ? "Filmed by drone on October 28, 2026. Flight paths are worked out from landmarks matched between the footage and the map, so the drone's position and the direction it faces are approximate. Clips play without sound."
+            : "Filmed September 27, 2026. Routes are matched to the footage by hand; between pinned moments the map marker's position is approximate. Clips play without sound."}
         </p>
 
         {/* All clips */}
         <h2 className="sr-only">All clips</h2>
         <div className="mt-10 sm:mt-14">
-          <TourList tours={tours} current={index} onSelect={chooseFromList} />
+          <TourList tours={modeTours} current={index} onSelect={chooseFromList} />
         </div>
       </div>
     </section>

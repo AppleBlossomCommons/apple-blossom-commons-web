@@ -24,8 +24,11 @@ export type Projection = {
 /** Where the traveller is at a moment in the video. */
 export type Position = PathPoint & { m: number };
 
-/** A pinned moment: at video time t (seconds) the traveller is at ll. */
-export type Anchor = { t: number; ll: LatLng };
+/**
+ * A pinned moment: at video time t (seconds) the traveller is at ll. Aerial clips may also give
+ * `look`, the compass bearing the camera faces, since a drone often looks away from where it flies.
+ */
+export type Anchor = { t: number; ll: LatLng; look?: number };
 
 /** The parts of a tour the timeline needs. */
 export type TimelineSource = {
@@ -167,6 +170,29 @@ export class Timeline {
     for (let i = 1; i < keys.length; i++) if (keys[i].m < keys[i - 1].m) keys[i].m = keys[i - 1].m; // keep it moving forward
     this.keys = keys;
     this.duration = dur;
+    this.looks = (tour.anchors || [])
+      .filter((a) => typeof a.look === "number")
+      .map((a) => ({ t: +a.t, look: a.look as number }))
+      .sort((x, y) => x.t - y.t);
+  }
+
+  /** Camera bearings pinned on the anchors (aerial clips), in time order. */
+  readonly looks: readonly { t: number; look: number }[];
+
+  /** Which way the camera faces at video time t, turning the short way between pins; null if none are pinned. */
+  lookAt(t: number): number | null {
+    const k = this.looks;
+    if (!k.length) return null;
+    if (t <= k[0].t) return k[0].look;
+    for (let i = 1; i < k.length; i++) {
+      if (t <= k[i].t) {
+        const span = k[i].t - k[i - 1].t;
+        const turn = ((k[i].look - k[i - 1].look + 540) % 360) - 180;
+        const f = span > 0 ? (t - k[i - 1].t) / span : 1;
+        return (k[i - 1].look + turn * f + 360) % 360;
+      }
+    }
+    return k[k.length - 1].look;
   }
 
   /** Distance along the route at video time t. */

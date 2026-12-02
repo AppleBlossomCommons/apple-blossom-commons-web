@@ -7,7 +7,7 @@ import { tourMapStart, tours, tourVideoBase } from "@/lib/tours";
 
 export const metadata: Metadata = {
   title: "Site Tour",
-  description: "Sixteen short drives and walks around the land, each paired with a map that follows the route as the video plays.",
+  description: "Short drone flights over the land, and drives and walks around it, each paired with a map that follows along as the video plays.",
 };
 
 /** A rounded tinted card inset from the page edges, as on the home and About heroes. */
@@ -17,14 +17,14 @@ const card = {
 };
 
 /**
- * Site Tour (docs/13-site-tour.md): a linen intro, the full-bleed sand stage with the player,
- * map, landmarks and clip list, then a linen closing band.
+ * Site Tour (docs/13-site-tour.md): a linen intro, the full-bleed sand stage with the From above /
+ * On the ground switch, player, map, landmarks and clip list, then a linen closing band.
  */
 export default function TourPage() {
   // The map tiles load straight away, and the clips on demand: open those connections early.
   preconnect("https://ibasemaps-api.arcgis.com");
   preconnect("https://static-map-tiles-api.arcgis.com");
-  if (tourVideoBase) preconnect(new URL(tourVideoBase).origin);
+  if (tourVideoBase.startsWith("https://")) preconnect(new URL(tourVideoBase).origin);
 
   return (
     <>
@@ -35,10 +35,10 @@ export default function TourPage() {
             Site Tour
           </h1>
           <p className="mt-5 max-w-[760px] text-xl leading-normal sm:mt-7 sm:text-[24px] sm:leading-[1.45]">
-            Sixteen short drives and walks around the land, each paired with a map that follows the route as the video plays.
+            Short drone flights over the land, and drives and walks around it, each paired with a map that follows along as the video plays.
           </p>
           <p className="mt-3 max-w-[760px] text-muted sm:mt-4">
-            Choose a clip and press play. Select any point on the route, or any landmark, to jump to that moment.
+            Choose a clip and press play. Select any landmark, or any point on a route, to jump to that moment.
           </p>
         </div>
       </section>

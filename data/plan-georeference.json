@@ -1,0 +1,103 @@
+{
+ "note": "Where the masterplan Districts sheet sits on the map. Fitted (least squares) to road features that appear on both the sheet's aerial base and Esri World Imagery, Dec 2, 2026. Accurate to about 5 m across the site. Internal geometry for the map overlay and the drone-path solver; not a survey.",
+ "sheet": {
+  "image": "reference/districts-sheet-greyscale.jpg",
+  "size": [
+   2046,
+   1388
+  ],
+  "planFrame": [
+   1023,
+   694
+  ],
+  "planToSheet": "sheet px = 2 x plan frame px; a geometry point [x, y] is plan frame px [x + 511.5, 347 - y]"
+ },
+ "affine": {
+  "lat": [
+   4.7741e-08,
+   -7.964939e-06,
+   47.844088049985
+  ],
+  "lng": [
+   1.1826509e-05,
+   -6.6945e-08,
+   -119.997099639816
+  ],
+  "use": "lat = lat[0]*sx + lat[1]*sy + lat[2]; lng likewise, with (sx, sy) in sheet px"
+ },
+ "corners": {
+  "topLeft": [
+   47.844088,
+   -119.9970996
+  ],
+  "topRight": [
+   47.8441857,
+   -119.9729026
+  ],
+  "bottomRight": [
+   47.8331304,
+   -119.9729955
+  ],
+  "bottomLeft": [
+   47.8330327,
+   -119.9971926
+  ]
+ },
+ "controlPoints": [
+  {
+   "label": "Highway 97A at Apple Blossom Drive",
+   "sheet": [
+    647,
+    470
+   ],
+   "ll": [
+    47.840408,
+    -119.989489
+   ]
+  },
+  {
+   "label": "SR 150 at South Apple Blossom Drive",
+   "sheet": [
+    350,
+    988
+   ],
+   "ll": [
+    47.836203,
+    -119.992987
+   ]
+  },
+  {
+   "label": "Gala Ave cul-de-sac",
+   "sheet": [
+    748,
+    1247
+   ],
+   "ll": [
+    47.834229,
+    -119.988373
+   ]
+  },
+  {
+   "label": "Isenhart Road at Edwin Road",
+   "sheet": [
+    1215,
+    885
+   ],
+   "ll": [
+    47.837038,
+    -119.982816
+   ]
+  },
+  {
+   "label": "Edwin Road at Willmorth Drive",
+   "sheet": [
+    1592,
+    1042
+   ],
+   "ll": [
+    47.835886,
+    -119.97831
+   ]
+  }
+ ]
+}

@@ -131,3 +131,24 @@
 .tour-marker-arrow[hidden] {
   display: none;
 }
+
+/* Aerial clips: the camera's view, a linen wedge turning with the pinned bearing (no animation:
+   it follows the video frame by frame). */
+.tour-marker-view {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 128px;
+  height: 128px;
+  margin: -64px 0 0 -64px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tour-marker-view path {
+  fill: var(--linen);
+  fill-opacity: 0.38;
+  stroke: var(--linen);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
