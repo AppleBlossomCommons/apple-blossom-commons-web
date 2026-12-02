@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { eyebrow } from "@/components/site/layout";
-import { getReport } from "@/lib/research";
+import { getReport, reportLabel } from "@/lib/research";
 
 const sizes = {
   /** For a card inside another card or a narrow column (Neighborhoods). */
@@ -59,7 +59,7 @@ export function ResearchCallout({
         className="h-auto w-full rounded-[4px] shadow-[0_1px_2px_rgb(59_47_42/0.12),0_8px_20px_-12px_rgb(59_47_42/0.35)]"
       />
       <div className={`flex min-w-0 flex-col ${size === "large" ? "gap-2 sm:gap-3" : "gap-1.5"}`}>
-        <p className={eyebrow}>From the research · Report {report.number}</p>
+        <p className={eyebrow}>From the research · {reportLabel(report)}</p>
         <p className={`font-display font-semibold leading-[1.1] tracking-[-0.015em] text-hearth ${s.title}`}>
           <Link
             href={`/research/${report.slug}`}

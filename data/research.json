@@ -3,6 +3,1191 @@
   "updated": "2026-11-15",
   "reports": [
     {
+      "number": 0,
+      "slug": "key-findings",
+      "status": "draft",
+      "title": "Key Findings at a Glance",
+      "subtitle": "What our research tells us, and why the plan takes the shape it does",
+      "updated": "2026-11",
+      "updatedLabel": "November 2026",
+      "pages": 6,
+      "pdf": {
+        "href": "/downloads/research/abc-research-report-00-key-findings.pdf",
+        "sourceFile": "ABC_Research_Library_Report0_Key_Findings_Draft_v1.pdf"
+      },
+      "cover": {
+        "thumb": "/images/research/report-00-cover-page.jpg",
+        "photo": "/images/research/report-00-photo.jpg",
+        "alt": "Illustrative concept of a grandmother and grandchild reading together on a cottage porch"
+      },
+      "card": "The six reports in a few pages: what we found about the Lake Chelan Valley and how it shapes the plan for Apple Blossom Commons.",
+      "metaDescription": "An overview of the Apple Blossom Commons Research Library: the key findings from six reports and how they shape the plan.",
+      "lead": "Over the past several months we studied the Lake Chelan Valley from every angle we could: its economy, who moves here, how its people are aging, where care is, what similar communities have learned and what a small village could add. Six reports tell that story. This overview brings them together.",
+      "findings": [
+        {
+          "stat": "99%",
+          "title": "A valley people choose.",
+          "text": "The county grows almost entirely because people move here: families in their 30s and people around retirement, who arrive as fast as working-age adults, unlike anywhere else we compared. Most come from elsewhere in Washington, led by the Seattle area.",
+          "statLabel": null
+        },
+        {
+          "stat": "40 mi",
+          "title": "A growing generation, with care far away.",
+          "text": "One in five residents is 65 or older and the number keeps rising, but most senior housing and care is about 40 miles away. Needing more help usually means leaving the valley.",
+          "statLabel": null
+        },
+        {
+          "stat": "Next door",
+          "title": "A strong place to build care.",
+          "text": "A hospital campus sits next door, specialists are choosing to practice here, and virtual care already reaches the region. What’s missing is a neighborhood that brings homes and care together.",
+          "statLabel": null
+        },
+        {
+          "stat": "Decades",
+          "title": "Proven lessons from elsewhere.",
+          "text": "Similar communities in lake and mountain towns did best when they started small, connected homes to care from the start and grew patiently over decades.",
+          "statLabel": null
+        },
+        {
+          "stat": "Year-round",
+          "title": "An economy that needs more year-round life.",
+          "text": "Farms, care, public service and visitors keep the valley going, but work follows the seasons and homes are hard to afford on local wages. A village that grows with demand can serve neighbors in every season.",
+          "statLabel": null
+        },
+        {
+          "stat": null,
+          "title": "Apple Blossom Commons is planned to answer what we found.",
+          "text": "One community near the lake, designed for walking, with homes for every stage of life, care a short walk away, homes for people who work here, and a village that grows with the valley.",
+          "statLabel": null,
+          "highlight": true
+        }
+      ],
+      "charts": [
+        {
+          "id": "r0-twelve-numbers",
+          "type": "statTiles",
+          "title": "Twelve numbers that tell the story",
+          "subtitle": "Each comes from one of the six reports, which give its source and date.",
+          "data": [
+            {
+              "value": "83,500",
+              "label": "Chelan County residents in 2026 (Report 1)"
+            },
+            {
+              "value": "99%",
+              "label": "of the county’s growth since 2020 from people moving here (Report 2)"
+            },
+            {
+              "value": "+12%",
+              "label": "added to the 65–69 age group by moves, 2010–2020 (Report 2)"
+            },
+            {
+              "value": "21%",
+              "label": "of county residents are 65 or older (Report 3)"
+            },
+            {
+              "value": "+36%",
+              "label": "more residents 65 and older by 2050 (Report 3)"
+            },
+            {
+              "value": "40 mi",
+              "label": "to most senior housing and care (Reports 3 and 4)"
+            },
+            {
+              "value": "Next door",
+              "label": "a hospital campus with 24-hour emergency care (Report 4)"
+            },
+            {
+              "value": "8–15+ yrs",
+              "label": "wait for most homes at a community that is the only one of its kind in its state (Report 5)"
+            },
+            {
+              "value": "$675.5M",
+              "label": "spent by visitors in the county in 2024 (Reports 1 and 6)"
+            },
+            {
+              "value": "~$15M",
+              "label": "a year in everyday spending projected from future residents (Report 6)"
+            },
+            {
+              "value": "6% → 3%",
+              "label": "unemployment from late winter to summer (Report 1)"
+            },
+            {
+              "value": "60%",
+              "label": "of the income needed to buy a typical home, for a typical household (Report 1)"
+            }
+          ],
+          "caption": "",
+          "source": "Apple Blossom Commons Research Library, Reports 1–6 (November 2026).",
+          "a11ySummary": "83,500: Chelan County residents in 2026 (Report 1); 99%: of the county’s growth since 2020 from people moving here (Report 2); +12%: added to the 65–69 age group by moves, 2010–2020 (Report 2); 21%: of county residents are 65 or older (Report 3); +36%: more residents 65 and older by 2050 (Report 3); 40 mi: to most senior housing and care (Reports 3 and 4); Next door: a hospital campus with 24-hour emergency care (Report 4); 8–15+ yrs: wait for most homes at a community that is the only one of its kind in its state (Report 5); $675.5M: spent by visitors in the county in 2024 (Reports 1 and 6); ~$15M: a year in everyday spending projected from future residents (Report 6); 6% → 3%: unemployment from late winter to summer (Report 1); 60%: of the income needed to buy a typical home, for a typical household (Report 1).",
+          "tableHead": [
+            "Finding",
+            "Figure"
+          ]
+        }
+      ],
+      "extraSections": [
+        {
+          "id": "report-by-report",
+          "heading": "Report by report",
+          "intro": "Each report is short, written in plain language and lists its sources.",
+          "items": [
+            {
+              "title": "Report 1: Chelan Today.",
+              "text": "How does the valley make its living? Farms, health care and public service each provide about one job in six. Visitors spent $675.5 million in 2024 and support about one job in nine. Work follows the seasons, and homes are hard to afford on local wages.",
+              "href": "/research/chelan-today"
+            },
+            {
+              "title": "Report 2: Who Chooses Chelan.",
+              "text": "Who is moving to the valley, and why? Nearly all of the county’s growth since 2020 comes from people moving here. Moves added about 12% to the 65–69 age group; King County lost about 10%. Young families arrive too; most newcomers come from elsewhere in Washington.",
+              "href": "/research/who-chooses-chelan"
+            },
+            {
+              "title": "Report 3: Growing Older by the Lake.",
+              "text": "What will older neighbors need? One in five county residents is 65 or older; about one in four by 2035. Most senior housing and care is about 40 miles away, in the Wenatchee area. Assisted living costs about $6,975 a month in Washington.",
+              "href": "/research/growing-older-by-the-lake"
+            },
+            {
+              "title": "Report 4: Care Close By.",
+              "text": "How close is care, and how can technology help? A hospital campus with round-the-clock emergency care sits next to the site. Specialists have been added in town; regional virtual care began in 2024. Technology is planned to support people and caregivers, never to replace them.",
+              "href": "/research/care-close-by"
+            },
+            {
+              "title": "Report 5: Learning from Others.",
+              "text": "What can eleven similar communities teach us? The most successful started small and grew over decades. Being first in a region can build lasting demand; well-run communities stay full. Cottages lead to care only when they are planned together.",
+              "href": "/research/learning-from-others"
+            },
+            {
+              "title": "Report 6: The Village Economy.",
+              "text": "What could a small village add? Residents are projected to spend about $15 million a year on everyday needs. Nearby households outspend future residents about five to one. The village is planned to add what’s missing and grow only with demand.",
+              "href": "/research/village-economy"
+            }
+          ]
+        }
+      ],
+      "responds": {
+        "intro": "Apple Blossom Commons is planned as one community with several neighborhoods, each answering something the research found.",
+        "rows": [
+          {
+            "found": "People choose the valley around retirement, and families arrive too (Report 2)",
+            "planned": "Orchard Grove for active adults and Apple Blossom Residence for families, side by side in one community",
+            "district": "orchard-grove"
+          },
+          {
+            "found": "The older population is growing, and most care is about 40 miles away (Report 3)",
+            "planned": "Heritage Grove, planned for independent living through nursing care, so more help is a short walk from home",
+            "district": "heritage-grove"
+          },
+          {
+            "found": "A hospital campus is next door, and virtual care already reaches the region (Report 4)",
+            "planned": "Senior neighborhoods and the Wellness District planned beside the hospital campus, with technology that gives caregivers more time for people",
+            "district": "wellness-district"
+          },
+          {
+            "found": "The best communities started small and grew over decades (Report 5)",
+            "planned": "A first phase sized to real demand, with each neighborhood built as it is needed"
+          },
+          {
+            "found": "Homes are hard to afford on local wages, and work follows the seasons (Report 1)",
+            "planned": "Harvest Crossing: homes for people who work in Chelan, plus care and health jobs that don’t follow the seasons",
+            "district": "harvest-crossing"
+          },
+          {
+            "found": "Neighbors and visitors already spend generously, but some needs are unmet (Reports 1 and 6)",
+            "planned": "Chelan Wine Village: everyday services and health care first, then dining, wine and gathering places as demand grows, complementing downtown",
+            "district": "wine-village"
+          }
+        ],
+        "note": "Apple Blossom Commons will take shape over many years, each neighborhood built as it is needed."
+      },
+      "forYou": [
+        {
+          "audience": "If you live in the valley now",
+          "text": "The research points to needs many neighbors already feel: care that is far away, homes that are hard to afford, and a quiet winter. Apple Blossom Commons is planned to help with each, growing slowly and adding to what makes the valley home. Start with Reports 1 and 3."
+        },
+        {
+          "audience": "If you’re planning your own future or a parent’s",
+          "text": "People have been choosing the valley for later life for years, but staying as needs change is hard today. Reports 2, 3 and 4 explain who is moving here, what care costs and how care could come closer to home."
+        },
+        {
+          "audience": "If you invest in or provide housing and care",
+          "text": "Several independent public sources point the same way: steady arrivals around retirement, a growing older population, care far away and a hospital campus next door. Reports 2 to 5 set out the evidence and the lessons from comparable communities."
+        },
+        {
+          "audience": "If you buy land or build homes",
+          "text": "Demand comes from active adults, young families and people who work in the valley, and homes for each are scarce near the lake. Reports 1, 2 and 6 describe who will live here and what the village could support."
+        }
+      ],
+      "next": [
+        "Updates to each report as new state and federal data are released",
+        "New reports as our research continues",
+        "Home types, care providers and timing for the first neighborhoods"
+      ],
+      "aboutTheData": "This overview summarizes Reports 1 to 6 of the Apple Blossom Commons Research Library, prepared between August and November 2026. Every figure here appears in one of those reports, which list their public sources, data dates and limits in full. Figures are rounded for readability.",
+      "sources": [
+        {
+          "name": "Report 1: Chelan Today",
+          "use": "How does the valley make its living?",
+          "date": "November 2026",
+          "url": "/research/chelan-today"
+        },
+        {
+          "name": "Report 2: Who Chooses Chelan",
+          "use": "Who is moving to the valley, and why?",
+          "date": "November 2026",
+          "url": "/research/who-chooses-chelan"
+        },
+        {
+          "name": "Report 3: Growing Older by the Lake",
+          "use": "What will older neighbors need?",
+          "date": "November 2026",
+          "url": "/research/growing-older-by-the-lake"
+        },
+        {
+          "name": "Report 4: Care Close By",
+          "use": "How close is care, and how can technology help?",
+          "date": "November 2026",
+          "url": "/research/care-close-by"
+        },
+        {
+          "name": "Report 5: Learning from Others",
+          "use": "What can eleven similar communities teach us?",
+          "date": "November 2026",
+          "url": "/research/learning-from-others"
+        },
+        {
+          "name": "Report 6: The Village Economy",
+          "use": "What could a small village add?",
+          "date": "November 2026",
+          "url": "/research/village-economy"
+        }
+      ],
+      "related": [
+        "chelan-today",
+        "growing-older-by-the-lake"
+      ]
+    },
+    {
+      "number": 1,
+      "slug": "chelan-today",
+      "status": "draft",
+      "title": "Chelan Today",
+      "subtitle": "The regional economy and community",
+      "updated": "2026-11",
+      "updatedLabel": "November 2026",
+      "pages": 9,
+      "pdf": {
+        "href": "/downloads/research/abc-research-report-01-chelan-today.pdf",
+        "sourceFile": "ABC_Research_Library_Report1_Chelan_Today_Draft_v1.pdf"
+      },
+      "cover": {
+        "thumb": "/images/research/report-01-cover-page.jpg",
+        "photo": "/images/research/report-01-photo.jpg",
+        "alt": "Lake Chelan and the orchard and vineyard hills along its far shore on a clear summer morning"
+      },
+      "card": "How the valley makes its living today: orchards, health care, visitors and a growing lake town, and what that means for jobs and homes.",
+      "metaDescription": "The Chelan County economy today: jobs by industry, the visitor economy, seasonal work, wages and homes, and how Apple Blossom Commons is planned to help.",
+      "lead": "The Lake Chelan Valley is a working place as much as a beautiful one. Orchards, health care, public service and visitors keep it going, and the town of Chelan is growing faster than the county around it. Apple Blossom Commons is planned to add to what works here.",
+      "findings": [
+        {
+          "stat": "+10%",
+          "title": "A growing county, and a faster-growing lake town.",
+          "text": "Chelan County has about 83,500 residents, up 5.5% since 2020. The town of Chelan grew about 10% over the same years, to about 4,700.",
+          "statLabel": null
+        },
+        {
+          "stat": "17%",
+          "title": "Orchards and farms are still the largest employer.",
+          "text": "Agriculture provided about 7,800 of the county’s 44,650 jobs in 2025. Health care and government follow closely, with about 7,400 and 7,100.",
+          "statLabel": null
+        },
+        {
+          "stat": "$675M",
+          "title": "Visitors are a big part of the economy.",
+          "text": "About 2.6 million overnight visitors spent $675.5 million in the county in 2024, supporting about 6,700 jobs, roughly one in nine.",
+          "statLabel": null
+        },
+        {
+          "stat": "6% → 3%",
+          "title": "Work follows the seasons.",
+          "text": "Unemployment runs near 6% in late winter and falls to about 3.5% in summer, as orchards, lodging and restaurants hire for the busy months.",
+          "statLabel": null
+        },
+        {
+          "stat": "$104K",
+          "title": "Health care offers some of the best-paid work.",
+          "text": "Doctors, nurses and other health care practitioners in the Wenatchee area earn a median of about $104,000 a year, more than twice the median for all jobs.",
+          "statLabel": null
+        },
+        {
+          "stat": "60%",
+          "title": "Homes are hard to afford on local wages.",
+          "text": "In 2025, a household earning the county’s median income had about 60% of the income needed to buy a median-priced home.",
+          "statLabel": null
+        },
+        {
+          "stat": null,
+          "title": "Apple Blossom Commons is planned to strengthen the year-round economy.",
+          "text": "Care and health jobs that don’t follow the seasons, homes for people who work here, and a village that serves neighbors in every season.",
+          "statLabel": null,
+          "highlight": true
+        }
+      ],
+      "charts": [
+        {
+          "id": "r1-jobs-by-sector",
+          "type": "bars",
+          "valueFormat": "count",
+          "title": "Farms, health care and government each provide about one job in six",
+          "subtitle": "Chelan County jobs by industry, 2025 annual average (44,650 jobs in all)",
+          "data": [
+            {
+              "label": "Agriculture",
+              "value": 7809,
+              "share": 17
+            },
+            {
+              "label": "Health care and social assistance",
+              "value": 7439,
+              "share": 17
+            },
+            {
+              "label": "Government",
+              "value": 7142,
+              "share": 16
+            },
+            {
+              "label": "Accommodation and food services",
+              "value": 4875,
+              "share": 11
+            },
+            {
+              "label": "Retail",
+              "value": 4209,
+              "share": 9
+            },
+            {
+              "label": "All other industries",
+              "value": 13176,
+              "share": 30
+            }
+          ],
+          "highlight": [
+            "Agriculture",
+            "Health care and social assistance"
+          ],
+          "caption": "Farming, health care and public service each provide about one job in six; hotels, restaurants and shops add about one in five more.",
+          "source": "Washington State Employment Security Department, Chelan County profile, covered employment (QCEW), 2025.",
+          "a11ySummary": "Chelan County jobs by industry, 2025: Agriculture 7,809; Health care and social assistance 7,439; Government 7,142; Accommodation and food services 4,875; Retail 4,209; all other industries 13,176.",
+          "tableHead": [
+            "Industry",
+            "Jobs (share)"
+          ]
+        },
+        {
+          "id": "r1-seasonal-unemployment",
+          "type": "columns",
+          "valueLabel": "Unemployment rate",
+          "valueFormat": "percent1",
+          "title": "Unemployment falls by nearly half from winter to summer",
+          "subtitle": "Chelan County unemployment rate by month, 2024 (not seasonally adjusted)",
+          "data": [
+            {
+              "x": "Jan",
+              "value": 6,
+              "basis": "2024"
+            },
+            {
+              "x": "Feb",
+              "value": 6.3,
+              "basis": "2024"
+            },
+            {
+              "x": "Mar",
+              "value": 5.3,
+              "basis": "2024"
+            },
+            {
+              "x": "Apr",
+              "value": 4.1,
+              "basis": "2024"
+            },
+            {
+              "x": "May",
+              "value": 4.3,
+              "basis": "2024"
+            },
+            {
+              "x": "Jun",
+              "value": 3.5,
+              "basis": "2024"
+            },
+            {
+              "x": "Jul",
+              "value": 4,
+              "basis": "2024"
+            },
+            {
+              "x": "Aug",
+              "value": 4.8,
+              "basis": "2024"
+            },
+            {
+              "x": "Sep",
+              "value": 3.4,
+              "basis": "2024"
+            },
+            {
+              "x": "Oct",
+              "value": 3.7,
+              "basis": "2024"
+            },
+            {
+              "x": "Nov",
+              "value": 4.6,
+              "basis": "2024"
+            },
+            {
+              "x": "Dec",
+              "value": 5.2,
+              "basis": "2024"
+            }
+          ],
+          "highlight": [
+            "Feb",
+            "Jun",
+            "Sep"
+          ],
+          "projectedFrom": null,
+          "caption": "Orchards hire for harvest and lodging and restaurants hire for summer, so unemployment nearly halves from late winter to late summer.",
+          "source": "Washington State Employment Security Department, local area unemployment statistics. The 2025 pattern was nearly the same (6.2% in February, 3.3% in June).",
+          "a11ySummary": "Chelan County unemployment rate by month, 2024: Jan 6.0%; Feb 6.3%; Mar 5.3%; Apr 4.1%; May 4.3%; Jun 3.5%; Jul 4.0%; Aug 4.8%; Sep 3.4%; Oct 3.7%; Nov 4.6%; Dec 5.2%.",
+          "tableHead": [
+            "Month",
+            "Unemployment rate",
+            "Year"
+          ]
+        },
+        {
+          "id": "r1-visitor-economy",
+          "type": "statTiles",
+          "title": "The visitor economy in 2024",
+          "subtitle": "Chelan County, 2024",
+          "data": [
+            {
+              "value": "2.6M",
+              "label": "overnight visitors, up about 6% a year since 2019"
+            },
+            {
+              "value": "$675.5M",
+              "label": "spent by visitors, the most per resident among the state’s ten biggest visitor counties"
+            },
+            {
+              "value": "6,700",
+              "label": "jobs supported, about one in nine in the county"
+            },
+            {
+              "value": "$71M",
+              "label": "in state and local taxes paid by visitors"
+            },
+            {
+              "value": "30 to 1",
+              "label": "visitors to residents each year; the state average is 14 to 1"
+            },
+            {
+              "value": "1 in 3",
+              "label": "visitors to Chelan and Manson come from the central Puget Sound area"
+            }
+          ],
+          "caption": "Visitors keep many of the valley’s restaurants, tasting rooms and shops open, and support about one job in nine.",
+          "source": "BERK Consulting for Chelan County, Chelan County Tourism Impact Assessment (February 2026).",
+          "a11ySummary": "2.6M overnight visitors, up about 6% a year since 2019; $675.5M spent by visitors, the most per resident among the state’s ten biggest visitor counties; 6,700 jobs supported, about one in nine in the county; $71M in state and local taxes paid by visitors; 30 to 1 visitors to residents each year; the state average is 14 to 1; 1 in 3 visitors to Chelan and Manson come from the central Puget Sound area.",
+          "tableHead": [
+            "Measure",
+            "Figure"
+          ]
+        },
+        {
+          "id": "r1-wages-by-occupation",
+          "type": "barsWithReference",
+          "valueFormat": "usd",
+          "title": "Health care practitioners earn twice the area’s median wage",
+          "subtitle": "Median yearly wage by occupation group, Wenatchee area (Chelan and Douglas Counties), May 2025",
+          "data": [
+            {
+              "label": "Management",
+              "value": 129560
+            },
+            {
+              "label": "Health care practitioners",
+              "value": 104310
+            },
+            {
+              "label": "Construction",
+              "value": 66060
+            },
+            {
+              "label": "Teaching and libraries",
+              "value": 60530
+            },
+            {
+              "label": "Health care support",
+              "value": 47730
+            },
+            {
+              "label": "Food preparation and serving",
+              "value": 42920
+            },
+            {
+              "label": "Farming and forestry",
+              "value": 40680
+            }
+          ],
+          "reference": {
+            "label": "All occupations",
+            "value": 49290,
+            "display": "$49,290"
+          },
+          "caption": "Health care practitioners earn about twice the area’s median wage; health care aides earn close to it.",
+          "source": "U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025.",
+          "a11ySummary": "Median yearly wage by occupation group, Wenatchee area, May 2025: Management $129,560; Health care practitioners $104,310; Construction $66,060; Teaching and libraries $60,530; All occupations $49,290; Health care support $47,730; Food preparation and serving $42,920; Farming and forestry $40,680.",
+          "tableHead": [
+            "Occupation group",
+            "Median yearly wage"
+          ]
+        }
+      ],
+      "extraSections": [
+        {
+          "id": "homes-and-workforce",
+          "heading": "Homes and the workforce",
+          "intro": "Home prices are well ahead of local wages.",
+          "items": [
+            {
+              "title": "$563,500.",
+              "text": "Median home price in the county (early 2024)."
+            },
+            {
+              "title": "60%.",
+              "text": "Of the income needed to buy that home, for a median-income household (2025)."
+            },
+            {
+              "title": "15%.",
+              "text": "Of the county’s homes are second homes or seasonal homes (2023)."
+            },
+            {
+              "title": "20,100.",
+              "text": "Jobs in the county held by people who live outside it, most often in Douglas County (2023)."
+            }
+          ]
+        }
+      ],
+      "responds": {
+        "intro": "Apple Blossom Commons is planned to add to the valley’s economy in ways that last through the year: care and health jobs, homes for people who work here, and places that serve neighbors in every season.",
+        "rows": [
+          {
+            "found": "The economy rises and falls with the seasons",
+            "planned": "A village of cafés, shops and services for people who live here year-round, plus a care community whose jobs don’t follow the seasons",
+            "district": "wine-village"
+          },
+          {
+            "found": "Health care is a large employer, and its practitioners are among the best paid",
+            "planned": "The Wellness District, planned beside the hospital campus for clinics, therapy and rehabilitation, and Heritage Grove’s care homes next door",
+            "district": "wellness-district"
+          },
+          {
+            "found": "Homes are hard to afford on local wages, and many workers commute in",
+            "planned": "Harvest Crossing: homes for people who work in Chelan, close to the village’s shops and services",
+            "district": "harvest-crossing"
+          },
+          {
+            "found": "Visitors come for the lake, the wine and the outdoors",
+            "planned": "Chelan Wine Village and a cottage-style hotel, each opening as visits and demand are measured, to complement downtown rather than compete with it",
+            "district": "grand-orchard-hotel"
+          },
+          {
+            "found": "Winter is the quietest season",
+            "planned": "Summit Recreation Park, with sports fields and a seasonal rink, and gathering places planned for use all year",
+            "district": "summit-recreation-park"
+          },
+          {
+            "found": "Orchards, vineyards and hillsides define the valley’s character",
+            "planned": "An open-space preserve with trails and a scenic overlook, and homes laid out to respect the setting",
+            "district": "orchard-preserve"
+          }
+        ],
+        "note": "Apple Blossom Commons will take shape over many years, each neighborhood built as it is needed."
+      },
+      "forYou": [
+        {
+          "audience": "If you live in the valley now",
+          "text": "The valley’s economy rests on farms, care, public service and visitors. Each brings strengths, but together they make for a seasonal year and homes that are hard to afford on local wages. More year-round jobs and more kinds of homes would help the people who already live and work here."
+        },
+        {
+          "audience": "If you’re thinking of moving here",
+          "text": "Chelan is a working small town, not only a resort. You’ll find orchards and wineries, a hospital campus in town, a busy summer and a quieter winter. Expect home prices well above many rural towns: the typical home in the county is valued at about $490,000."
+        },
+        {
+          "audience": "If you invest in or operate businesses",
+          "text": "Demand is strong in summer and softer in winter, so businesses that serve residents year-round, such as care, health and everyday services, balance the visitor trade. Health care wages show the market can support skilled jobs; staffing them depends on homes workers can afford."
+        },
+        {
+          "audience": "If you buy land or build homes",
+          "text": "The gap between local incomes and home prices is wide, and second homes take about one in seven houses. Homes for people who work in the valley, at a range of prices, are among the clearest needs."
+        }
+      ],
+      "next": [
+        "The kinds of jobs Apple Blossom Commons is planned to bring, and when",
+        "How the village is planned to complement downtown Chelan",
+        "Updated figures as new state employment and tourism data are released"
+      ],
+      "aboutTheData": "Figures come from public sources and are rounded for readability. Job counts are for Chelan County as a whole; wages by occupation are for the Wenatchee area (Chelan and Douglas Counties), the smallest area for which they are published. We describe the economy by industry rather than naming individual employers, because the most recent public list of the area’s largest employers dates from 2022. Tourism figures are from the county’s own study of 2024. Commuting figures count jobs where people work and where they live, so some remote workers may appear as commuters.",
+      "sources": [
+        {
+          "name": "Washington State Employment Security Department, Chelan County labor market profile",
+          "use": "Jobs by industry, average wage, unemployment by month",
+          "date": "2024–2026 (updated October 2026)",
+          "url": "https://esd.wa.gov/labormarketinfo/chelan"
+        },
+        {
+          "name": "BERK Consulting for Chelan County, Chelan County Tourism Impact Assessment",
+          "use": "Visitors, spending, tourism jobs and taxes, home prices, second homes",
+          "date": "February 2026 (2024 data)",
+          "url": "https://co.chelan.wa.us/board-of-commissioners/pages/tourism-impact-study"
+        },
+        {
+          "name": "Washington State Office of Financial Management, April 1 official population estimates",
+          "use": "Population of the county and its towns",
+          "date": "June 2026",
+          "url": "https://ofm.wa.gov/pop/april1/"
+        },
+        {
+          "name": "U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics",
+          "use": "Wages by occupation, Wenatchee area",
+          "date": "May 2025",
+          "url": "https://www.bls.gov/oes/"
+        },
+        {
+          "name": "U.S. Bureau of Economic Analysis, GDP by county (CAGDP1)",
+          "use": "Growth of the county economy, after inflation",
+          "date": "2017–2024"
+        },
+        {
+          "name": "U.S. Census Bureau, LEHD Origin-Destination Employment Statistics (LODES 8)",
+          "use": "Commuting into and out of the county",
+          "date": "2023"
+        },
+        {
+          "name": "U.S. Census Bureau, American Community Survey 5-Year Estimates",
+          "use": "Median household income and home value",
+          "date": "2020–2024"
+        },
+        {
+          "name": "Lake Chelan Wine Valley",
+          "use": "Wineries, tasting rooms and vineyard acres",
+          "date": "Accessed November 2026",
+          "url": "https://lakechelanwinevalley.com/"
+        }
+      ],
+      "related": [
+        "who-chooses-chelan",
+        "village-economy"
+      ]
+    },
+    {
+      "number": 2,
+      "slug": "who-chooses-chelan",
+      "status": "draft",
+      "title": "Who Chooses Chelan",
+      "subtitle": "Who is moving to the valley, and why",
+      "updated": "2026-11",
+      "updatedLabel": "November 2026",
+      "pages": 10,
+      "pdf": {
+        "href": "/downloads/research/abc-research-report-02-who-chooses-chelan.pdf",
+        "sourceFile": "ABC_Research_Library_Report2_Who_Chooses_Chelan_Draft_v1.pdf"
+      },
+      "cover": {
+        "thumb": "/images/research/report-02-cover-page.jpg",
+        "photo": "/images/research/report-02-photo.jpg",
+        "alt": "Illustrative concept of a coffee mug on a deck rail above orchards in blossom, with Lake Chelan beyond"
+      },
+      "card": "Who is moving to the Lake Chelan Valley, where they come from, and what that means for the homes and care the valley will need.",
+      "metaDescription": "Who is moving to the Lake Chelan Valley, from where and at what age, and how Apple Blossom Commons is planned for them.",
+      "lead": "People have been choosing the Lake Chelan Valley for years, and the numbers show who they are. Many arrive around retirement, many arrive with young children, and most come from elsewhere in Washington. Apple Blossom Commons is planned with them in mind.",
+      "findings": [
+        {
+          "stat": "99%",
+          "title": "Nearly all of the county’s growth comes from people moving here.",
+          "text": "Chelan County grew by about 4,400 people between 2020 and 2026. Moves account for about 4,330 of them; births and deaths almost balance out.",
+          "statLabel": null
+        },
+        {
+          "stat": "+12%",
+          "title": "People choose the valley as they near retirement.",
+          "text": "From 2010 to 2020, moves added about 12% to Chelan County’s 65–69 age group. King County lost about 10% of the same age group to moves.",
+          "statLabel": null
+        },
+        {
+          "stat": "1 of 6",
+          "title": "Older adults arrive as fast as working-age adults.",
+          "text": "Of six Washington counties compared, Chelan County was the only one where moves added people 65 and older at least as fast as people 25 to 64.",
+          "statLabel": null
+        },
+        {
+          "stat": "+16%",
+          "title": "Young families come too.",
+          "text": "Moves added about 16% to the county’s residents in their 30s over the decade, along with their children. Young adults in their 20s are the one group more likely to leave.",
+          "statLabel": null
+        },
+        {
+          "stat": "$58M",
+          "title": "Newcomers bring new income to the valley.",
+          "text": "Moves in 2022–23 added about $58 million a year in household income to the county, about $53 million of it from the Seattle area.",
+          "statLabel": null
+        },
+        {
+          "stat": "7 in 10",
+          "title": "Most newcomers are Washingtonians.",
+          "text": "Seven in ten households moving to Chelan County come from elsewhere in the state, led by King and Snohomish Counties.",
+          "statLabel": null
+        },
+        {
+          "stat": null,
+          "title": "Apple Blossom Commons is planned for the people choosing the valley.",
+          "text": "Homes for active adults arriving in their 60s, care close by so they don’t have to move again, and homes for young families and the people who work here.",
+          "statLabel": null,
+          "highlight": true
+        }
+      ],
+      "charts": [
+        {
+          "id": "r2-growth-from-moves",
+          "type": "bars",
+          "valueFormat": "percent",
+          "title": "Moves account for nearly all of Chelan County’s growth since 2020",
+          "subtitle": "Share of population growth from net migration (people moving in minus people moving out), April 2020 to April 2026",
+          "data": [
+            {
+              "label": "Chelan County",
+              "value": 99,
+              "share": 99
+            },
+            {
+              "label": "Washington",
+              "value": 79,
+              "share": 79
+            },
+            {
+              "label": "Douglas County",
+              "value": 72,
+              "share": 72
+            },
+            {
+              "label": "King County",
+              "value": 69,
+              "share": 69
+            },
+            {
+              "label": "Pierce County",
+              "value": 65,
+              "share": 65
+            },
+            {
+              "label": "Snohomish County",
+              "value": 61,
+              "share": 61
+            }
+          ],
+          "highlight": [
+            "Chelan County"
+          ],
+          "caption": "Births and deaths in Chelan County nearly balanced from 2020 to 2026, so almost all of the county’s growth came from people moving here.",
+          "source": "Washington State Office of Financial Management, April 1 official population estimates (June 2026).",
+          "a11ySummary": "Share of population growth from net migration, 2020 to 2026: Chelan County 99%, Washington 79%, Douglas County 72%, King County 69%, Pierce County 65%, Snohomish County 61%.",
+          "tableHead": [
+            "Place",
+            "Share of growth from moves"
+          ]
+        },
+        {
+          "id": "r2-age-profile",
+          "type": "divergingColumns",
+          "valueFormat": "percent1",
+          "title": "Who moves to Chelan County, by age",
+          "subtitle": "Net migration by age group, 2010–2020, as a share of the population each group would have had without moves",
+          "data": [
+            {
+              "label": "0-4",
+              "value": 4.3
+            },
+            {
+              "label": "5-9",
+              "value": 9.4
+            },
+            {
+              "label": "10-14",
+              "value": 7.2
+            },
+            {
+              "label": "15-19",
+              "value": 0.2
+            },
+            {
+              "label": "20-24",
+              "value": -11.6
+            },
+            {
+              "label": "25-29",
+              "value": -4.3
+            },
+            {
+              "label": "30-34",
+              "value": 16.6
+            },
+            {
+              "label": "35-39",
+              "value": 15.8
+            },
+            {
+              "label": "40-44",
+              "value": 12.1
+            },
+            {
+              "label": "45-49",
+              "value": 4.2
+            },
+            {
+              "label": "50-54",
+              "value": 6.5
+            },
+            {
+              "label": "55-59",
+              "value": 4.2
+            },
+            {
+              "label": "60-64",
+              "value": 9.1
+            },
+            {
+              "label": "65-69",
+              "value": 11.9
+            },
+            {
+              "label": "70-74",
+              "value": 8.3
+            },
+            {
+              "label": "75-79",
+              "value": 2.8
+            },
+            {
+              "label": "80-84",
+              "value": -1
+            },
+            {
+              "label": "85+",
+              "value": 13.4
+            }
+          ],
+          "groups": [
+            {
+              "label": "Children and teens",
+              "from": "0-4",
+              "to": "15-19"
+            },
+            {
+              "label": "Young adults",
+              "from": "20-24",
+              "to": "25-29"
+            },
+            {
+              "label": "Families and working years",
+              "from": "30-34",
+              "to": "55-59"
+            },
+            {
+              "label": "Around retirement",
+              "from": "60-64",
+              "to": "75-79"
+            },
+            {
+              "label": "Later years",
+              "from": "80-84",
+              "to": "85+"
+            }
+          ],
+          "highlight": [
+            "30-34",
+            "35-39",
+            "60-64",
+            "65-69",
+            "85+"
+          ],
+          "caption": "Two groups arrive through moves, families in their 30s and people around retirement, while young adults in their 20s are more likely to leave.",
+          "source": "UW–Madison Applied Population Laboratory, County-Specific Net Migration by Five-Year Age Groups, 2010–2020.",
+          "a11ySummary": "Column chart of Chelan County net migration rate by age, 2010 to 2020. 0-4: +4.3%; 5-9: +9.4%; 10-14: +7.2%; 15-19: +0.2%; 20-24: −11.6%; 25-29: −4.3%; 30-34: +16.6%; 35-39: +15.8%; 40-44: +12.1%; 45-49: +4.2%; 50-54: +6.5%; 55-59: +4.2%; 60-64: +9.1%; 65-69: +11.9%; 70-74: +8.3%; 75-79: +2.8%; 80-84: −1.0%; 85+: +13.4%.",
+          "tableHead": [
+            "Age group",
+            "Net migration rate"
+          ]
+        },
+        {
+          "id": "r2-king-chelan-mirror",
+          "type": "pairedDiverging",
+          "valueFormat": "percent1",
+          "title": "Around retirement, King County’s loss looks like Chelan County’s gain",
+          "subtitle": "Net migration rate by age group, 2010–2020",
+          "series": [
+            "King County",
+            "Chelan County"
+          ],
+          "data": [
+            {
+              "label": "55-59",
+              "values": [
+                -3.7,
+                4.2
+              ]
+            },
+            {
+              "label": "60-64",
+              "values": [
+                -6.9,
+                9.1
+              ]
+            },
+            {
+              "label": "65-69",
+              "values": [
+                -10.5,
+                11.9
+              ]
+            },
+            {
+              "label": "70-74",
+              "values": [
+                -10,
+                8.3
+              ]
+            },
+            {
+              "label": "75-79",
+              "values": [
+                -7.6,
+                2.8
+              ]
+            },
+            {
+              "label": "80-84",
+              "values": [
+                -2,
+                -1
+              ]
+            },
+            {
+              "label": "85+",
+              "values": [
+                5.5,
+                13.4
+              ]
+            }
+          ],
+          "highlight": [
+            "65-69"
+          ],
+          "caption": "The age groups King County loses through moves are the ones Chelan County gains. This shows a pattern, not a measured flow from one county to the other.",
+          "source": "UW–Madison Applied Population Laboratory, 2010–2020.",
+          "a11ySummary": "Net migration rate by age, 2010 to 2020, King County then Chelan County. 55-59: −3.7% and +4.2%; 60-64: −6.9% and +9.1%; 65-69: −10.5% and +11.9%; 70-74: −10.0% and +8.3%; 75-79: −7.6% and +2.8%; 80-84: −2.0% and −1.0%; 85+: +5.5% and +13.4%.",
+          "tableHead": [
+            "Age group",
+            "King County",
+            "Chelan County"
+          ]
+        },
+        {
+          "id": "r2-where-from",
+          "type": "divergingBars",
+          "valueFormat": "count",
+          "title": "The Seattle area is the valley’s largest source of new households",
+          "subtitle": "Net households gained or lost through moves, by county, 2022–23 (households moving in minus moving out)",
+          "data": [
+            {
+              "label": "King County",
+              "value": 136
+            },
+            {
+              "label": "Snohomish County",
+              "value": 62
+            },
+            {
+              "label": "Grant County",
+              "value": 14
+            },
+            {
+              "label": "Pierce County",
+              "value": 13
+            },
+            {
+              "label": "Kittitas County",
+              "value": 1
+            },
+            {
+              "label": "Whatcom County",
+              "value": -2
+            },
+            {
+              "label": "Yakima County",
+              "value": -4
+            },
+            {
+              "label": "Benton County",
+              "value": -7
+            },
+            {
+              "label": "Okanogan County",
+              "value": -14
+            },
+            {
+              "label": "Spokane County",
+              "value": -15
+            },
+            {
+              "label": "Douglas County",
+              "value": -44
+            }
+          ],
+          "highlight": [
+            "King County",
+            "Snohomish County",
+            "Pierce County"
+          ],
+          "caption": "Seven in ten households moving to Chelan County come from elsewhere in Washington, led by King and Snohomish Counties.",
+          "source": "IRS Statistics of Income, county-to-county migration, 2022–2023 (released March 2026).",
+          "a11ySummary": "Net households gained through moves, 2022 to 2023: King County +136; Snohomish County +62; Grant County +14; Pierce County +13; Kittitas County +1; Whatcom County -2; Yakima County -4; Benton County -7; Okanogan County -14; Spokane County -15; Douglas County -44.",
+          "tableHead": [
+            "County",
+            "Net households"
+          ]
+        }
+      ],
+      "extraSections": [
+        {
+          "id": "why-the-valley",
+          "heading": "Why the valley",
+          "intro": "No public survey asks people why they moved here, but the data and what the valley offers point to a few clear reasons.",
+          "items": [
+            {
+              "title": "The lake and the landscape.",
+              "text": "A glacier-fed lake, orchard and vineyard hillsides, four seasons and trails close to town."
+            },
+            {
+              "title": "Home equity that goes further.",
+              "text": "A typical King County home is worth about $370,000 more than a typical Chelan County home ($859,900 compared with $490,100)."
+            },
+            {
+              "title": "Family and familiarity.",
+              "text": "Many newcomers know the valley from summer visits or have family here, and most come from within the state."
+            },
+            {
+              "title": "A small town that still feels like one.",
+              "text": "A compact downtown you can explore on foot, local shops and a hospital campus in town."
+            }
+          ]
+        }
+      ],
+      "responds": {
+        "intro": "Apple Blossom Commons is planned for the people already choosing the valley, at every stage, so that arriving here can be the last move they need to make.",
+        "rows": [
+          {
+            "found": "People arrive in their 60s, active and planning ahead",
+            "planned": "Orchard Grove: cottage homes, townhomes and apartments for active adults, designed for staying put as needs change",
+            "district": "orchard-grove"
+          },
+          {
+            "found": "Newcomers grow older here, and most care is about 40 miles away",
+            "planned": "Heritage Grove next door, planned for independent living, assisted living, memory care and nursing care, so more help is a short walk from home",
+            "district": "heritage-grove"
+          },
+          {
+            "found": "Some people move in their 80s, often to be closer to family",
+            "planned": "Care planned inside the same community as family homes, parks and the village, so families can live a few minutes apart"
+          },
+          {
+            "found": "Young families are moving here too",
+            "planned": "Apple Blossom Residence: apartments, townhomes and detached homes for families and households of every kind",
+            "district": "apple-blossom-residence"
+          },
+          {
+            "found": "Young adults are the one group more likely to leave",
+            "planned": "Harvest Crossing: homes for people who work in Chelan, close to the village’s shops and services",
+            "district": "harvest-crossing"
+          },
+          {
+            "found": "People come for the lake, the hills and the outdoors",
+            "planned": "Parks, trails and an open-space preserve with a scenic overlook, in a community designed for walking",
+            "district": "orchard-preserve"
+          }
+        ],
+        "note": "Apple Blossom Commons will take shape over many years, each neighborhood built as it is needed."
+      },
+      "forYou": [
+        {
+          "audience": "If you live in the valley now",
+          "text": "New neighbors have been arriving for years, and most come from elsewhere in Washington. Planning for them, with homes, care and services in the right places, helps the valley grow without losing what makes it home, and gives longtime residents more choices as their own needs change."
+        },
+        {
+          "audience": "If you’re thinking of moving here",
+          "text": "You’d be in good company. People in their 60s have been choosing the valley for at least a decade. It’s worth thinking now about later years too: today, most senior housing and care is about 40 miles away, in the Wenatchee area."
+        },
+        {
+          "audience": "If you invest in or provide senior housing and care",
+          "text": "Three independent public sources point the same way: steady arrivals around retirement, mostly from the Seattle area, with incomes and home equity above the local average. The data show a pattern, not a measured flow of retirees from one county to another, so early interest lists and conversations will matter."
+        },
+        {
+          "audience": "If you buy land or build homes",
+          "text": "Demand comes from two groups at once: active adults in their 60s and young families in their 30s. Both are arriving through moves. Homes that suit each, near parks, trails and everyday services, are the gap a planned community can fill."
+        }
+      ],
+      "next": [
+        "What people planning a move tell us about why they chose the valley and what they’re looking for",
+        "Home types and timing for Orchard Grove, Apple Blossom Residence and Harvest Crossing",
+        "Updated figures as new state and federal migration data are released"
+      ],
+      "aboutTheData": "Figures come from public sources and are rounded for readability. No public dataset links a mover’s age with the county they came from, so this report shows a pattern across sources rather than a measured flow of retirees from one place to another. The age-by-age figures cover 2010 to 2020, the most recent decade available; they will be updated after the 2030 Census, and we pair them with state estimates through 2026. Survey estimates for a county of this size carry margins of error, and the IRS counts only households that file tax returns, so some retirees are not included.",
+      "sources": [
+        {
+          "name": "Washington State Office of Financial Management, April 1 official population estimates",
+          "use": "Population change and net migration by county, 2020–2026",
+          "date": "June 2026",
+          "url": "https://ofm.wa.gov/pop/april1/"
+        },
+        {
+          "name": "UW–Madison Applied Population Laboratory, County-Specific Net Migration by Five-Year Age Groups",
+          "use": "Net migration by age, six counties",
+          "date": "2010–2020",
+          "url": "https://netmigration.wisc.edu/"
+        },
+        {
+          "name": "IRS Statistics of Income, county-to-county migration data",
+          "use": "Households and income moving in and out of Chelan County",
+          "date": "2022–2023 (released March 2026)",
+          "url": "https://www.irs.gov/statistics/soi-tax-stats-migration-data-2022-2023"
+        },
+        {
+          "name": "U.S. Census Bureau, American Community Survey 5-Year Estimates (Table B25077)",
+          "use": "Median home values",
+          "date": "2020–2024",
+          "url": "https://data.census.gov/"
+        }
+      ],
+      "related": [
+        "growing-older-by-the-lake",
+        "chelan-today"
+      ]
+    },
+    {
       "number": 3,
       "slug": "growing-older-by-the-lake",
       "status": "draft",
@@ -1059,18 +2244,6 @@
     }
   ],
   "planned": [
-    {
-      "number": 1,
-      "title": "Chelan Today",
-      "subtitle": "The regional economy and community",
-      "showOnSite": true
-    },
-    {
-      "number": 2,
-      "title": "Who Chooses Chelan",
-      "subtitle": "Who is moving to the valley, and why",
-      "showOnSite": true
-    },
     {
       "number": 7,
       "title": "Homes for Every Stage",

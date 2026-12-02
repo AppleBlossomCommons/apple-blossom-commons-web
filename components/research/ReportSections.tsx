@@ -9,7 +9,7 @@ import { eyebrow } from "@/components/site/layout";
 import { ConceptNote } from "@/components/site/Places";
 import { RuleList } from "@/components/site/RuleList";
 import { getDistrict } from "@/lib/districts";
-import { getReport, type Report } from "@/lib/research";
+import { getReport, reportLabel, type Report } from "@/lib/research";
 
 // The ten sections of a report page (docs/15, section 4). Section headings are fixed copy from the
 // content pack; everything else comes from data/research.json.
@@ -40,7 +40,7 @@ export function ReportHeader({ report }: { report: Report }) {
             <Link href="/research" className="text-muted underline decoration-line decoration-2 underline-offset-4 hover:text-hearth">
               Research Library
             </Link>{" "}
-            · Report {report.number}
+            · {reportLabel(report)}
           </p>
           <Reveal as="h1" kind="head" id="report-title" className="text-[44px] leading-[0.98] sm:text-page sm:tracking-[-0.03em]">
             {report.title}
@@ -77,7 +77,13 @@ export function ReportLead({ report }: { report: Report }) {
   );
 }
 
-/** 3 · Key findings: numbered cards; the closing finding spans the row in a soft panel. */
+/** True when two lines say the same thing, ignoring a closing full stop and case. */
+const sameText = (a: string, b: string) => a.replace(/\.$/, "").toLowerCase() === b.replace(/\.$/, "").toLowerCase();
+
+/**
+ * 3 · Key findings: numbered cards; the closing finding spans the row in a soft panel. A stat label
+ * that only repeats the title is skipped, so no card says the same sentence twice.
+ */
 export function KeyFindings({ report }: { report: Report }) {
   return (
     <Section id="key-findings" title="Key findings">
@@ -94,7 +100,7 @@ export function KeyFindings({ report }: { report: Report }) {
             {f.stat && (
               <p className="flex flex-col gap-1">
                 <span className="font-display text-[48px] font-bold leading-none tracking-[-0.02em] sm:text-[56px]">{f.stat}</span>
-                <span className="text-muted">{f.statLabel}</span>
+                {f.statLabel && !sameText(f.statLabel, f.title) && <span className="text-muted">{f.statLabel}</span>}
               </p>
             )}
             <h3 className={`font-sans font-bold leading-snug ${f.highlight ? "text-[22px] sm:text-[26px]" : "text-[19px]"} ${f.stat ? "mt-2" : ""}`}>
@@ -122,7 +128,13 @@ export function CloserLook({ report }: { report: Report }) {
   );
 }
 
-/** 5 · Extra sections (Reports 4 and 6). */
+/** A link to a report page only counts if that report is visible here (drafts are off production). */
+function isLinkable(href: string) {
+  const slug = href.match(/^\/research\/([^/#?]+)/)?.[1];
+  return slug ? Boolean(getReport(slug)) : true;
+}
+
+/** 5 · Extra sections (Reports 0, 1, 2, 4 and 6). */
 export function ExtraSections({ report }: { report: Report }) {
   return report.extraSections.map((s) => (
     <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className={`bg-sand ${sectionPad}`}>
@@ -134,7 +146,19 @@ export function ExtraSections({ report }: { report: Report }) {
           {s.intro}
         </Reveal>
       </div>
-      <RuleList items={s.items} layout={s.items.length > 3 ? "three" : "auto"} />
+      <RuleList
+        items={s.items.map((item) => ({
+          title: item.title,
+          text: item.text,
+          // Report 0 links each item to its report, when this deployment shows it.
+          extra: item.href && isLinkable(item.href) && (
+            <Link href={item.href} className={`mt-1 self-start text-[0.9375rem] ${inlineLink}`} aria-label={`Read the summary: ${item.title.replace(/\.$/, "")}`}>
+              Read the summary <span aria-hidden="true">→</span>
+            </Link>
+          ),
+        }))}
+        layout={s.items.length > 3 ? "three" : "auto"}
+      />
       {s.concept && <ConceptNote className="mt-10 sm:mt-12" />}
     </section>
   ));

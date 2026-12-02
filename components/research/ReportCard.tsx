@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { buttonClass } from "@/components/site/buttons";
 import { eyebrow } from "@/components/site/layout";
-import { downloadLabel, type Report } from "@/lib/research";
+import { downloadLabel, reportLabel, type Report } from "@/lib/research";
 
 /** "Draft for review": shown on previews only, since production never lists a draft. */
 export function DraftLabel({ className = "" }: { className?: string }) {
@@ -61,7 +61,7 @@ export function ReportCard({
       />
       <div className="flex min-w-0 flex-col gap-2.5">
         {report.status === "draft" && <DraftLabel />}
-        <p className={eyebrow}>Report {report.number}</p>
+        <p className={eyebrow}>{reportLabel(report)}</p>
         <Title className={compact ? "text-[24px] leading-[1.1] tracking-[-0.015em]" : "text-[26px] leading-[1.08] tracking-[-0.015em] sm:text-[32px]"}>
           <Link href={`/research/${report.slug}`} className="text-hearth no-underline hover:text-hearth hover:underline hover:decoration-sage-deep hover:decoration-2 hover:underline-offset-4">
             {report.title}
@@ -69,6 +69,46 @@ export function ReportCard({
         </Title>
         <p className="text-muted">{report.subtitle}</p>
         {!compact && <p className="mt-1">{report.card}</p>}
+        <p className="text-[0.9375rem] text-muted">
+          {report.pages}-page PDF · {report.updatedLabel}
+        </p>
+        <div className="mt-2 flex flex-wrap gap-2.5">
+          <Link href={`/research/${report.slug}`} className={buttonClass("primary", "md")} aria-label={`Read the summary: ${report.title}`}>
+            Read the summary
+          </Link>
+          <DownloadLink report={report} label="Download PDF" className={buttonClass("secondary", "md")} />
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+/**
+ * The Report 0 overview on the library page (docs/16, section 1): one wide "Start here" card above
+ * the shelf, its cover photo beside the text, so it reads as the way in rather than a seventh topic.
+ */
+export function OverviewCard({ report, id }: { report: Report; id?: string }) {
+  return (
+    <Reveal
+      as="div"
+      kind="card"
+      id={id}
+      className="grid scroll-mt-24 overflow-hidden rounded-card bg-sand min-[1000px]:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"
+    >
+      <div className="relative aspect-[16/9] min-[1000px]:order-2 min-[1000px]:aspect-auto min-[1000px]:min-h-[380px]">
+        {/* Decorative: the title beside it names the report (docs/15, section 8). */}
+        <Image src={report.cover.photo} alt="" fill sizes="(min-width: 1000px) 50vw, 100vw" className="object-cover" />
+      </div>
+      <div className="flex min-w-0 flex-col justify-center gap-2.5 p-5 sm:p-8 min-[1000px]:p-10">
+        {report.status === "draft" && <DraftLabel />}
+        <p className={eyebrow}>{reportLabel(report)} · Start here</p>
+        <h3 className="text-[30px] leading-[1.05] tracking-[-0.02em] sm:text-[40px]">
+          <Link href={`/research/${report.slug}`} className="text-hearth no-underline hover:text-hearth hover:underline hover:decoration-sage-deep hover:decoration-2 hover:underline-offset-4">
+            {report.title}
+          </Link>
+        </h3>
+        <p className="text-muted sm:text-lg">{report.subtitle}</p>
+        <p className="mt-1 max-w-[560px]">{report.card}</p>
         <p className="text-[0.9375rem] text-muted">
           {report.pages}-page PDF · {report.updatedLabel}
         </p>
