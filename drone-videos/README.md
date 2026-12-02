@@ -11,6 +11,7 @@ rule is "never commit video to this repo". Keep a backup of the originals elsewh
 | `DJI_0150.MP4` | Home hero, 1st section | 0:13–0:18 |
 | `DJI_0155.MP4` | Home hero, 2nd section | 0:03–0:11 |
 | `DJI_0153.MP4` | Home hero, 3rd section | 0:48–0:53 |
+| `districts/DJI_0171_districts_6-13s_33-42s.mp4` | Summit Recreation Park hero | whole clip (already cut) |
 
 ## Home hero clip
 
@@ -26,3 +27,13 @@ rule is "never commit video to this repo". Keep a backup of the originals elsewh
 
 `scripts/drone-labels/` is a small local tool for adding district labels to these videos
 (see its README). Labeled renders are written to `drone-videos/labeled/`.
+
+## District hero clips
+
+1. `node scripts/district-videos/prepare.mjs` converts each clip listed in `VIDEOS` (top of the
+   script) to web video at `public/local-video/districts/<slug>.mp4` (git-ignored) and saves its
+   first frame to `public/images/districts/<slug>-still.jpg` (committed). To add a district, add it
+   to `VIDEOS` and to the still list in `lib/district-video.ts`.
+2. `node --env-file=.env.vercel.local scripts/district-videos/upload.mjs` puts the clips on Vercel
+   Blob and prints `NEXT_PUBLIC_DISTRICT_VIDEO_BASE_URL`. Add that in Vercel's environment variables.
+   Until then the live site shows the still image only.
