@@ -7,7 +7,7 @@
 //
 // Aerial tours ("flight", the "From above" clips): the drone originals are 4K HEVC at about
 // 100 Mb/s, far too heavy for the web. Each one is cut to clipStart–clipEnd, converted to H.264 at
-// 1080p (at most 5 Mb/s) with a keyframe every second (so seeking and the Show districts switch land quickly), with
+// 1080p (at most 3.5 Mb/s) with a keyframe every second (so seeking and the Show districts switch land quickly), with
 // no audio and faststart. A tour with "districtsSource" also gets its districts version (a render
 // from scripts/drone-districts, already cut to the same span) as "districtsVideo". The poster
 // frame at "posterTime" is saved to public/tour/posters/ (committed).
@@ -47,10 +47,10 @@ mkdirSync(outDir, { recursive: true });
 
 const ffrun = (args) => spawnSync(ffmpeg, ["-v", "error", "-y", ...args], { stdio: "inherit" }).status === 0;
 
-/** 1080p H.264 capped at 5 Mb/s, a keyframe every second, no audio, index at the front. */
+/** 1080p H.264 capped at 3.5 Mb/s (the home hero rate), a keyframe every second, no audio, index at the front. */
 const webVideo = (src, out, start, length) =>
   ffrun(["-ss", String(start), "-i", src, "-t", String(length), "-map", "0:v:0", "-an",
-    "-vf", "scale=-2:1080:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-maxrate", "5M", "-bufsize", "10M",
+    "-vf", "scale=-2:1080:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-maxrate", "3.5M", "-bufsize", "7M",
     "-profile:v", "high", "-pix_fmt", "yuv420p", "-g", "30", "-keyint_min", "30", "-sc_threshold", "0",
     "-movflags", "+faststart", out]);
 
