@@ -22,14 +22,25 @@ type ChartBase = {
   /** Read out by screen readers in place of the drawing. */
   a11ySummary: string;
   note?: string;
+  /** Column headings for the "Show the numbers" table; each chart type has a default. */
+  tableHead?: string[];
 };
+
+/**
+ * How a chart writes its values. Percent values are stored as percentages (11.9 means 11.9%):
+ * "percent" rounds to a whole number, "percent1" keeps one decimal place.
+ */
+export type ValueFormat = "usd" | "usdMillions" | "count" | "percent" | "percent1";
 
 export type ColumnsChart = ChartBase & {
   type: "columns";
   valueLabel: string;
-  highlight: number[];
-  projectedFrom: number;
-  data: { x: number; value: number; basis: string }[];
+  /** Counts when omitted. */
+  valueFormat?: "count" | "percent1";
+  highlight: (number | string)[];
+  /** The first projected column, or null for no "Projected" divider. */
+  projectedFrom: number | string | null;
+  data: { x: number | string; value: number; basis: string }[];
 };
 export type BarsWithReferenceChart = ChartBase & {
   type: "barsWithReference";
@@ -63,8 +74,32 @@ export type GroupedBarsChart = ChartBase & {
 };
 export type BarsChart = ChartBase & {
   type: "bars";
-  valueFormat: "usdMillions";
+  valueFormat: "usdMillions" | "count" | "percent";
   data: { label: string; value: number; share: number }[];
+  highlight: string[];
+};
+
+/** R2: one column per age group above or below a zero line, with brackets naming runs of groups. */
+export type DivergingColumnsChart = ChartBase & {
+  type: "divergingColumns";
+  valueFormat: "percent1";
+  data: { label: string; value: number }[];
+  groups: { label: string; from: string; to: string }[];
+  highlight: string[];
+};
+/** R2: two series per row, each a bar left (negative) or right (positive) of a center line. */
+export type PairedDivergingChart = ChartBase & {
+  type: "pairedDiverging";
+  valueFormat: "percent1";
+  series: string[];
+  data: { label: string; values: number[] }[];
+  highlight: string[];
+};
+/** R2: one bar per row, positive to the right of the center line and negative to the left. */
+export type DivergingBarsChart = ChartBase & {
+  type: "divergingBars";
+  valueFormat: "count";
+  data: { label: string; value: number }[];
   highlight: string[];
 };
 
@@ -76,13 +111,17 @@ export type Chart =
   | TimelineChart
   | StackedShareChart
   | GroupedBarsChart
-  | BarsChart;
+  | BarsChart
+  | DivergingColumnsChart
+  | PairedDivergingChart
+  | DivergingBarsChart;
 
 export type ExtraSection = {
   id: string;
   heading: string;
   intro: string;
-  items: { title: string; text: string }[];
+  /** `href` links an item to another page (Report 0 links each report). */
+  items: { title: string; text: string; href?: string }[];
   concept?: boolean;
 };
 
@@ -128,9 +167,19 @@ export function isVisible(report: Pick<Report, "status">) {
   return report.status === "published" || showDrafts;
 }
 
-/** Every report the current deployment may show, in report order. */
+/** Every report the current deployment may show, in report order (the Report 0 overview first). */
 export function visibleReports(): Report[] {
   return data.reports.filter(isVisible).sort((a, b) => a.number - b.number);
+}
+
+/** Report 0 is the overview of the others, not a topic of its own (docs/16, section 1). */
+export function isOverview(report: Pick<Report, "number">) {
+  return report.number === 0;
+}
+
+/** The eyebrow name for a report: "Overview" for Report 0, otherwise "Report 3". */
+export function reportLabel(report: Pick<Report, "number">) {
+  return isOverview(report) ? "Overview" : `Report ${report.number}`;
 }
 
 /** One report by slug, or undefined if it doesn't exist or is a draft on production. */

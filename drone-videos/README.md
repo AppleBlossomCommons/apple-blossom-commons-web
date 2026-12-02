@@ -28,6 +28,11 @@ rule is "never commit video to this repo". Keep a backup of the originals elsewh
 `scripts/drone-labels/` is a small local tool for adding district labels to these videos
 (see its README). Labeled renders are written to `drone-videos/labeled/`.
 
+## District videos
+
+`scripts/drone-districts/` turns a clip into a video with the masterplan districts painted on the
+ground, following the camera (see its README). Renders are written to `drone-videos/districts/`.
+
 ## District hero clips
 
 1. `node scripts/district-videos/prepare.mjs` converts each clip listed in `VIDEOS` (top of the

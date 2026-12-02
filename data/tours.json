@@ -1674,6 +1674,367 @@
      "label": "Baseball field"
     }
    ]
+  },
+  {
+   "kind": "flight",
+   "orientation": "landscape",
+   "filmed": "2026-10-28",
+   "status": "pins-solved",
+   "route": [
+    [
+     47.834296,
+     -119.981814
+    ],
+    [
+     47.837033,
+     -119.980737
+    ],
+    [
+     47.83871,
+     -119.981611
+    ]
+   ],
+   "anchors": [
+    {
+     "t": 2.0,
+     "ll": [
+      47.834296,
+      -119.981814
+     ],
+     "look": 354
+    },
+    {
+     "t": 24.0,
+     "ll": [
+      47.837033,
+      -119.980737
+     ],
+     "look": 295
+    },
+    {
+     "t": 45.0,
+     "ll": [
+      47.83871,
+      -119.981611
+     ],
+     "look": 279
+    }
+   ],
+   "landmarks": [
+    {
+     "t": 0,
+     "label": "Open land below the eastern hills"
+    },
+    {
+     "t": 16,
+     "label": "Lake Chelan comes into view"
+    },
+    {
+     "t": 30,
+     "label": "Toward the hospital campus and the lake"
+    }
+   ],
+   "id": "rising-over-the-land",
+   "order": 1,
+   "title": "Rising over the open land",
+   "subtitle": "A slow climb above the gravel track, with the hills, the town and Lake Chelan opening up beyond",
+   "duration": 47.38,
+   "posterTime": 16,
+   "sourceFile": "DJI_0147.MP4",
+   "clipStart": 0,
+   "clipEnd": 47.38,
+   "video": "rising-over-the-land.mp4",
+   "poster": "/tour/posters/rising-over-the-land.jpg",
+   "pinSource": "scripts/drone-districts/projects/DJI_0147-path.json (hand-matched frames), solved with solve-path.py"
+  },
+  {
+   "kind": "flight",
+   "orientation": "landscape",
+   "filmed": "2026-10-28",
+   "status": "pins-solved",
+   "route": [
+    [
+     47.835924,
+     -119.984409
+    ],
+    [
+     47.836241,
+     -119.983472
+    ],
+    [
+     47.836539,
+     -119.982654
+    ],
+    [
+     47.837278,
+     -119.982253
+    ],
+    [
+     47.838126,
+     -119.982417
+    ]
+   ],
+   "anchors": [
+    {
+     "t": 3.49,
+     "ll": [
+      47.835924,
+      -119.984409
+     ],
+     "look": 16
+    },
+    {
+     "t": 9.05,
+     "ll": [
+      47.836241,
+      -119.983472
+     ],
+     "look": 359
+    },
+    {
+     "t": 14.96,
+     "ll": [
+      47.836539,
+      -119.982654
+     ],
+     "look": 339
+    },
+    {
+     "t": 20.96,
+     "ll": [
+      47.837278,
+      -119.982253
+     ],
+     "look": 318
+    },
+    {
+     "t": 28.0,
+     "ll": [
+      47.838126,
+      -119.982417
+     ],
+     "look": 294
+    }
+   ],
+   "landmarks": [
+    {
+     "t": 0,
+     "label": "Open fields below the hills"
+    },
+    {
+     "t": 12,
+     "label": "Looking along Isenhart Road"
+    },
+    {
+     "t": 24,
+     "label": "Toward the hospital campus and the lake"
+    }
+   ],
+   "id": "across-the-land",
+   "order": 2,
+   "title": "Across the land toward the hospital campus",
+   "subtitle": "A low flight over the open fields toward the hospital campus",
+   "duration": 31.03,
+   "posterTime": 14,
+   "sourceFile": "DJI_0155.MP4",
+   "clipStart": 0,
+   "clipEnd": 31.03,
+   "districtsVideo": "across-the-land-districts.mp4",
+   "districtsSource": "districts/DJI_0155_districts_0-31s.mp4",
+   "video": "across-the-land.mp4",
+   "poster": "/tour/posters/across-the-land.jpg",
+   "pinSource": "scripts/drone-districts/projects/DJI_0155.json (tracer keyframes), solved with solve-path.py"
+  },
+  {
+   "kind": "flight",
+   "orientation": "landscape",
+   "filmed": "2026-10-28",
+   "status": "pins-draft",
+   "route": [
+    [
+     47.836,
+     -119.9855
+    ],
+    [
+     47.8368,
+     -119.9868
+    ],
+    [
+     47.838,
+     -119.9895
+    ],
+    [
+     47.839,
+     -119.9935
+    ],
+    [
+     47.8391,
+     -119.9937
+    ]
+   ],
+   "anchors": [
+    {
+     "t": 0,
+     "ll": [
+      47.836,
+      -119.9855
+     ],
+     "look": 315
+    },
+    {
+     "t": 20,
+     "ll": [
+      47.8368,
+      -119.9868
+     ],
+     "look": 310
+    },
+    {
+     "t": 40,
+     "ll": [
+      47.838,
+      -119.9895
+     ],
+     "look": 285
+    },
+    {
+     "t": 56,
+     "ll": [
+      47.839,
+      -119.9935
+     ],
+     "look": 40
+    },
+    {
+     "t": 67.83,
+     "ll": [
+      47.8391,
+      -119.9937
+     ],
+     "look": 50
+    }
+   ],
+   "landmarks": [
+    {
+     "t": 0,
+     "label": "Toward the hospital campus"
+    },
+    {
+     "t": 18,
+     "label": "The hospital campus"
+    },
+    {
+     "t": 32,
+     "label": "Medical offices and Lake Chelan"
+    },
+    {
+     "t": 44,
+     "label": "Toward town and the lake"
+    },
+    {
+     "t": 54,
+     "label": "The tree-lined loop road"
+    }
+   ],
+   "id": "hospital-campus-and-lake",
+   "order": 3,
+   "title": "The hospital campus and the lake beyond",
+   "subtitle": "Over the hospital campus and medical offices, with Lake Chelan in the distance, ending at the tree-lined loop road",
+   "duration": 67.83,
+   "posterTime": 12,
+   "sourceFile": "DJI_0150.MP4",
+   "clipStart": 0,
+   "clipEnd": 67.83,
+   "video": "hospital-campus-and-lake.mp4",
+   "poster": "/tour/posters/hospital-campus-and-lake.jpg"
+  },
+  {
+   "kind": "flight",
+   "orientation": "landscape",
+   "filmed": "2026-10-28",
+   "status": "pins-solved",
+   "anchors": [
+    {
+     "t": 2.0,
+     "ll": [
+      47.844668,
+      -119.993581
+     ],
+     "look": 160
+    },
+    {
+     "t": 30.0,
+     "ll": [
+      47.845047,
+      -119.988504
+     ],
+     "look": 193
+    },
+    {
+     "t": 55.0,
+     "ll": [
+      47.843088,
+      -119.984886
+     ],
+     "look": 237
+    }
+   ],
+   "landmarks": [
+    {
+     "t": 0,
+     "label": "The tree-lined road"
+    },
+    {
+     "t": 14,
+     "label": "Down the valley"
+    },
+    {
+     "t": 30,
+     "label": "The hills beyond"
+    }
+   ],
+   "id": "turn-over-the-valley",
+   "order": 4,
+   "title": "A slow turn over the valley",
+   "subtitle": "A turn above the tree-lined road and the shops beside it, with the valley and the hills behind",
+   "duration": 58.53,
+   "posterTime": 39,
+   "sourceFile": "DJI_0153.MP4",
+   "clipStart": 0,
+   "clipEnd": 58.53,
+   "video": "turn-over-the-valley.mp4",
+   "poster": "/tour/posters/turn-over-the-valley.jpg",
+   "route": [
+    [
+     47.844668,
+     -119.993581
+    ],
+    [
+     47.845075,
+     -119.991907
+    ],
+    [
+     47.845199,
+     -119.990181
+    ],
+    [
+     47.845047,
+     -119.988504
+    ],
+    [
+     47.844575,
+     -119.987011
+    ],
+    [
+     47.843903,
+     -119.985788
+    ],
+    [
+     47.843088,
+     -119.984886
+    ]
+   ],
+   "pinSource": "scripts/drone-districts/projects/DJI_0153-path.json (hand-matched frames), solved with solve-path.py; route follows the arc between solved moments"
   }
  ]
 }

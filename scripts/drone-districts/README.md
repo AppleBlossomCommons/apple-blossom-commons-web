@@ -1,0 +1,80 @@
+# Drone district videos
+
+Makes a drone video in which the masterplan districts are painted on the ground and stay
+in place as the drone flies. It is a working tool, not part of the website: nothing here is deployed.
+
+It has two parts:
+
+1. **Drone district tracer** (a page in Claude: https://claude.ai/artifact/RDYowtVh9kMDpP3WJJVUVV).
+   You pick frames of a clip and match points between the frame and the masterplan aerial.
+   Each matched frame becomes a **keyframe**. Save the work with **Save… > Project file**.
+2. **`render.py`** (this folder) reads that project file and the original clip and writes the
+   finished video.
+
+## Making a video
+
+1. Put the original clip in `drone-videos/` (git-ignored, see `drone-videos/README.md`).
+2. In the tracer, open the clip and add a keyframe every 3–6 seconds over the part you want:
+   - Press **Use this frame**, switch to **Match to plan** and match at least 4 points (6–8 is better).
+   - On the next frame, press **Copy points from the previous frame** and drag the dots on the
+     frame onto the same spots.
+   - Press **Add to this frame** on at least one keyframe, with the districts you want in the video ticked.
+     Those are the districts the video draws.
+   - Add more keyframes where the drone turns quickly.
+3. Save the project file into `scripts/drone-districts/projects/` (for example `DJI_0155.json`).
+   These files are small and are committed, so the work is kept.
+4. Render. From the repo root, with the Python set up for the label tool:
+
+   ```bash
+   scripts/drone-labels/.venv/bin/python scripts/drone-districts/render.py scripts/drone-districts/projects/DJI_0155.json --start 0 --end 31
+   ```
+
+   The result goes to `drone-videos/districts/DJI_0155_districts_0-31s.mp4` (git-ignored).
+   A 31-second clip takes about two minutes.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| `--start`, `--end` | Part of the clip to render, in seconds |
+| `--districts wine,discovery` | Draw these districts instead of the ones on your keyframes |
+| `--reveal 2 --fade 1.5` | Districts start fading in 2 s into the render, over 1.5 s |
+| `--opacity 0.5` | Fill strength, 0–1 |
+| `--width 1920` | Output width; height follows the clip |
+| `--previews 3.5,14,28` | Also save stills at these times, to check the result quickly |
+| `--smooth 2` | Smooths small jitter over 2 frames each side; 0 turns it off |
+
+Keys: `wine`, `wellness`, `orchardgrove`, `heritage`, `abr`, `harvest`, `summit`, `discovery`, `preserve`, `hotel`.
+
+## How it works
+
+- On each keyframe, the matched points fix exactly how the plan sits on the frame.
+- Between keyframes, hundreds of points on the ground (inside the site area, not the sky or
+  the mountains) are tracked from frame to frame. The ground is treated as one tilted plane.
+  Tracking runs forward from one keyframe and backward from the next, and the two are blended,
+  so the districts land exactly on both keyframes and errors don't build up.
+- Before the first keyframe and after the last there is only one direction to track, so drift
+  grows there. Start and end the render close to a keyframe.
+- Shapes come from `data/district-geometry-v1.json`, colors and names from `data/districts.json`.
+  Every frame carries the line "Illustrative interpretation of the July 2026 masterplan. Not a survey or final design."
+
+## Limits
+
+- The site slopes and has buildings, so edges can wobble by a few pixels. More keyframes help.
+- Districts near the horizon flatten into thin strips; leave them out with `--districts` if they distract.
+- The output is high quality (about 1 MB per second at 1080p). Encode a smaller web version
+  before it goes on the site.
+
+## Flight paths for the Site Tour map
+
+`solve-path.py` works out where the drone was and which way the camera faced at each keyframe of a
+project, using `data/plan-georeference.json` (where the masterplan sits on the map). Its output is
+the `anchors` list for an aerial clip in `data/tours.json`:
+
+```bash
+scripts/drone-labels/.venv/bin/python scripts/drone-districts/solve-path.py scripts/drone-districts/projects/DJI_0155.json
+```
+
+Any clip traced for districts gets an accurate path for free. `DJI_0147-path.json` and
+`DJI_0153-path.json` hold points matched by hand for the path only (no districts ticked). Open them
+in the tracer to refine the points or add districts. Positions are good to tens of metres.

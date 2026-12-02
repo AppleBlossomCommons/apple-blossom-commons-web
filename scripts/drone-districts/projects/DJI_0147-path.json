@@ -1,0 +1,197 @@
+{
+ "format": "abc-drone-tracer",
+ "version": 1,
+ "savedAt": "2026-12-02T00:00:00.000Z",
+ "note": "Path only: points matched by hand between video frames and satellite imagery (Claude, Dec 2, 2026) for scripts/drone-districts/solve-path.py. No districts are ticked. Open in the tracer to refine the points or add districts.",
+ "plan": {
+  "frame": [
+   1023,
+   694
+  ],
+  "geometry": "data/district-geometry-v1.json (y flipped to match the masterplan drawing)"
+ },
+ "stills": [
+  {
+   "id": "hand-2",
+   "source": {
+    "kind": "video",
+    "name": "DJI_0147.MP4"
+   },
+   "t": 2,
+   "w": 3840,
+   "h": 2160,
+   "shapes": [],
+   "pairs": [
+    {
+     "plan": [
+      405.79,
+      99.62
+     ],
+     "img": [
+      900,
+      1072
+     ],
+     "label": "Walmart roof"
+    },
+    {
+     "plan": [
+      523.25,
+      337.2
+     ],
+     "img": [
+      960,
+      1472
+     ],
+     "label": "homestead in the green field"
+    },
+    {
+     "plan": [
+      437.13,
+      348.44
+     ],
+     "img": [
+      40,
+      1470
+     ],
+     "label": "white-roofed building east of the hospital"
+    },
+    {
+     "plan": [
+      522.57,
+      216.05
+     ],
+     "img": [
+      1320,
+      1272
+     ],
+     "label": "Isenhart Road at the industrial road"
+    }
+   ]
+  },
+  {
+   "id": "hand-24",
+   "source": {
+    "kind": "video",
+    "name": "DJI_0147.MP4"
+   },
+   "t": 24,
+   "w": 3840,
+   "h": 2160,
+   "shapes": [],
+   "pairs": [
+    {
+     "plan": [
+      437.13,
+      348.44
+     ],
+     "img": [
+      1760,
+      1272
+     ],
+     "label": "white-roofed building east of the hospital"
+    },
+    {
+     "plan": [
+      523.25,
+      337.2
+     ],
+     "img": [
+      2320,
+      1420
+     ],
+     "label": "homestead in the green field"
+    },
+    {
+     "plan": [
+      360.12,
+      366.06
+     ],
+     "img": [
+      1240,
+      1200
+     ],
+     "label": "hospital main building"
+    },
+    {
+     "plan": [
+      405.79,
+      99.62
+     ],
+     "img": [
+      3400,
+      1050
+     ],
+     "label": "Walmart roof"
+    },
+    {
+     "plan": [
+      372.1,
+      237.75
+     ],
+     "img": [
+      2340,
+      1130
+     ],
+     "label": "office building south of 97A"
+    }
+   ]
+  },
+  {
+   "id": "hand-45",
+   "source": {
+    "kind": "video",
+    "name": "DJI_0147.MP4"
+   },
+   "t": 45,
+   "w": 3840,
+   "h": 2160,
+   "shapes": [],
+   "pairs": [
+    {
+     "plan": [
+      437.13,
+      348.44
+     ],
+     "img": [
+      1410,
+      1380
+     ],
+     "label": "white-roofed building east of the hospital"
+    },
+    {
+     "plan": [
+      523.25,
+      337.2
+     ],
+     "img": [
+      1492,
+      1690
+     ],
+     "label": "homestead in the green field"
+    },
+    {
+     "plan": [
+      360.12,
+      366.06
+     ],
+     "img": [
+      1080,
+      1240
+     ],
+     "label": "hospital main building"
+    },
+    {
+     "plan": [
+      372.1,
+      237.75
+     ],
+     "img": [
+      2520,
+      1240
+     ],
+     "label": "office building south of 97A"
+    }
+   ]
+  }
+ ]
+}

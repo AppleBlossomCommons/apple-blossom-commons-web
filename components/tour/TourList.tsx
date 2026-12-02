@@ -4,17 +4,26 @@ import { memo } from "react";
 import { fmt } from "@/lib/tour-core";
 import type { Tour } from "@/lib/tours";
 
-export const kindLabel = (kind: Tour["kind"]) => (kind === "walk" ? "On foot" : "Drive");
+export const kindLabel = (kind: Tour["kind"]) => (kind === "walk" ? "On foot" : kind === "flight" ? "Aerial" : "Drive");
 
-/** "Drive" on sky, "On foot" on lime: small accent tags (hearth text, as on every accent fill). */
+const kindFill = { drive: "bg-sky", walk: "bg-lime", flight: "bg-pink" } as const;
+
+/** "Drive" on sky, "On foot" on lime, "Aerial" on pink: small accent tags (hearth text, as on every accent fill). */
 export function KindTag({ kind }: { kind: Tour["kind"] }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[0.8125rem] font-bold leading-normal text-hearth ${
-        kind === "walk" ? "bg-lime" : "bg-sky"
-      }`}
+      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[0.8125rem] font-bold leading-normal text-hearth ${kindFill[kind]}`}
     >
       {kindLabel(kind)}
+    </span>
+  );
+}
+
+/** Marks an aerial clip that has a Show districts version (the masterplan painted on the ground). */
+export function DistrictsTag() {
+  return (
+    <span className="inline-flex items-center rounded-full bg-gold px-2.5 py-0.5 text-[0.8125rem] font-bold leading-normal text-hearth">
+      Districts
     </span>
   );
 }
@@ -49,6 +58,7 @@ export const TourList = memo(function TourList({
               <span className="font-bold leading-snug">{t.title}</span>
               <span className="flex items-center gap-2 text-[0.9375rem] tabular text-muted group-aria-[current=true]:text-hearth">
                 <KindTag kind={t.kind} />
+                {t.districtsVideo && <DistrictsTag />}
                 {fmt(t.duration)}
               </span>
             </span>

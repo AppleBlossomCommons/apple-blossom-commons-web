@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
-import { ReportCard } from "@/components/research/ReportCard";
+import { OverviewCard, ReportCard } from "@/components/research/ReportCard";
 import { DoorwayCards, type Doorway } from "@/components/site/DoorwayCards";
 import { eyebrow } from "@/components/site/layout";
 import { RuleList } from "@/components/site/RuleList";
-import { plannedReports, visibleReports } from "@/lib/research";
+import { isOverview, plannedReports, visibleReports } from "@/lib/research";
 
 // Copy from docs/15-research-library-content.md, section 3. Report cards come from
 // data/research.json; on production only published reports are listed (lib/research.ts).
@@ -46,6 +46,9 @@ const sectionTitle = "text-4xl leading-none sm:text-section";
 
 export default function ResearchPage() {
   const reports = visibleReports();
+  // Report 0 leads the shelf as a wide "Start here" card; the topic reports fill the grid (docs/16, section 1).
+  const overview = reports.find(isOverview);
+  const shelf = reports.filter((r) => !isOverview(r));
   const planned = plannedReports();
 
   return (
@@ -75,8 +78,8 @@ export default function ResearchPage() {
                         href={`#report-${r.slug}`}
                         className="group flex min-h-11 items-baseline gap-4 py-2.5 text-hearth no-underline hover:text-hearth"
                       >
-                        <span className="w-6 shrink-0 text-[0.9375rem] font-bold tabular-nums text-muted">
-                          {String(r.number).padStart(2, "0")}
+                        <span aria-hidden={isOverview(r) || undefined} className="w-6 shrink-0 text-[0.9375rem] font-bold tabular-nums text-muted">
+                          {isOverview(r) ? "→" : String(r.number).padStart(2, "0")}
                         </span>
                         <span className="shrink-0 font-bold group-hover:underline group-hover:decoration-sage-deep group-hover:decoration-2 group-hover:underline-offset-4">
                           {r.title}
@@ -108,8 +111,9 @@ export default function ResearchPage() {
               Each report has a short summary on this site and a full PDF to download, with every source listed.
             </Reveal>
           </div>
-          <ul className="grid gap-4 min-[1000px]:grid-cols-2 sm:gap-5">
-            {reports.map((r, i) => (
+          {overview && <OverviewCard report={overview} id={`report-${overview.slug}`} />}
+          <ul className={`grid gap-4 min-[1000px]:grid-cols-2 sm:gap-5 ${overview ? "mt-4 sm:mt-5" : ""}`}>
+            {shelf.map((r, i) => (
               <ReportCard key={r.slug} id={`report-${r.slug}`} report={r} index={i} />
             ))}
           </ul>

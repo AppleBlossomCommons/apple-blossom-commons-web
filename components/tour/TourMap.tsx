@@ -35,7 +35,8 @@ export function TourMap(props: Props) {
 
   return (
     <>
-      <div className="relative flex min-h-[380px] flex-1 overflow-hidden rounded-card bg-map-frame lg:min-h-[320px]">
+      {/* "isolate" keeps Leaflet's own z-indexes (400–1000) inside the map, so it scrolls under the sticky header (z-30). */}
+      <div className="relative isolate flex min-h-[380px] flex-1 overflow-hidden rounded-card bg-map-frame lg:min-h-[320px]">
         <TourMapLeaflet
           {...props}
           apiKey={ESRI_KEY}
