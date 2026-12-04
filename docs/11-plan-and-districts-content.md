@@ -82,7 +82,8 @@ Names and places are ideas from the July 2026 masterplan. They're planning conce
 
 ## 2. District pages (/districts/[slug])
 
-### 2.1 New section: What's planned here [new; between "At a glance" and "Next district"]
+### 2.1 New section: What's planned here [new; directly under the hero, before "At a glance"]
+[Order changed Dec 4, 2026 (owner decision): "What's planned here" now comes first. "At a glance" was trimmed at the same time to the locator map plus the `glanceFacts` lines in `data/districts.json` (figures, location and status); lines that only name a place are left to the place cards. Summit Recreation Park and Orchard Preserve have no `glanceFacts`, so their "At a glance" shows only the heading, the map and the map link. The Plan page still shows every `publicFacts` line.]
 - **Heading:** What's planned here
 - **Layout** [a list of cards from `places` in `data/districts.json`: name, then one or two lines of text. Two columns on desktop, one on phones. Add an image slot only where section 3 gives a brief. If a place's text ends with "(concept)", show that word in the muted style rather than in parentheses.]
 - **Under the list:** the concept note from section 1.9.

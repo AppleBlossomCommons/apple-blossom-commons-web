@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/motion/Reveal";
+import { CompareSlider } from "@/components/site/CompareSlider";
 import { PlaceholderImage, PlaceholderLabel } from "@/components/site/ImagePlaceholder";
 import { CONCEPT_NOTE, splitConcept, type Place } from "@/lib/districts";
 import { PLAN_IMAGE_DIR, type PlaceImage } from "@/lib/place-images";
@@ -51,9 +52,11 @@ export function PlaceCard({
     <Reveal as="li" kind="card" index={index} className={`flex flex-col gap-2 ${image ? "" : "border-t border-line pt-5"} ${className}`}>
       {image && (
         <div className="relative mb-3 aspect-[3/2] overflow-hidden rounded-card" style={{ background: image.fill }}>
-          {image.ready && image.file ? (
+          {image.ready && image.compare ? (
+            <CompareSlider before={image.compare.before} after={image.compare.after} dir={image.dir ?? PLAN_IMAGE_DIR} sizes={sizes} label={place.name} />
+          ) : image.ready && image.file ? (
             <>
-              <Image src={`${PLAN_IMAGE_DIR}/${image.file}`} alt={image.alt ?? ""} fill sizes={sizes} className="object-cover" />
+              <Image src={`${image.dir ?? PLAN_IMAGE_DIR}/${image.file}`} alt={image.alt ?? ""} fill sizes={sizes} className="object-cover" />
               {/* No "Illustrative concept" label on the picture (owner decision, Nov 22, 2026); the alt text still says it. */}
             </>
           ) : (

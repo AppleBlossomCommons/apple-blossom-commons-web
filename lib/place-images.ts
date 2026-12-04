@@ -30,10 +30,28 @@ export type PlaceImage = {
   source?: "ai" | "stock";
   /** Set to true once the file is in public/images/plan/. */
   ready?: boolean;
+  /** Folder for `file` and `compare` files, when not public/images/plan/. */
+  dir?: string;
+  /**
+   * Two pictures of the same place shown with a before/after slider instead of one image
+   * (components/site/CompareSlider.tsx). `before` is on the left, `after` on the right.
+   */
+  compare?: { before: CompareSide; after: CompareSide };
+};
+
+export type CompareSide = {
+  /** File name in the slot's folder. */
+  file: string;
+  alt: string;
+  /** Short caption on the picture's corner, such as "Summer · roller". */
+  label: string;
 };
 
 /** Folder the slot files live in. */
 export const PLAN_IMAGE_DIR = "/images/plan";
+
+/** Summit Recreation Park's pictures. */
+const SUMMIT_DIR = "/images/districts/summit-recreation-park";
 
 const placeImages: Partial<Record<DistrictKey, Record<string, PlaceImage>>> = {
   // The village at the center (docs/14, 8.1). Alt texts from the pack, rewritten to match the pictures.
@@ -163,6 +181,67 @@ const placeImages: Partial<Record<DistrictKey, Record<string, PlaceImage>>> = {
       file: "heritage-pets.webp",
       source: "stock",
       alt: "An older couple sitting on a porch with their two black dogs.",
+      ready: true,
+    },
+  },
+  // Summit Recreation Park (Dec 4, 2026). AI images upscaled from 1264 × 848 (originals in
+  // reference/plan-image-originals/, prefixed "summit-"), except the sports fields, a photo of the
+  // existing fields whose source and license are still to record.
+  summit: {
+    "Seasonal rink": {
+      label: "AI image pair: covered timber rink pavilion, roller skating in summer and ice skating in winter",
+      fill: "#EAF6FD",
+      dir: SUMMIT_DIR,
+      source: "ai",
+      ready: true,
+      compare: {
+        before: {
+          file: "rink-summer.webp",
+          label: "Summer · roller",
+          alt: "Illustrative concept of the seasonal rink in summer: a girl roller skates across the open rink while a father helps his child with skates on a bench under a timber pavilion, with golden hills and the lake beyond.",
+        },
+        after: {
+          file: "rink-winter.webp",
+          label: "Winter · ice",
+          alt: "Illustrative concept of the seasonal rink in winter: a couple ice skates on the frozen rink beside the snow-dusted timber pavilion, with snowy hills and the lake beyond.",
+        },
+      },
+    },
+    "Sports fields": {
+      // Photo of the existing fields. Source and license still to record.
+      label: "Photo: the existing baseball fields below the hills",
+      fill: "#EAF6CF",
+      dir: SUMMIT_DIR,
+      file: "sports-fields.webp",
+      source: "stock",
+      alt: "The existing baseball fields on a spring afternoon, with covered dugouts and stands, under a wide blue sky and green hills.",
+      ready: true,
+    },
+    "Children's discovery park": {
+      label: "AI image: nature play area with timber climbing posts, boulders and a splash pad",
+      fill: "#FFF2B3",
+      dir: SUMMIT_DIR,
+      file: "discovery-park.webp",
+      source: "ai",
+      alt: "Illustrative concept of the children's discovery park: a girl plays in the fountains of a stone splash pad while her mother watches from a timber bench, beside log climbing posts, boulders and a small play tower, with vineyards and hills behind.",
+      ready: true,
+    },
+    "The pond": {
+      label: "AI image: small pond with reeds and ducks, a bench on a gravel path, a timber pavilion",
+      fill: "#EAF6FD",
+      dir: SUMMIT_DIR,
+      file: "pond.webp",
+      source: "ai",
+      alt: "Illustrative concept of the pond: an older couple sits on a bench on a gravel path by a still pond with reeds and ducks, with a small timber pavilion and pine-covered hills behind.",
+      ready: true,
+    },
+    "Vineyard hiking trail": {
+      label: "AI image: dirt trail between vineyard rows and a rail fence, lake view",
+      fill: "#EAF6CF",
+      dir: SUMMIT_DIR,
+      file: "vineyard-trail.webp",
+      source: "ai",
+      alt: "Illustrative concept of the vineyard hiking trail: a hiker walks a dirt path between grapevines and a wooden rail fence with wildflowers, toward low timber buildings, with the lake and hills in the distance.",
       ready: true,
     },
   },

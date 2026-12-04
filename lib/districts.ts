@@ -43,6 +43,11 @@ export type District = {
   color: string;
   summary: string;
   publicFacts: string[];
+  /**
+   * The `publicFacts` lines the district page's "At a glance" shows: figures, location and status.
+   * Lines that only name a place are left to "What's planned here". May be empty.
+   */
+  glanceFacts: string[];
   places: Place[];
   status: string;
   /**
@@ -84,6 +89,19 @@ function zonesFor(key: DistrictKey, colors: ZoneColor[] | undefined): Zone[] {
   });
 }
 
+/**
+ * Each `glanceFacts` line must match a `publicFacts` line word for word, so a figure has one
+ * source: change it in both places or the build fails here.
+ */
+function glanceFor(key: DistrictKey, publicFacts: string[], glance: string[]): string[] {
+  for (const line of glance) {
+    if (!publicFacts.includes(line)) {
+      throw new Error(`District "${key}": glanceFacts line "${line}" is not one of its publicFacts in districts.json`);
+    }
+  }
+  return glance;
+}
+
 export const PLAN_SIZE = geometry.size;
 export const PLAN_VIEWBOX = `${-PLAN_SIZE[0] / 2} ${-PLAN_SIZE[1] / 2} ${PLAN_SIZE[0]} ${PLAN_SIZE[1]}`;
 
@@ -101,6 +119,7 @@ export const districts: District[] = districtData.districts.map((d) => {
     color: d.color,
     summary: d.summary,
     publicFacts: d.publicFacts,
+    glanceFacts: glanceFor(key, d.publicFacts, d.glanceFacts),
     places: d.places,
     status: d.status,
     polys: geometry.polys[key],

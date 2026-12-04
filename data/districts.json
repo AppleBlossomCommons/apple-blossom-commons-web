@@ -2,7 +2,7 @@
   "_meta": {
     "asOf": "2026-10-28",
     "source": "July 2026 masterplan (jeffrey mak: architect ltd) and the Aug 25, 2026 plan stats workbook, via the Apple Blossom Commons research project",
-    "note": "All figures are planning concepts. 'publicFacts' and 'places' may be shown on the site; 'internalNotes' must never be rendered. Keys match data/district-geometry-v1.json. 'places' are named places and ideas from the July 2026 masterplan, shown under 'What's planned here' (docs/11-plan-and-districts-content.md). A text ending in '(concept)' is shown with that word muted.",
+    "note": "All figures are planning concepts. 'publicFacts' and 'places' may be shown on the site; 'internalNotes' must never be rendered. Keys match data/district-geometry-v1.json. 'places' are named places and ideas from the July 2026 masterplan, shown under 'What's planned here' (docs/11-plan-and-districts-content.md). A text ending in '(concept)' is shown with that word muted. 'glanceFacts' (Dec 4, 2026) picks which 'publicFacts' lines the district page's 'At a glance' shows: figures, location and status, not lines that only name a place. Each must match a 'publicFacts' line exactly (checked in lib/districts.ts); the Plan page still shows all 'publicFacts'.",
     "families": {
       "residential": {
         "label": "Residential",
@@ -39,6 +39,9 @@
       "publicFacts": [
         "The Barrel House, Tasting Courtyard, Market Hall",
         "Harvest Square, the main plaza",
+        "188,900 sf commercial · ~21 apartments (planning concept)"
+      ],
+      "glanceFacts": [
         "188,900 sf commercial · ~21 apartments (planning concept)"
       ],
       "places": [
@@ -85,6 +88,10 @@
         "Medical assisted living (planning concept)",
         "Two new 12,000 sf buildings (planning concept)"
       ],
+      "glanceFacts": [
+        "Next to the hospital campus",
+        "Two new 12,000 sf buildings (planning concept)"
+      ],
       "places": [
         {
           "name": "Clinics and therapy",
@@ -114,6 +121,9 @@
       "publicFacts": [
         "63 cottage homes · 30 townhomes · ~23 apartments (planning concept)",
         "Recreation center with gardens, tennis courts, a walking track and an event hall"
+      ],
+      "glanceFacts": [
+        "63 cottage homes · 30 townhomes · ~23 apartments (planning concept)"
       ],
       "places": [
         {
@@ -151,6 +161,9 @@
       "publicFacts": [
         "Independent living · assisted living",
         "Memory care · nursing",
+        "335,000 sf (planning concept)"
+      ],
+      "glanceFacts": [
         "335,000 sf (planning concept)"
       ],
       "places": [
@@ -215,6 +228,10 @@
         "Apartment count under review",
         "Green buffers along the main roads"
       ],
+      "glanceFacts": [
+        "64 townhomes · 37 duplex / single-family (planning concept)",
+        "Apartment count under review"
+      ],
       "places": [
         {
           "name": "Townhomes and apartments",
@@ -242,6 +259,11 @@
       "color": "#F2DBBB",
       "summary": "Homes for people who work in Chelan, close to the village's shops and services, with a live-work zone.",
       "publicFacts": [
+        "200 apartments (working figure)",
+        "32 townhomes (planning concept)",
+        "Studio and one-bedroom homes"
+      ],
+      "glanceFacts": [
         "200 apartments (working figure)",
         "32 townhomes (planning concept)",
         "Studio and one-bedroom homes"
@@ -278,6 +300,7 @@
         "Children's play area and a small pond",
         "Trails linking the districts"
       ],
+      "glanceFacts": [],
       "places": [
         {
           "name": "Seasonal rink",
@@ -316,6 +339,10 @@
         "Aspirational, not a commitment",
         "150,000 sf shown as a concept"
       ],
+      "glanceFacts": [
+        "Aspirational, not a commitment",
+        "150,000 sf shown as a concept"
+      ],
       "places": [
         {
           "name": "A place to learn",
@@ -351,6 +378,7 @@
         "Open space preserved",
         "RV park and campground (planning concept)"
       ],
+      "glanceFacts": [],
       "places": [
         {
           "name": "Scenic overlook",
@@ -385,6 +413,9 @@
         "Cottage-style rooms for families (planning concept)",
         "Hotel apartments, 3 storeys, 30,000 sf (planning concept)",
         "Event space for gatherings (planning concept)"
+      ],
+      "glanceFacts": [
+        "Hotel apartments, 3 storeys, 30,000 sf (planning concept)"
       ],
       "places": [
         {

@@ -65,17 +65,17 @@ async function District({ params }: { params: PageProps<"/districts/[slug]">["pa
         color={district.color}
         summary={district.summary}
       />
+      <WhatsPlannedHere districtKey={district.key} places={district.places} aspirational={district.status === "aspirational"} />
       <AtAGlance
         name={district.name}
         current={district.key}
         color={district.color}
-        facts={district.publicFacts}
+        facts={district.glanceFacts}
         districts={locatorDistricts}
         viewBox={PLAN_VIEWBOX}
       />
-      <WhatsPlannedHere districtKey={district.key} places={district.places} aspirational={district.status === "aspirational"} />
       {research && (
-        <div className="-mt-[clamp(40px,5vw,72px)] px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter) pb-[clamp(64px,7vw,88px)]">
+        <div className="-mt-[clamp(24px,3vw,40px)] px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter) pb-[clamp(64px,7vw,88px)]">
           <ResearchLink slug={research.slug}>Related research: {research.title}</ResearchLink>
         </div>
       )}
