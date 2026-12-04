@@ -5,7 +5,7 @@
     {
       "number": 0,
       "slug": "key-findings",
-      "status": "draft",
+      "status": "published",
       "title": "Key Findings at a Glance",
       "subtitle": "What our research tells us, and why the plan takes the shape it does",
       "updated": "2026-11",
@@ -271,7 +271,7 @@
     {
       "number": 1,
       "slug": "chelan-today",
-      "status": "draft",
+      "status": "published",
       "title": "Chelan Today",
       "subtitle": "The regional economy and community",
       "updated": "2026-11",
@@ -698,7 +698,7 @@
     {
       "number": 2,
       "slug": "who-chooses-chelan",
-      "status": "draft",
+      "status": "published",
       "title": "Who Chooses Chelan",
       "subtitle": "Who is moving to the valley, and why",
       "updated": "2026-11",
