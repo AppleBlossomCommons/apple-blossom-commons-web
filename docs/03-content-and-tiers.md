@@ -23,6 +23,8 @@ Each needs a data-currency check before publishing: flag data more than three ye
 
 *Nov 15, 2026 (`docs/15-research-library-content.md`):* the Research Library is built and reads every report from one file, `data/research.json` (one entry per report, so a report is still added without code changes). Each report's sources live in that entry and show on its page, rather than in `data/sources.json`. **Owner decision, Nov 15, 2026:** Reports 3–6 are published on the live site as they stand, with their v1 PDFs, without waiting on the open items in `docs/15`, section 10. Still open for the owner and Andy: the four reports don't map one-to-one onto the five summaries above, and Report 6 shares figures from the Consumption & Spend study (Hold) and the Tenant Feasibility Study (Gated); see `docs/15`, section 10, item 1.
 
+*Dec 4, 2026 (`docs/16-research-library-reports-0-1-2.md`):* **Owner decision:** Reports 0 (Key Findings at a Glance), 1 (Chelan Today) and 2 (Who Chooses Chelan) are published on the live site with their v1 PDFs. Andy's review of the three reports and of the AI cover images on Reports 0 and 2 is still open.
+
 Also public, for `/chelan`: BERK Chelan County Tourism Impact Study (Feb 2026), $675.5M visitor spending and 2.6M overnight visitors in 2024. Cite the study.
 
 ## District facts
