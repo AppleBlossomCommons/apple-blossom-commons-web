@@ -8,8 +8,9 @@ import { homeVideoSrc } from "@/lib/home-video";
 import heroStill from "@/public/images/home/hero-still.jpg";
 
 // Copy from docs/10-content-v2.md, Home section 1.
-const HEADLINE = "A community planned to grow with Chelan, over decades.";
-const SUBLINE = "Homes for every stage of life, a short walk from the hospital campus, open space and a small wine village.";
+const HEADLINE = "Home for every generation of Chelan.";
+const SUBLINE =
+  "Ten neighborhoods beside the hospital campus, with cottages and townhomes, a small wine village with tasting rooms and a market hall, parks, and trails up to a scenic overlook, all linked by car-free walking streets.";
 
 /**
  * Home hero: an inset card with Andy's drone clip of the site (scripts/home-video), white text on

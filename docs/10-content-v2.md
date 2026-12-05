@@ -29,8 +29,9 @@ Words in [brackets] are notes for the builder, not copy.
 ## Home (/)
 
 ### 1. Hero [full-bleed video, white text on a soft dark fade]
-- **Headline:** A community planned to grow with Chelan, over decades.
-- **Subline:** Homes for every stage of life, a short walk from the hospital campus, orchards and a small wine village.
+- **Headline:** Home for every generation of Chelan.
+- **Subline:** Ten neighborhoods beside the hospital campus, with cottages and townhomes, a small wine village with tasting rooms and a market hall, parks, and trails up to a scenic overlook, all linked by car-free walking streets.
+- **Subline (phones):** Cottages and townhomes, a small wine village, parks and trails, all a short walk from the hospital campus.
 - **Buttons:** Explore the plan [→ /plan] · Take the site tour [→ /tour]
 
 ### 2. Collage [bento grid, 5 tiles, white text on photos]
