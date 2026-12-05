@@ -14,15 +14,14 @@ export function TourTeaser() {
       aria-labelledby="tour-title"
       className="relative isolate flex min-h-[min(calc(100svh-64px),820px)] items-end px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter) py-[clamp(24px,4vw,56px)] lg:min-h-[calc(100svh-64px)] max-sm:min-h-[640px]"
     >
-      {/* The poster frame from tour 13 (Southern slopes and valley view), retouched with a clear sky
-          and warmer light. The tour itself keeps the original poster so it matches its video. */}
+      {/* A still from drone flight DJI_0147 (8s): open land and a winding lane below the hills. */}
       <Image
-        src="/images/home/tour-teaser-valley-sunny.jpg"
-        alt="Dirt lane between rows of trees and a dry, grassy field, with hills under a blue sky."
+        src="/images/home/tour-teaser-aerial.jpg"
+        alt="Aerial view of open, grassy land with a winding paved lane, dry hills and a blue sky with clouds."
         fill
         sizes="100vw"
-        // Keep the lane and hills in view on tall screens, where a centered crop is mostly sky.
-        className="-z-10 object-cover object-[50%_75%]"
+        // Keep the lane in view on tall screens, where a centered crop is mostly sky.
+        className="-z-10 object-cover object-[50%_65%]"
       />
       <div className="flex max-w-[500px] flex-col gap-5 rounded-card bg-linen p-[clamp(24px,3vw,40px)]">
         <Reveal as="h2" kind="head" id="tour-title" className="text-section leading-none">
