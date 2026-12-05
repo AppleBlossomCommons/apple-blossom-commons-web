@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { DoorwayCards, type Doorway } from "@/components/site/DoorwayCards";
-import { PlaceholderImage, PlaceholderLabel } from "@/components/site/ImagePlaceholder";
 import { eyebrow } from "@/components/site/layout";
 import andyPortrait from "@/public/images/about/andy-yeung-portrait.webp";
+import aboutHero from "@/public/images/about/about-hero-orchard-lane.jpg";
+import ourStoryAerial from "@/public/images/about/our-story-aerial.jpg";
 
 // Copy from docs/12-about-us-content.md. Everything about Andy still needs his sign-off (section 9),
 // and the optional pull quote and photo caption are left out until he approves them.
@@ -73,10 +74,17 @@ export default function AboutPage() {
       {/* Intro: soft image header, no dark background */}
       <section aria-labelledby="about-title" className="px-2 sm:px-4 lg:px-(--frame-gutter)">
         <div className="relative isolate flex h-[540px] items-end overflow-hidden rounded-hero-sm px-5 pb-[26px] sm:h-[580px] sm:rounded-hero sm:px-16 sm:pb-[60px]">
-          <PlaceholderImage fill="#FFE6CC" className="absolute inset-0 -z-10" />
-          <PlaceholderLabel inset={20}>
-            AI image, no people: quiet tree-lined lane in spring bloom, lake glimpsed between the trees, soft morning light
-          </PlaceholderLabel>
+          <Image
+            src={aboutHero}
+            alt="A dirt lane between rows of apple trees in full blossom, leading toward Lake Chelan and the mountains in soft morning light."
+            fill
+            priority
+            placeholder="blur"
+            sizes="100vw"
+            className="-z-20 object-cover"
+          />
+          {/* Light wash so the dark heading keeps 4.5:1 contrast over the orchard */}
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-white/90 via-white/60 via-45% to-transparent to-75%" />
           <div className="grid w-full items-end gap-3.5 text-hearth min-[900px]:grid-cols-[1.3fr_1fr] min-[900px]:gap-16">
             <div className="flex flex-col gap-4">
               <Reveal as="p" kind="fade" className={`${eyebrow} text-hearth`}>
@@ -123,10 +131,13 @@ export default function AboutPage() {
           </Reveal>
         </div>
         <Reveal kind="card" className="relative aspect-[4/3] overflow-hidden rounded-card">
-          <PlaceholderImage fill="#FFE1ED" className="absolute inset-0" />
-          <PlaceholderLabel>
-            AI image, no people · Illustrative concept: close-up of apple blossoms on a branch, open hillside and lake softly out of focus behind
-          </PlaceholderLabel>
+          <Image
+            src={ourStoryAerial}
+            alt="Aerial view over open golden hillside on the edge of Chelan, looking toward Lake Chelan and the mountains beyond."
+            fill
+            sizes="(min-width: 1000px) 50vw, 100vw"
+            className="object-cover"
+          />
         </Reveal>
       </section>
 
@@ -192,7 +203,7 @@ export default function AboutPage() {
       <section
         id="who-we-are"
         aria-labelledby="who-title"
-        className={`grid items-start gap-10 min-[1000px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] min-[1000px]:gap-20 ${sectionPad}`}
+        className={sectionPad}
       >
         <div className="flex flex-col gap-5 sm:gap-6">
           <Reveal as="h2" kind="head" id="who-title" className={sectionTitle}>
@@ -215,13 +226,6 @@ export default function AboutPage() {
             </p>
           </Reveal>
         </div>
-        <Reveal kind="card" className="flex flex-col gap-3 rounded-[20px] bg-sand px-6 py-7 sm:rounded-[24px] sm:p-10 min-[1000px]:mt-2">
-          <h3 className="text-[26px] leading-[1.1] tracking-[-0.015em] sm:text-[30px]">Center or Commons?</h3>
-          <p>
-            You may see two names. Apple Blossom Center is the name of the land and its planning framework. Apple Blossom Commons is the
-            community we hope to grow there: the homes, the paths, the village and the people. Same place, same plan.
-          </p>
-        </Reveal>
       </section>
 
       {/* Say hello */}

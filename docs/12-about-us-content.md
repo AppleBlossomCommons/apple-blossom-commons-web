@@ -92,8 +92,7 @@ Words in [brackets] are notes for the builder, not copy. Everything about Andy n
 
   Like any proposal, each neighborhood goes through Chelan's public review process before it is built.
 
-- **Subheading:** Center or Commons?
-- **Text:** You may see two names. Apple Blossom Center is the name of the land and its planning framework. Apple Blossom Commons is the community we hope to grow there: the homes, the paths, the village and the people. Same place, same plan.
+- **Removed (owner decision, Dec 4, 2026):** the "Center or Commons?" card is no longer on the page.
 
 ---
 
