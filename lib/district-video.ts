@@ -18,7 +18,7 @@ const stills: Record<string, StaticImageData> = {
  * keep a copy for 30 days, so the version changes the address they ask for.
  */
 const versions: Record<string, number> = {
-  "summit-recreation-park": 2, // Dec 7, 2026: re-rendered with thin borders and steady labels
+  "summit-recreation-park": 3, // Dec 7, 2026: thin borders, steady labels, districts fade out to show the ball fields
 };
 
 const base =

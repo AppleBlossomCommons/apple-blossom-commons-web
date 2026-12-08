@@ -39,6 +39,7 @@ It has two parts:
 | `--start`, `--end` | Part of the clip to render, in seconds |
 | `--districts wine,discovery` | Draw these districts instead of the ones on your keyframes |
 | `--reveal 2 --fade 1.5` | Districts start fading in 2 s into the render, over 1.5 s |
+| `--hide 3.3 --hide-fade 0.6` | Districts start fading out 3.3 s into the render, over 0.6 s (the Summit hero uses this to show the ball fields at the end) |
 | `--opacity 0.5` | Fill strength, 0–1 |
 | `--width 1920` | Output width; height follows the clip |
 | `--previews 3.5,14,28` | Also save stills at these times, to check the result quickly |

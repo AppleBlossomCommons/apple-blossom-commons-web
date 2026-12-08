@@ -566,6 +566,8 @@ def main():
     ap.add_argument("--opacity", type=float, default=0.5, help="fill opacity, 0-1 (default 0.5)")
     ap.add_argument("--reveal", type=float, help="seconds after --start when districts start fading in (default 0.5)")
     ap.add_argument("--fade", type=float, default=1.2, help="fade-in length in seconds (default 1.2)")
+    ap.add_argument("--hide", type=float, help="seconds after --start when districts start fading out (default: never)")
+    ap.add_argument("--hide-fade", type=float, default=0.6, help="fade-out length in seconds (default 0.6)")
     ap.add_argument("--smooth", type=int, default=2, help="frames of smoothing on each side (default 2, 0 = off)")
     ap.add_argument("--gap", type=float, default=5.0, help="close gaps between neighboring districts up to this "
                     "many plan px wide (default 5, 0 = off)")
@@ -668,6 +670,8 @@ def main():
         ws = homog(H, plan_pts)[:, 2]
         wmin = 0.2 * ws.min() if ws.min() > 0 else 1e-3
         fade = smoothstep((i / fps - reveal) / args.fade) if args.fade > 0 else 1.0
+        if args.hide is not None:
+            fade *= 1 - (smoothstep((i / fps - args.hide) / args.hide_fade) if args.hide_fade > 0 else float(i / fps >= args.hide))
         if drawn:
             painter.plan = plan_at(i, ks)
         elif i == 0:
