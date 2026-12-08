@@ -162,6 +162,120 @@ def area_centroid(p):
     return abs(a), np.array([((x + x1) * f).sum() / (6 * a), ((y + y1) * f).sum() / (6 * a)])
 
 
+def seg_dist(q, A, D):
+    """Distance from each point in q to the nearest segment (starts A, vectors D), and that nearest point."""
+    L = np.maximum((D * D).sum(1), 1e-12)
+    t = np.clip(((q[:, None, :] - A[None]) * D[None]).sum(2) / L[None], 0, 1)
+    near = A[None] + t[..., None] * D[None]
+    d = np.linalg.norm(near - q[:, None, :], axis=2)
+    j = d.argmin(1)
+    r = np.arange(len(q))
+    return d[r, j], near[r, j]
+
+
+def close_gaps(plan, order, tol, step=1.0, coarse=8.0, add_points=True):
+    """Close hairline gaps between neighboring districts so their borders meet in one shared line.
+
+    Districts are handled in the given order. Each one keeps its shape, except that wherever its edge
+    runs within tol plan px of a district handled before it, that part of the edge is moved onto the
+    earlier district's edge. Such edges get extra corners every step px so they can follow exactly
+    (only edges that come near a neighbor, to keep it fast). So no strip of ground is left between
+    them and they don't overlap. Pieces of one district are left apart. With add_points=False no
+    corners are added (for outlines that are already finely sampled), so the point count stays the same."""
+    if tol <= 0:
+        return plan
+    out = dict(plan)
+    done = []   # (segment starts, segment vectors, bbox) of districts already final
+    for k in [k for k in order if k in plan]:
+        new = []
+        for p in plan[k]:
+            lo, hi = p.min(0) - tol, p.max(0) + tol
+            cand = [(A, D) for A, D, bl, bh in done if (bl <= hi).all() and (bh >= lo).all()]
+            if cand:
+                A = np.vstack([c[0] for c in cand])
+                D = np.vstack([c[1] for c in cand])
+                pieces, moved = [], False
+                for i in range(len(p)):
+                    a, b = p[i], p[(i + 1) % len(p)]
+                    ln = np.linalg.norm(b - a)
+                    probe = a + (b - a) * np.linspace(0, 1, max(2, int(np.ceil(ln / coarse)) + 1))[:, None]
+                    if seg_dist(probe, A, D)[0].min() > tol + coarse:
+                        pieces.append(a[None])
+                        continue
+                    n = max(1, int(np.ceil(ln / step))) if add_points else 1
+                    q = a + (b - a) * (np.arange(n) / n)[:, None]
+                    d, near = seg_dist(q, A, D)
+                    hit = d <= tol
+                    if hit.any():
+                        q[hit] = near[hit]
+                        moved = True
+                    pieces.append(q)
+                if moved:
+                    p = np.vstack(pieces)
+            new.append(p)
+        out[k] = new
+        for p in new:
+            done.append((p, np.roll(p, -1, axis=0) - p, p.min(0), p.max(0)))
+    return out
+
+
+def edge_counts(P, step):
+    """How many points each edge of P gets when its outline is sampled every step plan px."""
+    ln = np.linalg.norm(np.roll(P, -1, axis=0) - P, axis=1)
+    return np.maximum(1, np.ceil(ln / step).astype(int))
+
+
+def sample_edges(Q, counts):
+    """Points along the outline of Q: each corner, then counts[i] - 1 evenly spaced points on edge i."""
+    return np.vstack([Q[i] + (Q[(i + 1) % len(Q)] - Q[i]) * (np.arange(n) / n)[:, None]
+                      for i, n in enumerate(counts)])
+
+
+def drawn_pieces(ks, plan, keys, step=3.0):
+    """For --drawn districts: turn the shapes drawn on each keyframe back into plan coordinates.
+
+    A drawn shape is used only when it has as many corners as one of the district's pieces on the
+    plan; its corners are then used exactly, one for one, so its edges stay straight. A shape the
+    tracer cut at the horizon has a different number of corners and is skipped (the plan shape is
+    used on that keyframe). Every piece of every district is then sampled every step plan px along
+    its edges, the same way on every keyframe, so closing gaps (close_gaps without adding points)
+    keeps the point counts equal and the frames between keyframes can blend them."""
+    counts = {key: [edge_counts(p, step) for p in ps] for key, ps in plan.items()}
+    base = {key: [sample_edges(p, c) for p, c in zip(ps, counts[key])] for key, ps in plan.items()}
+    for k in ks:
+        Hi = np.linalg.inv(k["H"])
+        k["drawn"] = {}
+        for key, pts in k["shapes"]:
+            if key not in keys or key not in plan:
+                continue
+            q = homog(Hi, pts)
+            q = q[:, :2] / q[:, 2:3]
+            cands = [j for j, p in enumerate(plan[key]) if len(p) == len(q)]
+            if not cands:
+                log(f"  {key} at {k['t']:.2f}s: drawn shape is cut at the horizon, using the plan shape there")
+                continue
+            j = min(cands, key=lambda j: np.linalg.norm(plan[key][j] - q, axis=1).mean())
+            k["drawn"][(key, j)] = sample_edges(q, counts[key][j])
+            moved = np.linalg.norm(plan[key][j] - q, axis=1).max()
+            log(f"  {key} piece {j} at {k['t']:.2f}s: using the drawn shape (up to {moved:.0f} plan px from the plan)")
+    return base
+
+
+def close_keyframes(ks, base, order, tol):
+    """Close gaps once per keyframe (on the drawn shapes); frames in between blend these."""
+    for k in ks:
+        full = {key: [k["drawn"].get((key, j), p) for j, p in enumerate(ps)] for key, ps in base.items()}
+        k["closed"] = close_gaps(full, order, tol, add_points=False)
+
+
+def plan_at(i, ks):
+    """The plan for frame i with --drawn: the keyframes' shapes (gaps closed), blended in between."""
+    a = max((k for k in ks if k["i"] <= i), key=lambda k: k["i"], default=ks[0])
+    b = min((k for k in ks if k["i"] >= i), key=lambda k: k["i"], default=ks[-1])
+    w = smoothstep((i - a["i"]) / (b["i"] - a["i"])) if b["i"] > a["i"] else 0.0
+    return {key: [p + (q - p) * w for p, q in zip(ps, b["closed"][key])] for key, ps in a["closed"].items()}
+
+
 # ---------------------------------------------------------------- homographies
 def normalize(H, center):
     w = homog(H, np.array([center]))[0, 2]
@@ -187,7 +301,9 @@ def keyframes(project, video_name, start, end, fps, vw, vh):
             log(f"  skipped the frame at {s['t']:.2f}s: its points can't be matched")
             continue
         ks.append(dict(i=int(round((s["t"] - start) * fps)), t=s["t"], H=H, plan_pts=src,
-                       keys={sh["key"] for sh in s.get("shapes", [])}))
+                       keys={sh["key"] for sh in s.get("shapes", [])},
+                       shapes=[(sh["key"], np.array([[x * sx, y * sy] for x, y in sh["pts"]], np.float64))
+                               for sh in s.get("shapes", []) if len(sh.get("pts") or []) >= 3]))
     ks.sort(key=lambda k: k["i"])
     out = []
     for k in ks:
@@ -324,18 +440,21 @@ class Painter:
         self.grad_y0 = oh - gh
         self.grad = g[:, None, None]
         self.grad_col = np.array([46, 32, 22], np.float32)
-        self.labels = {}   # key -> [x, y, alpha]
+        self.labels = {}   # key -> [x, y, alpha, last anchor on screen or None, piece index, fading to move]
         self.lw = max(1, round(oh / 540))
+        # each piece of a district has one fixed ground point (its middle on the plan) for the label
+        self.anchors = {key: [area_centroid(p)[1] for p in plan[key]] for key, _, _ in self.items}
 
     def polys(self, H, key, wmin):
+        """Projected pieces of a district, as (piece index on the plan, screen polygon)."""
         out = []
         m = self.ow
-        for p in self.plan[key]:
+        for i, p in enumerate(self.plan[key]):
             q = clip_w(homog(H, p), wmin)
             if len(q) >= 3:
                 q = clip_rect(q, -m, -m, self.ow + m, self.oh + m)
             if len(q) >= 3:
-                out.append(q)
+                out.append((i, q))
         return out
 
     def draw(self, frame, H, wmin, fade, dt):
@@ -343,8 +462,9 @@ class Painter:
         f = frame
         shapes = []
         for key, name, rgb in self.items:
-            ps = self.polys(H, key, wmin)
-            shapes.append((key, name, rgb, ps))
+            pieces = self.polys(H, key, wmin)
+            ps = [q for _, q in pieces]
+            shapes.append((key, name, rgb, ps, pieces))
             if not ps or fade <= 0:
                 continue
             allp = np.vstack(ps)
@@ -359,44 +479,74 @@ class Painter:
             f[y0:y1 + 1, x0:x1 + 1] = (roi + (np.array(rgb, np.float32) - roi) * a).astype(np.uint8)
         if fade > 0:
             over = f.copy()
-            for key, name, rgb, ps in shapes:
+            # one thin edge in the district's own color, slightly see-through (no white halo)
+            for key, name, rgb, ps, _ in shapes:
                 pts = [np.round(q * 16).astype(np.int32) for q in ps]
                 if pts:
-                    cv2.polylines(over, pts, True, (255, 255, 255), 3 * self.lw, cv2.LINE_AA, shift=4)
-                    cv2.polylines(over, pts, True, darker(rgb), max(1, round(1.4 * self.lw)), cv2.LINE_AA, shift=4)
-            cv2.addWeighted(over, fade * 0.95, f, 1 - fade * 0.95, 0, dst=f)
+                    cv2.polylines(over, pts, True, rgb, max(1, round(0.6 * self.lw)), cv2.LINE_AA, shift=4)
+            cv2.addWeighted(over, fade * 0.8, f, 1 - fade * 0.8, 0, dst=f)
         # note gradient
         r = f[self.grad_y0:].astype(np.float32)
         f[self.grad_y0:] = (r + (self.grad_col - r) * self.grad).astype(np.uint8)
         img = Image.fromarray(f)
         d = ImageDraw.Draw(img, "RGBA")
-        # labels: largest visible piece of each district, smoothed
-        for key, name, rgb, ps in shapes:
-            best, pos = 0.0, None
-            for q in ps:
+        # labels: each label sits on the district piece that is largest on screen, pinned to that
+        # piece's fixed ground point so it moves with the land. It only moves to another piece when
+        # that one is clearly bigger (1.5x). When the ground point is off screen, the label goes to
+        # the middle of the piece's visible part instead. Short changes ease over about half a
+        # second; long ones (over 12% of the frame width) fade out and back in at the new spot.
+        ease = 1 - np.exp(-dt / 0.2)
+        ph = self.font.size * 1.75
+        for key, name, rgb, ps, pieces in shapes:
+            tw = d.textlength(name, font=self.font)
+            pw = tw + self.font.size * 1.3
+            bx0, bx1 = pw / 2 + 8, ow - pw / 2 - 8
+            by0, by1 = ph / 2 + 8, self.grad_y0 - ph / 2
+            lab = self.labels.setdefault(key, [None, None, 0.0, None, None, False])
+            vis = {}   # piece index -> (visible area, visible middle, screen polygon)
+            for i, q in pieces:
                 v = clip_rect(q, 0, 0, ow, oh)
                 if len(v) >= 3:
                     a, c = area_centroid(v)
-                    if a > best:
-                        best, pos = a, c
-            lab = self.labels.setdefault(key, [None, None, 0.0])
-            show = pos is not None and best > ow * oh * 0.004
-            target = 1.0 if show else 0.0
-            lab[2] += np.clip(target - lab[2], -dt / 0.4, dt / 0.4)
+                    vis[i] = (a, c, q)
+            piece = max(vis, key=lambda i: vis[i][0]) if vis else None
+            if lab[4] in vis and piece != lab[4] and vis[piece][0] < 1.5 * vis[lab[4]][0]:
+                piece = lab[4]   # stay on the current piece unless another is clearly bigger
+            show = piece is not None and vis[piece][0] > ow * oh * 0.004
+            if piece != lab[4]:
+                lab[3] = None    # new piece: don't carry with the old piece's ground point
+            anchor = None
+            if piece is not None:
+                hp = homog(H, self.anchors[key][piece][None])[0]
+                if hp[2] >= wmin:
+                    anchor = hp[:2] / hp[2]
             if show:
-                if lab[0] is None:
-                    lab[0], lab[1] = pos
+                _, middle, q = vis[piece]
+                pinned = (anchor is not None and bx0 <= anchor[0] <= bx1 and by0 <= anchor[1] <= by1
+                          and cv2.pointPolygonTest(q.astype(np.float32), (float(anchor[0]), float(anchor[1])), False) >= 0)
+                target = anchor if pinned else middle
+                if lab[0] is not None and not lab[5] and np.hypot(target[0] - lab[0], target[1] - lab[1]) > 0.12 * ow:
+                    lab[5] = True    # a long move: fade out here, then fade in at the new spot
+                if lab[5]:
+                    if lab[2] <= 0.0:
+                        lab[0], lab[1], lab[5] = target[0], target[1], False
+                elif lab[0] is None:
+                    lab[0], lab[1] = target
                 else:
-                    lab[0] += (pos[0] - lab[0]) * 0.25
-                    lab[1] += (pos[1] - lab[1]) * 0.25
+                    # carry the label with the ground first, then ease toward where it belongs
+                    if anchor is not None and lab[3] is not None:
+                        lab[0] += anchor[0] - lab[3][0]
+                        lab[1] += anchor[1] - lab[3][1]
+                    lab[0] += (target[0] - lab[0]) * ease
+                    lab[1] += (target[1] - lab[1]) * ease
+            lab[3], lab[4] = anchor, piece
+            want = 1.0 if show and not lab[5] else 0.0
+            lab[2] += np.clip(want - lab[2], -dt / (0.25 if lab[5] else 0.4), dt / 0.4)
             al = lab[2] * fade
             if al <= 0.02 or lab[0] is None:
                 continue
-            tw = d.textlength(name, font=self.font)
-            ph = self.font.size * 1.75
-            pw = tw + self.font.size * 1.3
-            x = min(max(lab[0], pw / 2 + 8), ow - pw / 2 - 8)
-            y = min(max(lab[1], ph / 2 + 8), self.grad_y0 - ph / 2)
+            x = min(max(lab[0], bx0), bx1)
+            y = min(max(lab[1], by0), by1)
             d.rounded_rectangle([x - pw / 2, y - ph / 2, x + pw / 2, y + ph / 2], radius=ph / 2,
                                 fill=(46, 36, 29, int(215 * al)))
             d.text((x, y), name, font=self.font, fill=(255, 255, 255, int(255 * al)), anchor="mm")
@@ -417,6 +567,10 @@ def main():
     ap.add_argument("--reveal", type=float, help="seconds after --start when districts start fading in (default 0.5)")
     ap.add_argument("--fade", type=float, default=1.2, help="fade-in length in seconds (default 1.2)")
     ap.add_argument("--smooth", type=int, default=2, help="frames of smoothing on each side (default 2, 0 = off)")
+    ap.add_argument("--gap", type=float, default=5.0, help="close gaps between neighboring districts up to this "
+                    "many plan px wide (default 5, 0 = off)")
+    ap.add_argument("--drawn", help="comma-separated keys, or all, whose shapes come from the shapes drawn in the tracer "
+                    "instead of data/district-geometry-v1.json (for fixing districts by hand in one video)")
     ap.add_argument("--previews", help="comma-separated times (s) to also save as .jpg for checking")
     ap.add_argument("--crf", type=int, default=20, help="H.264 quality, lower is better (default 20)")
     ap.add_argument("--out", help="output file (default drone-videos/districts/...)")
@@ -487,6 +641,10 @@ def main():
     if not keys:
         keys = set(plan)
     painter = Painter(ow, oh, plan, load_districts(), keys, args.opacity)
+    drawn = (set(plan) if args.drawn == "all" else set(args.drawn.split(","))) if args.drawn else set()
+    gap_order = [k for k, _, _ in painter.items if k in drawn] + [k for k, _, _ in painter.items if k not in drawn]
+    if drawn:
+        close_keyframes(ks, drawn_pieces(ks, plan, drawn), gap_order, args.gap)
     os.makedirs(OUT_DIR, exist_ok=True)
     stem = os.path.splitext(vname)[0]
     out = args.out or os.path.join(OUT_DIR, f"{stem}_districts_{start:.0f}-{end:.0f}s.mp4")
@@ -507,6 +665,10 @@ def main():
         ws = homog(H, plan_pts)[:, 2]
         wmin = 0.2 * ws.min() if ws.min() > 0 else 1e-3
         fade = smoothstep((i / fps - reveal) / args.fade) if args.fade > 0 else 1.0
+        if drawn:
+            painter.plan = plan_at(i, ks)
+        elif i == 0:
+            painter.plan = close_gaps(plan, gap_order, args.gap)
         img = painter.draw(frame, H, wmin, fade, 1 / fps)
         enc.stdin.write(img.tobytes())
         if i in prev_i:
