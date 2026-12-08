@@ -13,6 +13,14 @@ const stills: Record<string, StaticImageData> = {
   "summit-recreation-park": summitStill,
 };
 
+/**
+ * Bump a clip's version after re-uploading it: upload.mjs keeps the same address and browsers may
+ * keep a copy for 30 days, so the version changes the address they ask for.
+ */
+const versions: Record<string, number> = {
+  "summit-recreation-park": 3, // Dec 7, 2026: thin borders, steady labels, districts fade out to show the ball fields
+};
+
 const base =
   process.env.NEXT_PUBLIC_DISTRICT_VIDEO_BASE_URL ||
   (process.env.NODE_ENV === "development" ? "/local-video/districts" : "");
@@ -23,5 +31,6 @@ export type DistrictVideo = { src: string; still: StaticImageData };
 export function districtVideo(slug: string): DistrictVideo | undefined {
   const still = stills[slug];
   if (!still) return undefined;
-  return { src: base ? `${base}/${slug}.mp4` : "", still };
+  const v = versions[slug];
+  return { src: base ? `${base}/${slug}.mp4${v ? `?v=${v}` : ""}` : "", still };
 }
