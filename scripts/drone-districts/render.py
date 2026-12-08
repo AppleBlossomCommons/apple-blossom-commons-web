@@ -594,7 +594,10 @@ def main():
         + ", ".join(f"{k['t']:.2f}s" for k in ks))
 
     plan, (PW, PH) = load_plan()
-    center = (PW / 2, PH / 2)
+    # Homographies are scaled so this plan point has w = 1. It must be in front of the camera, or the
+    # sign flips and every shape is clipped away: the middle of the matched points always is (the
+    # middle of the plan is not when the drone faces away from it, as in DJI_0171).
+    center = tuple(np.vstack([k["plan_pts"] for k in ks]).mean(axis=0))
     allpts = np.vstack([p for ps in plan.values() for p in ps]).astype(np.float32)
     hull = cv2.convexHull(allpts).reshape(-1, 2).astype(np.float64)
     hc = hull.mean(axis=0)
