@@ -43,6 +43,8 @@ It has two parts:
 | `--width 1920` | Output width; height follows the clip |
 | `--previews 3.5,14,28` | Also save stills at these times, to check the result quickly |
 | `--smooth 2` | Smooths small jitter over 2 frames each side; 0 turns it off |
+| `--gap 5` | Closes gaps between neighboring districts up to 5 plan px wide (the masterplan file leaves thin gutters between districts, which show up close to the drone). Wider gaps, such as roads, stay. 0 turns it off |
+| `--drawn wellness` | For these districts (or `all`), use the shapes as drawn (and hand-adjusted) on each keyframe in the tracer instead of `data/district-geometry-v1.json`, blended between keyframes. A shape the tracer cut at the horizon is skipped on that keyframe (the plan shape is used there). Neighbors that come from the plan won't follow the hand-drawn edge exactly. DJI_0155 uses `--drawn wellness` (Wellness District pulled back off Highway 97) |
 
 Keys: `wine`, `wellness`, `orchardgrove`, `heritage`, `abr`, `harvest`, `summit`, `discovery`, `preserve`, `hotel`.
 
