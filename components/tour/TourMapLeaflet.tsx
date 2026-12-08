@@ -5,6 +5,7 @@ import "leaflet/dist/leaflet.css";
 import "./tour-map.css";
 import { useEffect, useMemo, useRef } from "react";
 import { Timeline, fmt, type LatLng } from "@/lib/tour-core";
+import type { MapDistrict } from "@/lib/tour-districts";
 import type { Tour } from "@/lib/tours";
 
 /*
@@ -32,6 +33,10 @@ export type TourMapProps = {
   start: { center: LatLng; zoom: number };
   onSeek: (t: number) => void;
   onSelect: (index: number) => void;
+  /** The ten districts, already placed on the map (lib/tour-districts). */
+  districts: MapDistrict[];
+  /** Whether the districts layer shows. */
+  showDistricts: boolean;
   /** The tiles won't load (missing, expired or blocked key): show the fallback panel instead. */
   onFail: () => void;
 };
@@ -42,7 +47,7 @@ type Active = {
 };
 
 export function TourMapLeaflet(props: TourMapProps) {
-  const { apiKey, tours, index, time, playing, follow, fitRequest, reduce, start } = props;
+  const { apiKey, tours, index, time, playing, follow, fitRequest, reduce, start, showDistricts } = props;
   const el = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const otherLayer = useRef<L.LayerGroup | null>(null);
@@ -107,6 +112,13 @@ export function TourMapLeaflet(props: TourMapProps) {
     watch(labels);
     imagery.addTo(map);
     labels.addTo(map);
+
+    // The districts sit in their own pane under the routes (overlay pane, 400) and fade as one.
+    const pane = map.createPane("districts");
+    pane.style.zIndex = "350";
+    pane.classList.add("tour-map-districts");
+    pane.toggleAttribute("data-hidden", !live.current.showDistricts);
+    drawDistricts(live.current.districts).addTo(map);
 
     otherLayer.current = L.layerGroup().addTo(map);
     activeLayer.current = L.layerGroup().addTo(map);
@@ -235,6 +247,11 @@ export function TourMapLeaflet(props: TourMapProps) {
     }
   }, [time, timeline, follow, playing, reduce, index]);
 
+  // Show or hide the districts (the fade is in tour-map.css).
+  useEffect(() => {
+    mapRef.current?.getPane("districts")?.toggleAttribute("data-hidden", !showDistricts);
+  }, [showDistricts]);
+
   // "Whole route".
   useEffect(() => {
     if (fitRequest > 0 && mapRef.current) {
@@ -244,6 +261,28 @@ export function TourMapLeaflet(props: TourMapProps) {
   }, [fitRequest, timeline]);
 
   return <div ref={el} role="region" aria-label="Map of the tour route" className="tour-map size-full min-h-[380px] lg:min-h-[320px]" />;
+}
+
+/** Each district in its color with a linen edge, its painted areas on top, and its number. */
+function drawDistricts(list: MapDistrict[]) {
+  const group = L.layerGroup();
+  for (const d of list) {
+    L.polygon(d.polys, { pane: "districts", color: C.linen, weight: 1.5, opacity: 0.9, fillColor: d.color, fillOpacity: 0.5 })
+      .bindTooltip(`${d.n} · ${d.name}`, { sticky: true, className: "tour-map-tag", direction: "top", offset: [0, -8], pane: "tooltipPane" })
+      .addTo(group);
+    for (const z of d.zones) {
+      L.polygon(z.polys, { pane: "districts", stroke: false, fillColor: z.color, fillOpacity: 0.55, interactive: false }).addTo(group);
+    }
+    for (const ll of d.labels) {
+      L.marker(ll, {
+        pane: "districts",
+        interactive: false,
+        keyboard: false,
+        icon: L.divIcon({ className: "tour-district-icon", iconSize: [24, 24], iconAnchor: [12, 12], html: `<span class="tour-district-n">${d.n}</span>` }),
+      }).addTo(group);
+    }
+  }
+  return group;
 }
 
 function fitToRoute(map: L.Map, route: LatLng[], reduce: boolean, maxZoom = 18) {

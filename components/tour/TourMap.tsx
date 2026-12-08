@@ -14,7 +14,10 @@ const TourMapLeaflet = dynamic(() => import("./TourMapLeaflet").then((m) => m.To
 /** A browser key, locked by Esri to the site's addresses. It is set in .env.local and in Vercel, never in git. */
 const ESRI_KEY = process.env.NEXT_PUBLIC_ESRI_API_KEY ?? "";
 
-type Props = Omit<TourMapProps, "apiKey" | "follow" | "fitRequest" | "onFail">;
+type Props = Omit<TourMapProps, "apiKey" | "follow" | "fitRequest" | "onFail" | "showDistricts">;
+
+/** CLAUDE.md rule 3: the districts layer always carries this line. */
+const ILLUSTRATIVE = "Illustrative interpretation of the July 2026 masterplan. Not a survey or final design.";
 
 /**
  * The map beside the video (docs/13 §4) with its Follow / Whole route buttons. Without a working
@@ -24,6 +27,8 @@ export function TourMap(props: Props) {
   const [failed, setFailed] = useState(false);
   const [follow, setFollow] = useState(true);
   const [fitRequest, setFitRequest] = useState(0);
+  // Stays on from clip to clip and across From above / On the ground: this map is never remounted.
+  const [showDistricts, setShowDistricts] = useState(false);
 
   if (!ESRI_KEY || failed) {
     return (
@@ -42,6 +47,7 @@ export function TourMap(props: Props) {
           apiKey={ESRI_KEY}
           follow={follow}
           fitRequest={fitRequest}
+          showDistricts={showDistricts}
           onFail={() => setFailed(true)}
         />
       </div>
@@ -57,6 +63,30 @@ export function TourMap(props: Props) {
         <button type="button" onClick={() => setFitRequest((n) => n + 1)} className={buttonClass("secondary", "sm")}>
           Whole route
         </button>
+        <button
+          type="button"
+          aria-pressed={showDistricts}
+          aria-controls="tour-map-districts"
+          onClick={() => setShowDistricts((s) => !s)}
+          className={`${buttonClass("secondary", "sm")} aria-pressed:bg-gold aria-pressed:hover:bg-gold/80`}
+        >
+          District map
+        </button>
+      </div>
+      {/* The legend is also the text version of the layer, for anyone not looking at the map. */}
+      <div id="tour-map-districts" hidden={!showDistricts} className="mt-4">
+        <h3 className="sr-only">Districts on the map</h3>
+        <ol className="grid grid-cols-1 gap-x-4 gap-y-1.5 text-[0.875rem] leading-snug sm:grid-cols-2">
+          {props.districts.map((d) => (
+            <li key={d.n} className="flex items-center gap-2">
+              <span aria-hidden="true" className="size-3.5 shrink-0 rounded-full border border-hearth/30" style={{ backgroundColor: d.color }} />
+              <span>
+                <span className="font-bold tabular">{d.n}</span> {d.name}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-3 text-[0.875rem] leading-snug text-muted">{ILLUSTRATIVE}</p>
       </div>
     </>
   );

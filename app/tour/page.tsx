@@ -3,6 +3,7 @@ import Link from "next/link";
 import { preconnect } from "react-dom";
 import { buttonClass } from "@/components/site/buttons";
 import { TourExperience } from "@/components/tour/TourExperience";
+import { mapDistricts } from "@/lib/tour-districts";
 import { tourMapStart, tours, tourVideoBase } from "@/lib/tours";
 
 export const metadata: Metadata = {
@@ -43,7 +44,7 @@ export default function TourPage() {
         </div>
       </section>
 
-      <TourExperience tours={tours} videoBase={tourVideoBase} mapStart={tourMapStart} />
+      <TourExperience tours={tours} videoBase={tourVideoBase} mapStart={tourMapStart} mapDistricts={mapDistricts} />
 
       {/* Closing question: a rounded pink card, like the home page doorway cards. */}
       <section aria-labelledby="tour-questions-title" className={`${card.wrap} pb-10 sm:pb-16`}>

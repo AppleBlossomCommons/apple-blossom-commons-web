@@ -5,6 +5,7 @@ import { buttonClass } from "@/components/site/buttons";
 import { ChevronLeft, ChevronRight, Collapse, Expand, Pause, Play } from "@/components/site/icons";
 import { scrollToElement } from "@/lib/smooth-scroll";
 import { fmt, type LatLng } from "@/lib/tour-core";
+import type { MapDistrict } from "@/lib/tour-districts";
 import { modeOf, type Tour, type TourMode } from "@/lib/tours";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { DistrictsTag, KindTag, TourList } from "./TourList";
@@ -99,10 +100,12 @@ export function TourExperience({
   tours,
   videoBase,
   mapStart,
+  mapDistricts,
 }: {
   tours: Tour[];
   videoBase: string;
   mapStart: { center: LatLng; zoom: number };
+  mapDistricts: MapDistrict[];
 }) {
   const reduce = usePrefersReducedMotion();
   const hash = useSyncExternalStore(subscribeHash, readHash, () => "");
@@ -539,6 +542,7 @@ export function TourExperience({
               start={mapStart}
               onSeek={seek}
               onSelect={chooseFromMap}
+              districts={mapDistricts}
             />
           </div>
         </div>
