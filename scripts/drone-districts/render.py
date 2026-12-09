@@ -231,13 +231,33 @@ def sample_edges(Q, counts):
                       for i, n in enumerate(counts)])
 
 
-def drawn_pieces(ks, plan, keys, step=3.0):
+def snap_corners(P, Q, tol):
+    """Move each corner of plan piece P that lies within tol plan px of the drawn outline Q onto
+    the nearest point of Q. Returns the new corners and how many moved."""
+    A = Q
+    AB = np.roll(Q, -1, axis=0) - A
+    L = np.maximum((AB * AB).sum(1), 1e-9)
+    out = P.copy()
+    n = 0
+    for i, p in enumerate(P):
+        t = np.clip(((p - A) * AB).sum(1) / L, 0, 1)
+        C = A + AB * t[:, None]
+        d = np.linalg.norm(C - p, axis=1)
+        m = int(d.argmin())
+        if d[m] <= tol:
+            out[i] = C[m]
+            n += 1
+    return out, n
+
+
+def drawn_pieces(ks, plan, keys, step=3.0, snap=40.0):
     """For --drawn districts: turn the shapes drawn on each keyframe back into plan coordinates.
 
     A drawn shape is used only when it has as many corners as one of the district's pieces on the
     plan; its corners are then used exactly, one for one, so its edges stay straight. A shape the
     tracer cut at the horizon has a different number of corners and is skipped (the plan shape is
-    used on that keyframe). Every piece of every district is then sampled every step plan px along
+    used on that keyframe), unless snap is set: then each plan corner near the drawn line is moved
+    onto it, which also smooths a jagged plan edge the drawing follows cleanly. Every piece of every district is then sampled every step plan px along
     its edges, the same way on every keyframe, so closing gaps (close_gaps without adding points)
     keeps the point counts equal and the frames between keyframes can blend them."""
     counts = {key: [edge_counts(p, step) for p in ps] for key, ps in plan.items()}
@@ -252,7 +272,16 @@ def drawn_pieces(ks, plan, keys, step=3.0):
             q = q[:, :2] / q[:, 2:3]
             cands = [j for j, p in enumerate(plan[key]) if len(p) == len(q)]
             if not cands:
-                log(f"  {key} at {k['t']:.2f}s: drawn shape is cut at the horizon, using the plan shape there")
+                # Corner counts differ (points added or removed in the tracer, or the shape was cut
+                # at the horizon): move each plan corner that lies near the drawn line onto it.
+                for j, p in enumerate(plan[key]):
+                    s, n = snap_corners(p, q, snap)
+                    if n:
+                        k["drawn"][(key, j)] = sample_edges(s, counts[key][j])
+                        log(f"  {key} piece {j} at {k['t']:.2f}s: snapped {n} of {len(p)} plan corners onto the "
+                            f"drawn shape (up to {np.linalg.norm(s - p, axis=1).max():.0f} plan px)")
+                if not any((key, j) in k["drawn"] for j in range(len(plan[key]))):
+                    log(f"  {key} at {k['t']:.2f}s: drawn shape is too far from the plan, using the plan shape there")
                 continue
             j = min(cands, key=lambda j: np.linalg.norm(plan[key][j] - q, axis=1).mean())
             k["drawn"][(key, j)] = sample_edges(q, counts[key][j])
@@ -573,6 +602,8 @@ def main():
                     "many plan px wide (default 5, 0 = off)")
     ap.add_argument("--drawn", help="comma-separated keys, or all, whose shapes come from the shapes drawn in the tracer "
                     "instead of data/district-geometry-v1.json (for fixing districts by hand in one video)")
+    ap.add_argument("--snap", type=float, default=40.0, help="with --drawn: when a drawn shape has a different number "
+                    "of corners than the plan, move plan corners within this many plan px onto it (default 40, 0 = off)")
     ap.add_argument("--previews", help="comma-separated times (s) to also save as .jpg for checking")
     ap.add_argument("--crf", type=int, default=20, help="H.264 quality, lower is better (default 20)")
     ap.add_argument("--out", help="output file (default drone-videos/districts/...)")
@@ -649,7 +680,7 @@ def main():
     drawn = (set(plan) if args.drawn == "all" else set(args.drawn.split(","))) if args.drawn else set()
     gap_order = [k for k, _, _ in painter.items if k in drawn] + [k for k, _, _ in painter.items if k not in drawn]
     if drawn:
-        close_keyframes(ks, drawn_pieces(ks, plan, drawn), gap_order, args.gap)
+        close_keyframes(ks, drawn_pieces(ks, plan, drawn, snap=args.snap), gap_order, args.gap)
     os.makedirs(OUT_DIR, exist_ok=True)
     stem = os.path.splitext(vname)[0]
     out = args.out or os.path.join(OUT_DIR, f"{stem}_districts_{start:.0f}-{end:.0f}s.mp4")
