@@ -20,6 +20,9 @@ import { createRequire } from "node:module";
 export const VIDEOS = {
   // Owner choice, Dec 2, 2026: DJI_0171 with the districts painted on, 0:06–0:13 and 0:33–0:42.
   "summit-recreation-park": "drone-videos/districts/DJI_0171_districts_6-13s_33-42s.mp4",
+  // Owner choice, Dec 9, 2026: DJI_0151 0:03–0:12, 1 s crossfade, DJI_0188 0:00–0:12, Residence painted on
+  // (scripts/drone-districts/projects/apple-blossom-residence.json, rendered with --drawn abr).
+  "apple-blossom-residence": "drone-videos/districts/ABR_districts_0151-3-12s_0188-0-12s.mp4",
 };
 export const videoOut = (slug) => `public/local-video/districts/${slug}.mp4`;
 const stillOut = (slug) => `public/images/districts/${slug}-still.jpg`;

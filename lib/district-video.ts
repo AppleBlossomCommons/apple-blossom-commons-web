@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import summitStill from "@/public/images/districts/summit-recreation-park-still.jpg";
+import residenceStill from "@/public/images/districts/apple-blossom-residence-still.jpg";
 
 /**
  * District hero drone clips. The clips are never committed: scripts/district-videos/prepare.mjs
@@ -11,6 +12,7 @@ import summitStill from "@/public/images/districts/summit-recreation-park-still.
  */
 const stills: Record<string, StaticImageData> = {
   "summit-recreation-park": summitStill,
+  "apple-blossom-residence": residenceStill,
 };
 
 /**
