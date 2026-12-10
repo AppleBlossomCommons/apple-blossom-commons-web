@@ -23,6 +23,10 @@ export const VIDEOS = {
   // Owner choice, Dec 9, 2026: DJI_0151 0:03–0:12, 1 s crossfade, DJI_0188 0:00–0:12, Residence painted on
   // (scripts/drone-districts/projects/apple-blossom-residence.json, rendered with --drawn abr).
   "apple-blossom-residence": "drone-videos/districts/ABR_districts_0151-3-12s_0188-0-12s.mp4",
+  // Owner choice, Dec 9, 2026: DJI_0176 0:30–0:45, Hotel painted on
+  // (scripts/drone-districts/projects/grand-orchard-hotel.json, rendered with --start 30 --end 45.1
+  // --drawn hotel --hide 13.1 --hide-fade 2: hand-drawn edge along S Apple Blossom Dr, fades out over the last 2 s).
+  "grand-orchard-hotel": "drone-videos/districts/DJI_0176_districts_30-45s.mp4",
 };
 export const videoOut = (slug) => `public/local-video/districts/${slug}.mp4`;
 const stillOut = (slug) => `public/images/districts/${slug}-still.jpg`;
