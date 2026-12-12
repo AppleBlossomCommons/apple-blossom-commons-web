@@ -1,7 +1,8 @@
 // Prepares the Home hero drone clip for the web.
 // Cuts each section in CLIPS out of Andy's original drone videos, joins them in order with a
-// crossfade, re-encodes the result as H.264 at 1080p (the DJI originals are 4K HEVC, which many
-// browsers can't play), removes any audio, and moves the file index to the front ("faststart") so
+// crossfade (placed just outside each section's window, so the window itself plays in full),
+// re-encodes the result as H.264 at 1080p (the DJI originals are 4K HEVC, which many browsers
+// can't play), removes any audio, and moves the file index to the front ("faststart") so
 // playback can begin before the whole file downloads. It also saves the first frame as the still
 // image (poster, and what people see with reduced motion on), which is committed with the site.
 //
@@ -18,12 +19,12 @@ import { createRequire } from "node:module";
 
 /**
  * The sections of Andy's drone footage shown on Home, in order, in seconds (owner choice,
- * Nov 8, 2026: three sides of the site, less of the hospital campus than the Nov 7 cut).
+ * Dec 12, 2026; replaces the Nov 8 cut of 0150, 0155 and 0153).
  */
 export const CLIPS = [
-  { source: "drone-videos/DJI_0150.MP4", start: 13, end: 18 }, // toward the lake
-  { source: "drone-videos/DJI_0155.MP4", start: 3, end: 11 },  // Isenhart Road, open land under the ridge
-  { source: "drone-videos/DJI_0153.MP4", start: 48, end: 53 }, // Wellness District, ballfield, mountain
+  { source: "drone-videos/DJI_0150.MP4", start: 12, end: 17 }, // toward the lake
+  { source: "drone-videos/DJI_0151.MP4", start: 11, end: 16 },
+  { source: "drone-videos/DJI_0197.MP4", start: 18, end: 23 },
 ];
 /** Length of each crossfade between sections, in seconds. */
 const FADE = 1.2;
@@ -48,18 +49,25 @@ const run = (args) => {
 mkdirSync("public/local-video", { recursive: true });
 mkdirSync("public/images/home", { recursive: true });
 
-// One input per section, each cut to its start and length.
-const inputs = CLIPS.flatMap((c) => ["-ss", String(c.start), "-t", String(c.end - c.start), "-i", c.source]);
+// Each section is cut a little wider than its window: the crossfade into it ends at its start, and
+// the crossfade out of it begins at its end, so every window plays in full with no fade over it.
+const cuts = CLIPS.map((c, i) => {
+  const start = i > 0 ? Math.max(0, c.start - FADE) : c.start;
+  const end = i < CLIPS.length - 1 ? c.end + FADE : c.end;
+  return { source: c.source, start, length: end - start };
+});
+// One input per section, each cut to its (padded) start and length.
+const inputs = cuts.flatMap((c) => ["-ss", c.start.toFixed(3), "-t", c.length.toFixed(3), "-i", c.source]);
 // Bring every section to the same size, frame rate and clock, then chain crossfades.
 // Each fade starts FADE seconds before the end of everything joined so far.
 const prep = "scale=1920:-2,fps=30000/1001,format=yuv420p,setpts=PTS-STARTPTS";
-const parts = CLIPS.map((_, i) => `[${i}:v]${prep}[s${i}]`);
+const parts = cuts.map((_, i) => `[${i}:v]${prep}[s${i}]`);
 let last = "s0";
-let length = CLIPS[0].end - CLIPS[0].start;
-for (let i = 1; i < CLIPS.length; i++) {
-  const out = i === CLIPS.length - 1 ? "out" : `x${i}`;
+let length = cuts[0].length;
+for (let i = 1; i < cuts.length; i++) {
+  const out = i === cuts.length - 1 ? "out" : `x${i}`;
   parts.push(`[${last}][s${i}]xfade=transition=fade:duration=${FADE}:offset=${(length - FADE).toFixed(3)}[${out}]`);
-  length += CLIPS[i].end - CLIPS[i].start - FADE;
+  length += cuts[i].length - FADE;
   last = out;
 }
 if (CLIPS.length === 1) parts.push("[s0]null[out]");

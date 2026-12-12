@@ -8,14 +8,14 @@ rule is "never commit video to this repo". Keep a backup of the originals elsewh
 
 | File | Where | Part shown |
 |---|---|---|
-| `DJI_0150.MP4` | Home hero, 1st section | 0:13–0:18 |
-| `DJI_0155.MP4` | Home hero, 2nd section | 0:03–0:11 |
-| `DJI_0153.MP4` | Home hero, 3rd section | 0:48–0:53 |
+| `DJI_0150.MP4` | Home hero, 1st section | 0:12–0:17 |
+| `DJI_0151.MP4` | Home hero, 2nd section | 0:11–0:16 |
+| `DJI_0197.MP4` | Home hero, 3rd section | 0:18–0:23 |
 | `districts/DJI_0171_districts_6-13s_33-42s.mp4` | Summit Recreation Park hero | whole clip (already cut) |
 
 ## Home hero clip
 
-1. `node scripts/home-video/prepare.mjs` cuts the sections, joins them with 1.2-second crossfades, converts the result to web video (H.264,
+1. `node scripts/home-video/prepare.mjs` cuts the sections, joins them with 1.2-second crossfades (placed just outside each section, so it plays in full), converts the result to web video (H.264,
    1080p, no audio) at `public/local-video/home-hero.mp4` (git-ignored, served by the dev
    server), and saves its first frame to `public/images/home/hero-still.jpg` (committed).
    To change the parts shown, edit `CLIPS` at the top of that script.
