@@ -42,6 +42,11 @@ export type District = {
   familyLabel: string;
   color: string;
   summary: string;
+  /**
+   * The district's line from the legend on page 3 of the July 2026 masterplan PDF, approved by Andy
+   * word for word (owner decision, Dec 12, 2026). The Plan page shows it beside the district map.
+   */
+  sheetDescription: string;
   publicFacts: string[];
   /**
    * The `publicFacts` lines the district page's "At a glance" shows: figures, location and status.
@@ -118,6 +123,7 @@ export const districts: District[] = districtData.districts.map((d) => {
     familyLabel: families[family].label,
     color: d.color,
     summary: d.summary,
+    sheetDescription: d.sheetDescription,
     publicFacts: d.publicFacts,
     glanceFacts: glanceFor(key, d.publicFacts, d.glanceFacts),
     places: d.places,

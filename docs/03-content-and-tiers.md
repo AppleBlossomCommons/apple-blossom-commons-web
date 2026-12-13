@@ -31,7 +31,7 @@ Also public, for `/chelan`: BERK Chelan County Tourism Impact Study (Feb 2026), 
 
 Source: July 2026 masterplan (jeffrey mak: architect ltd) and the Aug 25, 2026 plan stats workbook. Machine-readable copy: `data/districts.json`. Everything is a **planning concept**.
 
-**What is public:** each district's `summary`, `publicFacts` and `places` in `data/districts.json` (reviewed in the Oct 28, 2026 content pack). The table below is the reference behind them. Anything marked *internal* stays off public pages, and `internalNotes` never reaches a page.
+**What is public:** each district's `summary`, `publicFacts` and `places` in `data/districts.json` (reviewed in the Oct 28, 2026 content pack), and its `sheetDescription` (added Dec 12, 2026): Andy's approved line from the legend on page 3 ("Districts") of the July 2026 masterplan PDF, shown word for word on The Plan. Only two spelling fixes were made ("wineries", "seniors"); the Orchard Grove line stays exactly as Andy approved it. The table below is the reference behind them. Anything marked *internal* stays off public pages, and `internalNotes` never reaches a page.
 
 | # | District | Code | Family | Program | Planning figures | Status |
 |---|---|---|---|---|---|---|

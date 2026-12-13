@@ -40,6 +40,10 @@ const line: Variants = {
 const toolBtn = "h-11 rounded-full px-[18px] text-base text-hearth transition-colors duration-300";
 
 /**
+ * ARCHIVED (owner decision, Dec 12, 2026): no page uses this any more. The Plan now opens on Andy's
+ * district map (DistrictSheet). Kept so the explorer can come back; the 3D model itself
+ * (DistrictModel3D) is still used by the Home map and the district pages.
+ *
  * The Plan's 3D model section (handoff, "The Plan" and "The Plan map: fly-in + side card").
  * Here the map is a tool: choosing a district on the model or in the list flies the camera to it
  * (1200ms), dims the others, pulses the ring twice and swaps the side card in place. It opens on
