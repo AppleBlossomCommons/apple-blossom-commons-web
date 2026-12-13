@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import summitStill from "@/public/images/districts/summit-recreation-park-still.jpg";
 import residenceStill from "@/public/images/districts/apple-blossom-residence-still.jpg";
 import hotelStill from "@/public/images/districts/grand-orchard-hotel-still.jpg";
+import wineStill from "@/public/images/districts/wine-village-still.jpg";
 
 /**
  * District hero drone clips. The clips are never committed: scripts/district-videos/prepare.mjs
@@ -15,6 +16,7 @@ const stills: Record<string, StaticImageData> = {
   "summit-recreation-park": summitStill,
   "apple-blossom-residence": residenceStill,
   "grand-orchard-hotel": hotelStill,
+  "wine-village": wineStill,
 };
 
 /**
