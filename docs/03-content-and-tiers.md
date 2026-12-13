@@ -46,7 +46,7 @@ Source: July 2026 masterplan (jeffrey mak: architect ltd) and the Aug 25, 2026 p
 | 9 | Orchard Preserve | PRES | Parks & open space | Open space, nature trail, scenic overlook at the site's highest point, bike and walking trails, RV park and campground (concept) | — | Verified |
 | 10 | Grand Orchard Hotel | HOTEL | Commercial & hospitality | Cottage-style hotel for families with event space at the village edge; self-serve shop (concept) | Cottage count unresolved · 3-storey hotel apartments (30,000 sf) | Key count unresolved: 65 cottages (masterplan text) vs 115 keys (stats); possibly 65 cottages + ~50 apartments. Don't publish any count |
 
-Site-wide unit totals disagree across sources (~986 to ~1,121). **Don't publish a site-wide unit total.** About 160 acres is stated once, with its source.
+Site-wide unit totals disagree across sources (~986 to ~1,121). **Don't publish a site-wide unit total.** About 150 acres (Vision Book, Dec 2026; was about 160) is stated once, with its source.
 
 ## Guardrails for the Connected Community story
 

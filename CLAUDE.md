@@ -1,6 +1,6 @@
 # Apple Blossom Commons — Website
 
-The public website for Apple Blossom Commons, a generational, mixed-use master-planned community on about 160 acres in Chelan, Washington. Chelan Village, LP is the long-term steward and master planner. This repo is the site build. Research and content decisions are made separately (in Claude Cowork) and arrive here as the files under `docs/` and `data/`.
+The public website for Apple Blossom Commons, a generational, mixed-use master-planned community on about 150 acres in Chelan, Washington. Chelan Village, LP is the long-term steward and master planner. This repo is the site build. Research and content decisions are made separately (in Claude Cowork) and arrive here as the files under `docs/` and `data/`.
 
 Read `docs/01-project-brief.md` before the first task in any session. Read the other `docs/` files when a task touches their topic.
 
@@ -40,10 +40,19 @@ Read `docs/01-project-brief.md` before the first task in any session. Read the o
 - Call residents "neighbors" or "the Chelan community". Call approvals "the public review process" or "public hearings".
 - Do not cite or claim alignment with the Comprehensive Plan. Describe the ideas directly (walkability, aging in place, Firewise design).
 - Name Lake Chelan Health only as a neighbor ("a short walk from the hospital campus"). Never call it a partner.
+  - Update (owner decision, Dec 13, 2026): the site may name "Lake Chelan Health Hospital", "Columbia Valley Community Health" and "Walmart Supercenter" as nearby resources, as the Vision Book does. Still never call any of them a partner.
   - Exception (owner decision, Dec 12, 2026): The Plan shows Andy's approved district legend word for word (`sheetDescription` in `data/districts.json`), so the Wellness District line reads "Zone designated for medical use including the Lake Chelan Hospital". Use that wording only there.
 - Do not use "public agencies" as an audience or partner type.
 - Public pages show no confidence labels, source tags or placeholders like [SOURCE TO CONFIRM]. Sources belong on Research Library pages and in footnotes.
 - Do not show crowds, traffic or busy scenes. Avoid "growth corridor", "density" and unit or acreage counts in hero copy.
+
+## The Vision Book (owner decision, 2026-12-13)
+- Andy's Vision Book (Reference edition, December 2026; summary and approved copy in `docs/17-vision-book-content.md`) is the source of truth for the project's vision and messaging. Where it conflicts with older docs, the Vision Book wins, except for the exclusions below.
+- The site area is "about 150 acres" (Vision Book). The older "about 160 acres" is retired.
+- Lead the retirement story with independent living (homes built for aging in place, care close to home, getting around without driving, technology residents choose). Assisted living, memory care and nursing in Heritage Grove are the support next door.
+- Still left out, even though the Vision Book uses them: "luxury" (say "refined homes" or "premium cottages") and "public agencies".
+- Walking-distance claims ("a short walk from the hospital campus") don't need an assessment caveat (owner decision).
+- Pedestrian-first "where practical": say "lanes designed for walking", not "car-free streets". Shuttles start staffed; self-driving and robotics are later phases, only after testing.
 
 ## Where things are
 
@@ -58,6 +67,7 @@ Read `docs/01-project-brief.md` before the first task in any session. Read the o
 | `docs/07-partners-and-data-room.md` | Become a Partner form and the Partner Access data room |
 | `docs/08-build-plan.md` | Phases, the first build target, definition of done |
 | `docs/09-open-items.md` | Unresolved facts. Check here before stating a contested figure |
+| `docs/17-vision-book-content.md` | Andy's Vision Book: summary, the Dec 13, 2026 decisions and the approved Home copy |
 | `data/` | `districts.json`, `district-geometry-v1.json` |
 | `reference/` | The working 3D prototype (single HTML file) and the masterplan base image |
 

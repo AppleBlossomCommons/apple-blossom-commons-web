@@ -1,7 +1,9 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { buttonClass } from "@/components/site/buttons";
 import lakeView from "@/public/images/home/lake-chelan-view.jpg";
 import morningMug from "@/public/images/home/morning-mug-lake.jpg";
 import porch from "@/public/images/home/porch-every-chapter.jpg";
@@ -10,28 +12,23 @@ import coupleWalking from "@/public/images/home/couple-walking-path.jpg";
 
 type Step = {
   title: string;
+  /** Short enough to fit the 72px row on wide screens. */
   line: string;
+  /** The specifics, on the photo. */
+  detail: string;
   photo: StaticImageData;
   /** Which part of the photo stays in view when the card crops it (Tailwind object-position class). */
   focus?: string;
 };
 
-// Copy from docs/10-content-v2.md, Home section 2 (the five collage tiles, in the same order).
+// Copy from the Vision Book rebuild (docs/17-vision-book-content.md, section 3, "What makes it
+// different"). The line sits in the row on wide screens; the detail is the specifics, on the photo.
 const steps: Step[] = [
   {
-    title: "Once in a Generation",
-    line: "Land like this, planned with this much care, comes along rarely.",
-    photo: lakeView,
-  },
-  {
-    title: "A New Way to Retire",
-    line: "Paths designed for walking and biking, care close by, and room for the grandkids.",
-    // EXPERIMENT: AI image with people, not yet allowed by docs/10-content-v2.md (needs sign-off).
-    photo: coupleBiking,
-  },
-  {
-    title: "Home for Every Chapter",
-    line: "Stay in the community you love as your needs change.",
+    title: "A home that grows with you",
+    line: "Single-level cottages built so you can stay as your needs change.",
+    detail:
+      "Step-free entries, accessible bathrooms, adaptable kitchens and porches, with assisted living and memory care planned next door.",
     // EXPERIMENT: this AI image shows people, which docs/10-content-v2.md doesn't allow yet.
     // Needs owner and Andy sign-off (and a docs update) before it goes public.
     // No "Illustrative concept" label (owner decision, Nov 10, 2026), although
@@ -41,15 +38,32 @@ const steps: Step[] = [
     focus: "object-[42%_50%]",
   },
   {
-    title: "Unhurried",
-    line: "Mornings with nowhere you have to be.",
+    title: "Care close to home",
+    line: "Virtual when appropriate. In person when needed.",
+    detail: "Video visits with your clinician from home, and Lake Chelan Health Hospital a short walk away.",
+    // EXPERIMENT: AI image with people, not yet allowed by docs/10-content-v2.md (needs sign-off).
+    photo: coupleWalking,
+  },
+  {
+    title: "Freedom without driving",
+    line: "Getting somewhere shouldn't depend on owning a car.",
+    detail: "Lanes designed for walking, parking kept to the edges, and staffed electric shuttles planned to link homes, shops and care.",
+    // EXPERIMENT: AI image with people, not yet allowed by docs/10-content-v2.md (needs sign-off).
+    photo: coupleBiking,
+  },
+  {
+    title: "Technology you choose",
+    line: "Optional, private, and never a substitute for people.",
+    detail:
+      "Voice controls, reminders and sensors if you want them. You decide what's turned on, who is alerted and how your information is shared.",
     photo: morningMug,
   },
   {
-    title: "Care, Close By",
-    line: "The hospital campus is a short walk from home.",
-    // EXPERIMENT: AI image with people, not yet allowed by docs/10-content-v2.md (needs sign-off).
-    photo: coupleWalking,
+    title: "A whole community",
+    line: "Not a campus set apart: neighbors of every age, a village and open hillsides.",
+    detail:
+      "Family homes, homes for people who work in Chelan, a small wine village with a market hall, and trails up to a scenic overlook.",
+    photo: lakeView,
   },
 ];
 
@@ -115,14 +129,17 @@ export function PhotoSteps() {
       aria-labelledby="steps-title"
       className="grid grid-cols-1 gap-x-[clamp(24px,4vw,64px)] bg-linen px-[clamp(16px,2.4vw,32px)] lg:px-(--frame-gutter) pt-[clamp(40px,5vw,72px)] lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] xl:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"
     >
+      {/* One link here rather than one per photo: covered photos are faded out, and a link inside
+          one would take keyboard focus somewhere that can't be seen. */}
       <div>
-        {/* New short heading written in the build; it needs a read by the owner and Andy. */}
-        <h2
-          id="steps-title"
-          className="mb-8 max-w-[420px] text-section leading-none lg:sticky lg:top-[100px] lg:mb-0"
-        >
-          Life at Apple Blossom Commons
-        </h2>
+        <div className="mb-8 flex max-w-[420px] flex-col items-start gap-6 lg:sticky lg:top-[100px] lg:mb-0">
+          <h2 id="steps-title" className="text-section leading-none">
+            What makes it different
+          </h2>
+          <Link href="/plan/neighborhoods" className={buttonClass("secondary", "md")}>
+            How it works
+          </Link>
+        </div>
       </div>
 
       <div>
@@ -132,7 +149,7 @@ export function PhotoSteps() {
             <div key={s.title} className="contents" style={{ "--i": i } as CSSProperties}>
               {/* The text row. Opaque, so it covers the photo before it as it slides up. */}
               <div
-                className="relative flex h-[52px] items-center bg-linen motion-safe:sticky motion-safe:top-[calc(76px+var(--i)*52px)] lg:grid lg:h-[72px] lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:items-start lg:gap-x-8 lg:pt-3 lg:motion-safe:top-[calc(88px+var(--i)*72px)]"
+                className="relative flex h-[52px] items-center bg-linen motion-safe:sticky motion-safe:top-[calc(76px+var(--i)*52px)] lg:grid lg:h-[72px] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-x-8 lg:pt-3 lg:motion-safe:top-[calc(88px+var(--i)*72px)]"
               >
                 <h3
                   className={`flex items-center gap-3 text-[22px] leading-[1.15] transition-colors duration-200 lg:text-[24px] ${current ? "text-hearth" : "text-muted"}`}
@@ -170,13 +187,14 @@ export function PhotoSteps() {
                   sizes="(min-width: 1024px) 64vw, 100vw"
                   className={`-z-10 object-cover ${s.focus ?? "object-[50%_45%]"}`}
                 />
-                {/* Phones: the line sits on the photo, white on a soft dark-brown fade
-                    (docs/04-design-direction.md, rule 3). Wide screens show it in the row instead. */}
+                {/* The detail sits on the photo, white on a soft dark-brown fade (docs/04-design-direction.md,
+                    rule 3). Phones also put the line here, since their rows hold the title only. */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(59_47_42/0.78)_0%,rgb(59_47_42/0.6)_35%,rgb(59_47_42/0)_70%)] lg:hidden"
+                  className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(59_47_42/0.8)_0%,rgb(59_47_42/0.64)_40%,rgb(59_47_42/0)_75%)] lg:bg-[linear-gradient(to_top,rgb(59_47_42/0.8)_0%,rgb(59_47_42/0.62)_30%,rgb(59_47_42/0)_60%)]"
                 />
                 <p className="max-w-[440px] text-[20px] leading-snug lg:hidden">{s.line}</p>
+                <p className="mt-2 max-w-[520px] text-[17px] leading-normal lg:mt-0 lg:text-[19px]">{s.detail}</p>
               </div>
             </div>
           );

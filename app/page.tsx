@@ -1,9 +1,12 @@
 import { preload } from "react-dom";
+import { DayInTheLife } from "@/components/home/DayInTheLife";
 import { Hero } from "@/components/home/Hero";
 import { HomeIntro } from "@/components/home/HomeIntro";
 import { HomeMap } from "@/components/home/HomeMap";
 import { PhotoSteps } from "@/components/home/PhotoSteps";
+import { PlanNotPromise } from "@/components/home/PlanNotPromise";
 import { TourTeaser } from "@/components/home/TourTeaser";
+import { WhyItExists } from "@/components/home/WhyItExists";
 import { StackSection } from "@/components/motion/StackSection";
 import { DoorwayCards } from "@/components/site/DoorwayCards";
 import { PLAN_SHEET } from "@/lib/district-image";
@@ -21,6 +24,11 @@ import { planDistricts } from "@/lib/plan-props";
  * From the map on, sections scroll normally (owner request, Nov 21, 2026, to avoid visual fatigue).
  * The tour and doorways still go through StackSection, unpinned, so they paint over the pinned
  * photo steps. "What makes it different" was removed the same day: it repeated the hero and photos.
+ *
+ * Vision Book rebuild (owner decision, Dec 13, 2026; docs/17-vision-book-content.md): "Why Apple
+ * Blossom Commons" is a new pinned sheet over the hero; the photo steps became "What makes it
+ * different" with specifics on each photo; "A day in the life" follows them; the map gained an
+ * "Already nearby" line; "A vision, not a finished development" sits above the doorways.
  */
 export default function Home() {
   // The plan sheet sits inside an SVG <image>, which the browser can't discover early.
@@ -33,7 +41,13 @@ export default function Home() {
         <Hero />
       </StackSection>
       <StackSection pin sheet>
+        <WhyItExists />
+      </StackSection>
+      <StackSection pin sheet>
         <PhotoSteps />
+      </StackSection>
+      <StackSection sheet>
+        <DayInTheLife />
       </StackSection>
       <StackSection sheet>
         <HomeMap districts={planDistricts()} viewBox={PLAN_VIEWBOX} imageHref={PLAN_SHEET} disclaimer={PLAN_DISCLAIMER} />
@@ -43,6 +57,7 @@ export default function Home() {
         <TourTeaser />
       </StackSection>
       <StackSection className="bg-linen">
+        <PlanNotPromise />
         <DoorwayCards />
       </StackSection>
     </>

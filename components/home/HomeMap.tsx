@@ -336,6 +336,11 @@ export function HomeMap({ districts, viewBox, imageHref, disclaimer }: { distric
         ))}
       </ul>
       <p className="mt-3.5 text-base text-muted">{disclaimer}</p>
+      {/* Vision Book p. 22 (docs/17-vision-book-content.md, section 3). Named as neighbors, never partners. */}
+      <p className="mt-8 max-w-[760px] text-xl leading-normal">
+        <strong>Already nearby:</strong> Lake Chelan Health Hospital, Columbia Valley Community Health and a Walmart Supercenter for everyday
+        shopping.
+      </p>
     </section>
   );
 }

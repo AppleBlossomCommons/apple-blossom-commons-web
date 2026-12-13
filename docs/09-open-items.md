@@ -14,7 +14,7 @@
 
 ## Facts that need reconfirming before public use
 
-- Zoning and Development Agreement details (Lookout PDD / W-I overlay; Feb 2023 Development Agreement amendment permitting multifamily) come from a January 2024 report and are flagged for reconfirmation. The parcel record covers 24.6 of about 160 acres.
+- Zoning and Development Agreement details (Lookout PDD / W-I overlay; Feb 2023 Development Agreement amendment permitting multifamily) come from a January 2024 report and are flagged for reconfirmation. The parcel record covers 24.6 of about 150 acres (the site figure was about 160 until Dec 13, 2026).
 - Utility capacity has **not been assessed**. Providers: Chelan County PUD (power), City of Chelan (water and sewer), Isenhart Irrigation.
 - Lake Chelan Health facts: confirm each source is current. Don't name them as a partner yet.
 - **Walk rings:** the radii need confirming with the architect. On Oct 28, 2026 they were measured from the dashed 5/10/15-minute rings printed on the masterplan sheet (about 111, 336 and 565 sheet pixels). They aren't in proportion to walking time. The masterplan centers its rings on the hospital campus; the site centers them on the village, which stands in for Harvest Square (owner decision, Oct 28, 2026). Harvest Square's exact spot isn't mapped. All of this lives in one place: `lib/walk-rings.ts`.
@@ -41,7 +41,7 @@
 - **Plan map scale bar:** no documented scale for the traced Districts sheet, so the plan shows a north arrow but no scale bar.
 - **Roads:** SR 97A and Apple Blossom Drive have no geometry in `data/`, so the plan can't draw them yet.
 - ~~**Wellness District summary** in `data/districts.json` mentions "rehabilitation", which isn't in the program in `03-content-and-tiers.md`. Confirm or remove.~~ **Resolved Oct 28, 2026:** the masterplan's Wellness sheet lists clinics, physiotherapists and rehabilitation centers.
-- **Acreage source:** "about 160 acres" shows "Source TBC" until its source is named (`data/sources.json` → `acreage-tbc`).
+- ~~**Acreage source:** "about 160 acres" shows "Source TBC" until its source is named (`data/sources.json` → `acreage-tbc`).~~ **Resolved Dec 13, 2026 (owner decision):** the site area is "about 150 acres", from the Vision Book (`data/sources.json` → `vision-book-2026-12`).
 
 ## Added by the Plan and districts content pack (Oct 28, 2026)
 
@@ -88,3 +88,12 @@ Owner decision: /plan opens on page 3 ("Districts") of the July 2026 masterplan 
 - **Wording kept as approved:** Orchard Grove's line is unchanged, including "Cottage" and its last sentence. Heritage Grove keeps "prefer/ require". Some lines end with a period and others don't, as on the sheet.
 - **Architect's logo** is left out of the map (owner decision). Whether the site should credit the architect in text is not decided.
 - **Phones:** the map sits above the list and does not stay on screen, so choosing a district far down the list highlights it on a map that is scrolled out of view. Revisit if that turns out to matter.
+
+## The Vision Book (Dec 13, 2026)
+
+Owner decisions after comparing Andy's Vision Book with the site (`docs/17-vision-book-content.md`):
+
+- The Vision Book is the source of truth for vision and messaging; about 150 acres; the hospital, Columbia Valley Community Health and Walmart Supercenter may be named as nearby; lead with independent living. "Luxury" and "public agencies" stay out. No assessment caveat on walking distances.
+- Plan pages stay at three: Neighborhoods for a lifetime becomes the independent-living page, and "How the plan comes together" goes on About Us (Claude's call, owner gave the liberty). Both are still to be rewritten.
+- Still open: the Partner with Us build and the rewrites of Neighborhoods, Village and Chelan, About Us and Participate (all approved, not yet built).
+- Andy has not yet read the new Home copy built from the Vision Book.

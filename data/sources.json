@@ -16,15 +16,15 @@
       "access": "public",
       "url": null
     },
-    "acreage-tbc": {
-      "label": "Chelan Village, LP",
-      "shortLabel": "Chelan Village, LP",
-      "dateLabel": null,
-      "title": "Site acreage (about 160 acres)",
-      "date": null,
-      "geography": "Coordinated landholdings, Chelan, WA",
-      "method": "The source for the acreage figure has not been confirmed yet.",
-      "tier": "Pending",
+    "vision-book-2026-12": {
+      "label": "Vision Book",
+      "shortLabel": "Vision Book",
+      "dateLabel": "Dec 2026",
+      "title": "Apple Blossom Commons Vision Book: Master Plan Vision & Community Legacy (Reference edition), Chelan Village, LP",
+      "date": "2026-12",
+      "geography": "Apple Blossom Commons master plan area, Chelan, WA",
+      "method": "Andy's approved vision and messaging. Source for the site acreage (approximately 150 acres) and for the nearby healthcare and shopping named on Home. Treated as the source of truth for project messaging (owner decision, Dec 13, 2026).",
+      "tier": "High",
       "access": "public",
       "url": null
     },
