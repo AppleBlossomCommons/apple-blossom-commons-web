@@ -79,3 +79,12 @@ Raised while building it:
 - **Technology pillar image held:** `vision-technology.webp` shows a robot with a face keeping a resident company and a self-driving shuttle outside. `docs/14` §10 leaves out "robots with faces", and CLAUDE.md says technology never replaces human care. The owner chose to publish it (Nov 13, 2026); Andy still to approve.
 
 - **"Illustrative concept" label removed (Nov 22, 2026):** owner decision to stop showing the label on AI images site-wide (Plan photo cards and district place cards); it was distracting. The alt text still begins "Illustrative concept of …". `docs/14` §8 and `docs/10-content-v2.md` still ask for the label; Andy should confirm. The 3D model and map disclaimer ("Illustrative interpretation of the July 2026 masterplan") is separate and unchanged.
+
+## The Plan opens on Andy's district map (Dec 12, 2026)
+
+Owner decision: /plan opens on page 3 ("Districts") of the July 2026 masterplan PDF, rebuilt as a page (option B). The map image is cropped from the PDF (`scripts/plan/district-sheet/prepare.py`); the legend is text from `sheetDescription` in `data/districts.json`. The 3D explorer that used to open the page is archived (owner decision, same day): `components/plan/PlanExplorer.tsx` is kept but unused. The Home map still has the 3D model.
+
+- **Hospital named (owner decision):** the Wellness District line keeps Andy's wording, "including the Lake Chelan Hospital". This is a deliberate exception to the "neighbor only" rule in `CLAUDE.md`, for this line only.
+- **Wording kept as approved:** Orchard Grove's line is unchanged, including "Cottage" and its last sentence. Heritage Grove keeps "prefer/ require". Some lines end with a period and others don't, as on the sheet.
+- **Architect's logo** is left out of the map (owner decision). Whether the site should credit the architect in text is not decided.
+- **Phones:** the map sits above the list and does not stay on screen, so choosing a district far down the list highlights it on a map that is scrolled out of view. Revisit if that turns out to matter.

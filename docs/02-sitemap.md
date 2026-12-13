@@ -6,7 +6,7 @@ The owner and Andy approved this as the starting structure. Page layouts and fin
 
 ```
 /                          Home: vision in one screen + audience doorways
-├── /plan                  The Plan: overview, with the Plan Table explorer (2D map + 3D model toggle)
+├── /plan                  The Plan: overview, opening on Andy's district map and legend (no 3D model)
 │   ├── /plan/neighborhoods       Life Plan Community, Heritage Grove (summary), care and technology
 │   └── /plan/village-and-chelan  The village, walking, parks and trails, Why Chelan
 ├── /districts/[slug]      District page: one shared template, ten pages (no index page, see below)
@@ -33,7 +33,7 @@ The owner and Andy approved this as the starting structure. Page layouts and fin
 
 *Updated Nov 19, 2026 (owner decision; Andy's sign-off still to be recorded): The Plan was split into three pages.* It had grown to about 19 screens on desktop after `docs/10` folded Connected Community and Chelan & the Region into it and `docs/14` added three sections.
 
-- `/plan` is the overview: hero, intro, A different kind of retirement (each pillar links to its section on Neighborhoods for a lifetime), the 3D/2D explorer, How it fits together, What guides the plan, and two doorway cards to the story pages. About 7 screens.
+- `/plan` is the overview (since Dec 12, 2026 the hero is Andy's district map and legend from page 3 of the masterplan PDF; the 3D explorer is archived): hero, intro, A different kind of retirement (each pillar links to its section on Neighborhoods for a lifetime), the 3D/2D explorer, How it fits together, What guides the plan, and two doorway cards to the story pages. About 7 screens.
 - `/plan/neighborhoods`: What is a Life Plan Community?, Heritage Grove, Care close by (with Technology that supports people).
 - `/plan/village-and-chelan`: The village at the center, A neighborhood designed for walking, Parks trails and open space, Why Chelan.
 - Heritage Grove on Neighborhoods for a lifetime is a short summary (intro, the place names, a link). The full place cards are on `/districts/heritage-grove`, which reads the same `places` from `data/districts.json`.

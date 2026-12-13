@@ -35,3 +35,14 @@ export const PLAN_COLOR = "/plan/masterplan-color.webp";
  * outline over the image.
  */
 export const PLAN_COLOR_BOUNDS = { x: -560.4, y: -288.2, width: 1091.7, height: 628.7 } as const;
+
+/**
+ * Where the district map from page 3 ("Districts") of the July 2026 masterplan PDF sits
+ * (public/plan/districts-sheet-andy.webp, the map Andy approved for The Plan, owner decision,
+ * Dec 12, 2026; cropped to the map, without the legend or the architect's logo, by
+ * scripts/plan/district-sheet/prepare.py), in plan-sheet coordinates (SVG orientation, the same
+ * units as the district shapes), so the shapes can be drawn over it. Measured Dec 12, 2026 by
+ * matching 517 points against the color masterplan (mean error about half a pixel), then converted
+ * through PLAN_COLOR_BOUNDS.
+ */
+export const PLAN_ANDY_BOUNDS = { x: -512.9, y: -337.6, width: 1015.6, height: 682.0 } as const;

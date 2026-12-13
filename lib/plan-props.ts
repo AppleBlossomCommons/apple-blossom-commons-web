@@ -11,6 +11,7 @@ export function planDistricts(): PlanDistrict[] {
     familyLabel: d.familyLabel,
     color: d.color,
     summary: d.summary,
+    sheetDescription: d.sheetDescription,
     publicFacts: d.publicFacts,
     polys: d.polys.map(polyToPath),
     shapes: d.polys,

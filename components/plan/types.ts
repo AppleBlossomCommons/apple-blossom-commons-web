@@ -11,6 +11,8 @@ export type PlanDistrict = {
   familyLabel: string;
   color: string;
   summary: string;
+  /** Andy's approved line from page 3 of the masterplan PDF (lib/districts.ts). */
+  sheetDescription: string;
   publicFacts: string[];
   /** SVG path strings, one per polygon (y already flipped for SVG). */
   polys: string[];

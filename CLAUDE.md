@@ -40,6 +40,7 @@ Read `docs/01-project-brief.md` before the first task in any session. Read the o
 - Call residents "neighbors" or "the Chelan community". Call approvals "the public review process" or "public hearings".
 - Do not cite or claim alignment with the Comprehensive Plan. Describe the ideas directly (walkability, aging in place, Firewise design).
 - Name Lake Chelan Health only as a neighbor ("a short walk from the hospital campus"). Never call it a partner.
+  - Exception (owner decision, Dec 12, 2026): The Plan shows Andy's approved district legend word for word (`sheetDescription` in `data/districts.json`), so the Wellness District line reads "Zone designated for medical use including the Lake Chelan Hospital". Use that wording only there.
 - Do not use "public agencies" as an audience or partner type.
 - Public pages show no confidence labels, source tags or placeholders like [SOURCE TO CONFIRM]. Sources belong on Research Library pages and in footnotes.
 - Do not show crowds, traffic or busy scenes. Avoid "growth corridor", "density" and unit or acreage counts in hero copy.
