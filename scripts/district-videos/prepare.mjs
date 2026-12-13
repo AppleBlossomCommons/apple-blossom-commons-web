@@ -27,6 +27,10 @@ export const VIDEOS = {
   // (scripts/drone-districts/projects/grand-orchard-hotel.json, rendered with --start 30 --end 45.1
   // --drawn hotel --hide 13.1 --hide-fade 2: hand-drawn edge along S Apple Blossom Dr, fades out over the last 2 s).
   "grand-orchard-hotel": "drone-videos/districts/DJI_0176_districts_30-45s.mp4",
+  // Owner choice, Dec 12, 2026: DJI_0173 0:36–0:51, Wine Village painted on
+  // (scripts/drone-districts/projects/wine-village.json, rendered with --start 35.95 --end 51.05
+  // --drawn wine --hide 13.1 --hide-fade 2: hand-drawn edges, fades out over the last 2 s).
+  "wine-village": "drone-videos/districts/DJI_0173_districts_36-51s.mp4",
 };
 export const videoOut = (slug) => `public/local-video/districts/${slug}.mp4`;
 const stillOut = (slug) => `public/images/districts/${slug}-still.jpg`;
