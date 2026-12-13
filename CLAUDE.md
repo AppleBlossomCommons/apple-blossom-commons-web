@@ -48,6 +48,7 @@ Read `docs/01-project-brief.md` before the first task in any session. Read the o
 
 ## The Vision Book (owner decision, 2026-12-13)
 - Andy's Vision Book (Reference edition, December 2026; summary and approved copy in `docs/17-vision-book-content.md`) is the source of truth for the project's vision and messaging. Where it conflicts with older docs, the Vision Book wins, except for the exclusions below.
+- **Use Andy's exact wording wherever the Vision Book has a line for it.** Don't paraphrase, shorten or merge his sentences. Write new words only where the book has nothing (labels, buttons), and record each line's page in `docs/17` as verbatim or ours.
 - The site area is "about 150 acres" (Vision Book). The older "about 160 acres" is retired.
 - Lead the retirement story with independent living (homes built for aging in place, care close to home, getting around without driving, technology residents choose). Assisted living, memory care and nursing in Heritage Grove are the support next door.
 - Still left out, even though the Vision Book uses them: "luxury" (say "refined homes" or "premium cottages") and "public agencies".

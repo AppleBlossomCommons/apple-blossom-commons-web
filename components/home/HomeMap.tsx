@@ -336,11 +336,14 @@ export function HomeMap({ districts, viewBox, imageHref, disclaimer }: { distric
         ))}
       </ul>
       <p className="mt-3.5 text-base text-muted">{disclaimer}</p>
-      {/* Vision Book p. 22 (docs/17-vision-book-content.md, section 3). Named as neighbors, never partners. */}
-      <p className="mt-8 max-w-[760px] text-xl leading-normal">
-        <strong>Already nearby:</strong> Lake Chelan Health Hospital, Columbia Valley Community Health and a Walmart Supercenter for everyday
-        shopping.
-      </p>
+      {/* Vision Book p. 22, word for word (docs/17-vision-book-content.md, section 3). Named as neighbors, never partners. */}
+      <div className="mt-10 max-w-[760px]">
+        <h3 className="text-[28px] leading-tight">Close to what matters most</h3>
+        <p className="mt-3 text-xl leading-normal">
+          Lake Chelan Health Hospital offers the reassurance of nearby hospital and emergency medical services. Columbia Valley Community Health
+          (CVCH) provides community-based healthcare. Walmart Supercenter offers everyday shopping and household essentials.
+        </p>
+      </div>
     </section>
   );
 }

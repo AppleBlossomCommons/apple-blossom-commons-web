@@ -1,20 +1,22 @@
 import { Reveal } from "@/components/motion/Reveal";
 
-// Vision Book p. 11 ("A day in the life"), lightly shortened (docs/17-vision-book-content.md,
-// section 3). The cart that greets residents by name is left out: it's a phase 3 idea and would
-// read as a promise on Home.
+// Vision Book p. 11 ("A day in the life"), word for word (owner decision, Dec 13, 2026). The time
+// labels replace the book's "At 8 a.m.," openings. The two sentences about the neighborhood cart are
+// left out: it's a phase 3 idea (p. 17) and would read as a promise on Home.
 const moments = [
   { time: "8 a.m.", text: "Your cottage opens the blinds and reminds you of a routine appointment." },
   { time: "9 a.m.", text: "You speak with your clinician by video." },
-  { time: "10 a.m.", text: "You ask your assistant to arrange a ride to the café." },
-  { time: "Afternoon", text: "Groceries, friends, a painting class or the garden." },
-  { time: "Evening", text: "You decide when to return home." },
+  { time: "10 a.m.", text: "You ask your assistant to arrange a ride to the café and confirm your usual coffee order." },
+  {
+    time: "Later",
+    text: "You shop for groceries, meet friends, attend a painting class or visit the garden. You decide when to return home.",
+  },
 ];
 
 /**
- * "Your day belongs to you": a quiet text-only timeline. No photo, because the Vision Book's café
- * image shows a crowd (public copy rules in CLAUDE.md). Five columns on wide screens, a vertical
- * list with a hairline on phones.
+ * "A day in the life": a quiet text-only timeline, heading, subhead and closing line from p. 11.
+ * No photo, because the Vision Book's café image shows a crowd (public copy rules in CLAUDE.md).
+ * Four columns on wide screens, a vertical list with a hairline on phones.
  */
 export function DayInTheLife() {
   return (
@@ -24,14 +26,14 @@ export function DayInTheLife() {
     >
       <div className="mb-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-end gap-x-16 gap-y-4 sm:mb-14">
         <Reveal as="h2" kind="head" id="day-title" className="text-section leading-none">
-          Your day belongs to you
+          A day in the life
         </Reveal>
         <Reveal as="p" kind="fade" className="max-w-[520px] text-xl text-muted">
-          An illustration of the life the plan is designed for.
+          From morning coffee to sunset.
         </Reveal>
       </div>
 
-      <ol className="grid gap-0 border-l border-line pl-6 lg:grid-cols-5 lg:gap-8 lg:border-l-0 lg:pl-0">
+      <ol className="grid gap-0 border-l border-line pl-6 lg:grid-cols-4 lg:gap-8 lg:border-l-0 lg:pl-0">
         {moments.map((m) => (
           <li key={m.time} className="relative flex flex-col gap-2 pb-7 last:pb-0 lg:border-t lg:border-hearth lg:pb-0 lg:pt-4">
             {/* The dot on the phone hairline. */}
@@ -41,6 +43,7 @@ export function DayInTheLife() {
           </li>
         ))}
       </ol>
+      <p className="mt-10 font-display text-[clamp(24px,2.2vw,30px)] font-semibold leading-snug sm:mt-14">Your day belongs to you.</p>
     </section>
   );
 }

@@ -12,6 +12,7 @@ Andy found the site too abstract: lines like "Once in a Generation" sounded good
 - **Lead with independent living.** Heritage Grove (assisted living, memory care, nursing) is the support next door.
 - **Leave out** "luxury" and "public agencies".
 - **No caveat** that walking distances need assessment.
+- **Exact wording:** use Andy's words verbatim wherever the Vision Book has a line for it (decided after the first Home build paraphrased it).
 - **Approved:** Home rebuild (built, section 3), Partner with Us build, and rewrites of the other pages. Plan pages stay at three (section 4).
 
 ## 2. What the Vision Book says, in brief
@@ -39,42 +40,52 @@ The Vision Book's images (AI, several with crowds, vehicles or orchards) are not
 
 ## 3. Home (built Dec 13, 2026)
 
-Order: Hero → Why Apple Blossom Commons → What makes it different (photo steps) → A day in the life → Ten neighborhoods, one plan (+ already nearby) → Site tour → A vision, not a finished development → Doorways.
+**Owner decision, Dec 13, 2026: use Andy's exact wording wherever the Vision Book has a line for it.** The first build paraphrased the book; the owner caught it, and every line below is now quoted word for word (checked against the PDF text by script). **V** = verbatim, with its page. **Ours** = no Vision Book line exists for that spot (labels, buttons, the approved headline).
+
+Order: Hero → Why Apple Blossom Commons → The future of independent living (photo steps) → A day in the life → Ten neighborhoods, one plan (+ Close to what matters most) → Site tour → A vision, not a finished development → Doorways.
 
 ### Hero (`components/home/Hero.tsx`)
 
-Headline unchanged: "Home for every generation of Chelan."
-Subline: "A master-planned community beside the hospital campus, designed so people can keep living independently as they grow older, with homes for every stage of life, a small wine village, parks and trails." (Drops "car-free walking streets".)
+| Text | Source |
+|---|---|
+| Home for every generation of Chelan. | Ours (`docs/10`, kept by owner decision) |
+| We envision elegant residences, charming cottages and affordable housing within a senior-friendly, technology-assisted community. | V, p. 2 |
 
 ### Why Apple Blossom Commons (`components/home/WhyItExists.tsx`)
 
-Heading: "How can people keep living independently as they grow older, without losing the people and places they love?" (pp. 2, 8)
-Body: "Home is where memories live and friendships grow. Yet changing mobility, housing costs and the work of keeping up a home can make it hard to stay in a familiar community. Apple Blossom Commons is a master plan for about 150 acres in Chelan, shaped around that question."
-Facts (`data/key-facts.json`): About 150 acres, planned as one community · 10 neighborhoods, from cottages to open space · Next door to Lake Chelan Health Hospital.
+| Text | Source |
+|---|---|
+| Why Apple Blossom Commons (eyebrow) | Ours |
+| Growing older without growing apart | V, p. 8 (heading) |
+| Home is where memories live and friendships grow. Yet changing mobility, housing costs and the demands of maintaining a home can make remaining in a familiar community difficult. We believe there should be more possibilities. | V, p. 8 |
+| Our approximately 150-acre master-planned vision asks how people can continue to live independently and meaningfully as they grow older, without losing their connections to the people and places they love. | V, p. 2 (150 read from `siteAcres` in `data/key-facts.json`) |
+| Facts: About 150 / acres · 10 / neighborhoods in one master plan · Nearby / hospital and emergency medical services | Labels ours, except "hospital and emergency medical services" (V, p. 22) |
 
-### What makes it different (`components/home/PhotoSteps.tsx`)
+### The future of independent living (`components/home/PhotoSteps.tsx`)
 
-| Title | Line | Detail | Link |
+Section heading: "The future of independent living" (V, the book's section title, pp. 10–17). Button "How it works" (ours) → `/plan/neighborhoods`. The rows hold the title only; the line and detail sit on the photo, because Andy's lines are longer than a row allows.
+
+| Title | Line | Detail | Photo |
 |---|---|---|---|
-| A home that grows with you | Single-level cottages built so you can stay as your needs change. | Step-free entries, accessible bathrooms, adaptable kitchens and porches, with assisted living and memory care planned next door. (pp. 9, 12) | `/plan/neighborhoods#life-plan` |
-| Care close to home | Virtual when appropriate. In person when needed. | Video visits with your clinician from home, and Lake Chelan Health Hospital a short walk away. (p. 13) | `/plan/neighborhoods#care-close-by` |
-| Freedom without driving | Getting somewhere shouldn't depend on owning a car. | Lanes designed for walking, parking kept to the edges, and staffed electric shuttles planned to link homes, shops and care. (pp. 14–15) | `/plan/village-and-chelan#walking` |
-| Technology you choose | Optional, private, and never a substitute for people. | Voice controls, reminders and sensors if you want them. You decide what's turned on, who is alerted and how your information is shared. (pp. 12, 16) | `/plan/neighborhoods#technology` |
-| A whole community | Not a campus set apart: neighbors of every age, a village and open hillsides. | Family homes, homes for people who work in Chelan, a small wine village with a market hall, and trails up to a scenic overlook. (p. 23; `data/districts.json`) | `/plan/village-and-chelan#village` |
+| A neighborhood that grows with you (V, p. 10; owner asked not to use "home" here) | Imagine growing older without growing limited. (V, p. 10) | Single-level cottages could incorporate step-free entries, accessible bathrooms, adaptable kitchens, good lighting and comfortable porches. (V, p. 12) | Porch |
+| Healthcare close to home (V, p. 13) | Virtual when appropriate. Physical when needed. (V, p. 13) | Routine follow-ups, chronic condition management and preventive consultations could be conducted remotely when appropriate. (V, p. 13) | Couple walking |
+| Freedom without needing to drive (V, p. 14; owner asked to keep it) | The freedom to go somewhere should not depend on owning a car. (V, p. 14) | Cottage clusters could prioritize landscaped walking routes, shaded seating, accessible crossings and low-speed mobility corridors. (V, p. 15) | Couple biking |
+| Innovation with a human touch (V, p. 19) | Make technology intuitive, personal and optional. (V, p. 16) | Residents could choose which services to activate, who receives alerts and how data is shared. Human assistance and ordinary manual controls should remain available. (V, p. 12) | Morning mug |
+| Life is meant to be savored (V, p. 23) | A place to meet an old friend or make a new one. (V, p. 23) | Potential wineries, breweries, cafés, restaurants, artisan businesses and gathering places could offer experiences throughout the year. (V, p. 23) | Lake view |
 
-Photos are the five already on Home, reassigned (porch, couple walking, couple biking, morning mug, lake view). Built with one "How it works" button (to `/plan/neighborhoods`) under the section heading instead of a link on each photo: covered photos are faded out, so a link on one would take keyboard focus out of sight. The links column above is where each step should point once the target pages are rewritten.
+Each step should eventually link to its own section once the Neighborhoods and Village pages are rewritten; for now there is one "How it works" button (a link on each photo would take keyboard focus under the next photo).
 
 ### A day in the life (`components/home/DayInTheLife.tsx`)
 
-Heading "Your day belongs to you"; intro "An illustration of the life the plan is designed for." Five moments from p. 11 (8 a.m. blinds and a reminder; 9 a.m. video call with a clinician; 10 a.m. a ride to the café; afternoon groceries, friends, a painting class, the garden; evening "You decide when to return home."). The cart that greets you by name is left out here (a phase 3 idea).
+All V, p. 11: heading "A day in the life", subhead "From morning coffee to sunset.", closing "Your day belongs to you." Moments: 8 a.m. "Your cottage opens the blinds and reminds you of a routine appointment." · 9 a.m. "You speak with your clinician by video." · 10 a.m. "You ask your assistant to arrange a ride to the café and confirm your usual coffee order." · Later "You shop for groceries, meet friends, attend a painting class or visit the garden. You decide when to return home." The time labels replace the book's "At 8 a.m.," openings (ours). The two sentences about the neighborhood cart are left out (a phase 3 idea, p. 17).
 
-### Already nearby (`components/home/HomeMap.tsx`)
+### Close to what matters most (`components/home/HomeMap.tsx`, under the map)
 
-"Already nearby: Lake Chelan Health Hospital, Columbia Valley Community Health and a Walmart Supercenter for everyday shopping." (p. 22)
+All V, p. 22: "Close to what matters most" / "Lake Chelan Health Hospital offers the reassurance of nearby hospital and emergency medical services. Columbia Valley Community Health (CVCH) provides community-based healthcare. Walmart Supercenter offers everyday shopping and household essentials."
 
 ### A vision, not a finished development (`components/home/PlanNotPromise.tsx`)
 
-"Chelan Village, LP looks after the land and the master plan. Our role is to nurture the vision, coordinate opportunities and invite others to help create something lasting. Each project will need its own design, approvals and financing, and the community grows in phases, as real needs and infrastructure allow." Labels: Master plan · Partners · Phased delivery (p. 3). Link: About Us, "Who we are".
+All V, p. 3: the heading; "Apple Blossom Commons is an independent master-planning and land stewardship initiative. Its purpose is to establish a coherent framework for complementary projects, not to promise that every proposed building or service will be delivered."; "Our role is to nurture the vision, coordinate opportunities and invite others to help create something lasting."; labels Master plan · Partners · Phased delivery. Button "Who we are" (ours) → `/about#who-we-are`.
 
 ## 4. Still to do
 

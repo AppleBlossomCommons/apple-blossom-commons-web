@@ -7,11 +7,11 @@ import { buttonClass } from "@/components/site/buttons";
 import { homeVideoSrc } from "@/lib/home-video";
 import heroStill from "@/public/images/home/hero-still.jpg";
 
-// Headline from docs/10-content-v2.md, Home section 1. Subline from the Vision Book rebuild
-// (docs/17-vision-book-content.md, section 3): leads with independent living.
+// Headline from docs/10-content-v2.md, Home section 1. Subline: Vision Book p. 2, word for word
+// (docs/17-vision-book-content.md, section 3; owner decision, Dec 13, 2026: Andy's exact wording).
 const HEADLINE = "Home for every generation of Chelan.";
 const SUBLINE =
-  "A master-planned community beside the hospital campus, designed so people can keep living independently as they grow older, with homes for every stage of life, a small wine village, parks and trails.";
+  "We envision elegant residences, charming cottages and affordable housing within a senior-friendly, technology-assisted community.";
 
 /**
  * Home hero: an inset card with Andy's drone clip of the site (scripts/home-video), white text on

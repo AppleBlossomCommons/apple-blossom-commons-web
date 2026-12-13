@@ -1,29 +1,33 @@
 {
   "_meta": {
     "asOf": "2026-12-13",
-    "note": "Home key facts, shown in the 'Why Apple Blossom Commons' section (Home rebuild from the Vision Book, owner decision Dec 13, 2026). 'short' fields are the phone wording. 'source' is an id in data/sources.json; it is kept so every figure still has a source, but the homepage does not render it. The district count is not stored here: it is read from data/districts.json. Acreage is 'approximately 150 acres' from the Vision Book (Dec 2026), which replaced the unconfirmed 'about 160 acres'."
+    "note": "Home key facts, shown in the 'Why Apple Blossom Commons' section (Home rebuild from the Vision Book, owner decision Dec 13, 2026). 'short' fields are the phone wording. 'source' is an id in data/sources.json; it is kept so every figure still has a source, but the homepage does not render it. The district count is not stored here: it is read from data/districts.json. siteAcres is the Vision Book's 'approximately 150 acres' (Dec 2026), which replaced the unconfirmed 'about 160 acres'; the 'Why' section reads it to quote p. 2 word for word. Labels keep to the Vision Book's words where it has them (p. 22 for the hospital)."
+  },
+  "siteAcres": {
+    "value": 150,
+    "source": "vision-book-2026-12"
   },
   "facts": [
     {
       "id": "acreage",
       "value": "About 150",
-      "label": "acres, planned as one community",
-      "labelShort": "acres, one plan",
+      "label": "acres",
+      "labelShort": "acres",
       "source": "vision-book-2026-12"
     },
     {
       "id": "districts",
       "value": null,
       "valueFrom": "districtCount",
-      "label": "neighborhoods, from cottages to open space",
+      "label": "neighborhoods in one master plan",
       "labelShort": "neighborhoods",
       "source": "masterplan-2026-07"
     },
     {
       "id": "hospital",
-      "value": "Next door",
-      "label": "to Lake Chelan Health Hospital",
-      "labelShort": "to the hospital",
+      "value": "Nearby",
+      "label": "hospital and emergency medical services",
+      "labelShort": "hospital and emergency medical services",
       "source": "vision-book-2026-12"
     }
   ]

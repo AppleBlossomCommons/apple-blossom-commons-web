@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { buttonClass } from "@/components/site/buttons";
 
-// Vision Book p. 3 (docs/17-vision-book-content.md, section 3).
+// Vision Book p. 3, word for word (owner decision, Dec 13, 2026; docs/17-vision-book-content.md, section 3).
 const parts = ["Master plan", "Partners", "Phased delivery"];
 
 /**
@@ -19,9 +19,11 @@ export function PlanNotPromise() {
             A vision, not a finished development
           </Reveal>
           <p className="max-w-[640px] text-xl leading-normal">
-            Chelan Village, LP looks after the land and the master plan. Our role is to nurture the vision, coordinate opportunities and invite
-            others to help create something lasting. Each project will need its own design, approvals and financing, and the community grows
-            in phases, as real needs and infrastructure allow.
+            Apple Blossom Commons is an independent master-planning and land stewardship initiative. Its purpose is to establish a coherent
+            framework for complementary projects, not to promise that every proposed building or service will be delivered.
+          </p>
+          <p className="max-w-[640px] text-xl leading-normal">
+            Our role is to nurture the vision, coordinate opportunities and invite others to help create something lasting.
           </p>
           <Link href="/about#who-we-are" className={`mt-2 self-start ${buttonClass("secondary", "md")}`}>
             Who we are
