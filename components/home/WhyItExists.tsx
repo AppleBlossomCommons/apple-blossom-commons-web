@@ -17,10 +17,14 @@ const acres = keyFactData.siteAcres.value;
 export function WhyItExists() {
   return (
     <section
+      id="why"
+      // The hero film's "Continue" glides here and moves focus here, so keyboard users carry on
+      // from this section. A container, so it shows no focus ring.
+      tabIndex={-1}
       aria-labelledby="why-title"
       // A shallower top than other sections (Dec 14, 2026), so the photo's top edge shows in the
       // band the hero leaves free at the bottom of the first screen: the cue that the page goes on.
-      className="bg-sand px-[clamp(16px,4vw,56px)] pb-[clamp(56px,7vw,104px)] pt-[clamp(24px,3vw,44px)] lg:px-(--frame-gutter)"
+      className="bg-sand px-[clamp(16px,4vw,56px)] pb-[clamp(56px,7vw,104px)] pt-[clamp(24px,3vw,44px)] outline-none lg:px-(--frame-gutter)"
     >
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[clamp(16px,1.6vw,24px)] lg:aspect-[4/5]">

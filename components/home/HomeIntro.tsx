@@ -82,7 +82,8 @@ function play() {
   hero("media").forEach((el) =>
     a.push(animate(el, { opacity: [0, 1], scale: [1.06, 1], filter: ["blur(6px)", "blur(0px)"] }, { duration: 1.4 * PACE, ease: ease.out })),
   );
-  // Headline word by word, then the subline, the buttons and the video button.
+  // Headline word by word, then the subline, the buttons and the video button (on Home, the first
+  // line of the film, its buttons, and the film's label and section bar).
   hero("word").forEach((el, i) => {
     const rise = parseFloat(getComputedStyle(el).fontSize) * 0.3;
     a.push(animate(el, { opacity: [0, 1], filter: ["blur(18px)", "blur(0px)"], y: [rise, 0] }, { delay: t + i * 0.08 * PACE, duration: 1.1 * PACE, ease: ease.out }));

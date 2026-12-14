@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, type MotionStyle } from "motion/react";
-import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { type ReactNode, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Status = "idle" | "playing" | "paused" | "ended";
@@ -16,7 +16,8 @@ const noop = () => () => {};
  * The clip is longer than 5 seconds, so it always has a pause control (WCAG 2.2.2).
  *
  * Renders the hero's whole media layer: `still` and the video take the intro's blur-in
- * (data-intro-el="media"); the button stays put.
+ * (data-intro-el="media"); the button stays put. Home leaves the button out: its film has its own
+ * controls (VisionFilm), which follow the video it gets through onVideo.
  */
 export function HeroVideo({
   src,
@@ -24,6 +25,8 @@ export function HeroVideo({
   frameClassName = "absolute inset-0 -z-10",
   frameStyle,
   playbackRate = 1,
+  button = true,
+  onVideo,
 }: {
   /** The clip's address; empty shows the still only. */
   src: string;
@@ -31,8 +34,12 @@ export function HeroVideo({
   /** The media layer's box (the district hero makes it taller for its parallax drift). */
   frameClassName?: string;
   frameStyle?: MotionStyle;
-  /** Playback speed; Home plays its clip a little slower than filmed. */
+  /** Playback speed (Home's film has its slow-down baked in, so it plays at 1). */
   playbackRate?: number;
+  /** Show the corner Pause/Play button. */
+  button?: boolean;
+  /** Gets the video element while there is one, and null when there isn't (pass a stable function). */
+  onVideo?: (el: HTMLVideoElement | null) => void;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -41,6 +48,13 @@ export function HeroVideo({
   const reduce = usePrefersReducedMotion();
   // The video only renders in the browser, after the reduced-motion setting is known.
   const isClient = useSyncExternalStore(noop, () => true, () => false);
+  const videoRef = useCallback(
+    (el: HTMLVideoElement | null) => {
+      video.current = el;
+      onVideo?.(el);
+    },
+    [onVideo],
+  );
 
   useEffect(() => {
     const v = video.current;
@@ -81,7 +95,7 @@ export function HeroVideo({
           {still}
           {showVideo && (
             <video
-              ref={video}
+              ref={videoRef}
               src={src}
               muted
               playsInline
@@ -106,7 +120,7 @@ export function HeroVideo({
           )}
         </div>
       </motion.div>
-      {showVideo && (
+      {showVideo && button && (
         <button
           type="button"
           onClick={toggle}

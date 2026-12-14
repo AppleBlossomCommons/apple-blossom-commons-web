@@ -21,18 +21,21 @@ import { createRequire } from "node:module";
 /**
  * The sections of Andy's drone footage shown on Home, in order, in seconds of the original clip
  * (Dec 14, 2026: Andy picked 0147, 0152, 0185, 0186, 0192, 0198 and 0200, "especially 152", with
- * no timestamps; the moments are ours). Each section matches one act of the planned one-minute
- * vision film (Claude outputs/home-vision-film-proposal-2026-12-14.md), and each act change falls
- * inside a crossfade. 0192 is left out: its usable moments are mostly parking lots.
+ * no timestamps; the moments are ours). 0192 is left out: its usable moments are mostly parking lots.
+ *
+ * Timed to the revised script of the one-minute vision film (Claude outputs/home-vision-film-
+ * proposal-2026-12-14.md, Dec 14, 2026): each shot change falls on a line change, at the middle of
+ * its crossfade. On screen the cuts land at 0:11, 0:17, 0:27, 0:34, 0:39 and 0:50; the film runs
+ * 67.5 s. A window of w seconds here plays for w / 0.8 seconds on screen.
  */
 export const CLIPS = [
-  { source: "drone-videos/DJI_0147.MP4", start: 29.5, end: 39.1 }, // The vision: lake and valley, wide
-  { source: "drone-videos/DJI_0200.MP4", start: 1.2, end: 5.2 }, // Inspired by Nature: vineyard rows under the hills
-  { source: "drone-videos/DJI_0185.MP4", start: 59.5, end: 63.5 }, // Inspired by Nature: golden hills, low sun
-  { source: "drone-videos/DJI_0186.MP4", start: 1.2, end: 9.4 }, // Guided by Humanity: open land, town and lake beyond
-  { source: "drone-videos/DJI_0152.MP4", start: 9.5, end: 14.5 }, // Empowered by Technology: the hospital campus
-  { source: "drone-videos/DJI_0198.MP4", start: 28, end: 33 }, // Empowered by Technology: the open slope beside it
-  { source: "drone-videos/DJI_0152.MP4", start: 44, end: 55.8 }, // For generations: lake, mountains, open land (held at the end)
+  { source: "drone-videos/DJI_0147.MP4", start: 29.5, end: 37.7 }, // The vision: lake and valley, wide (cover lines)
+  { source: "drone-videos/DJI_0200.MP4", start: 1.2, end: 4.8 }, // The vision: vineyard rows under the hills (the three slogans)
+  { source: "drone-videos/DJI_0185.MP4", start: 58.8, end: 65.6 }, // Why Chelan?: golden hills, low sun
+  { source: "drone-videos/DJI_0186.MP4", start: 1.2, end: 5.6 }, // Independence: open land, town and lake beyond
+  { source: "drone-videos/DJI_0152.MP4", start: 10, end: 12.8 }, // Independence: the hospital campus (care close to home)
+  { source: "drone-videos/DJI_0198.MP4", start: 27, end: 34.6 }, // Independence: the open slope beside it (getting around, homes)
+  { source: "drone-videos/DJI_0152.MP4", start: 42.4, end: 55.8 }, // Belonging, Our legacy: lake, mountains, open land (held at the end)
 ];
 /** Playback speed, baked into the file (owner request, Dec 13, 2026: a little slower than filmed). */
 const SPEED = 0.8;

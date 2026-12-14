@@ -8,13 +8,13 @@ rule is "never commit video to this repo". Keep a backup of the originals elsewh
 
 | File | Where | Part shown |
 |---|---|---|
-| `DJI_0147.MP4` | Home hero film, The vision (lake and valley) | 0:29.5–0:39.1 |
-| `DJI_0200.MP4` | Home hero film, Inspired by Nature (vineyard) | 0:01.2–0:05.2 |
-| `DJI_0185.MP4` | Home hero film, Inspired by Nature (hills) | 0:59.5–1:03.5 |
-| `DJI_0186.MP4` | Home hero film, Guided by Humanity (open land, town, lake) | 0:01.2–0:09.4 |
-| `DJI_0152.MP4` | Home hero film, Empowered by Technology (hospital campus) | 0:09.5–0:14.5 |
-| `DJI_0198.MP4` | Home hero film, Empowered by Technology (open slope) | 0:28–0:33 |
-| `DJI_0152.MP4` | Home hero film, For generations (lake, held at the end) | 0:44–0:55.8 |
+| `DJI_0147.MP4` | Home hero film, The vision (lake and valley) | 0:29.5–0:37.7 |
+| `DJI_0200.MP4` | Home hero film, The vision (vineyard, under the slogans) | 0:01.2–0:04.8 |
+| `DJI_0185.MP4` | Home hero film, Why Chelan? (hills) | 0:58.8–1:05.6 |
+| `DJI_0186.MP4` | Home hero film, Independence (open land, town, lake) | 0:01.2–0:05.6 |
+| `DJI_0152.MP4` | Home hero film, Independence (hospital campus) | 0:10–0:12.8 |
+| `DJI_0198.MP4` | Home hero film, Independence (open slope) | 0:27–0:34.6 |
+| `DJI_0152.MP4` | Home hero film, Belonging and Our legacy (lake, held at the end) | 0:42.4–0:55.8 |
 | `districts/DJI_0171_districts_6-13s_33-42s.mp4` | Summit Recreation Park hero | whole clip (already cut) |
 | `DJI_0150.MP4` | Home, "Close to what matters most" (`public/images/home/nearby-hospital.jpg`) | still at 0:24, cropped on the hospital |
 | `DJI_0151.MP4` | Home, "A vision, not a finished development" (`public/images/home/vision-land-today.jpg`) | still at 0:18 |
