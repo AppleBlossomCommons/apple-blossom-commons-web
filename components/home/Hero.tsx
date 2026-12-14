@@ -7,9 +7,10 @@ import { buttonClass } from "@/components/site/buttons";
 import { homeVideoSrc } from "@/lib/home-video";
 import heroStill from "@/public/images/home/hero-still.jpg";
 
-// Headline from docs/10-content-v2.md, Home section 1. Subline: Vision Book p. 2, word for word
+// Headline: the Vision Book's cover line, p. 1, word for word (owner request, Dec 13, 2026; it
+// replaced "Home for every generation of Chelan."). Subline: Vision Book p. 2, word for word
 // (docs/17-vision-book-content.md, section 3; owner decision, Dec 13, 2026: Andy's exact wording).
-const HEADLINE = "Home for every generation of Chelan.";
+const HEADLINE = "Embracing the beauty of Chelan. Envisioning a future for generations.";
 const SUBLINE =
   "We envision elegant residences, charming cottages and affordable housing within a senior-friendly, technology-assisted community.";
 
@@ -17,8 +18,7 @@ const SUBLINE =
  * Home hero: an inset card with Andy's drone clip of the site (scripts/home-video), white text on
  * a soft dark-brown fade (docs/04-design-direction.md, rule 3). HomeIntro animates the parts
  * marked data-intro-el (image, headline words, subline, buttons, video button). HeroVideo plays
- * the clip once and holds. On Home the hero is pinned (StackSection), so the photo steps slide up
- * over it; it no longer drifts with the scroll.
+ * the clip once, at 80% speed, and holds.
  */
 export function Hero() {
   return (
@@ -31,6 +31,8 @@ export function Hero() {
       >
         <HeroVideo
           src={homeVideoSrc}
+          // A little slower than filmed (owner request, Dec 13, 2026): 17.5s plays in about 22s.
+          playbackRate={0.8}
           // Decorative: the headline carries the message, so the image has empty alt text.
           still={
             <Image src={heroStill} alt="" fill preload sizes="100vw" placeholder="blur" className="object-cover" />
@@ -43,7 +45,8 @@ export function Hero() {
           className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(59_47_42/0.8)_0%,rgb(59_47_42/0.74)_40%,rgb(59_47_42/0.62)_65%,rgb(59_47_42/0)_95%)] lg:bg-[linear-gradient(to_top,rgb(59_47_42/0.74)_0%,rgb(59_47_42/0.66)_30%,rgb(59_47_42/0.5)_55%,rgb(59_47_42/0)_85%)]"
         />
 
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,360px),1fr))] items-end gap-[clamp(20px,4vw,64px)] text-white">
+        {/* The headline gets the wider column (the Vision Book's two-sentence cover line, since Dec 13, 2026). */}
+        <div className="grid items-end gap-[clamp(20px,4vw,64px)] text-white lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <h1 id="home-title" className="min-w-0 text-hero leading-[0.98]">
             {/* Screen readers get the sentence whole; the per-word spans are only for the blur-in. */}
             <span className="sr-only">{HEADLINE}</span>

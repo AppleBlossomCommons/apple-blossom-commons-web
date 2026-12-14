@@ -48,7 +48,7 @@ Order: Hero → Why Apple Blossom Commons → The future of independent living (
 
 | Text | Source |
 |---|---|
-| Home for every generation of Chelan. | Ours (`docs/10`, kept by owner decision) |
+| Embracing the beauty of Chelan. Envisioning a future for generations. | V, p. 1 (cover line; replaced "Home for every generation of Chelan." on Dec 13, 2026, owner request) |
 | We envision elegant residences, charming cottages and affordable housing within a senior-friendly, technology-assisted community. | V, p. 2 |
 
 ### Why Apple Blossom Commons (`components/home/WhyItExists.tsx`)

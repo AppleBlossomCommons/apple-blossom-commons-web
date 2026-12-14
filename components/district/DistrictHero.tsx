@@ -10,7 +10,7 @@ import { BackToMapLink } from "@/components/transitions/TransitionLinks";
 import { useSiteTransition } from "@/components/transitions/SiteTransition";
 import { districtImage, PLAN_SHEET } from "@/lib/district-image";
 import { districtVideo } from "@/lib/district-video";
-import { ease } from "@/lib/motion";
+import { ease, TEXT_PACE } from "@/lib/motion";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 /** Delay before the hero text starts, in seconds (handoff: the sequence begins at 150ms). */
@@ -25,7 +25,7 @@ const enter: Variants = {
     opacity: 1,
     filter: "blur(0px)",
     y: 0,
-    transition: reduce ? { duration: 0 } : { delay: START + k * 0.12, duration: k === 0 ? 1 : 0.8, ease: ease.out },
+    transition: reduce ? { duration: 0 } : { delay: (START + k * 0.12) * TEXT_PACE, duration: (k === 0 ? 1 : 0.8) * TEXT_PACE, ease: ease.out },
   }),
   leave: { opacity: 0, transition: { duration: 0.22, ease: ease.css } },
 };
