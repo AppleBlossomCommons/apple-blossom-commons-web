@@ -4,7 +4,7 @@
 
 ## What Apple Blossom Commons is
 
-Apple Blossom Commons is a long-term community-building initiative on roughly 160 acres of coordinated landholdings in Chelan, Washington, planned over a horizon of about 15 years and beyond. It is meant as a walkable (by design), mixed-use Pacific Northwest community that supports residents through multiple stages of life and strengthens, rather than competes with, historic Downtown Chelan.
+Apple Blossom Commons is a long-term community-building initiative on about 150 acres of coordinated landholdings (Vision Book, Dec 2026; earlier docs said about 160) in Chelan, Washington, planned over a horizon of about 15 years and beyond. It is meant as a walkable (by design), mixed-use Pacific Northwest community that supports residents through multiple stages of life and strengthens, rather than competes with, historic Downtown Chelan.
 
 - **Chelan Village, LP** is the coordinating steward and master planner. It sets the framework that builders, operators, healthcare providers, hospitality partners and investors work within. It is not portrayed as a lot seller or a conventional developer.
 - **Apple Blossom Center** is the land platform: the planning area, entitlements and infrastructure.

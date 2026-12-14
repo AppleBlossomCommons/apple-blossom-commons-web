@@ -23,6 +23,7 @@ export function HeroVideo({
   still,
   frameClassName = "absolute inset-0 -z-10",
   frameStyle,
+  playbackRate = 1,
 }: {
   /** The clip's address; empty shows the still only. */
   src: string;
@@ -30,6 +31,8 @@ export function HeroVideo({
   /** The media layer's box (the district hero makes it taller for its parallax drift). */
   frameClassName?: string;
   frameStyle?: MotionStyle;
+  /** Playback speed; Home plays its clip a little slower than filmed. */
+  playbackRate?: number;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -84,6 +87,11 @@ export function HeroVideo({
               playsInline
               preload={reduce ? "none" : "auto"}
               aria-hidden="true"
+              // Set on every load: the browser resets the speed when a new source loads.
+              onLoadedMetadata={(e) => {
+                e.currentTarget.defaultPlaybackRate = playbackRate;
+                e.currentTarget.playbackRate = playbackRate;
+              }}
               onLoadedData={() => setReady(true)}
               onPlay={() => {
                 setReady(true);

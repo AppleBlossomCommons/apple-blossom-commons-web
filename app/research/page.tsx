@@ -63,7 +63,7 @@ export default function ResearchPage() {
             <Reveal as="h1" kind="head" id="research-title" className="text-[46px] leading-[0.98] sm:text-page sm:leading-[0.96] sm:tracking-[-0.03em]">
               The research behind the plan
             </Reveal>
-            <Reveal as="p" kind="fade" className="max-w-[640px] sm:text-[21px] sm:leading-normal">
+            <Reveal as="p" kind="fade" className="max-w-[640px] sm:text-[21px] sm:leading-lead">
               Good planning starts with learning. These reports share what we&apos;ve found about the Lake Chelan Valley: who lives here, what
               people need as they grow older, how care is reached today, and what a small village could add. Each one is short, written in plain
               language, and lists its sources so you can check our work.

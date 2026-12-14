@@ -35,7 +35,7 @@ export default function TourPage() {
           <h1 id="tour-page-title" className="text-[46px] leading-[0.98] sm:text-page sm:leading-[0.96] sm:tracking-[-0.03em]">
             Site Tour
           </h1>
-          <p className="mt-5 max-w-[760px] text-xl leading-normal sm:mt-7 sm:text-[24px] sm:leading-[1.45]">
+          <p className="mt-5 max-w-[760px] text-xl leading-lead sm:mt-7 sm:text-[24px] sm:leading-[1.45]">
             Short drone flights over the land, and drives and walks around it, each paired with a map that follows along as the video plays.
           </p>
           <p className="mt-3 max-w-[760px] text-muted sm:mt-4">

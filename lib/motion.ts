@@ -21,6 +21,13 @@ export const ease = {
   cssIn: [0.42, 0, 1, 1],
 } as const satisfies Record<string, readonly [number, number, number, number]>;
 
+/**
+ * How much slower than the handoff spec text and section entrances run: scroll reveals, the Home
+ * hero and the district heroes. 1 is the spec. 1.4 since Dec 13, 2026 (Andy: text was showing up
+ * too fast). Menus, hovers and page transitions keep the spec timing, so clicks still feel quick.
+ */
+export const TEXT_PACE = 1.4;
+
 /** Scroll reveals play once, when 15% of the element is visible, 6% above the bottom edge. */
 export const revealViewport = { once: true, amount: 0.15, margin: "0px 0px -6% 0px" } as const;
 
@@ -53,7 +60,9 @@ function makeReveal(kind: RevealKind): Variants {
       opacity: 1,
       filter: "blur(0px)",
       y: 0,
-      transition: reduce ? { duration: 0 } : { duration: t.duration, delay: t.delay + t.stagger * i, ease: ease.out },
+      transition: reduce
+        ? { duration: 0 }
+        : { duration: t.duration * TEXT_PACE, delay: (t.delay + t.stagger * i) * TEXT_PACE, ease: ease.out },
     }),
   };
 }

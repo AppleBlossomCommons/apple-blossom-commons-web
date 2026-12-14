@@ -1,0 +1,106 @@
+# 17 — The Vision Book and the Home rebuild
+
+*As of December 13, 2026. Source: Andy's "Apple Blossom Commons — Master Plan Vision & Community Legacy", Vision Book, Reference edition, December 2026 (33-page PDF, kept outside the repo). Page numbers below are PDF pages; the book's printed numbers differ after page 17.*
+
+## 1. Why this doc exists
+
+Andy found the site too abstract: lines like "Once in a Generation" sounded good but said little. He supplied the Vision Book as approved language. The owner compared it with the site (full write-up: `Claude outputs/website-content-strategy-2026-12-13.md`, not in git) and decided on Dec 13, 2026:
+
+- **The Vision Book is the source of truth** for vision and messaging (`CLAUDE.md`, "The Vision Book").
+- **About 150 acres** (replaces about 160). Source: `vision-book-2026-12` in `data/sources.json`.
+- **Name the hospital.** "Lake Chelan Health Hospital", "Columbia Valley Community Health" and "Walmart Supercenter" may be named as nearby, never as partners.
+- **Lead with independent living.** Heritage Grove (assisted living, memory care, nursing) is the support next door.
+- **Leave out** "luxury" and "public agencies".
+- **No caveat** that walking distances need assessment.
+- **Exact wording:** use Andy's words verbatim wherever the Vision Book has a line for it (decided after the first Home build paraphrased it).
+- **Approved:** Home rebuild (built, section 3), Partner with Us build, and rewrites of the other pages. Plan pages stay at three (section 4).
+
+## 2. What the Vision Book says, in brief
+
+Less about buildings and numbers than about a way of living and a way of building. It names only one district (Chelan Wine Village) and gives no unit counts. Each aspiration is paired with its condition; keep that pairing in site copy.
+
+| Section | Pages | Use on the site |
+|---|---|---|
+| Executive vision | 2–3 | The central question (independent, meaningful lives while growing older, without losing people and places). "A vision, not a finished development." Chelan Village's role: "to nurture the vision, coordinate opportunities and invite others to help create something lasting." |
+| Discovering Chelan | 4–5 | "From destination to home". Permanent, year-round residents; a steadier year-round economy. |
+| Land stewardship | 6–7 | One coordinated plan, not parcel by parcel. Seven guiding principles, also used to review proposed projects. "Flexible in execution. Consistent in purpose." |
+| Healthy aging | 8–9 | The problem: mobility, housing costs, upkeep. Design priorities: step-free entries, single-level living, resting places, wayfinding, accessible bathrooms. Aging in place is not a guarantee. |
+| The Future of Independent Living | 10–17 | A day in the life; the cottage (porches, adaptable kitchens, optional sensors, residents choose alerts and data sharing, manual controls stay); healthcare "Virtual when appropriate. Physical when needed."; staffed electric shuttles first; pedestrian-first, parking at the edges; a consent-based assistant; four-phase roadmap ("Start with real needs. Test carefully. Expand what works."). |
+| Technology | 18–19 | Choice, privacy, consent, accessibility; small voluntary pilots, measured. |
+| Housing | 20–21 | Refined homes and premium cottages; attainable homes and rentals for Chelan and Manson residents; income-qualified affordable and workforce housing as distinct models, with no promised prices, counts or eligibility. (Avoid "luxury".) |
+| Existing resources | 22 | Hospital, Columbia Valley Community Health, Walmart Supercenter. "Proximity does not establish a partnership." |
+| Lifestyle | 23–24 | Wine Village complements residential life. Lifelong learning across generations. |
+| Responsible development | 25–26 | Wildfire, water, heat, utilities from the start. "Density and phasing should reflect verified capacity, not aspirational unit counts." |
+| Master-planning process | 27–28 | Listen · Assess · Design · Refine · Partner · Finance · Deliver · Evaluate. |
+| Community benefits | 29 | Chelan and Manson; benefits and costs stated together. |
+| Collaboration and partnerships | 30–32 | Partner types, structures, selection criteria, due diligence. "Not an offer of securities." (Leave out "public agencies".) |
+| Our legacy | 33 | Closing beliefs. |
+
+The Vision Book's images (AI, several with crowds, vehicles or orchards) are not used on the site.
+
+## 3. Home (built Dec 13, 2026)
+
+**Owner decision, Dec 13, 2026: use Andy's exact wording wherever the Vision Book has a line for it.** The first build paraphrased the book; the owner caught it, and every line below is now quoted word for word (checked against the PDF text by script). **V** = verbatim, with its page. **Ours** = no Vision Book line exists for that spot (labels, buttons, the approved headline).
+
+Order: Hero → Why Apple Blossom Commons → The future of independent living (photo steps) → A day in the life → Ten neighborhoods, one plan → Close to what matters most → Site tour → A vision, not a finished development → Doorways.
+
+### Hero (`components/home/Hero.tsx`)
+
+| Text | Source |
+|---|---|
+| Embracing the beauty of Chelan. Envisioning a future for generations. | V, p. 1 (cover line; replaced "Home for every generation of Chelan." on Dec 13, 2026, owner request) |
+| We envision elegant residences, charming cottages and affordable housing within a senior-friendly, technology-assisted community. | V, p. 2 |
+
+### Why Apple Blossom Commons (`components/home/WhyItExists.tsx`)
+
+| Text | Source |
+|---|---|
+| Why Apple Blossom Commons (eyebrow) | Ours |
+| Growing older without growing apart | V, p. 8 (heading) |
+| Home is where memories live and friendships grow. Yet changing mobility, housing costs and the demands of maintaining a home can make remaining in a familiar community difficult. We believe there should be more possibilities. | V, p. 8 |
+| Our approximately 150-acre master-planned vision asks how people can continue to live independently and meaningfully as they grow older, without losing their connections to the people and places they love. | V, p. 2 (150 read from `siteAcres` in `data/key-facts.json`) |
+
+Photo beside the words: `heritage-garden-raised-beds.jpg` (AI). *Dec 13, 2026 (owner):* the three key facts under this section were removed (the row looked awkward), and the section no longer pins; it scrolls normally.
+
+### The future of independent living (`components/home/PhotoSteps.tsx`)
+
+Section heading: "The future of independent living" (V, the book's section title, pp. 10–17). Button "How it works" (ours) → `/plan/neighborhoods`. *Dec 13, 2026 (owner decision):* each step is now a card carrying one whole Vision Book page, word for word: title, bold lead line (where the page has one), the body paragraphs and the italic closing line. The book's small labels (such as "Home · Mobility · Community") and image captions are left out.
+
+| Card | Page | Lead line | Closing line | Photo |
+|---|---|---|---|---|
+| A neighborhood that grows with you (owner asked not to use "home" here) | V, p. 10 | Imagine growing older without growing limited. | Because growing older should never mean living less. | Cottage lane after the book's p. 10 illustration (`step-neighborhood.jpg`, prompt #11) |
+| Healthcare close to home | V, p. 13 | Virtual when appropriate. Physical when needed. | Care that fits into life, rather than life revolving around care. | Nurse's home visit (`step-healthcare.jpg`) |
+| Freedom without needing to drive (the page's lead line, kept as the title at the owner's request; the book's title "Intelligent neighborhood mobility" is unused) | V, p. 14 | none | The freedom to go somewhere should not depend on owning a car. | Walking lane and staffed shuttle (`step-mobility.jpg`) |
+| A smarter home. A fuller life. (owner chose p. 18 over p. 19, "Innovation with a human touch") | V, p. 18 | none | Technology should give people more freedom to enjoy the things that matter. | Smart home, ordinary light switch (`plan/technology-human-touch.jpg`) |
+| Life is meant to be savored (in full, owner request) | V, p. 23 | none | A place to meet an old friend or make a new one. | Friends on a tasting-room terrace (`step-savored.jpg`) |
+
+The bodies are in `components/home/PhotoSteps.tsx`; a script checked all 22 lines against the book text (0 differences). p. 13 names Lake Chelan Health Hospital and Columbia Valley Community Health as nearby and continues "Future partnerships could explore home health…", then "No provider participation is assumed." Neither is called a partner, but Andy should see this card.
+
+The four new step photos and the 8 a.m. and 9 a.m. photos below were made in Gemini for these lines on Dec 13, 2026 (prompts in `Claude outputs/image-prompts-2026-12-13.md`). They are AI images with people, published under the owner's decision and still waiting on Andy's sign-off. The shuttle looks self-driving, like the Vision Book cover, but carries an attendant: shuttles start staffed (p. 14).
+
+Each step should eventually link to its own section once the Neighborhoods and Village pages are rewritten; for now there is one "How it works" button (a link on a card would take keyboard focus under the next card).
+
+### A day in the life (`components/home/DayInTheLife.tsx`)
+
+One photo per moment (owner request, Dec 13, 2026), all AI renderings: 8 a.m. `day-0800-morning-blinds.jpg`, 9 a.m. `day-0900-video-visit.jpg` (both made for these lines), 10 a.m. `vision-technology.webp` (the Neighborhoods technology picture, owner request; it shows a robot with a face, still waiting on Andy), Later `village-market-hall.webp`. Static: no fade-in, and the photo steps above no longer pin, so it doesn't slide over them. *Closing line:* "Your day belongs to you." (V, p. 11) now sits beside the heading instead of under the photos, and the book's subtitle "From morning coffee to sunset." was dropped (owner asked for an audit, Dec 13, 2026: at the bottom the line echoed "You decide when to return home." and sat alone above a gap).
+
+All V, p. 11: heading "A day in the life", line beside it "Your day belongs to you." (the book's closing line; its subtitle "From morning coffee to sunset." is no longer used) Moments: 8 a.m. "Your cottage opens the blinds and reminds you of a routine appointment." · 9 a.m. "You speak with your clinician by video." · 10 a.m. "You ask your assistant to arrange a ride to the café and confirm your usual coffee order." · Later "You shop for groceries, meet friends, attend a painting class or visit the garden. You decide when to return home." The time labels replace the book's "At 8 a.m.," openings (ours). The two sentences about the neighborhood cart are left out (a phase 3 idea, p. 17).
+
+### Close to what matters most (`components/home/CloseToWhatMatters.tsx`, its own section after the map since Dec 13, 2026)
+
+All V, p. 22: "Close to what matters most" / "Lake Chelan Health Hospital offers the reassurance of nearby hospital and emergency medical services. Columbia Valley Community Health (CVCH) provides community-based healthcare. Walmart Supercenter offers everyday shopping and household essentials." The three sentences are listed one per row, unchanged. Photo: `nearby-hospital.jpg`, a close crop of the hospital campus from Andy's drone flight DJI_0150 (0:24).
+
+### A vision, not a finished development (`components/home/PlanNotPromise.tsx`)
+
+Photo beside the words: `vision-land-today.jpg`, open land today from drone flight DJI_0151 (0:18). It replaced `our-story-aerial.jpg` on Dec 13, 2026 because that photo centered on the hospital (owner request). The day section's "Your day belongs to you." became a muted subtitle under its heading the same day. The numbered list of the book's three labels (Master plan · Partners · Phased delivery) was removed on Dec 13, 2026 (owner found it awkward).
+
+All V, p. 3: the heading; "Apple Blossom Commons is an independent master-planning and land stewardship initiative. Its purpose is to establish a coherent framework for complementary projects, not to promise that every proposed building or service will be delivered."; "Our role is to nurture the vision, coordinate opportunities and invite others to help create something lasting."; Button "Who we are" (ours) → `/about#who-we-are`.
+
+## 4. Still to do
+
+- **Plan pages stay at three.** Neighborhoods for a lifetime becomes the independent-living page (cottage, healthcare, getting around, assistant, four-phase roadmap; the four levels of support below as "more support, next door"). "How the plan comes together" (principles in practice, process, infrastructure and resilience) goes on About Us. When those land, point the Home links above at the new sections.
+- Partner with Us, from pp. 30–32.
+- Rewrites: Neighborhoods, Village and Chelan (Why Chelan → "From destination to home"; learning), About Us, Participate (FAQ answers, community benefits), district page links.
+- Andy to read the new Home copy.
+- **Andy to approve the six new Home photos** (Dec 13, 2026), especially the futuristic-looking shuttle.
+- **The same technology photo for The Plan:** `plan/technology-human-touch.jpg` could replace the held robot image (`vision-technology.webp`) on The Plan.

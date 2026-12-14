@@ -1,31 +1,10 @@
 {
   "_meta": {
-    "asOf": "2026-10-22",
-    "note": "Homepage key facts (approved homepage mockup, Oct 16, 2026; source tags removed Oct 22, 2026 per the public copy rules in CLAUDE.md). 'short' fields are the phone wording. 'source' is an id in data/sources.json; it is kept so every figure still has a source, but the homepage does not render it. The district count is not stored here: it is read from data/districts.json. The ~160 acres figure was removed until its source is confirmed."
+    "asOf": "2026-12-13",
+    "note": "Home figures. siteAcres is the Vision Book's 'approximately 150 acres' (Dec 2026), which replaced the unconfirmed 'about 160 acres'; the Home 'Why' section reads it to quote p. 2 word for word. 'source' is an id in data/sources.json. The three Home key facts (acres, neighborhoods, hospital) were removed on Dec 13, 2026 (owner decision: the row looked awkward), along with components/home/KeyFacts.tsx."
   },
-  "facts": [
-    {
-      "id": "districts",
-      "value": null,
-      "valueFrom": "districtCount",
-      "label": "districts, from senior living to open space",
-      "labelShort": "districts",
-      "source": "masterplan-2026-07"
-    },
-    {
-      "id": "walk-rings",
-      "value": "5 · 10 · 15",
-      "valueShort": "5·10·15",
-      "label": "minute walk rings drawn from the village center",
-      "labelShort": "minute walk rings",
-      "source": "masterplan-2026-07"
-    },
-    {
-      "id": "hospital",
-      "value": "On site",
-      "label": "Lake Chelan Community Hospital, within the Wellness District",
-      "labelShort": "hospital campus",
-      "source": "masterplan-2026-07"
-    }
-  ]
+  "siteAcres": {
+    "value": 150,
+    "source": "vision-book-2026-12"
+  }
 }

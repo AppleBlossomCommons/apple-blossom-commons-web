@@ -1,6 +1,17 @@
 @import "tailwindcss";
 
 /*
+ * `stack:` applies where the Home photo-step cards stack (components/home/PhotoSteps.tsx): wide
+ * screens tall enough to show a whole card, with motion allowed. Elsewhere the cards simply follow
+ * one another.
+ */
+@custom-variant stack {
+  @media (min-width: 64rem) and (min-height: 45rem) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
+/*
  * Warm palette v1, owner-approved 2026-10-22, brightened with the vibrant accents on 2026-10-25
  * (docs/04-design-direction.md),
  * with the "1b Open Field" type, radii and motion from the Phase 1 design handoff
@@ -111,6 +122,14 @@
   --text-card: clamp(28px, 2.2vw, 32px);
   --text-card--line-height: 1;
 
+  /*
+   * Line spacing for reading text (owner request, Dec 13, 2026: tighter throughout). Body text is
+   * 1.45 (set on body below); `leading-lead` is for larger lead paragraphs (20–23px), and text-lg
+   * (18px) matches the body instead of Tailwind's own 1.56.
+   */
+  --leading-lead: 1.4;
+  --text-lg--line-height: 1.45;
+
   /* Radii from the handoff: hero 32px (24px on phones), cards, tiles and map 16px, chips 12px. */
   --radius-hero: 32px;
   --radius-hero-sm: 24px;
@@ -143,7 +162,8 @@
     color: var(--hearth);
     font-family: var(--font-sans);
     font-size: 1.125rem;
-    line-height: 1.55;
+    /* 1.45 since Dec 13, 2026 (owner: body spacing felt loose); was 1.55. docs/04, Typography. */
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -193,24 +213,11 @@
 }
 
 /*
- * Home intro (handoff, "Loading intro"). lib/home-intro.ts sets html[data-intro] before the first
- * paint: "full" (first visit), "return" (later visits) or "reduce" (first visit, reduced motion).
- * These rules hold each animated element at its start state until HomeIntro animates it, so
- * nothing flashes. HomeIntro removes the attribute when the sequence ends.
+ * Home hero entrance. lib/home-intro.ts sets html[data-intro="hero"] before the first paint; this
+ * rule holds each animated part at its start state until HomeIntro animates it, so nothing flashes.
+ * HomeIntro removes the attribute when the entrance ends. (The first-visit loading screen was
+ * removed on Dec 13, 2026.)
  */
-.home-loader {
-  display: none;
-}
-
-html[data-intro="full"] .home-loader,
-html[data-intro="reduce"] .home-loader {
-  display: block;
-}
-
-html[data-intro="full"] #site-header,
-html[data-intro="full"] [data-petal],
-html[data-intro="full"] [data-loader="wordmark"],
-html[data-intro="full"] [data-intro-el],
-html[data-intro="return"] [data-intro-el] {
+html[data-intro="hero"] [data-intro-el] {
   opacity: 0;
 }

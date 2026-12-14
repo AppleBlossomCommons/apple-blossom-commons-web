@@ -151,7 +151,7 @@ export function PlanExplorer({
           <h1 id={hero.id} className="text-[46px] leading-[0.95] tracking-[-0.03em] sm:text-page">
             {hero.title}
           </h1>
-          <p className="max-w-[520px] text-xl leading-normal sm:text-[23px] min-[1000px]:pb-2">{hero.lede}</p>
+          <p className="max-w-[520px] text-xl leading-lead sm:text-[23px] min-[1000px]:pb-2">{hero.lede}</p>
         </div>
       )}
       <div className="grid items-start gap-6 min-[1000px]:grid-cols-[minmax(0,1fr)_400px]">

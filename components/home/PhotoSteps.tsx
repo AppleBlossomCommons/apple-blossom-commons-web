@@ -1,101 +1,143 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
-import lakeView from "@/public/images/home/lake-chelan-view.jpg";
-import morningMug from "@/public/images/home/morning-mug-lake.jpg";
-import porch from "@/public/images/home/porch-every-chapter.jpg";
-import coupleBiking from "@/public/images/home/couple-biking-orchard.jpg";
-import coupleWalking from "@/public/images/home/couple-walking-path.jpg";
+import Link from "next/link";
+import {
+  type CSSProperties,
+  Fragment,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { buttonClass } from "@/components/site/buttons";
+import stepNeighborhood from "@/public/images/home/step-neighborhood.jpg";
+import stepHealthcare from "@/public/images/home/step-healthcare.jpg";
+import stepMobility from "@/public/images/home/step-mobility.jpg";
+import stepSavored from "@/public/images/home/step-savored.jpg";
+import technology from "@/public/images/plan/technology-human-touch.jpg";
 
 type Step = {
   title: string;
-  line: string;
+  /** The page's bold lead line, when it has one under its title. */
+  lead?: string;
+  /** The page's body, one string per paragraph. */
+  body: string[];
+  /** The page's italic closing line. */
+  closing: string;
   photo: StaticImageData;
+  alt: string;
   /** Which part of the photo stays in view when the card crops it (Tailwind object-position class). */
   focus?: string;
 };
 
-// Copy from docs/10-content-v2.md, Home section 2 (the five collage tiles, in the same order).
+// One Vision Book page per card, word for word (owner decision, Dec 13, 2026: use Andy's exact
+// wording; docs/17-vision-book-content.md, section 3). The book's small labels and image captions
+// are left out. All five photos are AI images with people, published under the owner's decision and
+// still waiting on Andy's sign-off.
 const steps: Step[] = [
   {
-    title: "Once in a Generation",
-    line: "Land like this, planned with this much care, comes along rarely.",
-    photo: lakeView,
+    // p. 10.
+    title: "A neighborhood that grows with you",
+    lead: "Imagine growing older without growing limited.",
+    body: [
+      "Imagine a beautiful cottage in Chelan, where your home understands your preferences, your neighborhood makes daily journeys easier, and technology quietly supports your independence. Routine healthcare can take place at home when clinically appropriate, with physical healthcare nearby when needed.",
+      "Our aspiration is a neighborhood where people can continue to discover, contribute and belong, regardless of whether they can drive. The future is not an institutional setting: it is an ordinary, beautiful life with extraordinary support.",
+    ],
+    closing: "Because growing older should never mean living less.",
+    // Made for this card after the Vision Book's p. 10 illustration (prompt #11, Dec 13, 2026).
+    photo: stepNeighborhood,
+    alt: "On a flower-lined lane between single-storey cottages, two older friends walk with coffee, a care aide pushes a smiling resident in a wheelchair, and neighbors tend raised garden beds, with a café, the lake and golden hills beyond.",
+    focus: "object-[40%_62%]",
   },
   {
-    title: "A New Way to Retire",
-    line: "Paths designed for walking and biking, care close by, and room for the grandkids.",
-    // EXPERIMENT: AI image with people, not yet allowed by docs/10-content-v2.md (needs sign-off).
-    photo: coupleBiking,
+    // p. 13. Names the hospital and clinic only as nearby (CLAUDE.md, Dec 13, 2026 update); the
+    // "partnerships" sentence is the book's own, followed by "No provider participation is assumed".
+    title: "Healthcare close to home",
+    lead: "Virtual when appropriate. Physical when needed.",
+    body: [
+      "Routine follow-ups, chronic condition management and preventive consultations could be conducted remotely when appropriate. Connected devices could share selected readings with clinicians with consent. Nearby Lake Chelan Health Hospital and Columbia Valley Community Health offer important locational advantages.",
+      "Future partnerships could explore home health, rehabilitation, transportation and care navigation. No provider participation is assumed; clinical decisions, emergency protocols and licensing requirements must govern implementation.",
+    ],
+    closing:
+      "Care that fits into life, rather than life revolving around care.",
+    photo: stepHealthcare,
+    alt: "A visiting nurse checks an older man's blood pressure at his kitchen table while his wife pours tea, in a bright cottage kitchen with views of the hills.",
+    focus: "object-[50%_70%]",
   },
   {
-    title: "Home for Every Chapter",
-    line: "Stay in the community you love as your needs change.",
-    // EXPERIMENT: this AI image shows people, which docs/10-content-v2.md doesn't allow yet.
-    // Needs owner and Andy sign-off (and a docs update) before it goes public.
-    // No "Illustrative concept" label (owner decision, Nov 10, 2026), although
-    // docs/10-content-v2.md asks for one on images that show Apple Blossom Commons buildings.
-    photo: porch,
-    // Keeps the grandmother and child both in view on the wide card.
-    focus: "object-[42%_50%]",
+    // p. 14. The title is the page's lead line without its period (owner asked to keep it), so the
+    // card has no separate lead; the book's own title, "Intelligent neighborhood mobility", is unused.
+    title: "Freedom without needing to drive",
+    body: [
+      "Imagine requesting a low-speed electric cart by voice, phone or a simple call button. With permission, it recognizes your preferences, coordinates a café order and takes you to participating shops, gardens or community activities.",
+      "Start with staffed electric shuttles and accessible boarding. Explore autonomous operation only on validated routes, with remote or on-site human support, safe stopping, weather protocols and regulatory review. Public-road travel and grocery connections require separate assessment.",
+    ],
+    closing: "The freedom to go somewhere should not depend on owning a car.",
+    photo: stepMobility,
+    alt: "Two older women walk a landscaped path between cottages as an attendant helps a resident onto a small electric shuttle.",
+    focus: "object-[60%_70%]",
   },
   {
-    title: "Unhurried",
-    line: "Mornings with nowhere you have to be.",
-    photo: morningMug,
+    // p. 18 (owner chose it over p. 19, "Innovation with a human touch", Dec 13, 2026).
+    title: "A smarter home. A fuller life.",
+    body: [
+      "The most meaningful technology is often the technology that quietly makes life easier. Imagine lighting that gently illuminates a pathway at night, simple voice controls, reminders and convenient communication with family.",
+      "We hope to explore intelligent home design, optional ambient sensors, appliance safety alerts, assistive robotics and telehealth access. Technologies should be evaluated for usability, reliability, cost and compatibility with residents' needs. They are not substitutes for clinical judgment, emergency response or personal care.",
+    ],
+    closing:
+      "Technology should give people more freedom to enjoy the things that matter.",
+    photo: technology,
+    alt: "In a bright cottage living room, an older woman raises her hand toward the windows as the shades rise, while her daughter smiles beside her holding a tablet.",
+    focus: "object-[50%_75%]",
   },
   {
-    title: "Care, Close By",
-    line: "The hospital campus is a short walk from home.",
-    // EXPERIMENT: AI image with people, not yet allowed by docs/10-content-v2.md (needs sign-off).
-    photo: coupleWalking,
+    // p. 23, in full (owner request, Dec 13, 2026).
+    title: "Life is meant to be savored",
+    body: [
+      "Chelan Wine Village is envisioned as a complementary lifestyle district within Apple Blossom Commons, celebrating the region's wine heritage, culinary creativity and local entrepreneurship.",
+      "Potential wineries, breweries, cafés, restaurants, artisan businesses and gathering places could offer experiences throughout the year. The district should complement rather than dominate permanent residential life. Future operators would need to address compatibility, parking, noise, licensing and market demand.",
+    ],
+    closing: "A place to meet an old friend or make a new one.",
+    photo: stepSavored,
+    alt: "Two old friends laugh and hold hands over glasses of wine and a plate of bread and cheese on a stone terrace under a vine-covered pergola, with the lake beyond.",
+    focus: "object-[50%_55%]",
   },
 ];
 
 /**
- * The Home photo steps (owner request, Nov 20–21, 2026, after villiers.ai's "How does it work?"),
- * replacing the five-tile collage. Each step is a text row (title, and on wide screens its line)
- * followed by its photo. As you scroll, each row sticks a little below the one before, so the
- * earlier titles stay in view as a running list, and the next row and photo slide up over the
- * current photo. On phones the rows hold the title only and the line sits on the photo, so the
- * stacked rows leave room for the picture.
+ * "The future of independent living": five stacked chapter cards (owner decision, Dec 13, 2026,
+ * replacing the title rows with text on the photos, so each step can carry a whole Vision Book page).
  *
- * Rows and photos are siblings (each step's wrapper is display: contents) because sticky elements
- * only stick within their parent box, and all ten must share one. Sticking is plain CSS (native
- * scrolling); with reduced motion nothing sticks and the steps simply follow one another.
+ * Left: the heading, the "How it works" button and the five titles as a progress list; it stays put
+ * on wide screens and the current step darkens. Right: one card per step, a photo on top and the
+ * page's words below, dark on sand. As you scroll, each card sticks 12px lower than the one before
+ * and slides up over it, so the edges of earlier cards peek above the current one. A 35svh spacer
+ * after each card holds it fully in view for a while before the next arrives: the words sit at the
+ * bottom of the card, which the next card covers first. Spacers, not margins: a sticky box's own
+ * margin counts against how far it may stick, and would release the earlier cards too soon.
  *
- * Row heights are fixed (52px phones, 72px wide screens) so each sticks exactly one row lower.
- * The section has no bottom padding: the last photo and its margin end exactly at the bottom of
- * the screen (plus 2px of overlap, so rounding never leaves a gap above it), so the stack is complete when the section pins and the map slides over it. Padding
- * there would push the last photo up over the titles first.
+ * Cards stack only where the `stack:` variant applies (app/globals.css): wide screens at least
+ * 720px tall, with motion allowed. There each card is exactly as tall as the screen leaves room for,
+ * and the photo takes whatever height the words don't need. Elsewhere (phones, short laptops,
+ * reduced motion) the cards follow one another with a 3:2 photo, and the list is hidden.
+ *
+ * The cards hold no links: a covered card's link would take keyboard focus where it can't be seen.
  */
 export function PhotoSteps() {
-  const photos = useRef<(HTMLDivElement | null)[]>([]);
+  const cards = useRef<(HTMLElement | null)[]>([]);
   const [active, setActive] = useState(0);
-  // Photos before this index are fully covered by the next row and photo.
-  const [covered, setCovered] = useState(0);
 
-  // The current step is the last photo whose top has passed the middle of the screen. A photo
-  // counts as covered once the next photo has stuck one row below it; covered photos are faded
-  // out, or their antialiased edges show as hairlines around the rows and rounded corners on top.
+  // The current step is the last card whose top has passed 60% of the screen height.
   useEffect(() => {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const mid = window.innerHeight / 2;
-      const tops = photos.current.map((el) => el?.getBoundingClientRect().top ?? Infinity);
+      const line = window.innerHeight * 0.6;
       let i = 0;
-      tops.forEach((top, k) => {
-        if (top < mid) i = k;
+      cards.current.forEach((el, k) => {
+        if (el && el.getBoundingClientRect().top < line) i = k;
       });
       setActive(i);
-      let c = 0;
-      for (let k = 0; k + 1 < tops.length; k++) {
-        const row = photos.current[k + 1]?.previousElementSibling as HTMLElement | null;
-        if (row && tops[k + 1] - tops[k] <= row.offsetHeight + 2) c = k + 1;
-      }
-      setCovered(c);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -113,74 +155,96 @@ export function PhotoSteps() {
   return (
     <section
       aria-labelledby="steps-title"
-      className="grid grid-cols-1 gap-x-[clamp(24px,4vw,64px)] bg-linen px-[clamp(16px,2.4vw,32px)] lg:px-(--frame-gutter) pt-[clamp(40px,5vw,72px)] lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] xl:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"
+      className="grid grid-cols-1 gap-x-[clamp(24px,4vw,64px)] bg-linen px-[clamp(16px,2.4vw,32px)] pb-[clamp(48px,6vw,96px)] pt-[clamp(40px,5vw,72px)] lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] lg:px-(--frame-gutter) xl:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"
     >
       <div>
-        {/* New short heading written in the build; it needs a read by the owner and Andy. */}
-        <h2
-          id="steps-title"
-          className="mb-8 max-w-[420px] text-section leading-none lg:sticky lg:top-[100px] lg:mb-0"
-        >
-          Life at Apple Blossom Commons
-        </h2>
+        <div className="mb-8 flex max-w-[420px] flex-col items-start gap-6 lg:sticky lg:top-[100px] lg:mb-0">
+          <h2 id="steps-title" className="text-section leading-none">
+            The future of independent living
+          </h2>
+          <Link
+            href="/plan/neighborhoods"
+            className={buttonClass("secondary", "md")}
+          >
+            How it works
+          </Link>
+          {/* Progress list. Hidden from screen readers: each card's own heading says the same. */}
+          <ol
+            aria-hidden="true"
+            className="mt-4 hidden flex-col gap-3.5 stack:flex"
+          >
+            {steps.map((s, i) => (
+              <li
+                key={s.title}
+                className={`flex items-center gap-3 text-[17px] leading-snug transition-colors xl:text-[19px] duration-200 ${i === active ? "text-hearth" : "text-muted"}`}
+              >
+                <span
+                  className={`h-[3px] w-5 shrink-0 rounded-full transition-colors duration-200 ${i === active ? "bg-sage-deep" : "bg-line"}`}
+                />
+                {s.title}
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
 
-      <div>
-        {steps.map((s, i) => {
-          const current = i === active;
-          return (
-            <div key={s.title} className="contents" style={{ "--i": i } as CSSProperties}>
-              {/* The text row. Opaque, so it covers the photo before it as it slides up. */}
-              <div
-                className="relative flex h-[52px] items-center bg-linen motion-safe:sticky motion-safe:top-[calc(76px+var(--i)*52px)] lg:grid lg:h-[72px] lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:items-start lg:gap-x-8 lg:pt-3 lg:motion-safe:top-[calc(88px+var(--i)*72px)]"
-              >
-                <h3
-                  className={`flex items-center gap-3 text-[22px] leading-[1.15] transition-colors duration-200 lg:text-[24px] ${current ? "text-hearth" : "text-muted"}`}
-                >
-                  {/* Marks the step in view. */}
-                  <span
-                    aria-hidden="true"
-                    className={`h-[3px] w-5 shrink-0 rounded-full transition-colors duration-200 ${current ? "bg-sage-deep" : "bg-line"}`}
-                  />
-                  {s.title}
-                </h3>
-                <p
-                  className={`hidden text-[20px] leading-[1.3] transition-colors duration-200 lg:block ${current ? "text-hearth" : "text-muted"}`}
-                >
-                  {s.line}
-                </p>
-              </div>
-
-              {/* The photo sticks one row below its own row, so the next row covers its top and
-                  the next photo the rest. The height leaves room for all five rows above it. */}
-              <div
-                ref={(el) => {
-                  photos.current[i] = el;
-                }}
-                // Covered photos fade out with opacity, not visibility, so the line on them
-                // (phones) stays readable to screen readers.
-                className={`relative isolate mb-4 flex h-[clamp(240px,calc(100svh-76px-5*52px-14px),520px)] flex-col justify-end overflow-hidden rounded-[clamp(16px,1.6vw,24px)] p-6 text-white motion-safe:sticky motion-safe:top-[calc(76px+(var(--i)+1)*52px)] lg:mb-6 lg:h-[clamp(280px,calc(100svh-88px-5*72px-22px),560px)] lg:motion-safe:top-[calc(88px+(var(--i)+1)*72px)] ${i < covered ? "opacity-0" : ""}`}
-              >
-                {/* Decorative: the row's heading carries the message, so the photo has empty alt text. */}
+      <div className="flex flex-col gap-6 stack:block">
+        {steps.map((s, i) => (
+          <Fragment key={s.title}>
+            <article
+              ref={(el) => {
+                cards.current[i] = el;
+              }}
+              aria-labelledby={`step-${i}-title`}
+              style={{ "--i": i } as CSSProperties}
+              className="flex flex-col overflow-hidden rounded-[clamp(16px,1.6vw,24px)] bg-sand stack:sticky stack:top-[calc(88px+var(--i)*12px)] stack:h-[min(calc(100svh-160px),860px)] stack:shadow-[0_-1px_0_rgb(59_47_42/0.08)]"
+            >
+              <div className="relative aspect-[3/2] shrink-0 stack:aspect-auto stack:min-h-0 stack:flex-1">
                 <Image
                   src={s.photo}
-                  alt=""
+                  alt={s.alt}
                   fill
                   placeholder="blur"
-                  sizes="(min-width: 1024px) 64vw, 100vw"
-                  className={`-z-10 object-cover ${s.focus ?? "object-[50%_45%]"}`}
+                  sizes="(min-width: 1024px) 60vw, 100vw"
+                  className={`object-cover ${s.focus ?? "object-center"}`}
                 />
-                {/* Phones: the line sits on the photo, white on a soft dark-brown fade
-                    (docs/04-design-direction.md, rule 3). Wide screens show it in the row instead. */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(59_47_42/0.78)_0%,rgb(59_47_42/0.6)_35%,rgb(59_47_42/0)_70%)] lg:hidden"
-                />
-                <p className="max-w-[440px] text-[20px] leading-snug lg:hidden">{s.line}</p>
               </div>
-            </div>
-          );
-        })}
+              {/* Type hierarchy (owner request, Dec 13, 2026: headings and body read too alike, and
+                  paragraph breaks were lost). Title large; lead bold; body at the site's 1.45 line
+                  height with 0.85em between paragraphs, clearly more than the ~10px between lines;
+                  the closing line set off by a sage rule rather than competing with the title. */}
+              <div className="flex shrink-0 flex-col gap-5 px-6 pb-7 pt-6 sm:px-10 sm:pb-9 sm:pt-8 stack:gap-4 stack:px-9 stack:pb-8 stack:pt-7">
+                <div className="flex flex-col gap-2">
+                  <h3
+                    id={`step-${i}-title`}
+                    className="text-[28px] leading-[1.05] lg:text-[clamp(28px,2.4vw,34px)]"
+                  >
+                    {s.title}
+                  </h3>
+                  {s.lead && (
+                    <p className="text-[19px] font-bold leading-snug xl:text-[20px]">
+                      {s.lead}
+                    </p>
+                  )}
+                </div>
+                <div className="flex max-w-[720px] flex-col gap-[0.85em] text-[17px] leading-[1.45] xl:text-[18px]">
+                  {s.body.map((para) => (
+                    <p key={para.slice(0, 24)}>{para}</p>
+                  ))}
+                </div>
+                <p className="max-w-[720px] border-l-[3px] border-sage-deep pl-4 font-display text-[19px] font-semibold leading-snug xl:text-[20px]">
+                  {s.closing}
+                </p>
+              </div>
+            </article>
+            {i < steps.length - 1 && (
+              <div
+                aria-hidden="true"
+                className="hidden h-[35svh] stack:block"
+              />
+            )}
+          </Fragment>
+        ))}
       </div>
     </section>
   );
