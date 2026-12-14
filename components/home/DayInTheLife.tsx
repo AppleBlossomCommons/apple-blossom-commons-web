@@ -2,7 +2,8 @@ import Image, { type StaticImageData } from "next/image";
 import morningBlinds from "@/public/images/home/day-0800-morning-blinds.jpg";
 import videoVisit from "@/public/images/home/day-0900-video-visit.jpg";
 import marketHall from "@/public/images/plan/village-market-hall.webp";
-import vintnersWalk from "@/public/images/plan/village-vintners-walk.webp";
+import visionTechnology from "@/public/images/plan/vision-technology.webp";
+import { visionImages } from "@/lib/place-images";
 
 type Moment = { time: string; text: string; photo: StaticImageData; alt: string; focus?: string };
 
@@ -11,7 +12,9 @@ type Moment = { time: string; text: string; photo: StaticImageData; alt: string;
 // left out: it's a phase 3 idea (p. 17) and would read as a promise on Home.
 //
 // One picture per moment (owner request, Dec 13, 2026), all AI renderings. 8 a.m. and 9 a.m. were
-// made for these lines (prompts #1 and #2 in Claude outputs/image-prompts-2026-12-13.md).
+// made for these lines (prompts #1 and #2 in Claude outputs/image-prompts-2026-12-13.md). 10 a.m.
+// shares the Neighborhoods "Technology that supports people" picture (owner request, Dec 13, 2026):
+// the shuttle waits outside the window. It shows a robot with a face, still waiting on Andy's sign-off.
 const moments: Moment[] = [
   {
     time: "8 a.m.",
@@ -30,8 +33,10 @@ const moments: Moment[] = [
   {
     time: "10 a.m.",
     text: "You ask your assistant to arrange a ride to the café and confirm your usual coffee order.",
-    photo: vintnersWalk,
-    alt: "Illustrative concept of Vintner's Walk: an older couple with coffee cups strolls a quiet lane of timber and stone shopfronts with café tables, planters and string lights.",
+    photo: visionTechnology,
+    alt: visionImages.technology.alt,
+    // Keeps the woman, the shuttle outside and the robot in the tall desktop crop.
+    focus: "object-[60%_50%]",
   },
   {
     time: "Later",
@@ -56,7 +61,11 @@ export function DayInTheLife() {
         <h2 id="day-title" className="text-section leading-none">
           A day in the life
         </h2>
-        <p className="max-w-[520px] text-xl text-muted">From morning coffee to sunset.</p>
+        {/* Vision Book p. 11's closing line, moved up beside the heading (owner asked for an audit,
+            Dec 13, 2026): at the bottom it echoed "You decide when to return home." and sat alone
+            above a gap. The book's subtitle, "From morning coffee to sunset.", was dropped: the time
+            labels on the photos already walk through the day. */}
+        <p className="max-w-[520px] font-display text-[clamp(24px,2.2vw,30px)] font-semibold leading-snug">Your day belongs to you.</p>
       </div>
 
       <ol className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -79,7 +88,6 @@ export function DayInTheLife() {
           </li>
         ))}
       </ol>
-      <p className="mt-12 font-display text-[clamp(24px,2.2vw,30px)] font-semibold leading-snug sm:mt-16">Your day belongs to you.</p>
     </section>
   );
 }
