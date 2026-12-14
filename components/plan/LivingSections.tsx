@@ -27,7 +27,7 @@ import orchardKitchen from "@/public/images/home/orchard-grove-kitchen.jpg";
 
 const sectionPad = "px-5 py-16 sm:px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter) sm:py-[96px]";
 const headingClass = "text-[34px] leading-none sm:text-section";
-const introClass = "max-w-[760px] text-xl leading-normal sm:text-[23px]";
+const introClass = "max-w-[760px] text-xl leading-lead sm:text-[23px]";
 const subheadingClass = "text-2xl leading-[1.1] tracking-[-0.02em] sm:text-[30px]";
 
 /* ------------------------------------------------------------------------------------------------
@@ -373,7 +373,7 @@ export function DifferentBand() {
           <h2 id="different-title" className={subheadingClass}>
             What makes this one different
           </h2>
-          <p className="text-xl leading-normal sm:text-[23px]">
+          <p className="text-xl leading-lead sm:text-[23px]">
             Many communities like this are a single campus set apart from town. Here, the senior neighborhoods are part of a larger community,
             next to family homes, parks, trails, a small village of cafés and tasting rooms, and a hospital campus.
           </p>

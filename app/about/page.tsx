@@ -99,7 +99,7 @@ export default function AboutPage() {
                 A place to call home, planned with patience
               </Reveal>
             </div>
-            <Reveal as="p" kind="fade" className="pb-2 sm:text-[21px] sm:leading-normal">
+            <Reveal as="p" kind="fade" className="pb-2 sm:text-[21px] sm:leading-lead">
               Apple Blossom Commons is a community being planned near Lake Chelan for people at every stage of life. Behind it are people who
               care about this place and want to get it right, even if that takes time.
             </Reveal>

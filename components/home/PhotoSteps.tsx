@@ -10,7 +10,7 @@ import {
   useState,
 } from "react";
 import { buttonClass } from "@/components/site/buttons";
-import porch from "@/public/images/home/porch-every-chapter.jpg";
+import stepNeighborhood from "@/public/images/home/step-neighborhood.jpg";
 import stepHealthcare from "@/public/images/home/step-healthcare.jpg";
 import stepMobility from "@/public/images/home/step-mobility.jpg";
 import stepSavored from "@/public/images/home/step-savored.jpg";
@@ -44,9 +44,10 @@ const steps: Step[] = [
       "Our aspiration is a neighborhood where people can continue to discover, contribute and belong, regardless of whether they can drive. The future is not an institutional setting: it is an ordinary, beautiful life with extraordinary support.",
     ],
     closing: "Because growing older should never mean living less.",
-    photo: porch,
-    alt: "A grandmother reads a picture book with her granddaughter at a table on a cottage porch, with blossoming trees and golden hills beyond.",
-    focus: "object-[42%_50%]",
+    // Made for this card after the Vision Book's p. 10 illustration (prompt #11, Dec 13, 2026).
+    photo: stepNeighborhood,
+    alt: "On a flower-lined lane between single-storey cottages, two older friends walk with coffee, a care aide pushes a smiling resident in a wheelchair, and neighbors tend raised garden beds, with a café, the lake and golden hills beyond.",
+    focus: "object-[40%_62%]",
   },
   {
     // p. 13. Names the hospital and clinic only as nearby (CLAUDE.md, Dec 13, 2026 update); the
@@ -209,14 +210,14 @@ export function PhotoSteps() {
                 />
               </div>
               {/* Type hierarchy (owner request, Dec 13, 2026: headings and body read too alike, and
-                  paragraph breaks were lost). Title large; lead bold; body at the site's 1.55 line
+                  paragraph breaks were lost). Title large; lead bold; body at the site's 1.45 line
                   height with 0.85em between paragraphs, clearly more than the ~10px between lines;
                   the closing line set off by a sage rule rather than competing with the title. */}
               <div className="flex shrink-0 flex-col gap-5 px-6 pb-7 pt-6 sm:px-10 sm:pb-9 sm:pt-8 stack:gap-4 stack:px-9 stack:pb-8 stack:pt-7">
                 <div className="flex flex-col gap-2">
                   <h3
                     id={`step-${i}-title`}
-                    className="text-[30px] leading-[1.05] lg:text-[clamp(32px,3vw,42px)]"
+                    className="text-[28px] leading-[1.05] lg:text-[clamp(28px,2.4vw,34px)]"
                   >
                     {s.title}
                   </h3>
@@ -226,7 +227,7 @@ export function PhotoSteps() {
                     </p>
                   )}
                 </div>
-                <div className="flex max-w-[720px] flex-col gap-[0.85em] text-[17px] leading-[1.55] xl:text-[18px]">
+                <div className="flex max-w-[720px] flex-col gap-[0.85em] text-[17px] leading-[1.45] xl:text-[18px]">
                   {s.body.map((para) => (
                     <p key={para.slice(0, 24)}>{para}</p>
                   ))}

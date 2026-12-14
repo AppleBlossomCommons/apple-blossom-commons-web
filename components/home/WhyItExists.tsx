@@ -36,7 +36,7 @@ export function WhyItExists() {
           <h2 id="why-title" className="max-w-[16ch] text-[40px] leading-[1.02] sm:text-[clamp(48px,4.6vw,68px)]">
             Growing older without growing apart
           </h2>
-          <div className="flex max-w-[620px] flex-col gap-5 text-xl leading-normal">
+          <div className="flex max-w-[620px] flex-col gap-5 text-xl leading-lead">
             <p>
               Home is where memories live and friendships grow. Yet changing mobility, housing costs and the demands of maintaining a home can
               make remaining in a familiar community difficult. We believe there should be more possibilities.

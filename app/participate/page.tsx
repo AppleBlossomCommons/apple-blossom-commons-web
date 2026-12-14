@@ -56,7 +56,7 @@ export default function ParticipatePage() {
             <Reveal as="h1" kind="head" id="participate-title" className="text-[46px] leading-[0.98] sm:text-page sm:leading-[0.96] sm:tracking-[-0.03em]">
               How can I participate?
             </Reveal>
-            <Reveal as="p" kind="fade" className="pb-2 sm:text-[21px] sm:leading-normal">
+            <Reveal as="p" kind="fade" className="pb-2 sm:text-[21px] sm:leading-lead">
               Apple Blossom Commons will take shape over many years, and the people of Chelan should have a voice in it. Here&apos;s how to learn
               more, share your views or get involved.
             </Reveal>

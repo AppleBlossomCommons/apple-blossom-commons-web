@@ -57,7 +57,7 @@ export function Hero() {
             ))}
           </h1>
           <div className="flex max-w-[520px] flex-col gap-6 pb-2">
-            <p data-intro-el="sub" className="text-[clamp(19px,1.5vw,21px)] leading-normal">
+            <p data-intro-el="sub" className="text-[clamp(19px,1.5vw,21px)] leading-lead">
               {SUBLINE}
             </p>
             <div className="flex flex-wrap gap-3">

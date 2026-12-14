@@ -33,7 +33,7 @@ export function PlanSubHero({ id, title, lede, photo }: { id: string; title: str
           <Reveal as="h1" kind="head" id={id} className="text-[46px] leading-[0.98] tracking-[-0.03em] sm:text-page sm:leading-[0.95]">
             {title}
           </Reveal>
-          <Reveal as="p" kind="fade" className="max-w-[760px] text-xl leading-normal sm:text-[23px]">
+          <Reveal as="p" kind="fade" className="max-w-[760px] text-xl leading-lead sm:text-[23px]">
             {lede}
           </Reveal>
           <p className="text-[0.9375rem] text-muted">{PLAN_DISCLAIMER}</p>
@@ -69,7 +69,7 @@ export function PlanIntro() {
         <h2 id="plan-overview" className={`${eyebrow} self-start border-t-[3px] border-white pt-3 !text-white`}>
           Overview
         </h2>
-        <Reveal as="p" kind="fade" className="text-xl sm:max-w-[min(560px,50vw)] leading-normal sm:text-[28px] sm:leading-[1.35] sm:tracking-[-0.005em]">
+        <Reveal as="p" kind="fade" className="text-xl sm:max-w-[min(560px,50vw)] leading-lead sm:text-[28px] sm:leading-[1.35] sm:tracking-[-0.005em]">
           Apple Blossom Commons is planned around a simple idea: the years after work are better when a good home, good care and good neighbors
           are close together.
         </Reveal>
@@ -150,7 +150,7 @@ export function CareCloseBy() {
           <Reveal as="h2" kind="head" id="care-title" className="text-[34px] leading-none sm:text-section">
             Care, close by
           </Reveal>
-          <Reveal as="p" kind="fade" className="max-w-[560px] text-xl leading-normal sm:text-[23px]">
+          <Reveal as="p" kind="fade" className="max-w-[560px] text-xl leading-lead sm:text-[23px]">
             The senior neighborhoods, Orchard Grove and Heritage Grove, are planned within a short walk of the hospital campus. The Wellness
             District nearby is planned for clinics, therapy and medical-assisted living.
           </Reveal>
@@ -168,7 +168,7 @@ export function CareCloseBy() {
           <h3 id="technology" className="text-[34px] leading-none sm:text-section">
             Technology that supports people
           </h3>
-          <p className="max-w-[560px] text-xl leading-normal sm:text-[23px]">
+          <p className="max-w-[560px] text-xl leading-lead sm:text-[23px]">
             Technology is planned to take on the routine work, so the people who give care have more time for the people they care for. It will
             never replace them.
           </p>

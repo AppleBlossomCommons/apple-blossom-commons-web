@@ -13,7 +13,7 @@ import { getPlaceImage, type PlaceImage } from "@/lib/place-images";
 
 const sectionPad = "px-5 py-16 sm:px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter) sm:py-[96px]";
 const headingClass = "text-[34px] leading-none sm:text-section";
-const introClass = "max-w-[760px] text-xl leading-normal sm:text-[23px]";
+const introClass = "max-w-[760px] text-xl leading-lead sm:text-[23px]";
 const linkClass =
   "inline-flex min-h-11 items-center self-start font-bold text-hearth underline decoration-sage-deep decoration-2 underline-offset-4 hover:text-hearth";
 

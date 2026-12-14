@@ -31,11 +31,11 @@ export function PlanNotPromise() {
           <h2 id="vision-band-title" className="max-w-[16ch] text-section leading-none">
             A vision, not a finished development
           </h2>
-          <p className="max-w-[560px] text-xl leading-normal">
+          <p className="max-w-[560px] text-xl leading-lead">
             Apple Blossom Commons is an independent master-planning and land stewardship initiative. Its purpose is to establish a coherent
             framework for complementary projects, not to promise that every proposed building or service will be delivered.
           </p>
-          <p className="max-w-[560px] text-xl leading-normal">
+          <p className="max-w-[560px] text-xl leading-lead">
             Our role is to nurture the vision, coordinate opportunities and invite others to help create something lasting.
           </p>
           <Link href="/about#who-we-are" className={`mt-2 self-start ${buttonClass("secondary", "md")}`}>

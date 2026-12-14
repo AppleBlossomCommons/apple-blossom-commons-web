@@ -10,7 +10,7 @@ import { visionImages } from "@/lib/place-images";
 
 const sectionPad = "px-5 py-16 sm:px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter) sm:py-[96px]";
 const headingClass = "text-[34px] leading-none sm:text-section";
-const introClass = "max-w-[760px] text-xl leading-normal sm:text-[23px]";
+const introClass = "max-w-[760px] text-xl leading-lead sm:text-[23px]";
 const inlineLink = "font-bold text-hearth underline decoration-sage-deep decoration-2 underline-offset-4 hover:decoration-hearth";
 
 const pillars: { place: Place; image: keyof typeof visionImages; more: { href: string; label: string } }[] = [

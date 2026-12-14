@@ -122,6 +122,14 @@
   --text-card: clamp(28px, 2.2vw, 32px);
   --text-card--line-height: 1;
 
+  /*
+   * Line spacing for reading text (owner request, Dec 13, 2026: tighter throughout). Body text is
+   * 1.45 (set on body below); `leading-lead` is for larger lead paragraphs (20–23px), and text-lg
+   * (18px) matches the body instead of Tailwind's own 1.56.
+   */
+  --leading-lead: 1.4;
+  --text-lg--line-height: 1.45;
+
   /* Radii from the handoff: hero 32px (24px on phones), cards, tiles and map 16px, chips 12px. */
   --radius-hero: 32px;
   --radius-hero-sm: 24px;
@@ -154,7 +162,8 @@
     color: var(--hearth);
     font-family: var(--font-sans);
     font-size: 1.125rem;
-    line-height: 1.55;
+    /* 1.45 since Dec 13, 2026 (owner: body spacing felt loose); was 1.55. docs/04, Typography. */
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
   }
 

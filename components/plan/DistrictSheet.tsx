@@ -64,7 +64,7 @@ export function DistrictSheet({
           <h1 id={hero.id} className="text-[46px] leading-[0.95] tracking-[-0.03em] sm:text-page">
             {hero.title}
           </h1>
-          <p className="max-w-[640px] text-xl leading-normal sm:text-[23px]">{hero.lede}</p>
+          <p className="max-w-[640px] text-xl leading-lead sm:text-[23px]">{hero.lede}</p>
         </div>
 
         <div className="grid items-start gap-6 min-[1000px]:grid-cols-[minmax(320px,380px)_minmax(0,1fr)] min-[1000px]:gap-10">

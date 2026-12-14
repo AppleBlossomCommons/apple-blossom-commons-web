@@ -68,7 +68,7 @@ Section heading: "The future of independent living" (V, the book's section title
 
 | Card | Page | Lead line | Closing line | Photo |
 |---|---|---|---|---|
-| A neighborhood that grows with you (owner asked not to use "home" here) | V, p. 10 | Imagine growing older without growing limited. | Because growing older should never mean living less. | Porch |
+| A neighborhood that grows with you (owner asked not to use "home" here) | V, p. 10 | Imagine growing older without growing limited. | Because growing older should never mean living less. | Cottage lane after the book's p. 10 illustration (`step-neighborhood.jpg`, prompt #11) |
 | Healthcare close to home | V, p. 13 | Virtual when appropriate. Physical when needed. | Care that fits into life, rather than life revolving around care. | Nurse's home visit (`step-healthcare.jpg`) |
 | Freedom without needing to drive (the page's lead line, kept as the title at the owner's request; the book's title "Intelligent neighborhood mobility" is unused) | V, p. 14 | none | The freedom to go somewhere should not depend on owning a car. | Walking lane and staffed shuttle (`step-mobility.jpg`) |
 | A smarter home. A fuller life. (owner chose p. 18 over p. 19, "Innovation with a human touch") | V, p. 18 | none | Technology should give people more freedom to enjoy the things that matter. | Smart home, ordinary light switch (`plan/technology-human-touch.jpg`) |

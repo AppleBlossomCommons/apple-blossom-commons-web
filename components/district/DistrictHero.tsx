@@ -119,7 +119,7 @@ export function DistrictHero({ slug, n, name, familyLabel, color, summary }: Dis
         <motion.h1 {...part(0)} id="district-title" className="text-hero leading-[0.95] tracking-[-0.03em]">
           {name}
         </motion.h1>
-        <motion.p {...part(2)} className="max-w-[600px] text-[clamp(19px,1.6vw,22px)] leading-normal">
+        <motion.p {...part(2)} className="max-w-[600px] text-[clamp(19px,1.6vw,22px)] leading-lead">
           {summary}
         </motion.p>
         {video && (
