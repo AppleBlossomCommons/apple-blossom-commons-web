@@ -64,19 +64,21 @@ Photo beside the words: `heritage-garden-raised-beds.jpg` (AI). *Dec 13, 2026 (o
 
 ### The future of independent living (`components/home/PhotoSteps.tsx`)
 
-Section heading: "The future of independent living" (V, the book's section title, pp. 10–17). Button "How it works" (ours) → `/plan/neighborhoods`. The rows hold the title only; the line and detail sit on the photo, because Andy's lines are longer than a row allows.
+Section heading: "The future of independent living" (V, the book's section title, pp. 10–17). Button "How it works" (ours) → `/plan/neighborhoods`. *Dec 13, 2026 (owner decision):* each step is now a card carrying one whole Vision Book page, word for word: title, bold lead line (where the page has one), the body paragraphs and the italic closing line. The book's small labels (such as "Home · Mobility · Community") and image captions are left out.
 
-| Title | Line | Detail | Photo |
-|---|---|---|---|
-| A neighborhood that grows with you (V, p. 10; owner asked not to use "home" here) | Imagine growing older without growing limited. (V, p. 10) | Single-level cottages could incorporate step-free entries, accessible bathrooms, adaptable kitchens, good lighting and comfortable porches. (V, p. 12) | Porch |
-| Healthcare close to home (V, p. 13) | Virtual when appropriate. Physical when needed. (V, p. 13) | Routine follow-ups, chronic condition management and preventive consultations could be conducted remotely when appropriate. (V, p. 13) | Nurse's home visit (`step-healthcare.jpg`) |
-| Freedom without needing to drive (V, p. 14; owner asked to keep it) | The freedom to go somewhere should not depend on owning a car. (V, p. 14) | Cottage clusters could prioritize landscaped walking routes, shaded seating, accessible crossings and low-speed mobility corridors. (V, p. 15) | Walking lane and staffed shuttle (`step-mobility.jpg`) |
-| Innovation with a human touch (V, p. 19) | Make technology intuitive, personal and optional. (V, p. 16) | Residents could choose which services to activate, who receives alerts and how data is shared. Human assistance and ordinary manual controls should remain available. (V, p. 12) | Smart home, ordinary light switch (`plan/technology-human-touch.jpg`) |
-| Life is meant to be savored (V, p. 23) | A place to meet an old friend or make a new one. (V, p. 23) | Potential wineries, breweries, cafés, restaurants, artisan businesses and gathering places could offer experiences throughout the year. (V, p. 23) | Friends on a tasting-room terrace (`step-savored.jpg`) |
+| Card | Page | Lead line | Closing line | Photo |
+|---|---|---|---|---|
+| A neighborhood that grows with you (owner asked not to use "home" here) | V, p. 10 | Imagine growing older without growing limited. | Because growing older should never mean living less. | Porch |
+| Healthcare close to home | V, p. 13 | Virtual when appropriate. Physical when needed. | Care that fits into life, rather than life revolving around care. | Nurse's home visit (`step-healthcare.jpg`) |
+| Freedom without needing to drive (the page's lead line, kept as the title at the owner's request; the book's title "Intelligent neighborhood mobility" is unused) | V, p. 14 | none | The freedom to go somewhere should not depend on owning a car. | Walking lane and staffed shuttle (`step-mobility.jpg`) |
+| A smarter home. A fuller life. (owner chose p. 18 over p. 19, "Innovation with a human touch") | V, p. 18 | none | Technology should give people more freedom to enjoy the things that matter. | Smart home, ordinary light switch (`plan/technology-human-touch.jpg`) |
+| Life is meant to be savored (in full, owner request) | V, p. 23 | none | A place to meet an old friend or make a new one. | Friends on a tasting-room terrace (`step-savored.jpg`) |
+
+The bodies are in `components/home/PhotoSteps.tsx`; a script checked all 22 lines against the book text (0 differences). p. 13 names Lake Chelan Health Hospital and Columbia Valley Community Health as nearby and continues "Future partnerships could explore home health…", then "No provider participation is assumed." Neither is called a partner, but Andy should see this card.
 
 The four new step photos and the 8 a.m. and 9 a.m. photos below were made in Gemini for these lines on Dec 13, 2026 (prompts in `Claude outputs/image-prompts-2026-12-13.md`). They are AI images with people, published under the owner's decision and still waiting on Andy's sign-off. The shuttle looks self-driving, like the Vision Book cover, but carries an attendant: shuttles start staffed (p. 14).
 
-Each step should eventually link to its own section once the Neighborhoods and Village pages are rewritten; for now there is one "How it works" button (a link on each photo would take keyboard focus under the next photo).
+Each step should eventually link to its own section once the Neighborhoods and Village pages are rewritten; for now there is one "How it works" button (a link on a card would take keyboard focus under the next card).
 
 ### A day in the life (`components/home/DayInTheLife.tsx`)
 

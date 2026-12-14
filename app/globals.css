@@ -1,6 +1,17 @@
 @import "tailwindcss";
 
 /*
+ * `stack:` applies where the Home photo-step cards stack (components/home/PhotoSteps.tsx): wide
+ * screens tall enough to show a whole card, with motion allowed. Elsewhere the cards simply follow
+ * one another.
+ */
+@custom-variant stack {
+  @media (min-width: 64rem) and (min-height: 45rem) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
+/*
  * Warm palette v1, owner-approved 2026-10-22, brightened with the vibrant accents on 2026-10-25
  * (docs/04-design-direction.md),
  * with the "1b Open Field" type, radii and motion from the Phase 1 design handoff
