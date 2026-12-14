@@ -121,7 +121,7 @@ All V, p. 3: the heading; "Apple Blossom Commons is an independent master-planni
 ## 4. Still to do
 
 - **Plan pages stay at three.** Neighborhoods for a lifetime becomes the independent-living page (cottage, healthcare, getting around, assistant, four-phase roadmap; the four levels of support below as "more support, next door"). "How the plan comes together" (principles in practice, process, infrastructure and resilience) goes on About Us. When those land, point the Home links above at the new sections.
-- Partner with Us, from pp. 30–32.
+- Partner with Us: built and approved (section 7). Connecting the forms to email, and the Privacy page, are still to do.
 - Rewrites: Neighborhoods, Village and Chelan (Why Chelan → "From destination to home"; learning), About Us, Participate (FAQ answers, community benefits), district page links.
 - Andy to read the new Home copy.
 - **Andy to confirm the Vision Narrative's status** (section 5): it is used word for word, like the Vision Book.
@@ -179,3 +179,29 @@ Andy's feedback after the seven-chapter Home: too much to scroll through on Home
 
 Still open: the copy kept from the old Plan pages (the village, walking, parks, the four levels of support) predates the Vision Book; it was checked against the rules in `CLAUDE.md` but not rewritten in Andy's words.
 
+## 7. Partner with Us (built Dec 13, 2026; approved Dec 15, 2026)
+
+`app/partners/page.tsx`. **Approved by the owner, Dec 15, 2026,** as built: p. 30 left out, "This vision book" kept word for word, and "Technology innovator or entrepreneur" added as a partner type.
+
+Order: Hero → Who we're looking for → A disciplined path to investment → Become a Partner (form). p. 30 ("Shared opportunities for public benefit") is left out because its list of partners names "public agencies", and Andy's sentences aren't shortened (approved Dec 15, 2026). The book's small labels (Developers · Operators · Innovators; Due diligence · Agreement · Execution) are left out, as on Home. Checked against the PDF text by script (0 differences).
+
+| Text | Source |
+|---|---|
+| Partner with Us (eyebrow) | Ours |
+| Help bring the vision to life | V, p. 31 (heading) |
+| Bring your expertise. Share your imagination. Help create something lasting. | V, p. 31 (closing line, used under the hero heading) |
+| Become a Partner (button, section heading) | Ours (`docs/07`) |
+| Who we're looking for (heading) | Ours |
+| Apple Blossom Commons invites qualified residential developers, land purchasers, senior living operators, healthcare organizations, technology innovators and entrepreneurs to explore complementary opportunities. We seek partners who bring both execution capability and respect for the broader vision. | V, p. 31 |
+| Potential structures may include land transactions, joint development arrangements, operating partnerships and other separately negotiated collaborations. Each opportunity must be evaluated for market demand, financing, infrastructure, design compatibility and long-term operational responsibilities. | V, p. 31 |
+| A disciplined path to investment | V, p. 32 (heading) |
+| The master plan provides a common vision, but individual projects must stand on their own merits. Prospective partners should undertake due diligence on land rights, approvals, infrastructure, costs, demand and operating assumptions before making commitments. | V, p. 32 |
+| A phased approach may allow lessons from early projects to inform later development. Partner selection should consider experience, financial capacity, design quality and alignment with the guiding principles. This vision book is an invitation to discussion, not an offer of securities, a financial projection or a representation of committed funding. | V, p. 32 (says "This vision book"; kept word for word, approved Dec 15, 2026) |
+| Commercial viability and community purpose should reinforce each other. | V, p. 32 (closing line) |
+| Tell us who you are and what you have in mind. A member of Chelan Village, LP will follow up. | Ours |
+| Form labels, errors, "Send inquiry", "Thank you for your inquiry. A member of Chelan Village, LP will follow up." | Ours (`docs/07`) |
+| Page description (search results) | Ours, built from p. 31's list |
+
+Photo: `public/images/partners/partners-hero-land.jpg`, the land today from Andy's drone flight DJI_0155 (0:28), with the hospital campus, the town and the lake beyond.
+
+The robot, self-driving and car-free lines that this branch first fixed on the old Plan pages were already replaced on main when those pages moved to Our Vision (Dec 14, 2026). Still open: the Research Library report "Growing older by the lake" (`data/research.json`) lists "robots for routine tasks" as planned. It is research content from Cowork, so it was not changed here.

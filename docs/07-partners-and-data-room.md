@@ -22,6 +22,8 @@ Common fields: name, email, phone (optional), message, how they heard about it, 
 
 Final list of types (owner decision, Oct 22, 2026): Investor · Operator or brand partner · Strategic land buyer or developer · Community organization · Other. "Public agencies" is not an audience or partner type.
 
+*Dec 13, 2026 (built; `docs/17`, section 5):* "Technology innovator or entrepreneur" was added after Strategic land buyer, because the Vision Book (p. 31) invites them; its follow-up is "What you work on". Land buyers are asked product type, acreage range and districts of interest (checkboxes of the ten districts). The consent box reads "Chelan Village, LP may contact me about this inquiry." Delivery is the same as the Participate forms (`lib/forms/deliver.ts`): saved locally in development, and not yet connected to email on the live site. The Privacy page it links to is still a placeholder.
+
 Build requirements:
 - Validate on the server, with clear inline errors next to each field and labels always visible.
 - Use spam protection that is invisible to normal visitors (for example a honeypot plus rate limiting, or a privacy-respecting challenge). Ask the owner before adding a third-party service.

@@ -18,6 +18,7 @@ rule is "never commit video to this repo". Keep a backup of the originals elsewh
 | `districts/DJI_0171_districts_6-13s_33-42s.mp4` | Summit Recreation Park hero | whole clip (already cut) |
 | `DJI_0150.MP4` | Home, "Close to what matters most" (`public/images/home/nearby-hospital.jpg`) | still at 0:24, cropped on the hospital |
 | `DJI_0151.MP4` | Home, "A vision, not a finished development" (`public/images/home/vision-land-today.jpg`) | still at 0:18 |
+| `DJI_0155.MP4` | Partner with Us hero (`public/images/partners/partners-hero-land.jpg`) | still at 0:28, 2400px wide |
 
 ## Home hero clip
 

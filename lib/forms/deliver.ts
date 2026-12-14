@@ -19,7 +19,7 @@ import path from "node:path";
 export const FORM_RECIPIENTS = ["andyhyeung@gmail.com", "appleblossomcommons@gmail.com"] as const;
 
 export type Submission = {
-  form: "feedback" | "update-list";
+  form: "feedback" | "update-list" | "partner-inquiry";
   receivedAt: string;
   fields: Record<string, string | string[] | boolean>;
 };
