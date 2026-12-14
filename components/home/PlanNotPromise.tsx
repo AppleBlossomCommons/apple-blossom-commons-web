@@ -1,14 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { buttonClass } from "@/components/site/buttons";
-import ourStoryAerial from "@/public/images/about/our-story-aerial.jpg";
+import landToday from "@/public/images/home/vision-land-today.jpg";
 
 /**
  * "A vision, not a finished development": Vision Book p. 3, word for word (owner decision, Dec 13,
  * 2026; docs/17-vision-book-content.md, section 3), just above the Home doorway cards.
  *
- * Beside it, a real drone photo of the land as it is today (also on About Us), which fits the point
- * that this is a plan, not a finished place. The numbered list of the book's three labels (Master
+ * Beside it, a real drone photo of the land as it is today (drone flight DJI_0151, 0:18: open field,
+ * autumn trees, Lake Chelan beyond), which fits the point that this is a plan, not a finished place.
+ * It replaced the About Us aerial on Dec 13, 2026 (owner request): that one centered on the hospital
+ * campus, which now has its own section ("Close to what matters most"). The numbered list of the book's three labels (Master
  * plan, Partners, Phased delivery) was removed the same day: the owner found it awkward. Static, no
  * scroll-in motion. Links to "Who we are" on About Us, where "How the plan comes together" is
  * planned to go (docs/17, section 4).
@@ -19,12 +21,12 @@ export function PlanNotPromise() {
       <div className="grid overflow-hidden rounded-card bg-sand lg:grid-cols-2">
         <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[480px]">
           <Image
-            src={ourStoryAerial}
-            alt="Aerial view over open golden hillside on the edge of Chelan, looking toward Lake Chelan and the mountains beyond."
+            src={landToday}
+            alt="Aerial view over an open golden field edged with autumn trees on the edge of Chelan, looking toward Lake Chelan and the hills beyond."
             fill
             placeholder="blur"
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
+            className="object-cover object-[18%_50%]"
           />
         </div>
         <div className="flex flex-col justify-center gap-5 px-[22px] py-12 sm:px-14 sm:py-16">

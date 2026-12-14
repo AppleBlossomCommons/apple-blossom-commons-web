@@ -1,4 +1,5 @@
 import { preload } from "react-dom";
+import { CloseToWhatMatters } from "@/components/home/CloseToWhatMatters";
 import { DayInTheLife } from "@/components/home/DayInTheLife";
 import { Hero } from "@/components/home/Hero";
 import { HomeIntro } from "@/components/home/HomeIntro";
@@ -28,8 +29,8 @@ import { planDistricts } from "@/lib/plan-props";
  * Vision Book rebuild (owner decision, Dec 13, 2026; docs/17-vision-book-content.md): "Why Apple
  * Blossom Commons" is a new sheet over the hero (later the same day it, the photo steps and the hero
  * were unpinned, owner request: the only motion left is the photo steps' own stacking rows); the photo steps became "What makes it
- * different" with specifics on each photo; "A day in the life" follows them; the map gained an
- * "Already nearby" line; "A vision, not a finished development" sits above the doorways.
+ * different" with specifics on each photo; "A day in the life" follows them; "Close to what matters most"
+ * (p. 22) follows the map as its own section; "A vision, not a finished development" sits above the doorways.
  */
 export default function Home() {
   // The plan sheet sits inside an SVG <image>, which the browser can't discover early.
@@ -55,6 +56,10 @@ export default function Home() {
       </StackSection>
       <StackSection sheet>
         <HomeMap districts={planDistricts()} viewBox={PLAN_VIEWBOX} imageHref={PLAN_SHEET} disclaimer={PLAN_DISCLAIMER} />
+      </StackSection>
+      {/* Its own section since Dec 13, 2026 (owner request): it was a few lines under the map. */}
+      <StackSection className="bg-linen">
+        <CloseToWhatMatters />
       </StackSection>
       {/* A background, so the pinned photo steps don't show through before the tour photo loads. */}
       <StackSection className="bg-linen">

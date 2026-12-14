@@ -57,15 +57,16 @@ export function DayInTheLife() {
       aria-labelledby="day-title"
       className="bg-linen px-[clamp(16px,4vw,56px)] pb-[clamp(64px,7vw,96px)] pt-[clamp(56px,7vw,96px)] lg:px-(--frame-gutter)"
     >
-      <div className="mb-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-end gap-x-16 gap-y-4 sm:mb-14">
+      <div className="mb-10 flex flex-col gap-3 sm:mb-14">
         <h2 id="day-title" className="text-section leading-none">
           A day in the life
         </h2>
         {/* Vision Book p. 11's closing line, moved up beside the heading (owner asked for an audit,
             Dec 13, 2026): at the bottom it echoed "You decide when to return home." and sat alone
             above a gap. The book's subtitle, "From morning coffee to sunset.", was dropped: the time
-            labels on the photos already walk through the day. */}
-        <p className="max-w-[520px] font-display text-[clamp(24px,2.2vw,30px)] font-semibold leading-snug">Your day belongs to you.</p>
+            labels on the photos already walk through the day. Later the same day (owner: still awkward
+            beside the heading, in bold display type) it became a quiet subtitle directly under it. */}
+        <p className="text-xl leading-lead text-muted sm:text-[23px]">Your day belongs to you.</p>
       </div>
 
       <ol className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">

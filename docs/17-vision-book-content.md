@@ -42,7 +42,7 @@ The Vision Book's images (AI, several with crowds, vehicles or orchards) are not
 
 **Owner decision, Dec 13, 2026: use Andy's exact wording wherever the Vision Book has a line for it.** The first build paraphrased the book; the owner caught it, and every line below is now quoted word for word (checked against the PDF text by script). **V** = verbatim, with its page. **Ours** = no Vision Book line exists for that spot (labels, buttons, the approved headline).
 
-Order: Hero → Why Apple Blossom Commons → The future of independent living (photo steps) → A day in the life → Ten neighborhoods, one plan (+ Close to what matters most) → Site tour → A vision, not a finished development → Doorways.
+Order: Hero → Why Apple Blossom Commons → The future of independent living (photo steps) → A day in the life → Ten neighborhoods, one plan → Close to what matters most → Site tour → A vision, not a finished development → Doorways.
 
 ### Hero (`components/home/Hero.tsx`)
 
@@ -86,13 +86,13 @@ One photo per moment (owner request, Dec 13, 2026), all AI renderings: 8 a.m. `d
 
 All V, p. 11: heading "A day in the life", line beside it "Your day belongs to you." (the book's closing line; its subtitle "From morning coffee to sunset." is no longer used) Moments: 8 a.m. "Your cottage opens the blinds and reminds you of a routine appointment." · 9 a.m. "You speak with your clinician by video." · 10 a.m. "You ask your assistant to arrange a ride to the café and confirm your usual coffee order." · Later "You shop for groceries, meet friends, attend a painting class or visit the garden. You decide when to return home." The time labels replace the book's "At 8 a.m.," openings (ours). The two sentences about the neighborhood cart are left out (a phase 3 idea, p. 17).
 
-### Close to what matters most (`components/home/HomeMap.tsx`, under the map)
+### Close to what matters most (`components/home/CloseToWhatMatters.tsx`, its own section after the map since Dec 13, 2026)
 
-All V, p. 22: "Close to what matters most" / "Lake Chelan Health Hospital offers the reassurance of nearby hospital and emergency medical services. Columbia Valley Community Health (CVCH) provides community-based healthcare. Walmart Supercenter offers everyday shopping and household essentials."
+All V, p. 22: "Close to what matters most" / "Lake Chelan Health Hospital offers the reassurance of nearby hospital and emergency medical services. Columbia Valley Community Health (CVCH) provides community-based healthcare. Walmart Supercenter offers everyday shopping and household essentials." The three sentences are listed one per row, unchanged. Photo: `nearby-hospital.jpg`, a close crop of the hospital campus from Andy's drone flight DJI_0150 (0:24).
 
 ### A vision, not a finished development (`components/home/PlanNotPromise.tsx`)
 
-Photo beside the words: `our-story-aerial.jpg`, the real drone view of the land today (also on About Us). The numbered list of the book's three labels (Master plan · Partners · Phased delivery) was removed on Dec 13, 2026 (owner found it awkward).
+Photo beside the words: `vision-land-today.jpg`, open land today from drone flight DJI_0151 (0:18). It replaced `our-story-aerial.jpg` on Dec 13, 2026 because that photo centered on the hospital (owner request). The day section's "Your day belongs to you." became a muted subtitle under its heading the same day. The numbered list of the book's three labels (Master plan · Partners · Phased delivery) was removed on Dec 13, 2026 (owner found it awkward).
 
 All V, p. 3: the heading; "Apple Blossom Commons is an independent master-planning and land stewardship initiative. Its purpose is to establish a coherent framework for complementary projects, not to promise that every proposed building or service will be delivered."; "Our role is to nurture the vision, coordinate opportunities and invite others to help create something lasting."; Button "Who we are" (ours) → `/about#who-we-are`.
 
