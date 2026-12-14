@@ -44,12 +44,31 @@ The Vision Book's images (AI, several with crowds, vehicles or orchards) are not
 
 Order: Hero → Why Apple Blossom Commons → The future of independent living (photo steps) → A day in the life → Ten neighborhoods, one plan → Close to what matters most → Site tour → A vision, not a finished development → Doorways.
 
-### Hero (`components/home/Hero.tsx`)
+### Hero (`components/home/Hero.tsx`, `components/home/VisionFilm.tsx`)
+
+*Dec 14, 2026 (Andy's phone feedback; proposal in `Claude outputs/home-vision-film-proposal-2026-12-14.md`):* the hero card is 80–120px shorter than the screen, so the top of the next section shows below it (Andy took the full-screen hero for the whole page). The drone clip became a 67.5-second film of seven sections from the clips Andy picked (`scripts/home-video/prepare.mjs`), one per act of the planned one-minute vision film. *Revised Dec 14, 2026 (owner):* the three slogans sit in the opening, after the 150-acre line; the sections after it follow the book's own p. 2 framework, Beauty · Independence · Belonging, then Our legacy, with one or two closing lines each (13 lines in all, every one verbatim). On screen the first is labelled "Why Chelan?" (ours), because "Beauty" alone could read as a beauty business, and the label above each line shows the section only, no page numbers (owner decisions, same day). The film was re-timed to this script and re-uploaded the same day: shots change at 0:11, 0:17, 0:27, 0:34, 0:39 and 0:50.
+
+*Built Dec 14, 2026 (owner's go-ahead; the script still goes to Andy):* the words are real text over the film, "The vision in one minute", one line at a time, following the video's clock. They live in `data/vision-film.json` (lines, start times, section labels; the page numbers there are for checking only). A bar of the five sections fills as the film plays and jumps there when pressed, with Pause/Play/Replay and a "Continue" link to the next section (it turns light at the end). "Explore the plan" and "Take the site tour" stay on screen throughout. With reduced motion, or without a video, nothing plays on its own: Back and Next step through the lines, and Play starts the film from the line on screen. Screen readers get the heading and the whole script as a list, and hear a line only when they choose one. The film pauses while the hero is scrolled out of view. To change a line, edit the JSON; to change when lines change, edit the JSON and `scripts/home-video/prepare.mjs` together, then re-cut and re-upload the film.
+
+The hero's lines, in order (all V, word for word; the first two were the hero's headline and subline before the film):
 
 | Text | Source |
 |---|---|
 | Embracing the beauty of Chelan. Envisioning a future for generations. | V, p. 1 (cover line; replaced "Home for every generation of Chelan." on Dec 13, 2026, owner request) |
-| We envision elegant residences, charming cottages and affordable housing within a senior-friendly, technology-assisted community. | V, p. 2 |
+| A 150-acre master-planned vision for healthy living, active aging, technology-assisted independence and lasting connections. | V, p. 1 (cover; replaced p. 2's "We envision elegant residences, charming cottages and affordable housing within a senior-friendly, technology-assisted community." on Dec 14, 2026, Andy's request; 150 read from `siteAcres` in `data/key-facts.json`) |
+| Inspired by Nature. Guided by Humanity. Empowered by Technology. | V, p. 1 (cover; one phrase at a time) |
+| There is something extraordinary about Chelan. | V, p. 2 |
+| The intention is to reveal and celebrate what makes Chelan special, not to replace it. | V, p. 4 |
+| Imagine growing older without growing limited. | V, p. 10 |
+| Technology should quietly support dignity. | V, p. 12 |
+| Care that fits into life, rather than life revolving around care. | V, p. 13 |
+| The freedom to go somewhere should not depend on owning a car. | V, p. 14 |
+| Beauty and dignity should not depend on the price of a home. | V, p. 21 |
+| A place to meet an old friend or make a new one. | V, p. 23 |
+| Honor those who have shaped Chelan. Welcome those who will help shape its future. | V, p. 29 |
+| Inspired by the beauty of Chelan. Designed around people. Envisioned for generations. | V, p. 33 |
+| Section labels: The vision · Why Chelan? · Independence · Belonging · Our legacy | Ours: "The vision", "Why Chelan?" (stands for the book's "Beauty"). V: "Independence", "Belonging" (p. 2), "Our legacy" (p. 33) |
+| The vision in one minute (screen-reader title of the script); Continue; Play the film / Pause the film / Replay the film; Previous line / Next line | Ours |
 
 ### Why Apple Blossom Commons (`components/home/WhyItExists.tsx`)
 

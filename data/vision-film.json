@@ -1,0 +1,45 @@
+{
+  "_meta": {
+    "asOf": "2026-12-14",
+    "note": "The words of the Home hero film ('The vision in one minute'), laid over the drone film as real text. Every line is the Vision Book's wording, unchanged (Reference edition, Dec 2026; 'page' is the PDF page, for checking only and never shown). Section labels: 'Independence' and 'Belonging' are the book's (p. 2), 'Our legacy' is the book's (p. 33); 'The vision' and 'Why Chelan?' are ours ('Why Chelan?' stands for the book's 'Beauty', owner decision Dec 14, 2026). 'start' is the second of the film each line appears, on screen; the shot changes in scripts/home-video/prepare.mjs are timed to these, so change both together. 'length' is the film's length. '{siteAcres}' is filled from data/key-facts.json. 'phrases' appear one at a time, 'at' seconds after the line starts.",
+    "script": "Claude outputs/home-vision-film-proposal-2026-12-14.md"
+  },
+  "title": "The vision in one minute",
+  "length": 67.5,
+  "sections": [
+    { "id": "vision", "label": "The vision" },
+    { "id": "chelan", "label": "Why Chelan?" },
+    { "id": "independence", "label": "Independence" },
+    { "id": "belonging", "label": "Belonging" },
+    { "id": "legacy", "label": "Our legacy" }
+  ],
+  "lines": [
+    { "section": "vision", "start": 0, "page": 1, "text": "Embracing the beauty of Chelan. Envisioning a future for generations." },
+    {
+      "section": "vision",
+      "start": 5,
+      "page": 1,
+      "text": "A {siteAcres}-acre master-planned vision for healthy living, active aging, technology-assisted independence and lasting connections."
+    },
+    {
+      "section": "vision",
+      "start": 11,
+      "page": 1,
+      "phrases": [
+        { "text": "Inspired by Nature.", "at": 0 },
+        { "text": "Guided by Humanity.", "at": 1.5 },
+        { "text": "Empowered by Technology.", "at": 3 }
+      ]
+    },
+    { "section": "chelan", "start": 17, "page": 2, "text": "There is something extraordinary about Chelan." },
+    { "section": "chelan", "start": 20.5, "page": 4, "text": "The intention is to reveal and celebrate what makes Chelan special, not to replace it." },
+    { "section": "independence", "start": 27, "page": 10, "text": "Imagine growing older without growing limited." },
+    { "section": "independence", "start": 30.5, "page": 12, "text": "Technology should quietly support dignity." },
+    { "section": "independence", "start": 34, "page": 13, "text": "Care that fits into life, rather than life revolving around care." },
+    { "section": "independence", "start": 39, "page": 14, "text": "The freedom to go somewhere should not depend on owning a car." },
+    { "section": "independence", "start": 44.5, "page": 21, "text": "Beauty and dignity should not depend on the price of a home." },
+    { "section": "belonging", "start": 50, "page": 23, "text": "A place to meet an old friend or make a new one." },
+    { "section": "belonging", "start": 55.5, "page": 29, "text": "Honor those who have shaped Chelan. Welcome those who will help shape its future." },
+    { "section": "legacy", "start": 61.5, "page": 33, "text": "Inspired by the beauty of Chelan. Designed around people. Envisioned for generations." }
+  ]
+}
