@@ -4,11 +4,11 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/site/buttons";
-import lakeView from "@/public/images/home/lake-chelan-view.jpg";
-import morningMug from "@/public/images/home/morning-mug-lake.jpg";
 import porch from "@/public/images/home/porch-every-chapter.jpg";
-import coupleBiking from "@/public/images/home/couple-biking-orchard.jpg";
-import coupleWalking from "@/public/images/home/couple-walking-path.jpg";
+import stepHealthcare from "@/public/images/home/step-healthcare.jpg";
+import stepMobility from "@/public/images/home/step-mobility.jpg";
+import stepSavored from "@/public/images/home/step-savored.jpg";
+import technology from "@/public/images/plan/technology-human-touch.jpg";
 
 type Step = {
   title: string;
@@ -44,16 +44,22 @@ const steps: Step[] = [
     line: "Virtual when appropriate. Physical when needed.",
     detail:
       "Routine follow-ups, chronic condition management and preventive consultations could be conducted remotely when appropriate.",
-    // EXPERIMENT: AI image with people, not yet allowed by docs/10-content-v2.md (needs sign-off).
-    photo: coupleWalking,
+    // Made for this step (Dec 13, 2026, prompt #3 in Claude outputs/image-prompts-2026-12-13.md):
+    // a nurse's home visit, the "physical when needed" side. AI image with people (needs Andy's sign-off).
+    photo: stepHealthcare,
+    // Shows the lower part of the photo, so the three faces sit above the caption.
+    focus: "object-[50%_90%]",
   },
   {
     // p. 14 (title and line; the title drops the book's period), p. 15 (detail).
     title: "Freedom without needing to drive",
     line: "The freedom to go somewhere should not depend on owning a car.",
     detail: "Cottage clusters could prioritize landscaped walking routes, shaded seating, accessible crossings and low-speed mobility corridors.",
-    // EXPERIMENT: AI image with people, not yet allowed by docs/10-content-v2.md (needs sign-off).
-    photo: coupleBiking,
+    // Made for this step (prompt #4): a walking lane and a small electric shuttle with an attendant
+    // aboard, after the Vision Book cover. Staffed first, per p. 14. AI image with people.
+    photo: stepMobility,
+    // Lifts the two walkers above the caption; on phones, leans right to keep the shuttle in view.
+    focus: "object-[65%_90%] lg:object-[50%_90%]",
   },
   {
     // p. 19 (title), p. 16 (line), p. 12 (detail).
@@ -61,7 +67,10 @@ const steps: Step[] = [
     line: "Make technology intuitive, personal and optional.",
     detail:
       "Residents could choose which services to activate, who receives alerts and how data is shared. Human assistance and ordinary manual controls should remain available.",
-    photo: morningMug,
+    // Made for this step (prompt #5): a smart home, beside an ordinary light switch. AI image with people.
+    photo: technology,
+    // Keeps mother and daughter above the caption.
+    focus: "object-[50%_90%]",
   },
   {
     // p. 23.
@@ -69,7 +78,9 @@ const steps: Step[] = [
     line: "A place to meet an old friend or make a new one.",
     detail:
       "Potential wineries, breweries, cafés, restaurants, artisan businesses and gathering places could offer experiences throughout the year.",
-    photo: lakeView,
+    // Made for this step (prompt #6): two old friends on a tasting-room terrace. AI image with people.
+    photo: stepSavored,
+    focus: "object-[50%_60%]",
   },
 ];
 

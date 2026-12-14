@@ -69,16 +69,18 @@ Section heading: "The future of independent living" (V, the book's section title
 | Title | Line | Detail | Photo |
 |---|---|---|---|
 | A neighborhood that grows with you (V, p. 10; owner asked not to use "home" here) | Imagine growing older without growing limited. (V, p. 10) | Single-level cottages could incorporate step-free entries, accessible bathrooms, adaptable kitchens, good lighting and comfortable porches. (V, p. 12) | Porch |
-| Healthcare close to home (V, p. 13) | Virtual when appropriate. Physical when needed. (V, p. 13) | Routine follow-ups, chronic condition management and preventive consultations could be conducted remotely when appropriate. (V, p. 13) | Couple walking |
-| Freedom without needing to drive (V, p. 14; owner asked to keep it) | The freedom to go somewhere should not depend on owning a car. (V, p. 14) | Cottage clusters could prioritize landscaped walking routes, shaded seating, accessible crossings and low-speed mobility corridors. (V, p. 15) | Couple biking |
-| Innovation with a human touch (V, p. 19) | Make technology intuitive, personal and optional. (V, p. 16) | Residents could choose which services to activate, who receives alerts and how data is shared. Human assistance and ordinary manual controls should remain available. (V, p. 12) | Morning mug |
-| Life is meant to be savored (V, p. 23) | A place to meet an old friend or make a new one. (V, p. 23) | Potential wineries, breweries, cafés, restaurants, artisan businesses and gathering places could offer experiences throughout the year. (V, p. 23) | Lake view |
+| Healthcare close to home (V, p. 13) | Virtual when appropriate. Physical when needed. (V, p. 13) | Routine follow-ups, chronic condition management and preventive consultations could be conducted remotely when appropriate. (V, p. 13) | Nurse's home visit (`step-healthcare.jpg`) |
+| Freedom without needing to drive (V, p. 14; owner asked to keep it) | The freedom to go somewhere should not depend on owning a car. (V, p. 14) | Cottage clusters could prioritize landscaped walking routes, shaded seating, accessible crossings and low-speed mobility corridors. (V, p. 15) | Walking lane and staffed shuttle (`step-mobility.jpg`) |
+| Innovation with a human touch (V, p. 19) | Make technology intuitive, personal and optional. (V, p. 16) | Residents could choose which services to activate, who receives alerts and how data is shared. Human assistance and ordinary manual controls should remain available. (V, p. 12) | Smart home, ordinary light switch (`plan/technology-human-touch.jpg`) |
+| Life is meant to be savored (V, p. 23) | A place to meet an old friend or make a new one. (V, p. 23) | Potential wineries, breweries, cafés, restaurants, artisan businesses and gathering places could offer experiences throughout the year. (V, p. 23) | Friends on a tasting-room terrace (`step-savored.jpg`) |
+
+The four new step photos and the 8 a.m. and 9 a.m. photos below were made in Gemini for these lines on Dec 13, 2026 (prompts in `Claude outputs/image-prompts-2026-12-13.md`). They are AI images with people, published under the owner's decision and still waiting on Andy's sign-off. The shuttle looks self-driving, like the Vision Book cover, but carries an attendant: shuttles start staffed (p. 14).
 
 Each step should eventually link to its own section once the Neighborhoods and Village pages are rewritten; for now there is one "How it works" button (a link on each photo would take keyboard focus under the next photo).
 
 ### A day in the life (`components/home/DayInTheLife.tsx`)
 
-One photo per moment (owner request, Dec 13, 2026), all AI renderings already on the site: 8 a.m. `orchard-grove-kitchen.jpg`, 9 a.m. `vision-home.webp` (a stand-in, see section 4), 10 a.m. `village-vintners-walk.webp`, Later `village-market-hall.webp`. Static: no fade-in, and the photo steps above no longer pin, so it doesn't slide over them.
+One photo per moment (owner request, Dec 13, 2026), all AI renderings: 8 a.m. `day-0800-morning-blinds.jpg`, 9 a.m. `day-0900-video-visit.jpg` (both made for these lines), 10 a.m. `village-vintners-walk.webp`, Later `village-market-hall.webp`. Static: no fade-in, and the photo steps above no longer pin, so it doesn't slide over them.
 
 All V, p. 11: heading "A day in the life", subhead "From morning coffee to sunset.", closing "Your day belongs to you." Moments: 8 a.m. "Your cottage opens the blinds and reminds you of a routine appointment." · 9 a.m. "You speak with your clinician by video." · 10 a.m. "You ask your assistant to arrange a ride to the café and confirm your usual coffee order." · Later "You shop for groceries, meet friends, attend a painting class or visit the garden. You decide when to return home." The time labels replace the book's "At 8 a.m.," openings (ours). The two sentences about the neighborhood cart are left out (a phase 3 idea, p. 17).
 
@@ -98,4 +100,5 @@ All V, p. 3: the heading; "Apple Blossom Commons is an independent master-planni
 - Partner with Us, from pp. 30–32.
 - Rewrites: Neighborhoods, Village and Chelan (Why Chelan → "From destination to home"; learning), About Us, Participate (FAQ answers, community benefits), district page links.
 - Andy to read the new Home copy.
-- **A picture of a video visit** for 9 a.m. in "A day in the life" (an older resident at home on a video call with a clinician, in the same style as the other AI renderings, no robot). The porch photo there is a stand-in.
+- **Andy to approve the six new Home photos** (Dec 13, 2026), especially the futuristic-looking shuttle.
+- **The same technology photo for The Plan:** `plan/technology-human-touch.jpg` could replace the held robot image (`vision-technology.webp`) on The Plan.

@@ -1,8 +1,8 @@
 import Image, { type StaticImageData } from "next/image";
-import orchardKitchen from "@/public/images/home/orchard-grove-kitchen.jpg";
+import morningBlinds from "@/public/images/home/day-0800-morning-blinds.jpg";
+import videoVisit from "@/public/images/home/day-0900-video-visit.jpg";
 import marketHall from "@/public/images/plan/village-market-hall.webp";
 import vintnersWalk from "@/public/images/plan/village-vintners-walk.webp";
-import visionHome from "@/public/images/plan/vision-home.webp";
 
 type Moment = { time: string; text: string; photo: StaticImageData; alt: string; focus?: string };
 
@@ -10,20 +10,22 @@ type Moment = { time: string; text: string; photo: StaticImageData; alt: string;
 // labels replace the book's "At 8 a.m.," openings. The two sentences about the neighborhood cart are
 // left out: it's a phase 3 idea (p. 17) and would read as a promise on Home.
 //
-// One picture per moment (owner request, Dec 13, 2026), all AI renderings already on the site.
-// 9 a.m. is a stand-in: no picture of a video visit exists yet (docs/17, section 4).
+// One picture per moment (owner request, Dec 13, 2026), all AI renderings. 8 a.m. and 9 a.m. were
+// made for these lines (prompts #1 and #2 in Claude outputs/image-prompts-2026-12-13.md).
 const moments: Moment[] = [
   {
     time: "8 a.m.",
     text: "Your cottage opens the blinds and reminds you of a routine appointment.",
-    photo: orchardKitchen,
-    alt: "An older couple laughs while cooking together in a bright kitchen with timber beams and tall windows onto pines and lavender.",
+    photo: morningBlinds,
+    alt: "An older man stretches on the edge of his bed in a bright cottage bedroom, beside a window with its linen shade half raised over pines and the lake, and a small display on the bedside table.",
   },
   {
     time: "9 a.m.",
     text: "You speak with your clinician by video.",
-    photo: visionHome,
-    alt: "Illustrative concept of a single-storey cottage: an older couple laughs over coffee at a small table on the covered porch, with lavender and golden hills beyond.",
+    photo: videoVisit,
+    alt: "An older woman in an armchair smiles at her clinician on a tablet beside a cup of tea, in a cottage living room with tall windows onto pines and the lake.",
+    // Keeps both the tablet and the woman in the tall desktop crop.
+    focus: "object-[65%_50%]",
   },
   {
     time: "10 a.m.",
