@@ -1,5 +1,6 @@
-// Prepares the Home hero drone clip for the web.
-// Cuts each section in CLIPS out of Andy's original drone videos, joins them in order with a
+// Prepares the Home hero drone film for the web.
+// Cuts each section in CLIPS out of Andy's original drone videos, slows it to 80% (baked into the
+// file, so the film's own clock is what visitors see), joins the sections in order with a
 // crossfade (placed just outside each section's window, so the window itself plays in full),
 // re-encodes the result as H.264 at 1080p (the DJI originals are 4K HEVC, which many browsers
 // can't play), removes any audio, and moves the file index to the front ("faststart") so
@@ -18,15 +19,24 @@ import { existsSync, mkdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 
 /**
- * The sections of Andy's drone footage shown on Home, in order, in seconds (owner choice,
- * Dec 12, 2026; replaces the Nov 8 cut of 0150, 0155 and 0153).
+ * The sections of Andy's drone footage shown on Home, in order, in seconds of the original clip
+ * (Dec 14, 2026: Andy picked 0147, 0152, 0185, 0186, 0192, 0198 and 0200, "especially 152", with
+ * no timestamps; the moments are ours). Each section matches one act of the planned one-minute
+ * vision film (Claude outputs/home-vision-film-proposal-2026-12-14.md), and each act change falls
+ * inside a crossfade. 0192 is left out: its usable moments are mostly parking lots.
  */
 export const CLIPS = [
-  { source: "drone-videos/DJI_0150.MP4", start: 12, end: 17 }, // toward the lake
-  { source: "drone-videos/DJI_0151.MP4", start: 11, end: 16 },
-  { source: "drone-videos/DJI_0197.MP4", start: 18, end: 23 },
+  { source: "drone-videos/DJI_0147.MP4", start: 29.5, end: 39.1 }, // The vision: lake and valley, wide
+  { source: "drone-videos/DJI_0200.MP4", start: 1.2, end: 5.2 }, // Inspired by Nature: vineyard rows under the hills
+  { source: "drone-videos/DJI_0185.MP4", start: 59.5, end: 63.5 }, // Inspired by Nature: golden hills, low sun
+  { source: "drone-videos/DJI_0186.MP4", start: 1.2, end: 9.4 }, // Guided by Humanity: open land, town and lake beyond
+  { source: "drone-videos/DJI_0152.MP4", start: 9.5, end: 14.5 }, // Empowered by Technology: the hospital campus
+  { source: "drone-videos/DJI_0198.MP4", start: 28, end: 33 }, // Empowered by Technology: the open slope beside it
+  { source: "drone-videos/DJI_0152.MP4", start: 44, end: 55.8 }, // For generations: lake, mountains, open land (held at the end)
 ];
-/** Length of each crossfade between sections, in seconds. */
+/** Playback speed, baked into the file (owner request, Dec 13, 2026: a little slower than filmed). */
+const SPEED = 0.8;
+/** Length of each crossfade between sections, in seconds of the original clips (1.5 s on screen). */
 const FADE = 1.2;
 export const VIDEO_OUT = "public/local-video/home-hero.mp4";
 const STILL_OUT = "public/images/home/hero-still.jpg";
@@ -58,24 +68,34 @@ const cuts = CLIPS.map((c, i) => {
 });
 // One input per section, each cut to its (padded) start and length.
 const inputs = cuts.flatMap((c) => ["-ss", c.start.toFixed(3), "-t", c.length.toFixed(3), "-i", c.source]);
-// Bring every section to the same size, frame rate and clock, then chain crossfades.
-// Each fade starts FADE seconds before the end of everything joined so far.
-const prep = "scale=1920:-2,fps=30000/1001,format=yuv420p,setpts=PTS-STARTPTS";
+// Bring every section to the same size and clock, slow it down, then chain crossfades. Slowing
+// 29.97 fps footage to 80% gives exactly 23.976 fps, so every original frame is kept, none doubled.
+// Each fade starts one fade-length before the end of everything joined so far (on-screen seconds).
+const prep = `scale=1920:-2,setpts=(PTS-STARTPTS)/${SPEED},fps=24000/1001,format=yuv420p`;
+const fade = FADE / SPEED;
 const parts = cuts.map((_, i) => `[${i}:v]${prep}[s${i}]`);
 let last = "s0";
-let length = cuts[0].length;
+let length = cuts[0].length / SPEED;
+const starts = [0];
 for (let i = 1; i < cuts.length; i++) {
   const out = i === cuts.length - 1 ? "out" : `x${i}`;
-  parts.push(`[${last}][s${i}]xfade=transition=fade:duration=${FADE}:offset=${(length - FADE).toFixed(3)}[${out}]`);
-  length += cuts[i].length - FADE;
+  parts.push(`[${last}][s${i}]xfade=transition=fade:duration=${fade.toFixed(3)}:offset=${(length - fade).toFixed(3)}[${out}]`);
+  starts.push(length);
+  length += cuts[i].length / SPEED - fade;
   last = out;
 }
 if (CLIPS.length === 1) parts.push("[s0]null[out]");
 
 run([...inputs, "-filter_complex", parts.join(";"), "-map", "[out]", "-an",
-  "-c:v", "libx264", "-preset", "slow", "-crf", "27",
+  "-c:v", "libx264", "-preset", "slow", "-crf", "28", "-maxrate", "3.5M", "-bufsize", "7M",
   "-profile:v", "high", "-pix_fmt", "yuv420p", "-movflags", "+faststart", VIDEO_OUT]);
 run(["-i", VIDEO_OUT, "-frames:v", "1", "-q:v", "4", STILL_OUT]);
 
 for (const f of [VIDEO_OUT, STILL_OUT]) console.log(`ok  ${f.padEnd(36)} ${(statSync(f).size / 1e6).toFixed(1)} MB`);
-console.log(`length ${length.toFixed(1)} s`);
+console.log(`length ${length.toFixed(1)} s on screen`);
+// Where each section is fully in view, in on-screen seconds (for timing the film's words).
+CLIPS.forEach((c, i) => {
+  const from = i === 0 ? 0 : starts[i];
+  const to = i === CLIPS.length - 1 ? length : starts[i + 1] - fade;
+  console.log(`  ${from.toFixed(1).padStart(5)}–${to.toFixed(1).padEnd(5)} ${c.source.replace("drone-videos/", "")} ${c.start}–${c.end}`);
+});

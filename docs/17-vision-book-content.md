@@ -46,10 +46,12 @@ Order: Hero → Why Apple Blossom Commons → The future of independent living (
 
 ### Hero (`components/home/Hero.tsx`)
 
+*Dec 14, 2026 (Andy's phone feedback; proposal in `Claude outputs/home-vision-film-proposal-2026-12-14.md`):* the hero card is 80–120px shorter than the screen, so the top of the next section shows below it (Andy took the full-screen hero for the whole page). The drone clip became a 68-second film of seven sections from the clips Andy picked (`scripts/home-video/prepare.mjs`), one per act of the planned one-minute vision film. The words of that film (the three slogans as acts, one closing line per part of the book) are proposed, not built: they wait for Andy's yes on the script.
+
 | Text | Source |
 |---|---|
 | Embracing the beauty of Chelan. Envisioning a future for generations. | V, p. 1 (cover line; replaced "Home for every generation of Chelan." on Dec 13, 2026, owner request) |
-| We envision elegant residences, charming cottages and affordable housing within a senior-friendly, technology-assisted community. | V, p. 2 |
+| A 150-acre master-planned vision for healthy living, active aging, technology-assisted independence and lasting connections. | V, p. 1 (cover; replaced p. 2's "We envision elegant residences, charming cottages and affordable housing within a senior-friendly, technology-assisted community." on Dec 14, 2026, Andy's request; 150 read from `siteAcres` in `data/key-facts.json`) |
 
 ### Why Apple Blossom Commons (`components/home/WhyItExists.tsx`)
 

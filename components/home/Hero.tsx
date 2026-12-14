@@ -4,35 +4,39 @@ import Image from "next/image";
 import Link from "next/link";
 import { HeroVideo } from "@/components/home/HeroVideo";
 import { buttonClass } from "@/components/site/buttons";
+import keyFactData from "@/data/key-facts.json";
 import { homeVideoSrc } from "@/lib/home-video";
 import heroStill from "@/public/images/home/hero-still.jpg";
 
-// Headline: the Vision Book's cover line, p. 1, word for word (owner request, Dec 13, 2026; it
-// replaced "Home for every generation of Chelan."). Subline: Vision Book p. 2, word for word
-// (docs/17-vision-book-content.md, section 3; owner decision, Dec 13, 2026: Andy's exact wording).
+// Headline and subline: the Vision Book's cover, p. 1, word for word (docs/17-vision-book-content.md,
+// section 3). The headline replaced "Home for every generation of Chelan." on Dec 13, 2026; the
+// subline replaced the p. 2 line "We envision elegant residences…" on Dec 14, 2026 (Andy's request;
+// the owner ruled that the Vision Book's acreage may appear in the hero). The figure is read from
+// the data, never typed here (CLAUDE.md rule 4).
 const HEADLINE = "Embracing the beauty of Chelan. Envisioning a future for generations.";
-const SUBLINE =
-  "We envision elegant residences, charming cottages and affordable housing within a senior-friendly, technology-assisted community.";
+const SUBLINE = `A ${keyFactData.siteAcres.value}-acre master-planned vision for healthy living, active aging, technology-assisted independence and lasting connections.`;
 
 /**
  * Home hero: an inset card with Andy's drone clip of the site (scripts/home-video), white text on
  * a soft dark-brown fade (docs/04-design-direction.md, rule 3). HomeIntro animates the parts
  * marked data-intro-el (image, headline words, subline, buttons, video button). HeroVideo plays
- * the clip once, at 80% speed, and holds.
+ * the film once (slowed to 80% in the file itself) and holds on its last frame.
  */
 export function Hero() {
   return (
-    // The card fills the screen below the sticky 64px header, leaving the same small gap at the
-    // bottom as on the sides, so the next section starts below the fold. The 540px floor keeps
-    // the text from crowding on short screens (landscape phones), where the card simply scrolls.
+    // The card fills the screen below the sticky 64px header, less a band of 80–120px at the
+    // bottom where the top of the next section shows (owner decision, Dec 14, 2026: Andy took the
+    // full-screen hero for the whole page, so the next section has to be visible above the fold).
+    // The 540px floor keeps the text from crowding on short screens (landscape phones), where the
+    // card simply scrolls.
     <section aria-labelledby="home-title" className="px-[clamp(8px,1.2vw,16px)] pb-[clamp(8px,1.2vw,16px)]">
       <div
-        className="relative isolate flex h-[max(540px,calc(100svh-64px-clamp(8px,1.2vw,16px)))] flex-col justify-end overflow-hidden rounded-[clamp(24px,2.4vw,32px)] px-[clamp(20px,4.5vw,64px)] pb-[clamp(28px,4.5vw,64px)]"
+        className="relative isolate flex h-[max(540px,calc(100svh-64px-clamp(8px,1.2vw,16px)-clamp(80px,11svh,120px)))] flex-col justify-end overflow-hidden rounded-[clamp(24px,2.4vw,32px)] px-[clamp(20px,4.5vw,64px)] pb-[clamp(28px,4.5vw,64px)]"
       >
         <HeroVideo
           src={homeVideoSrc}
-          // A little slower than filmed (owner request, Dec 13, 2026): 17.5s plays in about 22s.
-          playbackRate={0.8}
+          // Plays at normal speed: since Dec 14, 2026 the film (about 68 s, scripts/home-video) has
+          // the 80% slow-down baked in, so its clock matches what visitors see.
           // Decorative: the headline carries the message, so the image has empty alt text.
           still={
             <Image src={heroStill} alt="" fill preload sizes="100vw" placeholder="blur" className="object-cover" />

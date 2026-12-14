@@ -45,9 +45,10 @@ Read `docs/01-project-brief.md` before the first task in any session. Read the o
 - Do not use "public agencies" as an audience or partner type.
 - Public pages show no confidence labels, source tags or placeholders like [SOURCE TO CONFIRM]. Sources belong on Research Library pages and in footnotes.
 - Do not show crowds, traffic or busy scenes. Avoid "growth corridor", "density" and unit or acreage counts in hero copy.
+  - Exception (owner decision, Dec 14, 2026): a Vision Book line may be used anywhere, the hero included, even when it carries a figure, such as the cover's "A 150-acre master-planned vision for…". The figure still comes from the data files.
 
 ## The Vision Book (owner decision, 2026-12-13)
-- Andy's Vision Book (Reference edition, December 2026; summary and approved copy in `docs/17-vision-book-content.md`) is the source of truth for the project's vision and messaging. Where it conflicts with older docs, the Vision Book wins, except for the exclusions below.
+- Andy's Vision Book (Reference edition, December 2026; summary and approved copy in `docs/17-vision-book-content.md`) is the source of truth for the project's vision and messaging. Where it conflicts with older docs or with the public copy rules above, the Vision Book wins (owner, Dec 14, 2026: "whatever is said in it should be allowed"), except for the exclusions below.
 - **Use Andy's exact wording wherever the Vision Book has a line for it.** Don't paraphrase, shorten or merge his sentences. Write new words only where the book has nothing (labels, buttons), and record each line's page in `docs/17` as verbatim or ours.
 - The site area is "about 150 acres" (Vision Book). The older "about 160 acres" is retired.
 - Lead the retirement story with independent living (homes built for aging in place, care close to home, getting around without driving, technology residents choose). Assisted living, memory care and nursing in Heritage Grove are the support next door.

@@ -8,16 +8,22 @@ rule is "never commit video to this repo". Keep a backup of the originals elsewh
 
 | File | Where | Part shown |
 |---|---|---|
-| `DJI_0150.MP4` | Home hero, 1st section | 0:12–0:17 |
-| `DJI_0151.MP4` | Home hero, 2nd section | 0:11–0:16 |
-| `DJI_0197.MP4` | Home hero, 3rd section | 0:18–0:23 |
+| `DJI_0147.MP4` | Home hero film, The vision (lake and valley) | 0:29.5–0:39.1 |
+| `DJI_0200.MP4` | Home hero film, Inspired by Nature (vineyard) | 0:01.2–0:05.2 |
+| `DJI_0185.MP4` | Home hero film, Inspired by Nature (hills) | 0:59.5–1:03.5 |
+| `DJI_0186.MP4` | Home hero film, Guided by Humanity (open land, town, lake) | 0:01.2–0:09.4 |
+| `DJI_0152.MP4` | Home hero film, Empowered by Technology (hospital campus) | 0:09.5–0:14.5 |
+| `DJI_0198.MP4` | Home hero film, Empowered by Technology (open slope) | 0:28–0:33 |
+| `DJI_0152.MP4` | Home hero film, For generations (lake, held at the end) | 0:44–0:55.8 |
 | `districts/DJI_0171_districts_6-13s_33-42s.mp4` | Summit Recreation Park hero | whole clip (already cut) |
 | `DJI_0150.MP4` | Home, "Close to what matters most" (`public/images/home/nearby-hospital.jpg`) | still at 0:24, cropped on the hospital |
 | `DJI_0151.MP4` | Home, "A vision, not a finished development" (`public/images/home/vision-land-today.jpg`) | still at 0:18 |
 
 ## Home hero clip
 
-1. `node scripts/home-video/prepare.mjs` cuts the sections, joins them with 1.2-second crossfades (placed just outside each section, so it plays in full), converts the result to web video (H.264,
+Andy picked 0147, 0152, 0185, 0186, 0192, 0198 and 0200 on Dec 14, 2026 ("especially 152"), without timestamps; the moments above are ours. 0192 is not used: its usable moments are mostly parking lots.
+
+1. `node scripts/home-video/prepare.mjs` cuts the sections, slows them to 80% (baked into the file), joins them with 1.5-second crossfades (placed just outside each section, so it plays in full), converts the result to web video (H.264,
    1080p, no audio) at `public/local-video/home-hero.mp4` (git-ignored, served by the dev
    server), and saves its first frame to `public/images/home/hero-still.jpg` (committed).
    To change the parts shown, edit `CLIPS` at the top of that script.
