@@ -59,7 +59,8 @@ Order: Hero → Why Apple Blossom Commons → The future of independent living (
 | Growing older without growing apart | V, p. 8 (heading) |
 | Home is where memories live and friendships grow. Yet changing mobility, housing costs and the demands of maintaining a home can make remaining in a familiar community difficult. We believe there should be more possibilities. | V, p. 8 |
 | Our approximately 150-acre master-planned vision asks how people can continue to live independently and meaningfully as they grow older, without losing their connections to the people and places they love. | V, p. 2 (150 read from `siteAcres` in `data/key-facts.json`) |
-| Facts: About 150 / acres · 10 / neighborhoods in one master plan · Nearby / hospital and emergency medical services | Labels ours, except "hospital and emergency medical services" (V, p. 22) |
+
+Photo beside the words: `heritage-garden-raised-beds.jpg` (AI). *Dec 13, 2026 (owner):* the three key facts under this section were removed (the row looked awkward), and the section no longer pins; it scrolls normally.
 
 ### The future of independent living (`components/home/PhotoSteps.tsx`)
 
@@ -77,6 +78,8 @@ Each step should eventually link to its own section once the Neighborhoods and V
 
 ### A day in the life (`components/home/DayInTheLife.tsx`)
 
+One photo per moment (owner request, Dec 13, 2026), all AI renderings already on the site: 8 a.m. `orchard-grove-kitchen.jpg`, 9 a.m. `vision-home.webp` (a stand-in, see section 4), 10 a.m. `village-vintners-walk.webp`, Later `village-market-hall.webp`. Static: no fade-in, and the photo steps above no longer pin, so it doesn't slide over them.
+
 All V, p. 11: heading "A day in the life", subhead "From morning coffee to sunset.", closing "Your day belongs to you." Moments: 8 a.m. "Your cottage opens the blinds and reminds you of a routine appointment." · 9 a.m. "You speak with your clinician by video." · 10 a.m. "You ask your assistant to arrange a ride to the café and confirm your usual coffee order." · Later "You shop for groceries, meet friends, attend a painting class or visit the garden. You decide when to return home." The time labels replace the book's "At 8 a.m.," openings (ours). The two sentences about the neighborhood cart are left out (a phase 3 idea, p. 17).
 
 ### Close to what matters most (`components/home/HomeMap.tsx`, under the map)
@@ -85,7 +88,9 @@ All V, p. 22: "Close to what matters most" / "Lake Chelan Health Hospital offers
 
 ### A vision, not a finished development (`components/home/PlanNotPromise.tsx`)
 
-All V, p. 3: the heading; "Apple Blossom Commons is an independent master-planning and land stewardship initiative. Its purpose is to establish a coherent framework for complementary projects, not to promise that every proposed building or service will be delivered."; "Our role is to nurture the vision, coordinate opportunities and invite others to help create something lasting."; labels Master plan · Partners · Phased delivery. Button "Who we are" (ours) → `/about#who-we-are`.
+Photo beside the words: `our-story-aerial.jpg`, the real drone view of the land today (also on About Us). The numbered list of the book's three labels (Master plan · Partners · Phased delivery) was removed on Dec 13, 2026 (owner found it awkward).
+
+All V, p. 3: the heading; "Apple Blossom Commons is an independent master-planning and land stewardship initiative. Its purpose is to establish a coherent framework for complementary projects, not to promise that every proposed building or service will be delivered."; "Our role is to nurture the vision, coordinate opportunities and invite others to help create something lasting."; Button "Who we are" (ours) → `/about#who-we-are`.
 
 ## 4. Still to do
 
@@ -93,3 +98,4 @@ All V, p. 3: the heading; "Apple Blossom Commons is an independent master-planni
 - Partner with Us, from pp. 30–32.
 - Rewrites: Neighborhoods, Village and Chelan (Why Chelan → "From destination to home"; learning), About Us, Participate (FAQ answers, community benefits), district page links.
 - Andy to read the new Home copy.
+- **A picture of a video visit** for 9 a.m. in "A day in the life" (an older resident at home on a video call with a clinician, in the same style as the other AI renderings, no robot). The porch photo there is a stand-in.

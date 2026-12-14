@@ -26,7 +26,8 @@ import { planDistricts } from "@/lib/plan-props";
  * photo steps. "What makes it different" was removed the same day: it repeated the hero and photos.
  *
  * Vision Book rebuild (owner decision, Dec 13, 2026; docs/17-vision-book-content.md): "Why Apple
- * Blossom Commons" is a new pinned sheet over the hero; the photo steps became "What makes it
+ * Blossom Commons" is a new sheet over the hero (later the same day it and the photo steps were
+ * unpinned, owner request: only the hero still holds); the photo steps became "What makes it
  * different" with specifics on each photo; "A day in the life" follows them; the map gained an
  * "Already nearby" line; "A vision, not a finished development" sits above the doorways.
  */
@@ -40,13 +41,14 @@ export default function Home() {
       <StackSection pin>
         <Hero />
       </StackSection>
-      <StackSection pin sheet>
+      <StackSection sheet>
         <WhyItExists />
       </StackSection>
-      <StackSection pin sheet>
+      {/* Not pinned (owner request, Dec 13, 2026): "A day in the life" follows it without sliding over. */}
+      <StackSection sheet>
         <PhotoSteps />
       </StackSection>
-      <StackSection sheet>
+      <StackSection>
         <DayInTheLife />
       </StackSection>
       <StackSection sheet>
