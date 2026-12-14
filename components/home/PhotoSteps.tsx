@@ -208,25 +208,30 @@ export function PhotoSteps() {
                   className={`object-cover ${s.focus ?? "object-center"}`}
                 />
               </div>
-              <div className="flex shrink-0 flex-col gap-3 px-6 pb-7 pt-6 sm:px-10 sm:pb-9 sm:pt-8 stack:gap-2.5 stack:px-9 stack:pb-8 stack:pt-7">
-                <h3
-                  id={`step-${i}-title`}
-                  className="text-[26px] leading-[1.1] lg:text-[30px]"
-                >
-                  {s.title}
-                </h3>
-                {s.lead && (
-                  <p className="text-[19px] font-bold leading-snug">{s.lead}</p>
-                )}
-                {s.body.map((para) => (
-                  <p
-                    key={para.slice(0, 24)}
-                    className="max-w-[720px] text-[17px] leading-relaxed xl:text-[18px]"
+              {/* Type hierarchy (owner request, Dec 13, 2026: headings and body read too alike, and
+                  paragraph breaks were lost). Title large; lead bold; body at the site's 1.55 line
+                  height with 0.85em between paragraphs, clearly more than the ~10px between lines;
+                  the closing line set off by a sage rule rather than competing with the title. */}
+              <div className="flex shrink-0 flex-col gap-5 px-6 pb-7 pt-6 sm:px-10 sm:pb-9 sm:pt-8 stack:gap-4 stack:px-9 stack:pb-8 stack:pt-7">
+                <div className="flex flex-col gap-2">
+                  <h3
+                    id={`step-${i}-title`}
+                    className="text-[30px] leading-[1.05] lg:text-[clamp(32px,3vw,42px)]"
                   >
-                    {para}
-                  </p>
-                ))}
-                <p className="mt-1 max-w-[720px] font-display text-[clamp(20px,1.7vw,24px)] font-semibold leading-snug">
+                    {s.title}
+                  </h3>
+                  {s.lead && (
+                    <p className="text-[19px] font-bold leading-snug xl:text-[20px]">
+                      {s.lead}
+                    </p>
+                  )}
+                </div>
+                <div className="flex max-w-[720px] flex-col gap-[0.85em] text-[17px] leading-[1.55] xl:text-[18px]">
+                  {s.body.map((para) => (
+                    <p key={para.slice(0, 24)}>{para}</p>
+                  ))}
+                </div>
+                <p className="max-w-[720px] border-l-[3px] border-sage-deep pl-4 font-display text-[19px] font-semibold leading-snug xl:text-[20px]">
                   {s.closing}
                 </p>
               </div>

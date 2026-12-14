@@ -219,7 +219,7 @@ function GroveCards() {
                 </DistrictLink>
               </h4>
               <p className="text-white/95">{g.text}</p>
-              <p aria-hidden="true" className="mt-1 font-bold text-white">
+              <p aria-hidden="true" className="mt-2 font-bold text-white">
                 Explore {d.name}&nbsp;→
               </p>
             </div>
