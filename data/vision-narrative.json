@@ -1,0 +1,201 @@
+{
+  "_meta": {
+    "asOf": "2026-12-14",
+    "source": "Andy's \"Apple Blossom Commons: Master Plan Vision & Community Legacy\", Foundational Vision Narrative, December 2026 (16-page PDF, kept outside the repo). 'page' is the PDF page, for checking only and never shown.",
+    "note": "Every paragraph is Andy's wording, unchanged, extracted from the PDF text and split where the PDF leaves paragraph space. Two edits only: '{siteAcres}' stands for the 150 in chapters 1 and 2 (filled from data/key-facts.json by lib/vision-narrative.ts), and one sentence of chapter 9 is left out ('omitted', for the word 'luxury'). Home shows these chapters under its seven film chapters (data/home-chapters.json); docs/17-vision-book-content.md, section 5, records where each one goes.",
+    "proposal": "Claude outputs/home-vision-narrative-proposal-2026-12-14.md"
+  },
+  "chapters": [
+    {
+      "id": "beauty-of-chelan",
+      "number": 1,
+      "title": "The beauty of Chelan, the promise of tomorrow",
+      "page": 3,
+      "paragraphs": [
+        "There is something extraordinary about Chelan. Beyond its sparkling lake, majestic mountains, orchards and rolling vineyards lies a community rich in character, warmth and possibility. Its beauty is not confined to the landscape; it is found in the people who have built their lives here, the friendships that endure across generations and the changing seasons that give the valley its rhythm.",
+        "Apple Blossom Commons is an approximately {siteAcres}-acre master-planned vision inspired by a desire to reveal more of this beauty and make a lasting contribution to the future of Chelan and Manson. We believe the valley can offer more than a remarkable place to visit. It can become an extraordinary place to live, to grow older, to discover new interests and to remain connected to the people and places that give life meaning.",
+        "At the heart of our vision is a question: how can we create a community in which growing older does not require surrendering independence, familiar surroundings or the simple pleasures of everyday life? For many people, the difficulty of aging is compounded by a home that no longer meets their needs, dependence on driving and the gradual disappearance of opportunities for spontaneous social interaction. We envision addressing these challenges together, at the scale of a neighborhood rather than through isolated buildings or devices.",
+        "Our aspiration is to create a senior-friendly, intergenerational community where thoughtful architecture, healthcare accessibility, intelligent mobility, technology and human compassion reinforce one another. Elegant residences and attainable cottages would coexist within a shared landscape of gardens, gathering places and everyday services. Residents would have choices about how they live, how they receive support and how they participate in community life.",
+        "This is a vision in the making, not a representation of a completed, approved or funded development. Its purpose is to inspire collaboration and establish a coherent direction for future planning and investment."
+      ]
+    },
+    {
+      "id": "master-plan-with-a-purpose",
+      "number": 2,
+      "title": "A master plan with a purpose",
+      "page": 4,
+      "paragraphs": [
+        "The Apple Blossom Center concept began with the recognition that a large landholding deserves a coordinated, long-term approach rather than fragmented development. Apple Blossom Commons carries that philosophy forward as a community-oriented identity, with Chelan Wine Village envisioned as a complementary wine, culinary and lifestyle district within the broader plan.",
+        "The approximately {siteAcres}-acre vision is a framework for complementary neighborhoods and destinations, not a promise of a fixed number of homes or a single construction program. Land use, circulation, open space, infrastructure and the relationships among different projects should be considered together. A cottage neighborhood should not be designed without considering how its residents will reach healthcare, groceries or recreation. Commercial destinations should be planned in relation to the people who will use them throughout the year.",
+        "The master-planning role is one of stewardship and coordination. Chelan Village, LP seeks to nurture the long-term vision and create opportunities for qualified developers and operators to bring individual components to life. Specialized housing developers, healthcare organizations, technology companies and commercial operators can each contribute expertise that a land steward cannot reasonably provide alone.",
+        "The plan should be flexible in execution but consistent in purpose. Market conditions, infrastructure capacity and emerging technologies will change. A coherent framework can accommodate those changes while protecting the essential principles of accessibility, beauty, housing choice, permanent residential living and meaningful human connection.",
+        "The geographic extent of the vision should not be confused with a uniform ownership, zoning or entitlement boundary. Parcel-specific rights, infrastructure obligations and development feasibility must be established before individual projects advance."
+      ]
+    },
+    {
+      "id": "growing-older",
+      "number": 3,
+      "title": "Growing older without growing apart",
+      "page": 5,
+      "paragraphs": [
+        "For many longtime residents of Chelan and Manson, the prospect of moving away in later life means leaving far more than a house. It may mean leaving friends, familiar businesses, a congregation, a favorite walking route and the landscape in which a lifetime of memories has been formed. We hope to create more choices for people who wish to remain in the valley as their needs change.",
+        "Aging in place means enabling people to remain in a home and community of their choosing for as long as it is safe and appropriate. It does not mean that everyone must remain at home regardless of their care needs. Rather, the built environment and available services should make independence easier to preserve, and transitions to additional support less disruptive when they become necessary.",
+        "We envision single-level cottages with step-free entries, accessible bathrooms, comfortable outdoor spaces and adaptable interiors. A resident should be able to enjoy a morning on the porch, walk to a garden or meet a neighbor without confronting unnecessary physical barriers. Homes should feel like homes, not clinical environments.",
+        "The community would welcome new permanent residents as well as those who have lived in the valley for decades. It would seek to connect generations through shared public spaces, educational opportunities, volunteering and everyday encounters. Senior-friendly design need not mean an age-segregated community.",
+        "Our ambition is to preserve the ability to make ordinary choices: when to leave home, whom to meet, what to eat, where to go and how to spend the afternoon. These small freedoms are fundamental to dignity. Technology and services should support them, not replace them with prescribed routines."
+      ]
+    },
+    {
+      "id": "day-in-the-life",
+      "number": 4,
+      "title": "Imagine a day in the life",
+      "page": 6,
+      "paragraphs": [
+        "Imagine waking up in a beautiful cottage on a spring morning. The light enters gently through the windows, the garden is beginning to bloom, and the mountains are visible beyond the neighborhood. Your home adjusts the temperature to your preference and, if you have chosen to enable it, reminds you of your morning medication and scheduled appointments.",
+        "At nine o'clock, you have a routine follow-up with your healthcare provider. From the comfort of your living room, you connect by video. With your consent, readings from a compatible blood pressure monitor can be shared for clinical review. If an examination or diagnostic test is needed, physical healthcare facilities are nearby. Your personal assistant can help you arrange transportation rather than requiring you to organize an entire day around a medical visit.",
+        "Later, you decide to meet a friend for coffee. You simply say, “Take me to the neighborhood café.” An intelligent electric cart arrives at your cottage. It greets you by name, recognizes your preferred destination and asks whether you would like your usual coffee. You confirm, and the order is sent to the participating café before you arrive.",
+        "The ride takes you through landscaped neighborhood paths, past gardens and neighbors enjoying the morning. At the café, you meet your friend and linger as long as you wish. Afterward, you decide to collect groceries. The assistant can help prepare a shopping list, arrange pickup or take you to a store through an appropriate transportation connection. You can choose to shop in person rather than having everything delivered to your door.",
+        "In the afternoon, you join a painting class, visit a community garden or take a walk. Perhaps you meet a younger neighbor who is learning about gardening, or arrange a video call with your grandchildren. When you are ready to return home, you request another ride. You are not bound by a fixed shuttle timetable or dependent on a family member being available.",
+        "This imagined day is not a promise of existing services. It illustrates the experience we hope future partners can help create: a life organized around personal choice rather than the limitations of transportation, technology or age."
+      ]
+    },
+    {
+      "id": "intelligent-cottage",
+      "number": 5,
+      "title": "The intelligent cottage",
+      "page": 7,
+      "paragraphs": [
+        "The cottage is the foundation of the resident experience. Its architecture should be attractive, comfortable and practical from the beginning, with features that remain useful as mobility and sensory needs change. Accessible circulation, thoughtful lighting, reachable controls, suitable flooring and adaptable bathrooms can make a home easier to live in without sacrificing its character.",
+        "Technology could be integrated discreetly. A voice interface might help control lights, temperature and blinds, while optional sensors could identify unusual inactivity or a possible fall and initiate an agreed response. Medication reminders, appliance alerts and simple communication tools could reduce the burden of everyday tasks. None of these systems should be represented as infallible or as a substitute for appropriate supervision or clinical care.",
+        "Over time, home robotics may help with cleaning, carrying objects and other routine tasks. The master plan should anticipate future devices through reliable connectivity, electrical capacity, accessible layouts and maintainable equipment rather than committing to a particular manufacturer before its capabilities are established.",
+        "Residents should retain control. A person who prefers conventional switches, a telephone or in-person assistance should be able to live comfortably without adopting every digital feature. Optional monitoring should be transparent, with clear permissions, limited data collection and the ability to withdraw consent. Essential home functions should remain usable during connectivity interruptions.",
+        "The measure of success is not the number of devices installed. It is whether the home becomes easier to enjoy, safer to navigate and more adaptable to the resident's changing needs."
+      ]
+    },
+    {
+      "id": "healthcare-close-to-home",
+      "number": 6,
+      "title": "Healthcare close to home",
+      "page": 8,
+      "paragraphs": [
+        "Apple Blossom Commons benefits from the presence of Lake Chelan Health Hospital and Columbia Valley Community Health in the surrounding area. Together with nearby everyday retail resources, including Walmart Supercenter, these existing facilities provide a meaningful locational foundation for an age-in-place community. Their presence does not establish a formal partnership or guarantee services, access routes or appointment availability.",
+        "We envision a complementary healthcare experience that begins with everyday wellness at home. Residents could choose connected devices and reminders that support healthy routines, with clinically appropriate information shared with authorized healthcare professionals. Telehealth could reduce unnecessary travel for suitable follow-up appointments, consultations and chronic condition management.",
+        "Physical healthcare remains indispensable. Examinations, diagnostics, procedures and emergencies require appropriate in-person services. The master plan should explore safe, accessible connections to nearby medical facilities, including walking routes where feasible and transportation options for residents who cannot comfortably walk.",
+        "As needs evolve, visiting caregivers, rehabilitation professionals and home health providers could offer additional support through separately arranged services. The aspiration is to make access to these services easier, not to imply that the neighborhood itself is a licensed healthcare or assisted living provider. Clinical responsibility, emergency response and service eligibility must remain clearly defined.",
+        "Potential healthcare collaborations could also explore preventive wellness, caregiver support and rural telehealth access. Any program would require willing providers, appropriate clinical oversight, privacy safeguards, sustainable reimbursement or funding and clear operating responsibilities. The objective is to connect the convenience of home-based care with the reassurance of nearby physical healthcare."
+      ]
+    },
+    {
+      "id": "freedom-of-movement",
+      "number": 7,
+      "title": "Freedom of movement without dependence on driving",
+      "page": 9,
+      "paragraphs": [
+        "A neighborhood designed around the automobile can become increasingly restrictive when a resident no longer feels comfortable driving. We envision reversing that relationship. Within selected cottage neighborhoods, the pedestrian experience would take priority, with conventional vehicle traffic minimized and low-speed electric mobility providing an additional means of getting around.",
+        "Imagine an accessible neighborhood cart that can be requested by voice, telephone or a simple interface. It could collect residents close to their homes and take them to cafés, gardens, community facilities and designated connections to surrounding services. In time, appropriately validated autonomous vehicles could operate within defined routes, recognizing a resident's preferences through an authorized profile rather than requiring complex instructions on every trip.",
+        "The physical design matters as much as the vehicle. Routes should consider pedestrian separation where needed, safe crossings, accessible boarding, turning space, charging, visibility, winter conditions and emergency access. Residents who use wheelchairs or walkers must be considered from the outset. Conventional cars, deliveries, maintenance and emergency vehicles would retain necessary access, with parking and circulation designed to reduce conflicts in residential cores.",
+        "Autonomous operations would begin only when appropriate technology, insurance, safety validation and regulatory permissions are in place. A practical initial service might use staffed electric carts and scheduled or on-demand rides. Controlled-route pilots could follow, with human assistance and reliable fallback arrangements. Travel beyond the neighborhood would require suitable vehicles, routes and permissions; a small autonomous cart should not be assumed capable of operating on every public road.",
+        "The purpose of mobility is not technological spectacle. It is the freedom to leave home spontaneously, to participate in community life and to return whenever one wishes."
+      ]
+    },
+    {
+      "id": "ai-companion",
+      "number": 8,
+      "title": "A personal AI companion and connected neighborhood",
+      "page": 10,
+      "paragraphs": [
+        "The most meaningful use of artificial intelligence may be its ability to connect ordinary activities into a simpler experience. A personal assistant could serve as an optional interface between the resident, home, mobility service and participating neighborhood businesses. It might remember preferred destinations, help arrange appointments, prepare shopping lists and identify activities that match a resident's interests.",
+        "A resident might ask to meet a friend for lunch, order a familiar coffee, arrange a ride to a class or contact a family member. The assistant could coordinate the relevant services, confirm the details and present a clear choice before making a purchase or sharing information. Personalization should be based on consent, not indiscriminate surveillance. Medical information should remain separate from commercial preferences unless a specific, authorized purpose requires otherwise.",
+        "A shared service platform would require participating operators, secure interfaces, clear payment arrangements and practical support for residents. It should be designed to accommodate different technology providers and avoid making the entire neighborhood dependent on a single proprietary system. Residents should be able to correct preferences, limit permissions and use non-digital alternatives.",
+        "Human support is essential. Technology can misunderstand requests, fail during outages or provide incorrect information. Staffed assistance, clear escalation procedures and accessible service channels should complement automation. Healthcare decisions should remain with qualified professionals, and emergency response should not depend solely on an AI system.",
+        "The ultimate objective is a community that feels more human because technology removes unnecessary friction. It should make it easier to meet a friend, not replace the friend; easier to reach a clinician, not replace the clinician; and easier to participate in life, not encourage isolation inside the home."
+      ]
+    },
+    {
+      "id": "homes-for-different-circumstances",
+      "number": 9,
+      "title": "Beautiful homes for different circumstances",
+      "page": 11,
+      "paragraphs": [
+        "A beautiful community should offer more than one way to belong. Architectural quality, access to outdoor spaces and a sense of dignity should not be reserved for the highest-priced homes.",
+        "Cottage neighborhoods could be particularly attractive to seniors who wish to downsize without leaving the valley. Smaller, thoughtfully designed homes may reduce maintenance demands and make everyday living easier. Ownership and rental models could serve different household circumstances, including residents whose wealth is tied up in an existing home and those who rely primarily on retirement income.",
+        "Attainability requires more than a small floor plan. Land costs, construction, utilities, financing, insurance, taxes, association charges and ongoing service fees all affect the true cost of living. Future feasibility work should evaluate these costs against local incomes and retirement resources. Formal affordable housing programs would require applicable eligibility, funding and compliance arrangements; no price or affordability designation is guaranteed by this vision.",
+        "Workforce housing is also important. Healthcare workers, service employees, educators and others who sustain the local economy need realistic opportunities to live within the community they serve. A diverse housing mix could strengthen year-round economic activity and support a more intergenerational neighborhood.",
+        "The aim is not uniformity. It is a shared standard of thoughtful design, with different homes and financial arrangements contributing to a coherent and welcoming community."
+      ],
+      "omitted": [
+        {
+          "paragraph": 0,
+          "text": "We envision a range of housing choices, from elegant luxury residences to premium cottages, compact attainable homes and affordable rental opportunities.",
+          "why": "Uses \"luxury\", which stays out of public copy (CLAUDE.md, The Vision Book)."
+        }
+      ]
+    },
+    {
+      "id": "village",
+      "number": 10,
+      "title": "A village worth stepping outside for",
+      "page": 12,
+      "paragraphs": [
+        "The neighborhood should offer reasons to leave home that go beyond necessity. A café, a garden, a shaded bench, a small shop or an inviting plaza can become an everyday destination. The most successful public spaces encourage spontaneous encounters as well as organized events.",
+        "Chelan Wine Village is envisioned as a complementary district celebrating the valley's wine culture, culinary traditions, local craftsmanship and hospitality. Wineries, breweries, restaurants, small businesses and live-work opportunities could create a lively destination that serves residents and visitors. Its role is to enrich the broader community, not displace the emphasis on permanent residential living.",
+        "Leisure and education are equally important. Community gardens, walking trails, arts activities, outdoor exercise, workshops and lifelong learning could offer opportunities for residents to discover new interests and share their experience with younger generations. Potential partnerships with educators, local organizations and volunteers could help develop programming that reflects actual community interests.",
+        "The changing seasons should inform design. Shaded outdoor areas, sheltered gathering spaces, comfortable indoor venues and maintained winter routes can help support year-round activity. The neighborhood should remain inviting even when summer tourism subsides.",
+        "A connected community is not created by technology alone. It emerges from repeated, ordinary encounters. The master plan should make these encounters easier and more natural, giving people places to gather without requiring them to purchase a service or participate in a scheduled program every time."
+      ]
+    },
+    {
+      "id": "responsible-growth",
+      "number": 11,
+      "title": "Responsible growth and lasting resilience",
+      "page": 13,
+      "paragraphs": [
+        "Apple Blossom Commons seeks to complement the long-term needs of the broader Chelan community through permanent residential living, housing diversity, age-friendly design, pedestrian connectivity, wildfire resilience and responsible infrastructure planning. These principles are part of the project's own development philosophy, not a claim of government endorsement.",
+        "Permanent residents provide the foundation for a year-round neighborhood economy. Welcoming new residents who intend to make Chelan their home can coexist with creating opportunities for longtime residents to remain. Hospitality and visitor-oriented businesses can contribute to the local economy while remaining complementary to the residential purpose.",
+        "The valley's natural beauty also brings responsibilities. Wildfire exposure, water availability, heat, winter weather and emergency access must inform the plan. Appropriate defensible space, fire-resistant construction and landscaping, coordinated evacuation planning and reliable access for emergency services should be evaluated by qualified professionals. Gardens and green spaces must be designed with maintenance and water requirements in mind.",
+        "Infrastructure should be planned around verified capacity and phased demand. Water, wastewater, power, digital connectivity, roads and pedestrian networks require coordinated engineering and realistic funding. Residential density and development timing should follow feasibility and applicable approvals, rather than assumed capacity.",
+        "Environmental stewardship includes protecting the landscape's character, using land efficiently, providing shade and open space, and considering long-term maintenance. The master plan should establish a durable framework that can be implemented responsibly by multiple developers over time."
+      ]
+    },
+    {
+      "id": "vision-to-reality",
+      "number": 12,
+      "title": "From vision to reality",
+      "page": 14,
+      "paragraphs": [
+        "The first stage of master planning is listening. Residents, seniors, families, local businesses, institutions and potential operators can help identify practical needs and opportunities. Their experience should inform the housing mix, mobility priorities, public spaces and services rather than simply validate a predetermined design.",
+        "The next stage is assessment. Land ownership and development rights, environmental conditions, infrastructure capacity, market demand, accessibility and financial feasibility must be understood. Alternative land-use concepts can then be evaluated as an integrated framework, with particular attention to the connections among residential areas, healthcare, retail, recreation and open space.",
+        "Implementation should proceed through viable projects. An early cottage neighborhood could incorporate universal design, reliable connectivity, telehealth-ready spaces and staffed electric mobility where feasible. A later phase might introduce opt-in AI services and coordinated neighborhood commerce. Autonomous mobility pilots and more advanced robotics could follow when the technology and operating arrangements are ready. These are illustrative stages, not committed construction schedules.",
+        "Each phase requires appropriate design, approvals, financing, infrastructure and qualified partners. Early projects should provide meaningful value independently, without relying on unbuilt future amenities for their viability. Lessons from residents and operators can inform subsequent phases.",
+        "Long-term stewardship will be as important as initial construction. Maintenance responsibilities, design standards, shared facilities, technology upgrades and service funding must be considered before commitments are made. The master plan should remain adaptable while preserving its underlying purpose."
+      ]
+    },
+    {
+      "id": "invitation-to-collaborate",
+      "number": 13,
+      "title": "An invitation to collaborate",
+      "page": 15,
+      "paragraphs": [
+        "The vision is too broad to be realized by a landowner alone. Apple Blossom Commons welcomes qualified residential developers, land purchasers, senior housing specialists, healthcare organizations, technology companies, mobility providers, commercial operators and investors who share its aspirations.",
+        "Development opportunities may take different forms, including land transactions, joint development arrangements and independently operated projects within a coordinated framework. Each opportunity must be evaluated on its own merits, including market demand, financial capacity, operational expertise, design quality and long-term compatibility with the community vision. This narrative is not an offering of securities or a commitment to any transaction.",
+        "Institutional collaboration could help explore rural healthcare innovation, accessible transportation, attainable senior housing, workforce development, lifelong learning and wildfire resilience. Public funding opportunities should be pursued only for defined eligible public-benefit projects with appropriate sponsors, accountability and measurable outcomes. Private development financing remains distinct from public grant funding. No award or institutional partnership is assumed.",
+        "A successful demonstration of technology-assisted independent living could have relevance beyond Chelan. Smaller communities face challenges associated with aging populations, transportation limitations, housing costs and access to care. A practical, carefully evaluated neighborhood model could offer lessons for other communities while remaining grounded in the needs of this valley.",
+        "We invite collaborators to bring expertise, imagination and disciplined execution. The goal is not to promise every emerging technology, but to create a physical and organizational framework in which useful innovations can be introduced responsibly over time."
+      ]
+    },
+    {
+      "id": "legacy",
+      "number": 14,
+      "title": "A legacy for generations",
+      "page": 16,
+      "paragraphs": [
+        "We believe the most meaningful measure of Apple Blossom Commons will not be the number of buildings constructed or the sophistication of the technology installed. It will be the quality of life experienced by the people who call the community home.",
+        "Imagine a longtime Chelan resident who can move into a smaller cottage without leaving the valley. Imagine a person who no longer drives but can still meet friends for coffee, attend a class and shop independently. Imagine a family that can remain connected while respecting an older relative's autonomy. Imagine younger neighbors learning from the experience of older generations, and local businesses benefiting from a community that remains active throughout the year.",
+        "These are the human outcomes that should guide the master plan. Beautiful architecture, intelligent homes, autonomous transportation and connected healthcare are means to that end. They should be judged by whether they enhance freedom, dignity, safety, belonging and the ability to participate in everyday life.",
+        "Apple Blossom Commons is an invitation to imagine what a community could become when land stewardship, human compassion and technological innovation are brought together with patience and purpose. It is an aspiration to honor Chelan's heritage while embracing its possibilities, to welcome new neighbors while supporting those who have shaped the valley, and to leave a meaningful legacy for generations yet to come.",
+        "The homes, amenities, technologies and services described in this narrative remain conceptual and subject to further planning, feasibility, approvals, financing and development partnerships. We welcome those who share the vision to help turn its possibilities into practical, lasting contributions."
+      ],
+      "closing": "Because growing older should never mean living less."
+    }
+  ]
+}

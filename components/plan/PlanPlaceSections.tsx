@@ -9,7 +9,8 @@ import { getDistrictByKey, type DistrictKey } from "@/lib/districts";
 import { getPlaceImage, type PlaceImage } from "@/lib/place-images";
 
 // Copy from docs/11-plan-and-districts-content.md, section 1 (The Plan). Place names and text for
-// the village come from data/districts.json.
+// the village come from data/districts.json. Since Dec 14, 2026 these sections sit in "What is
+// planned?" on Our Vision (app/vision); "What guides the plan" was removed with the Plan overview.
 
 const sectionPad = "px-5 py-16 sm:px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter) sm:py-[96px]";
 const headingClass = "text-[34px] leading-none sm:text-section";
@@ -33,8 +34,11 @@ const walking: RuleItem[] = [
     text: "Homes, shops, care and parks are arranged in rings around the village, so a coffee, a checkup or a trailhead is meant to be a short walk away.",
   },
   {
-    title: "Lanes without cars.",
-    text: "Car-free lanes are planned to link the neighborhoods to one another. Slow, low-speed shuttles or carts could share them, so getting around stays easy for everyone. (concept)",
+    // Was "Lanes without cars." / car-free lanes with shuttles: replaced on Dec 14, 2026 when the
+    // section moved to Our Vision (CLAUDE.md: "lanes designed for walking", not "car-free"). The
+    // text is the Vision Narrative's, word for word (ch. 7, "Freedom of movement…", paragraph 1).
+    title: "Lanes designed for walking.",
+    text: "Within selected cottage neighborhoods, the pedestrian experience would take priority, with conventional vehicle traffic minimized and low-speed electric mobility providing an additional means of getting around.",
   },
   {
     title: "A main street to the hospital campus.",
@@ -154,53 +158,6 @@ export function Outdoors() {
           <DistrictPageLink districtKey="preserve">Visit Orchard Preserve</DistrictPageLink>
         </PlaceCard>
       </ul>
-    </section>
-  );
-}
-
-const guiding: RuleItem[] = [
-  {
-    title: "Homes for people who live here.",
-    text: "The plan is meant first for people who call Chelan home all year, including local workers and families.",
-  },
-  {
-    title: "Designed for aging in place.",
-    text: "Level paths, shorter blocks, single-level homes and daily needs close by, so you can stay in your neighborhood as your needs change.",
-  },
-  {
-    title: "Designed for walking.",
-    text: "Getting around on foot, inside the community and to the places nearby, is planned in from the start.",
-  },
-  {
-    title: "Firewise from the start.",
-    text: "Site and building design follow Firewise principles, and emergency access is planned with the hillsides in mind.",
-  },
-  {
-    title: "Sized for year-round life.",
-    text: "Roads, water and power are planned around the people who live here all year, not the busiest summer weekend. That work is still being studied.",
-  },
-  {
-    title: "Growing at the right pace.",
-    text: "Each neighborhood comes when there's real demand for it. How many homes the land should hold will be settled through the public review process, not decided up front.",
-  },
-];
-
-/**
- * "What guides the plan" (#guiding-ideas): six ideas, 3 × 2. Presented as Chelan Village, LP's own
- * ideas: no source line, quote or mention of any City plan (CLAUDE.md, public copy rules).
- */
-export function GuidingIdeas() {
-  return (
-    <section id="guiding-ideas" aria-labelledby="guiding-title" className="bg-sand px-5 py-16 sm:px-[clamp(16px,4vw,56px)] sm:py-[72px] lg:px-(--frame-gutter)">
-      <div className="mb-8 flex flex-col gap-3 sm:mb-10 sm:gap-4">
-        <Reveal as="h2" kind="head" id="guiding-title" className={headingClass}>
-          What guides the plan
-        </Reveal>
-        <Reveal as="p" kind="fade" className={introClass}>
-          A few simple ideas shape every part of Apple Blossom Commons.
-        </Reveal>
-      </div>
-      <RuleList items={guiding} layout="three" />
     </section>
   );
 }

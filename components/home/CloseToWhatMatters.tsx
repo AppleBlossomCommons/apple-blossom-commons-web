@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { ChapterDetails } from "@/components/home/ChapterDetails";
+import { chapterPart } from "@/lib/home-chapters";
 import nearbyHospital from "@/public/images/home/nearby-hospital.jpg";
 
 /**
@@ -10,6 +12,10 @@ import nearbyHospital from "@/public/images/home/nearby-hospital.jpg";
  * Photo: a frame from Andy's drone flight DJI_0150 (0:24), cropped close on the Lake Chelan Health
  * Hospital campus with the lake behind. It replaced the wider aerial that sat beside "A vision, not a
  * finished development", where the hospital was the main subject by accident.
+ *
+ * Since Dec 14, 2026 it closes Home's chapter 5, "A day in the life", with the Vision Narrative's
+ * "Healthcare close to home" behind "Read the full chapter" under the card. That chapter says the
+ * same thing at length, including "Their presence does not establish a formal partnership".
  */
 const nearby = [
   "Lake Chelan Health Hospital offers the reassurance of nearby hospital and emergency medical services.",
@@ -19,7 +25,7 @@ const nearby = [
 
 export function CloseToWhatMatters() {
   return (
-    <section aria-labelledby="nearby-title" className="bg-linen px-2 py-14 sm:px-4 sm:py-[96px] lg:px-(--frame-gutter)">
+    <section id="nearby" aria-labelledby="nearby-title" className="bg-linen px-2 py-14 sm:px-4 sm:py-[96px] lg:px-(--frame-gutter)">
       <div className="grid overflow-hidden rounded-card bg-sand lg:grid-cols-2">
         <div className="relative aspect-[4/3] lg:order-last lg:aspect-auto lg:min-h-[480px]">
           <Image
@@ -44,6 +50,7 @@ export function CloseToWhatMatters() {
           </ul>
         </div>
       </div>
+      <ChapterDetails chapters={[chapterPart("a-day-in-the-life", "healthcare-close-to-home").chapter]} className="mt-8 sm:mt-10" />
     </section>
   );
 }

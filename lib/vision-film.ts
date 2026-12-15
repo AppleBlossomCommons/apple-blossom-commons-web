@@ -13,6 +13,10 @@ export type FilmLine = {
   text: string;
   /** For a line whose parts appear one at a time; otherwise empty. */
   phrases: FilmPhrase[];
+  /** A picture shown with the line (components/home/FilmPhotos.tsx), or null. */
+  photo: string | null;
+  /** Words or phrases of the line shown in yellow (FilmText), each found in the line as written. */
+  highlight: string[];
 };
 export type FilmSection = {
   id: string;
@@ -34,7 +38,11 @@ const lines: FilmLine[] = filmData.lines.map((l) => {
   if (section === undefined) throw new Error(`vision-film.json: unknown section "${l.section}"`);
   const phrases = ("phrases" in l && l.phrases ? l.phrases : []).map((p) => ({ text: fill(p.text), at: p.at }));
   const text = "text" in l && l.text ? fill(l.text) : phrases.map((p) => p.text).join(" ");
-  return { section, start: l.start, text, phrases };
+  const photo = "photo" in l && l.photo ? l.photo : null;
+  const highlight = "highlight" in l && l.highlight ? l.highlight : [];
+  const missing = highlight.find((h) => !text.includes(h));
+  if (missing) throw new Error(`vision-film.json: "${missing}" is not in the line "${text}"`);
+  return { section, start: l.start, text, phrases, photo, highlight };
 });
 
 const sections: FilmSection[] = filmData.sections.map((s, i) => {

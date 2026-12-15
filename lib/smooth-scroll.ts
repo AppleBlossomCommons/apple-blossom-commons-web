@@ -3,8 +3,13 @@
 import { animate } from "motion/react";
 import { ease } from "./motion";
 
-/** Matches `scroll-padding-top` on <html> (app/globals.css): clears the sticky header. */
-const HEADER_CLEARANCE = 80;
+/**
+ * How far below the top of the screen a target lands: `scroll-padding-top` on <html>
+ * (app/globals.css), which clears the sticky header, and on Our Vision the chapter list too.
+ */
+function headerClearance() {
+  return parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 80;
+}
 
 /**
  * The element's top in the page, ignoring transforms. Sections that rise in on scroll are still
@@ -22,7 +27,7 @@ function layoutTop(el: HTMLElement) {
  * never fights the visitor. With reduced motion it jumps. Resolves when it lands or is stopped.
  */
 export function scrollToElement(el: HTMLElement): Promise<void> {
-  const target = Math.max(0, layoutTop(el) - HEADER_CLEARANCE);
+  const target = Math.max(0, layoutTop(el) - headerClearance());
   const distance = Math.abs(target - window.scrollY);
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || distance < 2) {
     window.scrollTo({ top: target, behavior: "instant" });

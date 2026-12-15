@@ -22,9 +22,13 @@ const DistrictModel3D = dynamic(() => import("@/components/plan/DistrictModel3D"
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const isPlainClick = (e: React.MouseEvent) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 
-/** Where the map frame's top should sit so the frame is centered under the header. */
+/**
+ * Where the map frame's top should sit so the frame is centered under the header and, on Our
+ * Vision, the sticky chapter list (--page-sticky in app/globals.css).
+ */
 function centeredTop(frameHeight: number) {
-  return Math.max(HEADER_HEIGHT + 12, (window.innerHeight - frameHeight) / 2 + HEADER_HEIGHT / 2);
+  const above = HEADER_HEIGHT + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--page-sticky")) || 0);
+  return Math.max(above + 12, (window.innerHeight - frameHeight) / 2 + above / 2);
 }
 
 /**

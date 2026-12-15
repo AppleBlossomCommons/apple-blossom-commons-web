@@ -16,7 +16,7 @@ type TransitionApi = {
    * page. Resolves once the route change has started.
    */
   toDistrict(district: DistrictRef, origin: Point | null): Promise<void>;
-  /** From the district page on screen back to the Home map. */
+  /** From the district page on screen back to the map (on MAP_PAGE). */
   toMap(): void;
   /** The district page on screen; its mount also tells an opening circle the page is ready. */
   registerDistrict(district: DistrictRef): () => void;
@@ -37,6 +37,12 @@ const TransitionContext = createContext<TransitionApi | null>(null);
 export function useSiteTransition() {
   return useContext(TransitionContext);
 }
+
+/**
+ * The page with the district map that the dive starts from and "Back to the map" returns to. Home
+ * until Dec 14, 2026; since then Our Vision, where the map moved when Home became a summary.
+ */
+export const MAP_PAGE = "/vision";
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -165,7 +171,7 @@ export function SiteTransition({ children }: { children: React.ReactNode }) {
           await wait(270);
         }
         setReturning(district);
-        router.push("/", { scroll: false });
+        router.push(MAP_PAGE, { scroll: false });
         // Home closes the circle once its map is ready; this is only a safety net.
         setTimeout(() => {
           if (returning.current === district) done();
@@ -213,12 +219,12 @@ export function SiteTransition({ children }: { children: React.ReactNode }) {
     [router, done, leaving, setReturning],
   );
 
-  // Browser Back from a district page to Home: cover the screen with the hero image at once, so
+  // Browser Back from a district page to the map page: cover the screen with the hero image at once, so
   // Home can open zoomed into the district and close the circle like the "Back to the map" link.
   useEffect(() => {
     const onPop = () => {
       const district = current.current;
-      if (!district || busy.current || window.location.pathname !== "/" || !overlay.current) return;
+      if (!district || busy.current || window.location.pathname !== MAP_PAGE || !overlay.current) return;
       busy.current = true;
       show(district);
       overlay.current.style.clipPath = fullCircle();

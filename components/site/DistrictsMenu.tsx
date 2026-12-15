@@ -6,10 +6,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { DistrictNavItem } from "@/lib/districts";
 import { ease } from "@/lib/motion";
 import { ArrowRight, ChevronDown } from "./icons";
-import { planPages } from "./nav";
 
-/** Where "See all districts on the map" goes: the district model on The Plan. */
-export const DISTRICTS_OVERVIEW = "/plan#explore";
+/** Where "See the whole plan" goes: The Plan, Andy's district map with its legend. */
+export const DISTRICTS_OVERVIEW = "/plan";
 
 /** The colored number roundel, matching the ones on the map. */
 export function DistrictRoundel({ item, className = "size-7 text-[13px]" }: { item: DistrictNavItem; className?: string }) {
@@ -27,7 +26,7 @@ export function DistrictRoundel({ item, className = "size-7 text-[13px]" }: { it
 /**
  * A header menu: a button that opens a panel under it. It's a disclosure (not a hover menu):
  * click or Enter opens it, Esc closes it and returns focus, and clicking or tabbing away closes it.
- * Used for "The Plan" and "Districts". `children` gets a `close` function for the panel's links.
+ * Used for "The Plan" (the district pages). `children` gets a `close` function for the panel's links.
  */
 export function NavMenu({
   label,
@@ -124,7 +123,10 @@ export function NavMenu({
   );
 }
 
-/** "Districts" in the desktop header: the ten district pages in legend order, plus a link to the map on The Plan. */
+/**
+ * "The Plan" in the desktop header (called "Districts" until Dec 14, 2026): the ten district pages
+ * in legend order, plus a link to the district map on /plan. It counts as current on /plan too.
+ */
 export function DistrictsMenu({
   items,
   pathname,
@@ -135,7 +137,7 @@ export function DistrictsMenu({
   reduce: boolean;
 }) {
   return (
-    <NavMenu label="Districts" current={pathname.startsWith("/districts/")} pathname={pathname} reduce={reduce} panelClassName="w-[540px]">
+    <NavMenu label="The Plan" current={isPlanPath(pathname)} pathname={pathname} reduce={reduce} panelClassName="w-[540px]">
       {(close) => (
         <>
           <ul className="grid grid-flow-col grid-cols-2 grid-rows-5 gap-0.5">
@@ -163,7 +165,7 @@ export function DistrictsMenu({
               onClick={close}
               className="flex min-h-11 items-center gap-2 rounded-chip px-2.5 text-base font-bold text-hearth no-underline transition-colors duration-150 hover:bg-sand hover:text-hearth"
             >
-              See all districts on the map
+              See the whole plan
               <ArrowRight />
             </Link>
           </div>
@@ -173,32 +175,7 @@ export function DistrictsMenu({
   );
 }
 
-/** "The Plan" in the desktop header: its three pages, each with a one-line description. */
-export function PlanMenu({ pathname, reduce }: { pathname: string; reduce: boolean }) {
-  return (
-    <NavMenu label="The Plan" current={isPlanPath(pathname)} pathname={pathname} reduce={reduce} panelClassName="w-[400px]">
-      {(close) => (
-        <ul className="flex flex-col gap-0.5">
-          {planPages.map((page) => (
-            <li key={page.href}>
-              <Link
-                href={page.href}
-                onClick={close}
-                aria-current={pathname === page.href ? "page" : undefined}
-                className="flex min-h-11 flex-col rounded-chip px-3 py-2.5 text-hearth no-underline transition-colors duration-150 hover:bg-sand hover:text-hearth aria-[current=page]:bg-sand"
-              >
-                <span className="text-base font-bold">{page.label}</span>
-                <span className="text-[0.9375rem] text-muted">{page.text}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </NavMenu>
-  );
-}
-
-/** True on any of the three Plan pages. */
+/** True on The Plan's pages: the district map (/plan) and the ten district pages. */
 export function isPlanPath(pathname: string) {
-  return pathname === "/plan" || pathname.startsWith("/plan/");
+  return pathname === "/plan" || pathname.startsWith("/districts/");
 }

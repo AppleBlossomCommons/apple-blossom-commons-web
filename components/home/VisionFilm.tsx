@@ -2,7 +2,9 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { type MouseEvent, type ReactNode, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { FilmText } from "@/components/home/FilmText";
 import { ease } from "@/lib/motion";
+import { useQueryParam } from "@/lib/use-query-param";
 import { jumpTo } from "@/lib/smooth-scroll";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { FILM, lineAt, phrasesAt } from "@/lib/vision-film";
@@ -32,6 +34,7 @@ export function VisionFilm({
   video,
   actions,
   continueTo,
+  onLine,
 }: {
   /** The hero's video element (HeroVideo's onVideo); null while there is none. */
   video: HTMLVideoElement | null;
@@ -39,8 +42,12 @@ export function VisionFilm({
   actions: ReactNode;
   /** Id of the section "Continue" scrolls to. */
   continueTo: string;
+  /** Told which line is on screen whenever it changes (the hero's photo experiment, FilmPhotos). */
+  onLine?: (line: number) => void;
 }) {
   const reduce = usePrefersReducedMotion();
+  // Keywords in yellow (experiment, Dec 14, 2026); `?hero-highlights=off` shows the words plain.
+  const highlights = useQueryParam("hero-highlights") !== "off";
   const [stepLine, setStepLine] = useState(0);
   // Set when someone presses Play while the film was being stepped through (reduced motion).
   const [chosePlay, setChosePlay] = useState(false);
@@ -98,6 +105,10 @@ export function VisionFilm({
   const shownPhrases = clock ? Number(clockPhrases) : FILM.lines[line].phrases.length;
   const current = FILM.lines[line];
   const section = current.section;
+
+  useEffect(() => {
+    onLine?.(line);
+  }, [line, onLine]);
 
   // The bar's fills. While stepping, each section's share of lines read so far.
   useEffect(() => {
@@ -261,7 +272,7 @@ export function VisionFilm({
                   <span key={i}>
                     {i > 0 && " "}
                     <span data-intro-el="word" className="inline-block">
-                      {word}
+                      <FilmText text={word} highlight={current.highlight} on={highlights} />
                     </span>
                   </span>
                 ))
@@ -274,11 +285,11 @@ export function VisionFilm({
                     animate={i < shownPhrases ? { opacity: 1, filter: "blur(0px)" } : { opacity: 0, filter: reduce ? "blur(0px)" : "blur(8px)" }}
                     transition={timing}
                   >
-                    {p.text}
+                    <FilmText text={p.text} highlight={current.highlight} on={highlights} />
                   </motion.span>
                 ))
               ) : (
-                current.text
+                <FilmText text={current.text} highlight={current.highlight} on={highlights} />
               )}
             </motion.p>
             </AnimatePresence>
