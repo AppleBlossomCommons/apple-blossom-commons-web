@@ -1,7 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import { NarrativeText } from "@/components/home/NarrativeText";
 import { chapterEyebrow } from "@/components/site/layout";
-import { type ChapterPart, chapterLabel, type HomeChapter, homeChapter } from "@/lib/home-chapters";
+import { type ChapterPart, type HomeChapter, homeChapter } from "@/lib/home-chapters";
 import coupleWalking from "@/public/images/home/couple-walking-path.jpg";
 import heritageGarden from "@/public/images/home/heritage-garden-raised-beds.jpg";
 import lakeView from "@/public/images/home/lake-chelan-view.jpg";
@@ -26,9 +26,9 @@ type Photo = { src: StaticImageData; alt: string; focus?: string };
 
 const pad = "px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter)";
 
-/** "02 · Why Chelan?": the chapter's number and name, matching the hero film's section bar. */
+/** The chapter's name ("Why Chelan?"), in blue. No numbers (owner decision, Dec 15, 2026). */
 export function ChapterEyebrow({ chapter }: { chapter: HomeChapter }) {
-  return <p className={chapterEyebrow}>{chapterLabel(chapter)}</p>;
+  return <p className={chapterEyebrow}>{chapter.label}</p>;
 }
 
 /** A photo beside a Narrative chapter. The photo keeps its place while the text opens below. */
@@ -144,9 +144,9 @@ export function WhoIsItFor() {
   );
 }
 
-/** Chapter 6, "What comes first?": Narrative ch. 12 and ch. 11 side by side, then "A vision, not a finished development". */
-export function WhatComesFirst() {
-  const c = homeChapter("what-comes-first");
+/** Chapter 6, "How will it grow?" (was "What comes first?" until Dec 15, 2026): Narrative ch. 12 and ch. 11 side by side, then "A vision, not a finished development". */
+export function HowWillItGrow() {
+  const c = homeChapter("how-will-it-grow");
   const [reality, resilience] = c.parts;
   return (
     <section id={c.id} tabIndex={-1} aria-labelledby={`${reality.chapter.id}-title`} className={`bg-sand py-[clamp(56px,7vw,104px)] outline-none ${pad}`}>

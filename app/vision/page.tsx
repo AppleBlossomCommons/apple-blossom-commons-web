@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { preload } from "react-dom";
 import { ChapterDetails } from "@/components/home/ChapterDetails";
-import { OurLegacy, WhatComesFirst, WhatIsPlanned, WhoIsItFor, WhyChelan } from "@/components/home/Chapters";
+import { HowWillItGrow, OurLegacy, WhatIsPlanned, WhoIsItFor, WhyChelan } from "@/components/home/Chapters";
 import { CloseToWhatMatters } from "@/components/home/CloseToWhatMatters";
 import { DayInTheLife } from "@/components/home/DayInTheLife";
 import { HomeMap } from "@/components/home/HomeMap";
@@ -23,7 +23,7 @@ import { planDistricts } from "@/lib/plan-props";
 export const metadata: Metadata = {
   title: "Our Vision",
   description:
-    "The vision for Apple Blossom Commons in seven chapters: why Chelan, what is planned, who it is for, a day in the life, what comes first and the legacy it hopes to leave.",
+    "The vision for Apple Blossom Commons in seven chapters: why Chelan, what is planned, who it is for, a day in the life, how it will grow and the legacy it hopes to leave.",
 };
 
 /**
@@ -46,7 +46,7 @@ export default function VisionPage() {
   preload(PLAN_SHEET, { as: "image" });
 
   const dayPart = (id: string) => chapterPart("a-day-in-the-life", id).chapter;
-  const chapters = HOME_CHAPTERS.map((c) => ({ id: c.id, number: String(c.number).padStart(2, "0"), label: c.label }));
+  const chapters = HOME_CHAPTERS.map((c) => ({ id: c.id, label: c.label }));
 
   return (
     <>
@@ -102,9 +102,9 @@ export default function VisionPage() {
         <CloseToWhatMatters />
       </StackSection>
 
-      {/* 6. What comes first? */}
+      {/* 6. How will it grow? */}
       <StackSection>
-        <WhatComesFirst />
+        <HowWillItGrow />
       </StackSection>
       <StackSection className="bg-linen pb-14 sm:pb-[96px]">
         <PlanNotPromise />

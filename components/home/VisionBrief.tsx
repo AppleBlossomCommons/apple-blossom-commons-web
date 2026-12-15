@@ -1,35 +1,47 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { buttonClass } from "@/components/site/buttons";
-import { chapterEyebrow } from "@/components/site/layout";
-import { chapterHref, chapterLabel, HOME_CHAPTERS, VISION_PAGE } from "@/lib/home-chapters";
+import { chapterHref, HOME_CHAPTERS, VISION_PAGE } from "@/lib/home-chapters";
 import coupleWalking from "@/public/images/home/couple-walking-path.jpg";
 import heritageGarden from "@/public/images/home/heritage-garden-raised-beds.jpg";
+import hospitalAerial from "@/public/images/home/brief-hospital-aerial.jpg";
 import lakeView from "@/public/images/home/lake-chelan-view.jpg";
-import stepNeighborhood from "@/public/images/home/step-neighborhood.jpg";
-import tourAerial from "@/public/images/home/tour-teaser-aerial.jpg";
+import stepMobility from "@/public/images/home/step-mobility.jpg";
 import landToday from "@/public/images/home/vision-land-today.jpg";
 
 /**
- * "The vision in brief" (Andy's feedback, Dec 14, 2026): Home's summary of the Our Vision page,
- * right under the hero. One card per chapter (chapters 2 to 7; chapter 1 is the hero film), each
- * with its blue chapter label, a photo already published on the site and one Vision Book line,
- * word for word ("brief" in data/home-chapters.json). Each whole card links to its chapter.
+ * "The vision in brief": Home's summary of the Our Vision page, right under the hero (Andy's
+ * feedback, Dec 14, 2026). Since Dec 15, 2026 (owner) a list of questions and answers: each
+ * chapter's question (its blue label) answered with a concrete detail, not a tagline, which read
+ * as an abstract punchline ("answer" in data/home-chapters.json: Narrative sentences word for
+ * word, or our words where the Narrative has none). The answer sits right under its question,
+ * with a large photo beside them (below them on phones), so its details can be seen. Each whole
+ * row links to its chapter on Our Vision.
  *
- * The photos are decorative (empty alt): the label and the line are the card's text. Static, as on
- * the rest of Home since Dec 13, 2026.
+ * Rows are split by hairlines, like the FAQ (docs/04 rule 9 allows dividers between questions).
+ * Photos are decorative (empty alt): the question and answer are the row's text. Static.
  */
+/**
+ * The question: the chapter label's blue and capitals, but bigger and extra bold (owner request,
+ * Dec 15, 2026), since here it heads its row. Our Vision keeps the smaller label (chapterEyebrow),
+ * which sits above a large heading there.
+ */
+const question = "text-[1.375rem] font-extrabold uppercase leading-tight tracking-[0.04em] text-lake-deep sm:text-[1.75rem]";
+
 const photos: Record<string, { src: StaticImageData; focus?: string }> = {
   "why-chelan": { src: lakeView, focus: "object-[50%_55%]" },
-  "what-is-planned": { src: tourAerial },
+  // A frame of Andy's drone footage (DJI_0152 at 0:15, Dec 15, 2026): the hospital campus next to
+  // the site, rather than open land alone (owner request).
+  "what-is-planned": { src: hospitalAerial, focus: "object-[40%_60%]" },
   "who-is-it-for": { src: heritageGarden, focus: "object-[45%_50%]" },
-  "a-day-in-the-life": { src: stepNeighborhood },
-  "what-comes-first": { src: landToday },
+  // The neighborhood shuttle, as in the hero film (owner request, Dec 15, 2026).
+  "a-day-in-the-life": { src: stepMobility },
+  "how-will-it-grow": { src: landToday },
   "our-legacy": { src: coupleWalking },
 };
 
 export function VisionBrief() {
-  const chapters = HOME_CHAPTERS.filter((c) => c.brief && photos[c.id]);
+  const chapters = HOME_CHAPTERS.filter((c) => c.answer && photos[c.id]);
   return (
     <section
       id="vision-in-brief"
@@ -39,7 +51,7 @@ export function VisionBrief() {
       className="bg-sand px-[clamp(16px,4vw,56px)] pb-[clamp(56px,7vw,104px)] pt-[clamp(24px,3vw,44px)] outline-none lg:px-(--frame-gutter)"
     >
       {/* Its top shows in the band the hero leaves free, so the heading comes first and stays short. */}
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-5 sm:mb-12">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-5 sm:mb-10">
         <h2 id="brief-title" className="text-section leading-none">
           The vision in brief
         </h2>
@@ -48,36 +60,39 @@ export function VisionBrief() {
         </Link>
       </div>
 
-      <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-14">
+      <ul className="divide-y divide-line border-y border-line">
         {chapters.map((c) => {
           const photo = photos[c.id];
           return (
-            <li key={c.id} className="group relative flex flex-col gap-4">
-              <div className="relative aspect-[3/2] overflow-hidden rounded-[clamp(16px,1.6vw,24px)]">
+            <li
+              key={c.id}
+              className="group relative grid items-center gap-x-[clamp(32px,5vw,80px)] gap-y-5 py-8 sm:grid-cols-2 sm:py-10"
+            >
+              <div className="flex max-w-[46ch] flex-col gap-3">
+                <h3 className={question}>
+                  {/* The whole row is the link (its ::after covers the row); the question names it. */}
+                  <Link
+                    href={chapterHref(c.id)}
+                    className="text-lake-deep no-underline outline-none after:absolute after:-inset-x-3 after:inset-y-3 after:rounded-[18px] after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-lake-deep hover:text-lake-deep"
+                  >
+                    {c.label}
+                  </Link>
+                </h3>
+                <p className="text-[1.125rem] leading-[1.45] text-pretty sm:text-[1.25rem]">{c.answer?.text}</p>
+                <p aria-hidden="true" className="mt-1 font-bold text-hearth underline decoration-sage-deep decoration-2 underline-offset-4 group-hover:decoration-hearth">
+                  Read the chapter&nbsp;→
+                </p>
+              </div>
+              <div className="relative aspect-[3/2] overflow-hidden rounded-[clamp(14px,1.6vw,22px)]">
                 <Image
                   src={photo.src}
                   alt=""
                   fill
                   placeholder="blur"
-                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
+                  sizes="(min-width: 640px) 45vw, 100vw"
                   className={`object-cover transition-transform duration-[900ms] ease-(--ease-out) motion-safe:group-hover:scale-[1.04] ${photo.focus ?? "object-center"}`}
                 />
               </div>
-              <h3 className={chapterEyebrow}>
-                {/* The whole card is the link (its ::after covers the card); the label names it. */}
-                <Link
-                  href={chapterHref(c.id)}
-                  className="text-lake-deep no-underline outline-none after:absolute after:inset-0 after:rounded-[clamp(16px,1.6vw,24px)] after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-lake-deep hover:text-lake-deep"
-                >
-                  {chapterLabel(c)}
-                </Link>
-              </h3>
-              <p className="max-w-[30ch] font-display text-[22px] font-semibold leading-[1.2] tracking-[-0.01em] text-balance sm:text-[24px]">
-                {c.brief}
-              </p>
-              <p aria-hidden="true" className="mt-auto font-bold text-hearth underline decoration-sage-deep decoration-2 underline-offset-4 group-hover:decoration-hearth">
-                Read the chapter&nbsp;→
-              </p>
             </li>
           );
         })}

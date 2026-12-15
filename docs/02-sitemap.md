@@ -7,7 +7,7 @@ The owner and Andy approved this as the starting structure. Page layouts and fin
 *Page tree updated Dec 14, 2026 (Andy's feedback; see the note at the end of this section).*
 
 ```
-/                          Home: the hero film, "The vision in brief" (six chapter cards) + audience doorways
+/                          Home: the hero film, "The vision in brief" (six questions and answers) + audience doorways
 ├── /vision                Our Vision: the seven chapters in full, with a sticky chapter list
 ├── /plan                  The Plan: Andy's district map and legend (no 3D model)
 ├── /districts/[slug]      District page: one shared template, ten pages (no index page, see below)
@@ -48,7 +48,7 @@ The owner and Andy approved this as the starting structure. Page layouts and fin
 *Updated Dec 14, 2026 (Andy's feedback, owner approval): Our Vision, and The Plan pages retired.* Andy found Home too long to scroll through.
 
 - **`/vision`, Our Vision**, holds everything that was on Home below the hero, in the same seven chapters (`data/home-chapters.json`), with a table of contents that sticks under the header and marks the chapter being read (`components/vision/ChapterNav.tsx`). Chapter 1, "The vision", is the page header.
-- **Home** keeps the hero film and adds "The vision in brief": one card per chapter (2 to 7), each with its label, a photo and one Vision Book line, linking to the chapter on Our Vision. Then the doorways.
+- **Home** keeps the hero film and adds "The vision in brief": one row per chapter (2 to 7), its question answered with a concrete detail, with a small photo, linking to the chapter on Our Vision (a list of questions and answers since Dec 15, 2026; before that, cards with a Vision Book tagline). Then the doorways.
 - **The Plan story pages were folded into Our Vision.** Kept, because the Vision Book doesn't cover them: the four levels of support ("Move in once, stay as your needs change") under "Who is it for?", and The village at the center, A neighborhood designed for walking, and Parks, trails and open space under "What is planned?". Dropped, because the Vision Book chapters now say the same (or the copy predated the Vision Book and conflicted with it, such as self-driving shuttles on car-free lanes): the overview intro, A different kind of retirement, How it fits together, What guides the plan, Care close by, Technology that supports people, Why plan this way, What makes this one different, Why Chelan. "Lanes without cars" became "Lanes designed for walking", with the Narrative's own sentence.
 - **`/plan`** is now only Andy's district map and legend, plus doorways.
 - **The district map with the 3D model** (Home's "Ten neighborhoods, one plan") moved to Our Vision with the rest. The dive into a district starts there, and "Back to the map" returns there (`MAP_PAGE` in `components/transitions/SiteTransition.tsx`). The logo on a district page is a plain link home.
@@ -64,7 +64,7 @@ The owner and Andy approved this as the starting structure. Page layouts and fin
 
 | Page | Purpose | Primary audience | Key content | Tier |
 |---|---|---|---|---|
-| Home | The vision in brief; route each audience | All | The hero film, one card per vision chapter, audience doorways | Public |
+| Home | The vision in brief; route each audience | All | The hero film, one question and answer per vision chapter, audience doorways | Public |
 | Our Vision | The whole vision, in seven chapters (Dec 14, 2026; took in Neighborhoods for a lifetime and The Village and Chelan) | All | Andy's Vision Book and Vision Narrative, the district map with the 3D model, the village, walking, parks, the four levels of support, a day in the life | Public |
 | The Plan | The ten districts on the masterplan map | All | Andy's district map and legend, each district linking to its page | Public |
 | District page (×10) | One district in depth | Varies | Role in the community, what's planned, map highlight, neighbors, related research, "see this from the road" tour clips (later) | Public |

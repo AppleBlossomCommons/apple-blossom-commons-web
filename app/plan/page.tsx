@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const readTheVision: Doorway = {
   href: "/vision",
   title: "Read our vision.",
-  text: "Why Chelan, who it is for, a day in the life and what comes first, in seven short chapters.",
+  text: "Why Chelan, who it is for, a day in the life and how it will grow, in seven short chapters.",
   cta: "Our Vision",
   fill: "#FFF2B3",
 };

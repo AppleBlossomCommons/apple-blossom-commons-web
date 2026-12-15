@@ -1,14 +1,14 @@
 {
   "_meta": {
     "asOf": "2026-12-14",
-    "note": "The seven chapters of the vision, in order. Told in full on the Our Vision page (/vision) since Dec 14, 2026, when Home became a short summary (Andy's feedback); before that, Home's seven chapters (owner approval, Dec 14, 2026; proposal in 'Claude outputs/home-vision-narrative-proposal-2026-12-14.md'). The hero film will use the same ids and labels for its section bar once it is re-cut to them; until then the film keeps its own five sections (data/vision-film.json). 'id' is the chapter's address on Home (#why-chelan). Labels: 'The vision' and 'Why Chelan?' were already ours; 'What is planned?', 'Who is it for?' and 'What comes first?' are ours (Dec 14, 2026); 'A day in the life' is the Vision Book's (p. 11) and 'Our legacy' the book's (p. 33). Each part is a chapter of data/vision-narrative.json: 'lead' lists the paragraphs shown before 'Read the full chapter' (counting from 0), and 'closing' is the Vision Book line that ends it, word for word ('page' is for checking only). A part with no 'lead' shows only as a disclosure under a section Home already has (see docs/17, section 5). 'brief' is the one Vision Book line, word for word, that stands for the chapter on Home's 'The vision in brief' cards (Dec 14, 2026): the chapter's own closing line, except for 'A day in the life', which uses the book's p. 11 closing line."
+    "note": "The seven chapters of the vision, in order. Told in full on the Our Vision page (/vision) since Dec 14, 2026, when Home became a short summary (Andy's feedback); before that, Home's seven chapters (owner approval, Dec 14, 2026; proposal in 'Claude outputs/home-vision-narrative-proposal-2026-12-14.md'). The hero film will use the same ids and labels for its section bar once it is re-cut to them; until then the film keeps its own five sections (data/vision-film.json). 'id' is the chapter's address on Home (#why-chelan). Labels: 'The vision' and 'Why Chelan?' were already ours; 'What is planned?', 'Who is it for?' and 'What comes first?' are ours (Dec 14, 2026); 'A day in the life' is the Vision Book's (p. 11) and 'Our legacy' the book's (p. 33). Each part is a chapter of data/vision-narrative.json: 'lead' lists the paragraphs shown before 'Read the full chapter' (counting from 0), and 'closing' is the Vision Book line that ends it, word for word ('page' is for checking only). A part with no 'lead' shows only as a disclosure under a section Home already has (see docs/17, section 5). 'answer' is the chapter's answer to its own question on Home's 'The vision in brief' list (owner, Dec 15, 2026; it replaced 'brief', a closing tagline, which read as an abstract punchline): with 'narrative', whole sentences of that Narrative chapter, word for word (checked when the site builds); with 'ours', our words, and where they come from. '{DistrictCount}' is the number of districts in data/districts.json, spelled out; '{siteAcres}' comes from data/key-facts.json. 'How will it grow?' (ours) replaced 'What comes first?' on Dec 15, 2026 (owner: too vague beside the other questions); its old address #what-comes-first still works."
   },
   "chapters": [
     { "id": "the-vision", "label": "The vision" },
     {
       "id": "why-chelan",
       "label": "Why Chelan?",
-      "brief": { "text": "The intention is to reveal and celebrate what makes Chelan special, not to replace it.", "page": "Vision Book p. 4" },
+      "answer": { "text": "Beyond its sparkling lake, majestic mountains, orchards and rolling vineyards lies a community rich in character, warmth and possibility.", "narrative": "beauty-of-chelan" },
       "parts": [
         {
           "narrative": "beauty-of-chelan",
@@ -20,7 +20,7 @@
     {
       "id": "what-is-planned",
       "label": "What is planned?",
-      "brief": { "text": "Flexible in execution. Consistent in purpose.", "page": "Vision Book p. 7" },
+      "answer": { "text": "{DistrictCount} districts on about {siteAcres} acres, with homes for every stage of life, a village of cafés and shops, care near the hospital, and parks and trails.", "ours": "From the district summaries in data/districts.json (owner, Dec 15, 2026)" },
       "parts": [
         {
           "narrative": "master-plan-with-a-purpose",
@@ -32,7 +32,7 @@
     {
       "id": "who-is-it-for",
       "label": "Who is it for?",
-      "brief": { "text": "Growing older should mean continuing to belong.", "page": "Vision Book p. 8" },
+      "answer": { "text": "Older adults who want to stay independent in Chelan, with care close by when they need it. Also families, and people who work in the valley.", "ours": "From who each district's homes are for (data/districts.json); the Narrative has no sentence that names the audience (owner, Dec 15, 2026)" },
       "parts": [
         {
           "narrative": "growing-older",
@@ -49,7 +49,7 @@
     {
       "id": "a-day-in-the-life",
       "label": "A day in the life",
-      "brief": { "text": "Your day belongs to you.", "page": "Vision Book p. 11" },
+      "answer": { "text": "You simply say, “Take me to the neighborhood café.” An intelligent electric cart arrives at your cottage.", "narrative": "day-in-the-life" },
       "parts": [
         { "narrative": "day-in-the-life" },
         { "narrative": "intelligent-cottage" },
@@ -60,9 +60,9 @@
       ]
     },
     {
-      "id": "what-comes-first",
-      "label": "What comes first?",
-      "brief": { "text": "Start with real needs. Test carefully. Expand what works.", "page": "Vision Book p. 17" },
+      "id": "how-will-it-grow",
+      "label": "How will it grow?",
+      "answer": { "text": "An early cottage neighborhood could incorporate universal design, reliable connectivity, telehealth-ready spaces and staffed electric mobility where feasible. A later phase might introduce opt-in AI services and coordinated neighborhood commerce.", "narrative": "vision-to-reality" },
       "parts": [
         {
           "narrative": "vision-to-reality",
@@ -79,7 +79,7 @@
     {
       "id": "our-legacy",
       "label": "Our legacy",
-      "brief": { "text": "Inspired by the beauty of Chelan. Designed around people. Envisioned for generations.", "page": "Vision Book p. 33" },
+      "answer": { "text": "Imagine a person who no longer drives but can still meet friends for coffee, attend a class and shop independently.", "narrative": "legacy" },
       "parts": [
         {
           "narrative": "legacy",

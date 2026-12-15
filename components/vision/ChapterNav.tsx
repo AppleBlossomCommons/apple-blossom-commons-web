@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { jumpTo } from "@/lib/smooth-scroll";
 
-type Item = { id: string; number: string; label: string };
+type Item = { id: string; label: string };
 
 /** How far below the top of the screen a chapter has to reach to count as the one being read. */
 const READING_LINE = 0.35;
@@ -82,9 +82,8 @@ export function ChapterNav({ items }: { items: Item[] }) {
                 setActive(item.id);
                 void jumpTo(`#${item.id}`);
               }}
-              className="group flex min-h-11 items-center gap-2 whitespace-nowrap rounded-[10px] px-3 text-[0.9375rem] text-hearth no-underline transition-colors duration-150 hover:bg-sand hover:text-hearth aria-[current=location]:bg-sand aria-[current=location]:font-bold sm:text-base"
+              className="flex min-h-11 items-center whitespace-nowrap rounded-[10px] px-3 text-[0.9375rem] text-hearth no-underline transition-colors duration-150 hover:bg-sand hover:text-hearth aria-[current=location]:bg-sand aria-[current=location]:font-bold sm:text-base"
             >
-              <span className="tabular font-bold text-lake-deep">{item.number}</span>
               {item.label}
             </a>
           </li>
