@@ -183,7 +183,7 @@ Still open: the copy kept from the old Plan pages (the village, walking, parks, 
 
 `app/partners/page.tsx`. **Approved by the owner, Dec 15, 2026,** as built: p. 30 left out, "This vision book" kept word for word, and "Technology innovator or entrepreneur" added as a partner type.
 
-Order: Hero → The future we imagine together (p. 33, added Dec 15, 2026: the owner found it the strongest narrative, so it opens the page) → Who we're looking for → A disciplined path to investment → Become a Partner (form). p. 30 ("Shared opportunities for public benefit") is left out because its list of partners names "public agencies", and Andy's sentences aren't shortened (approved Dec 15, 2026). The book's small labels (Developers · Operators · Innovators; Due diligence · Agreement · Execution) are left out, as on Home. Checked against the PDF text by script (0 differences, p. 33 included).
+Order: Hero → Who we're looking for → The future we imagine together (p. 33, added Dec 15, 2026: the owner found it the strongest narrative) → A disciplined path to investment → Become a Partner (form). Order set by the owner, Dec 15, 2026. p. 30 ("Shared opportunities for public benefit") is left out because its list of partners names "public agencies", and Andy's sentences aren't shortened (approved Dec 15, 2026). The book's small labels (Developers · Operators · Innovators; Due diligence · Agreement · Execution) are left out, as on Home. Checked against the PDF text by script (0 differences, p. 33 included).
 
 | Text | Source |
 |---|---|

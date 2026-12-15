@@ -10,7 +10,7 @@ import hero from "@/public/images/partners/partners-hero-land.jpg";
 
 /**
  * Partner with Us (Dec 13, 2026), from Andy's Vision Book, pp. 31–33, word for word (docs/17,
- * section 7). p. 33 ("The future we imagine together") opens the page (owner, Dec 15, 2026). p. 30 is left out because its list of partners names "public agencies" (CLAUDE.md),
+ * section 7). p. 33 ("The future we imagine together") sits between pp. 31 and 32 (owner, Dec 15, 2026). p. 30 is left out because its list of partners names "public agencies" (CLAUDE.md),
  * and his sentences aren't shortened. The public reports live only on /research (owner decision,
  * Nov 22, 2026), so there is no research band here.
  */
@@ -84,6 +84,17 @@ export default function PartnersPage() {
         </div>
       </section>
 
+      {/* Who we're looking for (p. 31) */}
+      <section id="who" aria-labelledby="who-title" className={`${twoColumns} ${sectionPad}`}>
+        <Reveal as="h2" kind="head" id="who-title" className={sectionTitle}>
+          Who we&apos;re looking for
+        </Reveal>
+        <Reveal kind="fade" className="flex flex-col gap-[0.75em]">
+          <p className={lead}>{invitation}</p>
+          <p className="mt-1 max-w-[640px] sm:text-xl">{structures}</p>
+        </Reveal>
+      </section>
+
       {/* The future we imagine together (p. 33) */}
       <section id="future" aria-labelledby="future-title" className={`bg-sand ${twoColumns} ${sectionPad}`}>
         <Reveal as="h2" kind="head" id="future-title" className={sectionTitle}>
@@ -96,19 +107,8 @@ export default function PartnersPage() {
         </Reveal>
       </section>
 
-      {/* Who we're looking for (p. 31) */}
-      <section id="who" aria-labelledby="who-title" className={`${twoColumns} ${sectionPad}`}>
-        <Reveal as="h2" kind="head" id="who-title" className={sectionTitle}>
-          Who we&apos;re looking for
-        </Reveal>
-        <Reveal kind="fade" className="flex flex-col gap-[0.75em]">
-          <p className={lead}>{invitation}</p>
-          <p className="mt-1 max-w-[640px] sm:text-xl">{structures}</p>
-        </Reveal>
-      </section>
-
       {/* A disciplined path to investment (p. 32), including "not an offer of securities" */}
-      <section id="investment" aria-labelledby="investment-title" className={`bg-sand ${twoColumns} ${sectionPad}`}>
+      <section id="investment" aria-labelledby="investment-title" className={`${twoColumns} ${sectionPad}`}>
         <Reveal as="h2" kind="head" id="investment-title" className={sectionTitle}>
           A disciplined path to investment
         </Reveal>
