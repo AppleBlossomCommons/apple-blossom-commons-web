@@ -25,17 +25,22 @@ import { createRequire } from "node:module";
  *
  * Timed to the revised script of the one-minute vision film (Claude outputs/home-vision-film-
  * proposal-2026-12-14.md, Dec 14, 2026): each shot change falls on a line change, at the middle of
- * its crossfade. On screen the cuts land at 0:11, 0:17, 0:27, 0:34, 0:39 and 0:50; the film runs
- * 67.5 s. A window of w seconds here plays for w / 0.8 seconds on screen.
+ * its crossfade. Re-timed Dec 15, 2026, when "Honor those who have shaped Chelan…" moved from
+ * Belonging to Why Chelan? (owner): it gets its own shot of the lake and town, and the closing shot is
+ * 6 s shorter. Later that day "Beauty and dignity…" was cut and its time went to the three photo
+ * lines before it (owner). On screen the cuts land at 0:11, 0:17, 0:27, 0:33, 0:42.5, 0:49 and 0:56; the film still
+ * runs 67.5 s. A window of w seconds here plays for w / 0.8 + 1.5 seconds between cuts (0.75 at
+ * either end of the film).
  */
 export const CLIPS = [
   { source: "drone-videos/DJI_0147.MP4", start: 29.5, end: 37.7 }, // The vision: lake and valley, wide (cover lines)
   { source: "drone-videos/DJI_0200.MP4", start: 1.2, end: 4.8 }, // The vision: vineyard rows under the hills (the three slogans)
   { source: "drone-videos/DJI_0185.MP4", start: 58.8, end: 65.6 }, // Why Chelan?: golden hills, low sun
-  { source: "drone-videos/DJI_0186.MP4", start: 1.2, end: 5.6 }, // Independence: open land, town and lake beyond
-  { source: "drone-videos/DJI_0152.MP4", start: 10, end: 12.8 }, // Independence: the hospital campus (care close to home)
-  { source: "drone-videos/DJI_0198.MP4", start: 27, end: 34.6 }, // Independence: the open slope beside it (getting around, homes)
-  { source: "drone-videos/DJI_0152.MP4", start: 42.4, end: 55.8 }, // Belonging, Our legacy: lake, mountains, open land (held at the end)
+  { source: "drone-videos/DJI_0147.MP4", start: 40, end: 43.6 }, // Why Chelan?: the lake and the town of Chelan, wide ("Honor those who have shaped Chelan…")
+  { source: "drone-videos/DJI_0186.MP4", start: 1.2, end: 7.6 }, // Independence: open land, town and lake beyond
+  { source: "drone-videos/DJI_0152.MP4", start: 10, end: 14 }, // Independence: the hospital campus (care close to home)
+  { source: "drone-videos/DJI_0198.MP4", start: 27, end: 31.4 }, // Independence: the open slope beside it (getting around)
+  { source: "drone-videos/DJI_0152.MP4", start: 47.2, end: 55.8 }, // Belonging, Our legacy: open land, lake and mountains beyond (held at the end)
 ];
 /** Playback speed, baked into the file (owner request, Dec 13, 2026: a little slower than filmed). */
 const SPEED = 0.8;

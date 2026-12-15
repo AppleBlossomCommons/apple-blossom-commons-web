@@ -11,15 +11,14 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { useSiteTransition } from "@/components/transitions/SiteTransition";
 import type { DistrictNavItem } from "@/lib/districts";
 import { ease } from "@/lib/motion";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { buttonClass } from "./buttons";
-import { DISTRICTS_OVERVIEW, DistrictRoundel, DistrictsMenu, isPlanPath, PlanMenu } from "./DistrictsMenu";
+import { DISTRICTS_OVERVIEW, DistrictRoundel, DistrictsMenu, isPlanPath } from "./DistrictsMenu";
 import { ArrowRight, ChevronDown } from "./icons";
 import { Logo } from "./Logo";
-import { mainNav, partnerLink, planPages } from "./nav";
+import { mainNav, partnerLink } from "./nav";
 
 /** Header height. The phone menu sheet and the district overlay sit just below it. */
 export const HEADER_HEIGHT = 64;
@@ -78,16 +77,10 @@ export function SiteHeader({ districts }: { districts: DistrictNavItem[] }) {
     if (returnFocus) menuButton.current?.focus();
   }, []);
 
-  const transition = useSiteTransition();
+  // Until Dec 14, 2026 the logo played the return to the map from a district page, since the map
+  // was on Home. The map moved to Our Vision, so the logo is a plain link home again.
   const goHome = (e: React.MouseEvent) => {
     setMenuOpen(false);
-    // From a district page the logo plays the return to the map, like "Back to the map".
-    const plain = e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
-    if (transition && plain && pathname.startsWith("/districts/")) {
-      e.preventDefault();
-      transition.toMap();
-      return;
-    }
     if (pathname === "/") {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
@@ -120,9 +113,7 @@ export function SiteHeader({ districts }: { districts: DistrictNavItem[] }) {
             <ul className="flex items-center gap-0.5 whitespace-nowrap">
               {mainNav.map((item) => (
                 <li key={item.href}>
-                  {"menu" in item && item.menu === "plan" ? (
-                    <PlanMenu pathname={pathname} reduce={reduce} />
-                  ) : "menu" in item ? (
+                  {"menu" in item ? (
                     <DistrictsMenu items={districts} pathname={pathname} reduce={reduce} />
                   ) : (
                     <Link
@@ -267,9 +258,7 @@ function PhoneMenu({
         >
           {mainNav.map((item, i) => (
             <motion.div key={item.href} custom={i} variants={link}>
-              {"menu" in item && item.menu === "plan" ? (
-                <PhonePlan pathname={pathname} reduce={reduce} rowClass={row} onNavigate={() => onClose(false)} />
-              ) : "menu" in item ? (
+              {"menu" in item ? (
                 <PhoneDistricts
                   items={districts}
                   pathname={pathname}
@@ -358,27 +347,10 @@ const phoneItem =
 
 type PhoneMenuProps = { pathname: string; reduce: boolean; rowClass: string; onNavigate: () => void };
 
-/** "The Plan" in the phone menu: its three pages. */
-function PhonePlan({ pathname, reduce, rowClass, onNavigate }: PhoneMenuProps) {
-  return (
-    <PhoneSubmenu label="The Plan" current={isPlanPath(pathname)} reduce={reduce} rowClass={rowClass}>
-      <ul className="flex flex-col gap-0.5 px-2 pb-2">
-        {planPages.map((page) => (
-          <li key={page.href}>
-            <Link href={page.href} onClick={onNavigate} aria-current={pathname === page.href ? "page" : undefined} className={phoneItem}>
-              {page.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </PhoneSubmenu>
-  );
-}
-
-/** "Districts" in the phone menu: the ten district pages and a link to the map. */
+/** "The Plan" in the phone menu (was "Districts"): the ten district pages and a link to the map. */
 function PhoneDistricts({ items, pathname, reduce, rowClass, onNavigate }: PhoneMenuProps & { items: DistrictNavItem[] }) {
   return (
-    <PhoneSubmenu label="Districts" current={pathname.startsWith("/districts/")} reduce={reduce} rowClass={rowClass}>
+    <PhoneSubmenu label="The Plan" current={isPlanPath(pathname)} reduce={reduce} rowClass={rowClass}>
       <ul className="flex flex-col gap-0.5 px-2 pb-2">
         {items.map((d) => {
           const href = `/districts/${d.slug}`;
@@ -393,7 +365,7 @@ function PhoneDistricts({ items, pathname, reduce, rowClass, onNavigate }: Phone
         })}
         <li className="mt-1 border-t border-line pt-1">
           <Link href={DISTRICTS_OVERVIEW} onClick={onNavigate} className={`${phoneItem} font-bold`}>
-            See all districts on the map
+            See the whole plan
             <ArrowRight />
           </Link>
         </li>

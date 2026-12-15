@@ -15,7 +15,14 @@ export type ChapterPart = {
   /** The Vision Book line that closes it, or null. */
   closing: string | null;
 };
-export type HomeChapter = { id: string; label: string; number: number; parts: ChapterPart[] };
+export type HomeChapter = {
+  id: string;
+  label: string;
+  number: number;
+  parts: ChapterPart[];
+  /** The Vision Book line that stands for the chapter on Home's "The vision in brief" cards. */
+  brief: string | null;
+};
 
 const fill = (text: string) => text.replaceAll("{siteAcres}", String(keyFactData.siteAcres.value));
 
@@ -25,12 +32,13 @@ const narrative = new Map<string, NarrativeChapter>(
 
 /** The JSON's shape. TypeScript can't infer it from the file: its chapters differ in which keys they have. */
 type RawPart = { narrative: string; lead?: number[]; closing?: { text: string; page: string } };
-type RawChapter = { id: string; label: string; parts?: RawPart[] };
+type RawChapter = { id: string; label: string; parts?: RawPart[]; brief?: { text: string; page: string } };
 
 export const HOME_CHAPTERS: HomeChapter[] = (chapterData.chapters as RawChapter[]).map((c, i) => ({
   id: c.id,
   label: c.label,
   number: i + 1,
+  brief: c.brief ? fill(c.brief.text) : null,
   parts: (c.parts ?? []).map((p) => {
     const chapter = narrative.get(p.narrative);
     if (!chapter) throw new Error(`home-chapters.json: unknown narrative chapter "${p.narrative}"`);
@@ -54,6 +62,14 @@ export function chapterPart(chapterId: string, narrativeId: string): ChapterPart
   const p = homeChapter(chapterId).parts.find((part) => part.chapter.id === narrativeId);
   if (!p) throw new Error(`home-chapters.json: chapter "${chapterId}" has no part "${narrativeId}"`);
   return p;
+}
+
+/** The Our Vision page, where the chapters are told in full (since Dec 14, 2026; Home keeps a summary). */
+export const VISION_PAGE = "/vision";
+
+/** A chapter's address on the Our Vision page. */
+export function chapterHref(id: string) {
+  return `${VISION_PAGE}#${id}`;
 }
 
 /** The small label above a chapter's first heading: "02 · Why Chelan?". */

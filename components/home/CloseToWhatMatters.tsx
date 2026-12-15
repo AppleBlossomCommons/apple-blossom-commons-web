@@ -25,7 +25,7 @@ const nearby = [
 
 export function CloseToWhatMatters() {
   return (
-    <section aria-labelledby="nearby-title" className="bg-linen px-2 py-14 sm:px-4 sm:py-[96px] lg:px-(--frame-gutter)">
+    <section id="nearby" aria-labelledby="nearby-title" className="bg-linen px-2 py-14 sm:px-4 sm:py-[96px] lg:px-(--frame-gutter)">
       <div className="grid overflow-hidden rounded-card bg-sand lg:grid-cols-2">
         <div className="relative aspect-[4/3] lg:order-last lg:aspect-auto lg:min-h-[480px]">
           <Image

@@ -52,7 +52,7 @@ export function NarrativeText({ part, as: Heading = "h2", headingId, headingClas
   return (
     <div className={split ? "grid items-start gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]" : "flex flex-col gap-6 sm:gap-7"}>
       {split ? (
-        <div className="flex flex-col gap-5 lg:sticky lg:top-[96px]">
+        <div className="flex flex-col gap-5 lg:sticky lg:top-[calc(96px+var(--page-sticky))]">
           {label}
           {heading}
         </div>

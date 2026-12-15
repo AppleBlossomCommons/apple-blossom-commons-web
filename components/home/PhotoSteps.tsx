@@ -1,7 +1,6 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import Link from "next/link";
 import {
   type CSSProperties,
   Fragment,
@@ -10,7 +9,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { buttonClass } from "@/components/site/buttons";
 import stepNeighborhood from "@/public/images/home/step-neighborhood.jpg";
 import stepHealthcare from "@/public/images/home/step-healthcare.jpg";
 import stepMobility from "@/public/images/home/step-mobility.jpg";
@@ -109,7 +107,7 @@ const steps: Step[] = [
  * "The future of independent living": five stacked chapter cards (owner decision, Dec 13, 2026,
  * replacing the title rows with text on the photos, so each step can carry a whole Vision Book page).
  *
- * Left: the heading, the "How it works" button and the five titles as a progress list; it stays put
+ * Left: the heading and the five titles as a progress list; it stays put
  * on wide screens and the current step darkens. Right: one card per step, a photo on top and the
  * page's words below, dark on sand. As you scroll, each card sticks 12px lower than the one before
  * and slides up over it, so the edges of earlier cards peek above the current one. A 35svh spacer
@@ -125,7 +123,7 @@ const steps: Step[] = [
  * The cards hold no links: a covered card's link would take keyboard focus where it can't be seen.
  *
  * `more` (Dec 14, 2026): the Vision Narrative chapters behind these cards, as "Read the full
- * chapter" rows (ChapterDetails, rendered on the server in app/page.tsx). They sit in their own row
+ * chapter" rows (ChapterDetails, rendered on the server in app/vision/page.tsx). They sit in their own row
  * under the cards, outside the column the cards stick in, so the last card lets go before them.
  */
 export function PhotoSteps({ more }: { more?: ReactNode }) {
@@ -163,16 +161,12 @@ export function PhotoSteps({ more }: { more?: ReactNode }) {
       className="grid grid-cols-1 gap-x-[clamp(24px,4vw,64px)] bg-linen px-[clamp(16px,2.4vw,32px)] pb-[clamp(48px,6vw,96px)] pt-[clamp(40px,5vw,72px)] lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] lg:px-(--frame-gutter) xl:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"
     >
       <div>
-        <div className="mb-8 flex max-w-[420px] flex-col items-start gap-6 lg:sticky lg:top-[100px] lg:mb-0">
+        <div className="mb-8 flex max-w-[420px] flex-col items-start gap-6 lg:sticky lg:top-[calc(100px+var(--page-sticky))] lg:mb-0">
           <h2 id="steps-title" className="text-section leading-none">
             The future of independent living
           </h2>
-          <Link
-            href="/plan/neighborhoods"
-            className={buttonClass("secondary", "md")}
-          >
-            How it works
-          </Link>
+          {/* The "How it works" button to /plan/neighborhoods was removed on Dec 14, 2026: that page
+              was retired and these cards now sit on Our Vision, beside the full chapters. */}
           {/* Progress list. Hidden from screen readers: each card's own heading says the same. */}
           <ol
             aria-hidden="true"
@@ -202,7 +196,7 @@ export function PhotoSteps({ more }: { more?: ReactNode }) {
               }}
               aria-labelledby={`step-${i}-title`}
               style={{ "--i": i } as CSSProperties}
-              className="flex flex-col overflow-hidden rounded-[clamp(16px,1.6vw,24px)] bg-sand stack:sticky stack:top-[calc(88px+var(--i)*12px)] stack:h-[min(calc(100svh-160px),860px)] stack:shadow-[0_-1px_0_rgb(59_47_42/0.08)]"
+              className="flex flex-col overflow-hidden rounded-[clamp(16px,1.6vw,24px)] bg-sand stack:sticky stack:top-[calc(88px+var(--page-sticky)+var(--i)*12px)] stack:h-[min(calc(100svh-160px-var(--page-sticky)),860px)] stack:shadow-[0_-1px_0_rgb(59_47_42/0.08)]"
             >
               <div className="relative aspect-[3/2] shrink-0 stack:aspect-auto stack:min-h-0 stack:flex-1">
                 <Image

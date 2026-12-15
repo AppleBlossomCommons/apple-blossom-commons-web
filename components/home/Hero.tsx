@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { FilmPhotos, useFilmPhotos } from "@/components/home/FilmPhotos";
 import { HeroVideo } from "@/components/home/HeroVideo";
 import { VisionFilm } from "@/components/home/VisionFilm";
 import { buttonClass } from "@/components/site/buttons";
@@ -17,9 +18,15 @@ import heroStill from "@/public/images/home/hero-still.jpg";
  * HomeIntro animates the parts marked data-intro-el (image, headline words, buttons, the film's
  * label and bar). HeroVideo plays the film once (slowed to 80% in the file itself) and holds on its
  * last frame; the words follow its clock.
+ *
+ * EXPERIMENT (Dec 14–15, 2026): photos for some lines, beside the dimmed film
+ * (components/home/FilmPhotos.tsx), and its keywords are yellow (FilmText). "Continue" goes to "The vision in brief".
  */
 export function Hero() {
   const [video, setVideo] = useState<HTMLVideoElement | null>(null);
+  // The photo experiment (FilmPhotos) follows the line on screen.
+  const [line, setLine] = useState(0);
+  const photos = useFilmPhotos();
   return (
     // The card fills the screen below the sticky 64px header, less a band of 80–120px at the
     // bottom where the top of the next section shows (owner decision, Dec 14, 2026: Andy took the
@@ -41,6 +48,7 @@ export function Hero() {
             <Image src={heroStill} alt="" fill preload sizes="100vw" placeholder="blur" className="object-cover" />
           }
         />
+        {photos && <FilmPhotos line={line} />}
         {/* The dark fade keeps the white text at 4.5:1 or better (3:1 for the headline), even over the
             white rooftops. Narrow screens stack the text higher, so the fade there is taller and darker. */}
         <div
@@ -50,7 +58,8 @@ export function Hero() {
 
         <VisionFilm
           video={video}
-          continueTo="why-chelan"
+          onLine={setLine}
+          continueTo="vision-in-brief"
           actions={
             <>
               <Link href="/plan" data-intro-el="btn" className={buttonClass("primary", "lg")}>

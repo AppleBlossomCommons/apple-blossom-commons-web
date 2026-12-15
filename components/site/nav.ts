@@ -1,12 +1,12 @@
 // Navigation and footer from docs/10-content-v2.md, "Navigation and footer", with the About Us
 // changes from docs/12-about-us-content.md, section 1.
-// "Districts" opens a menu of the ten district pages instead of linking to an index page
-// (owner decision, Oct 28, 2026; /districts redirects to the map on The Plan).
-// "The Plan" opens a menu of its three pages (Nov 19, 2026: The Plan split into an overview and two
-// story pages; see docs/02-sitemap.md).
+// Dec 14, 2026 (Andy's feedback): "Our Vision" (/vision) leads, holding what was on Home below the
+// hero and the story parts of the old Plan pages. "Districts" was renamed "The Plan": it opens a
+// menu of the ten district pages, with the district map on /plan above them. The old "The Plan"
+// menu of three pages (Overview, Neighborhoods for a lifetime, The Village and Chelan) is gone.
 export const mainNav = [
-  { href: "/plan", label: "The Plan", menu: "plan" },
-  { href: "/districts", label: "Districts", menu: "districts" },
+  { href: "/vision", label: "Our Vision" },
+  { href: "/plan", label: "The Plan", menu: "districts" },
   { href: "/tour", label: "Site Tour" },
   { href: "/participate", label: "How Can I Participate?" },
   { href: "/about", label: "About Us" },
@@ -14,25 +14,14 @@ export const mainNav = [
   { href: "/research", label: "Research" },
 ] as const;
 
-/** The three pages of The Plan, in reading order. Used by the header menu and the Plan page nav. */
-export const planPages = [
-  { href: "/plan", label: "Overview", text: "The idea, the map and how it fits together" },
-  { href: "/plan/neighborhoods", label: "Neighborhoods for a lifetime", text: "Homes for every stage of life, Heritage Grove, care and technology" },
-  { href: "/plan/village-and-chelan", label: "The Village and Chelan", text: "The village, walking, parks and trails, and why Chelan" },
-] as const;
-
-export type PlanPageHref = (typeof planPages)[number]["href"];
-
 export const partnerLink = { href: "/partners", label: "Partner with Us" } as const;
 
 export const footerColumns = [
   {
     title: "Explore",
     items: [
+      { href: "/vision", label: "Our Vision" },
       { href: "/plan", label: "The Plan" },
-      { href: "/plan/neighborhoods", label: "Neighborhoods for a lifetime" },
-      { href: "/plan/village-and-chelan", label: "The Village and Chelan" },
-      { href: "/plan#explore", label: "Districts" },
       { href: "/tour", label: "Site Tour" },
     ],
   },

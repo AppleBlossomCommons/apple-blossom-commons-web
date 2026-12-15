@@ -1,28 +1,20 @@
 import Image, { type StaticImageData } from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
-import { ResearchCallout } from "@/components/research/ResearchCallout";
-import { ConceptText } from "@/components/site/Places";
 import { DistrictLink } from "@/components/transitions/TransitionLinks";
 import { getDistrictByKey, type DistrictKey } from "@/lib/districts";
 import { getPlaceImage, PLAN_IMAGE_DIR, visionImages, type PlaceImage } from "@/lib/place-images";
-import coupleBiking from "@/public/images/home/couple-biking-orchard.jpg";
 import coupleWalking from "@/public/images/home/couple-walking-path.jpg";
-import cottageDoor from "@/public/images/home/cottage-door-wreath.jpg";
 import heritageGarden from "@/public/images/home/heritage-garden-raised-beds.jpg";
 import lakeView from "@/public/images/home/lake-chelan-view.jpg";
 import morningMug from "@/public/images/home/morning-mug-lake.jpg";
-import neighborsFence from "@/public/images/home/neighbors-garden-fence.jpg";
 import orchardKitchen from "@/public/images/home/orchard-grove-kitchen.jpg";
 
 /**
- * The Life Plan part of The Plan: Neighborhoods for a lifetime, rebuilt image-first on Nov 20, 2026 (owner: "too
- * much text, not enough imagery; the word cloud looks ugly"). Copy is from docs/14 sections 4 and
- * 5, cut and regrouped, never reworded into new claims:
- * - The intro keeps one explanation instead of three.
- * - The four levels of support each get a photo.
- * - The ten reasons (was the BenefitCluster word cloud) sit in four photo groups, all readable
- *   without clicking.
- * - "What makes this one different" is a photo band.
+ * "Move in once, stay as your needs change": the four levels of support, from the retired Plan page
+ * Neighborhoods for a lifetime (rebuilt image-first on Nov 20, 2026; copy from docs/14 section 4).
+ * Since Dec 14, 2026 it sits in "Who is it for?" on Our Vision, as the support next door to
+ * independent living (CLAUDE.md, The Vision Book). "Why plan this way" and "What makes this one
+ * different" were removed with the page: the Vision Book's chapters say the same.
  */
 
 const sectionPad = "px-5 py-16 sm:px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter) sm:py-[96px]";
@@ -58,8 +50,6 @@ const standIns = {
   morningMug: { src: morningMug, alt: "A coffee mug on a porch rail, looking over blossoming orchard rows to the lake." },
   coupleWalking: { src: coupleWalking, alt: "An older couple walks arm in arm along a quiet paved path between young trees and golden hills." },
   lakeView: { src: lakeView, alt: "A garden terrace with a lawn and flowering shrubs looking out over the lake and hills." },
-  cottageDoor: { src: cottageDoor, alt: "The front door of a single-storey cottage, with a wreath, planters and apple blossoms.", focus: "object-[50%_40%]" },
-  neighborsFence: { src: neighborsFence, alt: "Two older neighbors talking over a garden fence, with blossoming trees behind them.", focus: "object-[50%_55%]" },
   heritageGarden: {
     src: heritageGarden,
     alt: "An older woman in a wheelchair plants herbs in a raised garden bed with a smiling care aide, outside a single-storey building with a timber porch.",
@@ -70,7 +60,6 @@ const standIns = {
     alt: "An older couple laughs while cooking together in a bright kitchen with timber beams and tall windows onto pines and lavender.",
     focus: "object-[45%_50%]",
   },
-  coupleBiking: { src: coupleBiking, alt: "An older couple rides bicycles down a gravel lane between blossoming trees, with the lake in the distance." },
 } satisfies Record<string, Photo>;
 
 const vision = (key: keyof typeof visionImages) => fromSlot(visionImages[key])!;
@@ -264,125 +253,3 @@ function CarePath() {
     </ol>
   );
 }
-
-/* ------------------------------------------------------------------------------------------------
- * Why plan this way (was "Why people choose a Life Plan Community", the BenefitCluster word cloud)
- * --------------------------------------------------------------------------------------------- */
-
-// The ten reasons, same titles and text as before (owner's Nov 20 toning-down kept), in four groups.
-// "Shared meals" drops "and orchards" from docs/14 (Nov 13). "Costs you can plan for" is the generic
-// form only: no promise on fees (docs/14, DECISION 2).
-const groups: { title: string; photo: () => Photo; reasons: { title: string; text: string }[] }[] = [
-  {
-    title: "Health and an easy home",
-    photo: () => slotOr(getPlaceImage("heritage", "Fitness for every age"), standIns.coupleWalking),
-    reasons: [
-      {
-        title: "Designed for aging in place.",
-        text: "Level paths, single-level homes, wider doorways and good lighting, so your home keeps working for you as your needs change.",
-      },
-      { title: "Care, close by.", text: "The hospital campus and nearby clinics are planned within a short walk." },
-      { title: "Less upkeep.", text: "Home repairs, yard work and snow clearing are planned as shared services, so more of your time is your own." },
-    ],
-  },
-  {
-    title: "Homes and costs",
-    photo: () => standIns.cottageDoor,
-    reasons: [
-      { title: "Homes at more than one price.", text: "A range of home types and sizes is planned, so more people can find one that fits." },
-      {
-        title: "Costs you can plan for.",
-        text: "Many communities like this offer contracts that keep monthly costs steadier as care needs grow. How this will work at Apple Blossom Commons hasn't been decided yet.",
-      },
-    ],
-  },
-  {
-    title: "Family and pets",
-    photo: () => slotOr(getPlaceImage("heritage", "Pet-friendly homes"), standIns.morningMug),
-    reasons: [
-      { title: "Room for family.", text: "Guest suites in the clubhouses, so children and grandchildren can stay close when they visit. (concept)" },
-      { title: "Room for pets.", text: "Pet-friendly homes are planned, with places to walk a dog close by. (concept)" },
-    ],
-  },
-  {
-    title: "Everyday life",
-    photo: () => standIns.neighborsFence,
-    reasons: [
-      { title: "Neighbors close by.", text: "People at a similar stage of life, with clubhouses, courtyards and the village to meet in." },
-      {
-        title: "Shared meals.",
-        text: "Dining rooms and cafés are planned, with food from the valley's own farms and choices for different diets. (concept)",
-      },
-      {
-        title: "An engaged life.",
-        text: "Hiking groups, classes, outings, gardening and community events, planned by and for the people who live here.",
-      },
-    ],
-  },
-];
-
-/** "Why plan this way" (#why-life-plan): four photo groups, every reason in view. */
-export function WhyLifePlan() {
-  return (
-    <section id="why-life-plan" aria-labelledby="why-title" className="px-5 pb-16 sm:px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter) sm:pb-[96px]">
-      <Reveal as="h2" kind="head" id="why-title" className={`${headingClass} mb-10 max-w-[900px] sm:mb-14`}>
-        Why plan this way
-      </Reveal>
-      <ul className="grid grid-cols-1 gap-x-10 gap-y-14 min-[760px]:grid-cols-2 sm:gap-y-20">
-        {groups.map((group, i) => (
-          <Reveal key={group.title} as="li" kind="card" index={i % 2} className="flex flex-col gap-6">
-            <PhotoFrame photo={group.photo()} sizes="(min-width: 760px) 50vw, 100vw" className="aspect-[16/10]" />
-            <h3 className={subheadingClass}>{group.title}</h3>
-            <ul className="flex flex-col">
-              {group.reasons.map((reason) => (
-                <li key={reason.title} className="border-t border-line py-4 first:border-t-[3px] first:border-sage-deep">
-                  <h4 className="inline font-bold">{reason.title}</h4> <ConceptText text={reason.text} />
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------------------------------------
- * What makes this one different
- * --------------------------------------------------------------------------------------------- */
-
-/** A wide photo with the one idea beside it: the senior neighborhoods are part of a whole community. */
-export function DifferentBand() {
-  return (
-    <section aria-labelledby="different-title" className="px-2 sm:px-4 lg:px-(--frame-gutter)">
-      <Reveal
-        kind="card"
-        className="grid overflow-hidden rounded-hero-sm bg-sand sm:rounded-hero min-[1000px]:grid-cols-[7fr_5fr]"
-      >
-        <div className="relative aspect-[3/2] min-[1000px]:aspect-auto min-[1000px]:min-h-[560px]">
-          <Image
-            src={standIns.coupleBiking.src}
-            alt={standIns.coupleBiking.alt}
-            fill
-            sizes="(min-width: 1000px) 58vw, 100vw"
-            placeholder="blur"
-            className="object-cover"
-          />
-        </div>
-        <div className="flex flex-col justify-center gap-4 px-6 py-10 sm:gap-5 sm:px-14 sm:py-16">
-          <h2 id="different-title" className={subheadingClass}>
-            What makes this one different
-          </h2>
-          <p className="text-xl leading-lead sm:text-[23px]">
-            Many communities like this are a single campus set apart from town. Here, the senior neighborhoods are part of a larger community,
-            next to family homes, parks, trails, a small village of cafés and tasting rooms, and a hospital campus.
-          </p>
-          <p>Grandchildren can visit the park, and a coffee in the village is a short stroll from home.</p>
-          <ResearchCallout slug="learning-from-others" surface="linen" className="mt-2" />
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
-export { PhotoFrame, vision as visionPhoto, type Photo };

@@ -1,6 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import { NarrativeText } from "@/components/home/NarrativeText";
-import { eyebrow } from "@/components/site/layout";
+import { chapterEyebrow } from "@/components/site/layout";
 import { type ChapterPart, chapterLabel, type HomeChapter, homeChapter } from "@/lib/home-chapters";
 import coupleWalking from "@/public/images/home/couple-walking-path.jpg";
 import heritageGarden from "@/public/images/home/heritage-garden-raised-beds.jpg";
@@ -8,7 +8,9 @@ import lakeView from "@/public/images/home/lake-chelan-view.jpg";
 import porch from "@/public/images/home/porch-every-chapter.jpg";
 
 /**
- * The new text sections of Home's seven chapters (owner approval, Dec 14, 2026; docs/17, section 5).
+ * The text sections of the vision's seven chapters (owner approval, Dec 14, 2026; docs/17, section 5).
+ * Built for Home; since Dec 14, 2026 (Andy's feedback) they are on the Our Vision page (app/vision),
+ * and Home shows a card per chapter instead (VisionBrief).
  * Each chapter is one of the hero film's chapters, in the same order, and its first section carries
  * the chapter's id (#why-chelan), so the film can link straight to it. The words are Andy's Vision
  * Narrative (data/vision-narrative.json), shown at two depths by NarrativeText, each closed by a
@@ -25,8 +27,8 @@ type Photo = { src: StaticImageData; alt: string; focus?: string };
 const pad = "px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter)";
 
 /** "02 · Why Chelan?": the chapter's number and name, matching the hero film's section bar. */
-function ChapterEyebrow({ chapter }: { chapter: HomeChapter }) {
-  return <p className={eyebrow}>{chapterLabel(chapter)}</p>;
+export function ChapterEyebrow({ chapter }: { chapter: HomeChapter }) {
+  return <p className={chapterEyebrow}>{chapterLabel(chapter)}</p>;
 }
 
 /** A photo beside a Narrative chapter. The photo keeps its place while the text opens below. */
@@ -59,7 +61,7 @@ function PhotoPart({
         </div>
       )}
       <div
-        className={`relative aspect-[4/3] overflow-hidden rounded-[clamp(16px,1.6vw,24px)] lg:sticky lg:top-[96px] lg:aspect-[4/5] ${flip ? "lg:order-last" : ""}`}
+        className={`relative aspect-[4/3] overflow-hidden rounded-[clamp(16px,1.6vw,24px)] lg:sticky lg:top-[calc(96px+var(--page-sticky))] lg:aspect-[4/5] ${flip ? "lg:order-last" : ""}`}
       >
         <Image src={photo.src} alt={photo.alt} fill placeholder="blur" sizes="(min-width: 1024px) 42vw, 100vw" className={`object-cover ${photo.focus ?? "object-center"}`} />
       </div>
@@ -78,16 +80,16 @@ function PhotoPart({
 /** Sub-part heading size (h3 under a chapter's h2). */
 const partHeading = "text-[30px] leading-[1.05] sm:text-[clamp(32px,2.7vw,40px)]";
 
-/** Chapter 2, "Why Chelan?": Narrative ch. 1. First under the hero, so its top shows in the band the hero leaves free. */
+/** Chapter 2, "Why Chelan?": Narrative ch. 1, the first chapter under the Our Vision page's header. */
 export function WhyChelan() {
   const c = homeChapter("why-chelan");
   return (
     <section
       id={c.id}
-      // The hero film's "Continue" glides here and moves focus here. A container: no focus ring.
+      // The chapter list glides here and moves focus here. A container: no focus ring.
       tabIndex={-1}
       aria-labelledby={`${c.parts[0].chapter.id}-title`}
-      className={`bg-sand pb-[clamp(56px,7vw,104px)] pt-[clamp(24px,3vw,44px)] outline-none ${pad}`}
+      className={`bg-sand py-[clamp(56px,7vw,104px)] outline-none ${pad}`}
     >
       <PhotoPart
         part={c.parts[0]}

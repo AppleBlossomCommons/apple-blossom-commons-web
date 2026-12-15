@@ -9,15 +9,20 @@ const nextConfig: NextConfig = {
       // The Planning Framework page was removed (owner decision, Oct 22, 2026).
       { source: "/planning", destination: "/", permanent: true },
       // Folded into The Plan (docs/10-content-v2.md, "Redirects"), then onto its story pages when
-      // The Plan was split (Nov 19, 2026). Old /plan#… links are forwarded in components/plan/MovedSections.tsx.
-      { source: "/connected-community", destination: "/plan/neighborhoods#care-close-by", permanent: true },
-      { source: "/chelan", destination: "/plan/village-and-chelan#why-chelan", permanent: true },
+      // The Plan was split (Nov 19, 2026), then onto Our Vision when those pages were retired
+      // (Dec 14, 2026). Browsers keep any #section on the old link; components/vision/OldPlanLinks.tsx
+      // maps ids that changed. Old /plan#… links are forwarded in components/plan/MovedSections.tsx.
+      { source: "/connected-community", destination: "/vision#nearby", permanent: true },
+      { source: "/chelan", destination: "/vision#why-chelan", permanent: true },
+      // Temporary (307): Andy and the owner may still change where these land.
+      { source: "/plan/neighborhoods", destination: "/vision", permanent: false },
+      { source: "/plan/village-and-chelan", destination: "/vision", permanent: false },
       // The story pages' first addresses, before they were renamed (owner decision, Nov 22, 2026).
-      // Browsers keep any #section on the old link, so in-page links still land in the right place.
-      { source: "/plan/living-and-care", destination: "/plan/neighborhoods", permanent: true },
-      { source: "/plan/village-and-outdoors", destination: "/plan/village-and-chelan", permanent: true },
-      // No districts index page: the header's Districts menu lists the ten pages (owner decision, Oct 28, 2026).
-      { source: "/districts", destination: "/plan#explore", permanent: true },
+      { source: "/plan/living-and-care", destination: "/vision", permanent: true },
+      { source: "/plan/village-and-outdoors", destination: "/vision", permanent: true },
+      // No districts index page: the header's The Plan menu (was "Districts") lists the ten pages
+      // (owner decision, Oct 28, 2026); /plan is the district map.
+      { source: "/districts", destination: "/plan", permanent: true },
     ];
   },
   turbopack: {

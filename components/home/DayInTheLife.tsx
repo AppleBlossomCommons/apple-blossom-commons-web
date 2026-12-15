@@ -1,6 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import { ChapterDetails } from "@/components/home/ChapterDetails";
-import { eyebrow } from "@/components/site/layout";
+import { chapterEyebrow } from "@/components/site/layout";
 import { chapterLabel, chapterPart, homeChapter } from "@/lib/home-chapters";
 import morningBlinds from "@/public/images/home/day-0800-morning-blinds.jpg";
 import videoVisit from "@/public/images/home/day-0900-video-visit.jpg";
@@ -70,7 +70,7 @@ export function DayInTheLife() {
       className="bg-linen px-[clamp(16px,4vw,56px)] pb-[clamp(64px,7vw,96px)] pt-[clamp(56px,7vw,96px)] outline-none lg:px-(--frame-gutter)"
     >
       <div className="mb-10 flex flex-col gap-3 sm:mb-14">
-        <p className={`${eyebrow} mb-2`}>{chapterLabel(chapter)}</p>
+        <p className={`${chapterEyebrow} mb-2`}>{chapterLabel(chapter)}</p>
         <h2 id="day-title" className="text-section leading-none">
           A day in the life
         </h2>

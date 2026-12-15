@@ -1,13 +1,14 @@
 {
   "_meta": {
     "asOf": "2026-12-14",
-    "note": "The seven chapters of Home, in order (owner approval, Dec 14, 2026; proposal in 'Claude outputs/home-vision-narrative-proposal-2026-12-14.md'). The hero film will use the same ids and labels for its section bar once it is re-cut to them; until then the film keeps its own five sections (data/vision-film.json). 'id' is the chapter's address on Home (#why-chelan). Labels: 'The vision' and 'Why Chelan?' were already ours; 'What is planned?', 'Who is it for?' and 'What comes first?' are ours (Dec 14, 2026); 'A day in the life' is the Vision Book's (p. 11) and 'Our legacy' the book's (p. 33). Each part is a chapter of data/vision-narrative.json: 'lead' lists the paragraphs shown before 'Read the full chapter' (counting from 0), and 'closing' is the Vision Book line that ends it, word for word ('page' is for checking only). A part with no 'lead' shows only as a disclosure under a section Home already has (see docs/17, section 5)."
+    "note": "The seven chapters of the vision, in order. Told in full on the Our Vision page (/vision) since Dec 14, 2026, when Home became a short summary (Andy's feedback); before that, Home's seven chapters (owner approval, Dec 14, 2026; proposal in 'Claude outputs/home-vision-narrative-proposal-2026-12-14.md'). The hero film will use the same ids and labels for its section bar once it is re-cut to them; until then the film keeps its own five sections (data/vision-film.json). 'id' is the chapter's address on Home (#why-chelan). Labels: 'The vision' and 'Why Chelan?' were already ours; 'What is planned?', 'Who is it for?' and 'What comes first?' are ours (Dec 14, 2026); 'A day in the life' is the Vision Book's (p. 11) and 'Our legacy' the book's (p. 33). Each part is a chapter of data/vision-narrative.json: 'lead' lists the paragraphs shown before 'Read the full chapter' (counting from 0), and 'closing' is the Vision Book line that ends it, word for word ('page' is for checking only). A part with no 'lead' shows only as a disclosure under a section Home already has (see docs/17, section 5). 'brief' is the one Vision Book line, word for word, that stands for the chapter on Home's 'The vision in brief' cards (Dec 14, 2026): the chapter's own closing line, except for 'A day in the life', which uses the book's p. 11 closing line."
   },
   "chapters": [
     { "id": "the-vision", "label": "The vision" },
     {
       "id": "why-chelan",
       "label": "Why Chelan?",
+      "brief": { "text": "The intention is to reveal and celebrate what makes Chelan special, not to replace it.", "page": "Vision Book p. 4" },
       "parts": [
         {
           "narrative": "beauty-of-chelan",
@@ -19,6 +20,7 @@
     {
       "id": "what-is-planned",
       "label": "What is planned?",
+      "brief": { "text": "Flexible in execution. Consistent in purpose.", "page": "Vision Book p. 7" },
       "parts": [
         {
           "narrative": "master-plan-with-a-purpose",
@@ -30,6 +32,7 @@
     {
       "id": "who-is-it-for",
       "label": "Who is it for?",
+      "brief": { "text": "Growing older should mean continuing to belong.", "page": "Vision Book p. 8" },
       "parts": [
         {
           "narrative": "growing-older",
@@ -46,6 +49,7 @@
     {
       "id": "a-day-in-the-life",
       "label": "A day in the life",
+      "brief": { "text": "Your day belongs to you.", "page": "Vision Book p. 11" },
       "parts": [
         { "narrative": "day-in-the-life" },
         { "narrative": "intelligent-cottage" },
@@ -58,6 +62,7 @@
     {
       "id": "what-comes-first",
       "label": "What comes first?",
+      "brief": { "text": "Start with real needs. Test carefully. Expand what works.", "page": "Vision Book p. 17" },
       "parts": [
         {
           "narrative": "vision-to-reality",
@@ -74,6 +79,7 @@
     {
       "id": "our-legacy",
       "label": "Our legacy",
+      "brief": { "text": "Inspired by the beauty of Chelan. Designed around people. Envisioned for generations.", "page": "Vision Book p. 33" },
       "parts": [
         {
           "narrative": "legacy",
