@@ -183,7 +183,7 @@ Still open: the copy kept from the old Plan pages (the village, walking, parks, 
 
 `app/partners/page.tsx`. **Approved by the owner, Dec 15, 2026,** as built: p. 30 left out, "This vision book" kept word for word, and "Technology innovator or entrepreneur" added as a partner type.
 
-Order: Hero → Who we're looking for → A disciplined path to investment → Become a Partner (form). p. 30 ("Shared opportunities for public benefit") is left out because its list of partners names "public agencies", and Andy's sentences aren't shortened (approved Dec 15, 2026). The book's small labels (Developers · Operators · Innovators; Due diligence · Agreement · Execution) are left out, as on Home. Checked against the PDF text by script (0 differences).
+Order: Hero → The future we imagine together (p. 33, added Dec 15, 2026: the owner found it the strongest narrative, so it opens the page) → Who we're looking for → A disciplined path to investment → Become a Partner (form). p. 30 ("Shared opportunities for public benefit") is left out because its list of partners names "public agencies", and Andy's sentences aren't shortened (approved Dec 15, 2026). The book's small labels (Developers · Operators · Innovators; Due diligence · Agreement · Execution) are left out, as on Home. Checked against the PDF text by script (0 differences, p. 33 included).
 
 | Text | Source |
 |---|---|
@@ -191,6 +191,10 @@ Order: Hero → Who we're looking for → A disciplined path to investment → B
 | Help bring the vision to life | V, p. 31 (heading) |
 | Bring your expertise. Share your imagination. Help create something lasting. | V, p. 31 (closing line, used under the hero heading) |
 | Become a Partner (button, section heading) | Ours (`docs/07`) |
+| The future we imagine together | V, p. 33 (heading) |
+| We believe growing older should be celebrated, independence and dignity are worth preserving, and beautiful living should take many forms. We believe thoughtful technology can help people remain connected to life and to one another. | V, p. 33 |
+| Apple Blossom Commons is a vision in the making. Its proposed homes, amenities, technologies and services remain subject to feasibility, approvals, financing and qualified development partners. We invite residents, institutions and prospective partners to help shape the journey. | V, p. 33 |
+| Inspired by the beauty of Chelan. Designed around people. Envisioned for generations. | V, p. 33 (closing line; also closes "Our legacy" on Our Vision) |
 | Who we're looking for (heading) | Ours |
 | Apple Blossom Commons invites qualified residential developers, land purchasers, senior living operators, healthcare organizations, technology innovators and entrepreneurs to explore complementary opportunities. We seek partners who bring both execution capability and respect for the broader vision. | V, p. 31 |
 | Potential structures may include land transactions, joint development arrangements, operating partnerships and other separately negotiated collaborations. Each opportunity must be evaluated for market demand, financing, infrastructure, design compatibility and long-term operational responsibilities. | V, p. 31 |

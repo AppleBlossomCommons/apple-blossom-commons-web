@@ -9,8 +9,8 @@ import { districts } from "@/lib/districts";
 import hero from "@/public/images/partners/partners-hero-land.jpg";
 
 /**
- * Partner with Us (Dec 13, 2026), from Andy's Vision Book, pp. 31–32, word for word (docs/17,
- * section 5). p. 30 is left out because its list of partners names "public agencies" (CLAUDE.md),
+ * Partner with Us (Dec 13, 2026), from Andy's Vision Book, pp. 31–33, word for word (docs/17,
+ * section 7). p. 33 ("The future we imagine together") opens the page (owner, Dec 15, 2026). p. 30 is left out because its list of partners names "public agencies" (CLAUDE.md),
  * and his sentences aren't shortened. The public reports live only on /research (owner decision,
  * Nov 22, 2026), so there is no research band here.
  */
@@ -19,6 +19,13 @@ export const metadata: Metadata = {
   description:
     "Apple Blossom Commons invites qualified developers, land purchasers, senior living operators, healthcare organizations, technology innovators and entrepreneurs to start a conversation with Chelan Village, LP.",
 };
+
+// Vision Book, p. 33 ("The future we imagine together", the book's closing page).
+const future = [
+  "We believe growing older should be celebrated, independence and dignity are worth preserving, and beautiful living should take many forms. We believe thoughtful technology can help people remain connected to life and to one another.",
+  "Apple Blossom Commons is a vision in the making. Its proposed homes, amenities, technologies and services remain subject to feasibility, approvals, financing and qualified development partners. We invite residents, institutions and prospective partners to help shape the journey.",
+];
+const futureClosing = "Inspired by the beauty of Chelan. Designed around people. Envisioned for generations.";
 
 // Vision Book, p. 31 ("Help bring the vision to life").
 const invitation =
@@ -75,6 +82,18 @@ export default function PartnersPage() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* The future we imagine together (p. 33) */}
+      <section id="future" aria-labelledby="future-title" className={`bg-sand ${twoColumns} ${sectionPad}`}>
+        <Reveal as="h2" kind="head" id="future-title" className={sectionTitle}>
+          The future we imagine together
+        </Reveal>
+        <Reveal kind="fade" className="flex flex-col gap-[0.75em]">
+          <p className={lead}>{future[0]}</p>
+          <p className="mt-1 max-w-[640px] sm:text-xl">{future[1]}</p>
+          <p className={`mt-4 sm:mt-5 ${closingLine}`}>{futureClosing}</p>
+        </Reveal>
       </section>
 
       {/* Who we're looking for (p. 31) */}
