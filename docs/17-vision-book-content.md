@@ -44,6 +44,8 @@ The Vision Book's images (AI, several with crowds, vehicles or orchards) are not
 
 Order: Hero → Why Apple Blossom Commons → The future of independent living (photo steps) → A day in the life → Ten neighborhoods, one plan → Close to what matters most → Site tour → A vision, not a finished development → Doorways.
 
+*Superseded Dec 14, 2026: Home now runs in seven chapters, with Andy's Vision Narrative added (section 5). The section notes below still hold for the parts that stayed; "Why Apple Blossom Commons" was removed.*
+
 ### Hero (`components/home/Hero.tsx`, `components/home/VisionFilm.tsx`)
 
 *Dec 14, 2026 (Andy's phone feedback; proposal in `Claude outputs/home-vision-film-proposal-2026-12-14.md`):* the hero card is 80–120px shorter than the screen, so the top of the next section shows below it (Andy took the full-screen hero for the whole page). The drone clip became a 67.5-second film of seven sections from the clips Andy picked (`scripts/home-video/prepare.mjs`), one per act of the planned one-minute vision film. *Revised Dec 14, 2026 (owner):* the three slogans sit in the opening, after the 150-acre line; the sections after it follow the book's own p. 2 framework, Beauty · Independence · Belonging, then Our legacy, with one or two closing lines each (13 lines in all, every one verbatim). On screen the first is labelled "Why Chelan?" (ours), because "Beauty" alone could read as a beauty business, and the label above each line shows the section only, no page numbers (owner decisions, same day). The film was re-timed to this script and re-uploaded the same day: shots change at 0:11, 0:17, 0:27, 0:34, 0:39 and 0:50.
@@ -71,6 +73,8 @@ The hero's lines, in order (all V, word for word; the first two were the hero's 
 | The vision in one minute (screen-reader title of the script); Continue; Play the film / Pause the film / Replay the film; Previous line / Next line | Ours |
 
 ### Why Apple Blossom Commons (`components/home/WhyItExists.tsx`)
+
+*Removed Dec 14, 2026* (section 5): its heading is also the Narrative's chapter 3, which now opens "Who is it for?" with the same photo; the p. 2 question is in the Narrative's chapter 1 ("Why Chelan?"). The table records what it said.
 
 | Text | Source |
 |---|---|
@@ -121,5 +125,34 @@ All V, p. 3: the heading; "Apple Blossom Commons is an independent master-planni
 - Partner with Us, from pp. 30–32.
 - Rewrites: Neighborhoods, Village and Chelan (Why Chelan → "From destination to home"; learning), About Us, Participate (FAQ answers, community benefits), district page links.
 - Andy to read the new Home copy.
+- **Andy to confirm the Vision Narrative's status** (section 5): it is used word for word, like the Vision Book.
+- **Andy to approve the two-minute film script** (`Claude outputs/home-vision-narrative-proposal-2026-12-14.md`, section 3). Then re-cut the film to the seven chapters, move `data/vision-film.json` onto the ids in `data/home-chapters.json`, and add "Read the chapter ↓" under each film line and "Watch this part" in each chapter (mockup shown to the owner Dec 14, 2026).
 - **Andy to approve the six new Home photos** (Dec 13, 2026), especially the futuristic-looking shuttle.
 - **The same technology photo for The Plan:** `plan/technology-human-touch.jpg` could replace the held robot image (`vision-technology.webp`) on The Plan.
+
+## 5. Home in seven chapters (built Dec 14, 2026)
+
+Andy approved the hero's direction but found the story still not concrete, and supplied a second document: **"Apple Blossom Commons: Master Plan Vision & Community Legacy", Foundational Vision Narrative, December 2026** (16 pages, kept outside the repo; "the Narrative"). It is the Vision Book written out as prose in 14 chapters, in the book's order, with more concrete detail (who would stay in the valley, what a cottage has, what a day looks like, what comes first). The owner approved reorganizing Home around it on Dec 14, 2026 (proposal: `Claude outputs/home-vision-narrative-proposal-2026-12-14.md`).
+
+**How the Narrative is used:** like the Vision Book, word for word (still to be confirmed by Andy, section 4). Its text is in `data/vision-narrative.json`, one entry per chapter, one string per paragraph, split where the PDF leaves paragraph space and checked against the PDF text by script. Two edits only: the 150 in chapters 1 and 2 is `{siteAcres}`, filled from `data/key-facts.json`; and chapter 9's sentence "We envision a range of housing choices, from elegant luxury residences to premium cottages, compact attainable homes and affordable rental opportunities." is left out for "luxury" (kept in the file as `omitted`). The Narrative's closing line, "Because growing older should never mean living less.", is not repeated on Home: the first photo card already ends with it.
+
+**The structure.** Home's sections follow the hero film's chapters, same names, same order (`data/home-chapters.json`, read through `lib/home-chapters.ts`). Each chapter's first section carries its id, so the film can later link to it. Each Narrative chapter shows at two depths: its lead paragraphs, then **"Read the full chapter"** shows every paragraph in order (`components/home/NarrativeText.tsx`). Where a section already shows the Vision Book's short version, the Narrative chapter sits under it as a "Read the full chapter" row (`components/home/ChapterDetails.tsx`, a native `<details>`). The hero film itself is unchanged for now: it still has its own five sections, and its "Continue" now goes to `#why-chelan`.
+
+| # | Chapter (label, #id) | Sections, in order | Narrative chapters (lead paragraphs, from 0) | Closing line |
+|---|---|---|---|---|
+| 1 | The vision | Hero film (unchanged) | — | — |
+| 2 | Why Chelan? `#why-chelan` | **The beauty of Chelan, the promise of tomorrow** (new, `Chapters.tsx`), photo `lake-chelan-view.jpg` | 1 (0, 1) | "The intention is to reveal and celebrate what makes Chelan special, not to replace it." V, Book p. 4 |
+| 3 | What is planned? `#what-is-planned` | **A master plan with a purpose** (new) → Ten neighborhoods, one plan (map) → Site tour | 2 (1) | "Flexible in execution. Consistent in purpose." V, Book p. 7 |
+| 4 | Who is it for? `#who-is-it-for` | **Growing older without growing apart** (new; photo `heritage-garden-raised-beds.jpg`, from the old Why section) and **Beautiful homes for different circumstances** (photo `porch-every-chapter.jpg`, from Neighborhoods) | 3 (0, 2); 9 (0, 1, 3) | "Growing older should mean continuing to belong." V, Book p. 8; "Beauty and dignity should not depend on the price of a home." V, Book p. 21 |
+| 5 | A day in the life `#a-day-in-the-life` | A day in the life (Book p. 11 moments) + row: Imagine a day in the life → The future of independent living (photo cards) + rows: The intelligent cottage, Freedom of movement without dependence on driving, A personal AI companion and connected neighborhood, A village worth stepping outside for → Close to what matters most + row: Healthcare close to home | 4, 5, 7, 8, 10, 6 (rows only) | The sections' own, unchanged |
+| 6 | What comes first? `#what-comes-first` | **From vision to reality** and **Responsible growth and lasting resilience** side by side (new) → A vision, not a finished development | 12 (2); 11 (2) | "Start with real needs. Test carefully. Expand what works." V, Book p. 17; "Protect the landscape while preparing for the future." V, Book p. 26 |
+| 7 | Our legacy `#our-legacy` | **A legacy for generations** (new; photo `couple-walking-path.jpg`, from Neighborhoods) and **An invitation to collaborate** → Doorways | 14 (1); 13 (0) | "Inspired by the beauty of Chelan. Designed around people. Envisioned for generations." V, Book p. 33; "Bring your expertise. Share your imagination. Help create something lasting." V, Book p. 31 |
+
+All section headings in bold are the Narrative's chapter titles, word for word. Every photo was already published on the site.
+
+**Ours:** the chapter labels "What is planned?", "Who is it for?", "What comes first?" (with "The vision" and "Why Chelan?", already ours); the "02 · Why Chelan?" numbering; "Read the full chapter" and "Show less".
+
+**Order within chapters 6 and 7:** the Narrative puts 11 before 12 and 13 before 14. On Home, 12 leads chapter 6 because it answers "What comes first?", and 14 comes before 13 so the invitation leads straight into the doorway cards.
+
+**The cart.** The Narrative's day (chapter 4, behind "Read the full chapter") includes "An intelligent electric cart arrives at your cottage. It greets you by name…", a later-phase idea. It stays out of the film. On Home it is only in the full chapter, which ends with its own "This imagined day is not a promise of existing services.", and the next card down ("Freedom without needing to drive") starts with staffed shuttles.
+

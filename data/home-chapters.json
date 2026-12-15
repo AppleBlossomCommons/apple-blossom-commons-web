@@ -1,0 +1,91 @@
+{
+  "_meta": {
+    "asOf": "2026-12-14",
+    "note": "The seven chapters of Home, in order (owner approval, Dec 14, 2026; proposal in 'Claude outputs/home-vision-narrative-proposal-2026-12-14.md'). The hero film will use the same ids and labels for its section bar once it is re-cut to them; until then the film keeps its own five sections (data/vision-film.json). 'id' is the chapter's address on Home (#why-chelan). Labels: 'The vision' and 'Why Chelan?' were already ours; 'What is planned?', 'Who is it for?' and 'What comes first?' are ours (Dec 14, 2026); 'A day in the life' is the Vision Book's (p. 11) and 'Our legacy' the book's (p. 33). Each part is a chapter of data/vision-narrative.json: 'lead' lists the paragraphs shown before 'Read the full chapter' (counting from 0), and 'closing' is the Vision Book line that ends it, word for word ('page' is for checking only). A part with no 'lead' shows only as a disclosure under a section Home already has (see docs/17, section 5)."
+  },
+  "chapters": [
+    { "id": "the-vision", "label": "The vision" },
+    {
+      "id": "why-chelan",
+      "label": "Why Chelan?",
+      "parts": [
+        {
+          "narrative": "beauty-of-chelan",
+          "lead": [0, 1],
+          "closing": { "text": "The intention is to reveal and celebrate what makes Chelan special, not to replace it.", "page": "Vision Book p. 4" }
+        }
+      ]
+    },
+    {
+      "id": "what-is-planned",
+      "label": "What is planned?",
+      "parts": [
+        {
+          "narrative": "master-plan-with-a-purpose",
+          "lead": [1],
+          "closing": { "text": "Flexible in execution. Consistent in purpose.", "page": "Vision Book p. 7" }
+        }
+      ]
+    },
+    {
+      "id": "who-is-it-for",
+      "label": "Who is it for?",
+      "parts": [
+        {
+          "narrative": "growing-older",
+          "lead": [0, 2],
+          "closing": { "text": "Growing older should mean continuing to belong.", "page": "Vision Book p. 8" }
+        },
+        {
+          "narrative": "homes-for-different-circumstances",
+          "lead": [0, 1, 3],
+          "closing": { "text": "Beauty and dignity should not depend on the price of a home.", "page": "Vision Book p. 21" }
+        }
+      ]
+    },
+    {
+      "id": "a-day-in-the-life",
+      "label": "A day in the life",
+      "parts": [
+        { "narrative": "day-in-the-life" },
+        { "narrative": "intelligent-cottage" },
+        { "narrative": "freedom-of-movement" },
+        { "narrative": "ai-companion" },
+        { "narrative": "village" },
+        { "narrative": "healthcare-close-to-home" }
+      ]
+    },
+    {
+      "id": "what-comes-first",
+      "label": "What comes first?",
+      "parts": [
+        {
+          "narrative": "vision-to-reality",
+          "lead": [2],
+          "closing": { "text": "Start with real needs. Test carefully. Expand what works.", "page": "Vision Book p. 17" }
+        },
+        {
+          "narrative": "responsible-growth",
+          "lead": [2],
+          "closing": { "text": "Protect the landscape while preparing for the future.", "page": "Vision Book p. 26" }
+        }
+      ]
+    },
+    {
+      "id": "our-legacy",
+      "label": "Our legacy",
+      "parts": [
+        {
+          "narrative": "legacy",
+          "lead": [1],
+          "closing": { "text": "Inspired by the beauty of Chelan. Designed around people. Envisioned for generations.", "page": "Vision Book p. 33" }
+        },
+        {
+          "narrative": "invitation-to-collaborate",
+          "lead": [0],
+          "closing": { "text": "Bring your expertise. Share your imagination. Help create something lasting.", "page": "Vision Book p. 31" }
+        }
+      ]
+    }
+  ]
+}

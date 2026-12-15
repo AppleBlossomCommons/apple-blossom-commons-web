@@ -1,0 +1,176 @@
+import Image, { type StaticImageData } from "next/image";
+import { NarrativeText } from "@/components/home/NarrativeText";
+import { eyebrow } from "@/components/site/layout";
+import { type ChapterPart, chapterLabel, type HomeChapter, homeChapter } from "@/lib/home-chapters";
+import coupleWalking from "@/public/images/home/couple-walking-path.jpg";
+import heritageGarden from "@/public/images/home/heritage-garden-raised-beds.jpg";
+import lakeView from "@/public/images/home/lake-chelan-view.jpg";
+import porch from "@/public/images/home/porch-every-chapter.jpg";
+
+/**
+ * The new text sections of Home's seven chapters (owner approval, Dec 14, 2026; docs/17, section 5).
+ * Each chapter is one of the hero film's chapters, in the same order, and its first section carries
+ * the chapter's id (#why-chelan), so the film can link straight to it. The words are Andy's Vision
+ * Narrative (data/vision-narrative.json), shown at two depths by NarrativeText, each closed by a
+ * Vision Book line (data/home-chapters.json). Sections Home already had (the map, the tour, A day in
+ * the life, the photo cards, Close to what matters most, A vision not a finished development, the
+ * doorways) sit inside their chapters in app/page.tsx.
+ *
+ * Every photo here was already published on the site (The Plan, Neighborhoods, the old Home "Why"
+ * section). Static: no scroll-in motion, as on the rest of Home since Dec 13, 2026.
+ */
+
+type Photo = { src: StaticImageData; alt: string; focus?: string };
+
+const pad = "px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter)";
+
+/** "02 · Why Chelan?": the chapter's number and name, matching the hero film's section bar. */
+function ChapterEyebrow({ chapter }: { chapter: HomeChapter }) {
+  return <p className={eyebrow}>{chapterLabel(chapter)}</p>;
+}
+
+/** A photo beside a Narrative chapter. The photo keeps its place while the text opens below. */
+function PhotoPart({
+  part,
+  photo,
+  flip = false,
+  as = "h2",
+  headingClass,
+  label,
+}: {
+  part: ChapterPart;
+  photo: Photo;
+  /** Photo on the right on wide screens. */
+  flip?: boolean;
+  as?: "h2" | "h3";
+  headingClass?: string;
+  /** The chapter eyebrow, for a chapter's first part. */
+  label?: HomeChapter;
+}) {
+  return (
+    <div
+      className={`grid items-start gap-10 lg:gap-16 ${flip ? "lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"}`}
+    >
+      {/* On narrow screens the photo comes first, so the chapter label goes above it there, to
+          start the chapter; on wide screens it sits over the heading. Only one shows at a time. */}
+      {label && (
+        <div className="-mb-4 lg:hidden">
+          <ChapterEyebrow chapter={label} />
+        </div>
+      )}
+      <div
+        className={`relative aspect-[4/3] overflow-hidden rounded-[clamp(16px,1.6vw,24px)] lg:sticky lg:top-[96px] lg:aspect-[4/5] ${flip ? "lg:order-last" : ""}`}
+      >
+        <Image src={photo.src} alt={photo.alt} fill placeholder="blur" sizes="(min-width: 1024px) 42vw, 100vw" className={`object-cover ${photo.focus ?? "object-center"}`} />
+      </div>
+      <div className="flex flex-col gap-5 lg:pt-4">
+        {label && (
+          <div className="hidden lg:block">
+            <ChapterEyebrow chapter={label} />
+          </div>
+        )}
+        <NarrativeText part={part} as={as} headingId={`${part.chapter.id}-title`} headingClass={headingClass} />
+      </div>
+    </div>
+  );
+}
+
+/** Sub-part heading size (h3 under a chapter's h2). */
+const partHeading = "text-[30px] leading-[1.05] sm:text-[clamp(32px,2.7vw,40px)]";
+
+/** Chapter 2, "Why Chelan?": Narrative ch. 1. First under the hero, so its top shows in the band the hero leaves free. */
+export function WhyChelan() {
+  const c = homeChapter("why-chelan");
+  return (
+    <section
+      id={c.id}
+      // The hero film's "Continue" glides here and moves focus here. A container: no focus ring.
+      tabIndex={-1}
+      aria-labelledby={`${c.parts[0].chapter.id}-title`}
+      className={`bg-sand pb-[clamp(56px,7vw,104px)] pt-[clamp(24px,3vw,44px)] outline-none ${pad}`}
+    >
+      <PhotoPart
+        part={c.parts[0]}
+        label={c}
+        headingClass="text-[38px] leading-[1.02] sm:text-[clamp(44px,3.8vw,56px)]"
+        photo={{
+          src: lakeView,
+          alt: "A garden terrace with a lawn and flowering shrubs looking out over the lake and hills.",
+          focus: "object-[50%_55%]",
+        }}
+      />
+    </section>
+  );
+}
+
+/** Chapter 3, "What is planned?": Narrative ch. 2, then the map and the site tour (app/page.tsx). */
+export function WhatIsPlanned() {
+  const c = homeChapter("what-is-planned");
+  return (
+    <section id={c.id} tabIndex={-1} aria-labelledby={`${c.parts[0].chapter.id}-title`} className={`bg-linen py-[clamp(56px,7vw,96px)] outline-none ${pad}`}>
+      <NarrativeText part={c.parts[0]} layout="split" label={<ChapterEyebrow chapter={c} />} headingId={`${c.parts[0].chapter.id}-title`} />
+    </section>
+  );
+}
+
+/** Chapter 4, "Who is it for?": Narrative ch. 3 and ch. 9, each beside a photo. */
+export function WhoIsItFor() {
+  const c = homeChapter("who-is-it-for");
+  const [aging, homes] = c.parts;
+  return (
+    <section id={c.id} tabIndex={-1} aria-labelledby={`${aging.chapter.id}-title`} className={`flex flex-col gap-[clamp(64px,8vw,120px)] bg-sand py-[clamp(56px,7vw,104px)] outline-none ${pad}`}>
+      <PhotoPart
+        part={aging}
+        label={c}
+        photo={{
+          src: heritageGarden,
+          alt: "An older woman in a wheelchair plants herbs in a raised garden bed with a smiling care aide, outside a single-storey building with a timber porch.",
+          focus: "object-[45%_50%]",
+        }}
+      />
+      <PhotoPart
+        part={homes}
+        flip
+        as="h3"
+        headingClass={partHeading}
+        photo={{
+          src: porch,
+          alt: "A grandmother reads a picture book with her granddaughter at a table on a cottage porch, with blossoming trees and golden hills beyond.",
+        }}
+      />
+    </section>
+  );
+}
+
+/** Chapter 6, "What comes first?": Narrative ch. 12 and ch. 11 side by side, then "A vision, not a finished development". */
+export function WhatComesFirst() {
+  const c = homeChapter("what-comes-first");
+  const [reality, resilience] = c.parts;
+  return (
+    <section id={c.id} tabIndex={-1} aria-labelledby={`${reality.chapter.id}-title`} className={`bg-sand py-[clamp(56px,7vw,104px)] outline-none ${pad}`}>
+      <div className="mb-6 sm:mb-8">
+        <ChapterEyebrow chapter={c} />
+      </div>
+      <div className="grid items-start gap-x-16 gap-y-16 lg:grid-cols-2">
+        <NarrativeText part={reality} headingId={`${reality.chapter.id}-title`} />
+        <NarrativeText part={resilience} as="h3" headingId={`${resilience.chapter.id}-title`} headingClass={partHeading} />
+      </div>
+    </section>
+  );
+}
+
+/** Chapter 7, "Our legacy": Narrative ch. 14 beside a photo, then ch. 13, which leads into the doorway cards. */
+export function OurLegacy() {
+  const c = homeChapter("our-legacy");
+  const [legacy, invitation] = c.parts;
+  return (
+    <section id={c.id} tabIndex={-1} aria-labelledby={`${legacy.chapter.id}-title`} className={`flex flex-col gap-[clamp(64px,8vw,120px)] bg-sand py-[clamp(56px,7vw,104px)] outline-none ${pad}`}>
+      <PhotoPart
+        part={legacy}
+        label={c}
+        photo={{ src: coupleWalking, alt: "An older couple walks arm in arm along a quiet paved path between young trees and golden hills." }}
+      />
+      <NarrativeText part={invitation} as="h3" layout="split" headingId={`${invitation.chapter.id}-title`} headingClass={partHeading} />
+    </section>
+  );
+}

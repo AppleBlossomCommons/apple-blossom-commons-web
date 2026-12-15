@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   type CSSProperties,
   Fragment,
+  type ReactNode,
   useEffect,
   useRef,
   useState,
@@ -122,8 +123,12 @@ const steps: Step[] = [
  * reduced motion) the cards follow one another with a 3:2 photo, and the list is hidden.
  *
  * The cards hold no links: a covered card's link would take keyboard focus where it can't be seen.
+ *
+ * `more` (Dec 14, 2026): the Vision Narrative chapters behind these cards, as "Read the full
+ * chapter" rows (ChapterDetails, rendered on the server in app/page.tsx). They sit in their own row
+ * under the cards, outside the column the cards stick in, so the last card lets go before them.
  */
-export function PhotoSteps() {
+export function PhotoSteps({ more }: { more?: ReactNode }) {
   const cards = useRef<(HTMLElement | null)[]>([]);
   const [active, setActive] = useState(0);
 
@@ -246,6 +251,8 @@ export function PhotoSteps() {
           </Fragment>
         ))}
       </div>
+
+      {more && <div className="mt-12 sm:mt-16 lg:col-start-2">{more}</div>}
     </section>
   );
 }

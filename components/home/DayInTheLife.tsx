@@ -1,4 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
+import { ChapterDetails } from "@/components/home/ChapterDetails";
+import { eyebrow } from "@/components/site/layout";
+import { chapterLabel, chapterPart, homeChapter } from "@/lib/home-chapters";
 import morningBlinds from "@/public/images/home/day-0800-morning-blinds.jpg";
 import videoVisit from "@/public/images/home/day-0900-video-visit.jpg";
 import marketHall from "@/public/images/plan/village-market-hall.webp";
@@ -50,14 +53,24 @@ const moments: Moment[] = [
  * "A day in the life": four moments, each a picture with its time and Andy's words (p. 11).
  * Four columns on wide screens, two on tablets, one on phones. Static: no scroll-in motion
  * (owner request, Dec 13, 2026). No Vision Book picture, because its café image shows a crowd.
+ *
+ * Since Dec 14, 2026 it opens Home's chapter 5 (data/home-chapters.json), so it carries the
+ * chapter's id and label, and the whole of the Vision Narrative's "Imagine a day in the life"
+ * sits under the moments, behind "Read the full chapter". That chapter includes the cart that
+ * greets you by name and its own "not a promise" line; the staffed-shuttle card follows right after
+ * (PhotoSteps), as the proposal asked.
  */
 export function DayInTheLife() {
+  const chapter = homeChapter("a-day-in-the-life");
   return (
     <section
+      id={chapter.id}
+      tabIndex={-1}
       aria-labelledby="day-title"
-      className="bg-linen px-[clamp(16px,4vw,56px)] pb-[clamp(64px,7vw,96px)] pt-[clamp(56px,7vw,96px)] lg:px-(--frame-gutter)"
+      className="bg-linen px-[clamp(16px,4vw,56px)] pb-[clamp(64px,7vw,96px)] pt-[clamp(56px,7vw,96px)] outline-none lg:px-(--frame-gutter)"
     >
       <div className="mb-10 flex flex-col gap-3 sm:mb-14">
+        <p className={`${eyebrow} mb-2`}>{chapterLabel(chapter)}</p>
         <h2 id="day-title" className="text-section leading-none">
           A day in the life
         </h2>
@@ -89,6 +102,8 @@ export function DayInTheLife() {
           </li>
         ))}
       </ol>
+
+      <ChapterDetails chapters={[chapterPart("a-day-in-the-life", "day-in-the-life").chapter]} className="mt-12 sm:mt-16" />
     </section>
   );
 }

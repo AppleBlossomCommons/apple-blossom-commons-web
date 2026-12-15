@@ -1,7 +1,7 @@
 {
   "_meta": {
     "asOf": "2026-12-13",
-    "note": "Home figures. siteAcres is the Vision Book's 'approximately 150 acres' (Dec 2026), which replaced the unconfirmed 'about 160 acres'; the Home 'Why' section reads it to quote p. 2 word for word. 'source' is an id in data/sources.json. The three Home key facts (acres, neighborhoods, hospital) were removed on Dec 13, 2026 (owner decision: the row looked awkward), along with components/home/KeyFacts.tsx."
+    "note": "Home figures. siteAcres is the Vision Book's 'approximately 150 acres' (Dec 2026), which replaced the unconfirmed 'about 160 acres'; the Home hero film and the Vision Narrative's chapters 1 and 2 on Home read it ({siteAcres}), so they quote Andy word for word. 'source' is an id in data/sources.json. The three Home key facts (acres, neighborhoods, hospital) were removed on Dec 13, 2026 (owner decision: the row looked awkward), along with components/home/KeyFacts.tsx."
   },
   "siteAcres": {
     "value": 150,

@@ -50,7 +50,7 @@ export function Hero() {
 
         <VisionFilm
           video={video}
-          continueTo="why"
+          continueTo="why-chelan"
           actions={
             <>
               <Link href="/plan" data-intro-el="btn" className={buttonClass("primary", "lg")}>

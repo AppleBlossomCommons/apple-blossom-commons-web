@@ -1,4 +1,6 @@
 import { preload } from "react-dom";
+import { ChapterDetails } from "@/components/home/ChapterDetails";
+import { OurLegacy, WhatComesFirst, WhatIsPlanned, WhoIsItFor, WhyChelan } from "@/components/home/Chapters";
 import { CloseToWhatMatters } from "@/components/home/CloseToWhatMatters";
 import { DayInTheLife } from "@/components/home/DayInTheLife";
 import { Hero } from "@/components/home/Hero";
@@ -7,66 +9,89 @@ import { HomeMap } from "@/components/home/HomeMap";
 import { PhotoSteps } from "@/components/home/PhotoSteps";
 import { PlanNotPromise } from "@/components/home/PlanNotPromise";
 import { TourTeaser } from "@/components/home/TourTeaser";
-import { WhyItExists } from "@/components/home/WhyItExists";
 import { StackSection } from "@/components/motion/StackSection";
 import { DoorwayCards } from "@/components/site/DoorwayCards";
 import { PLAN_SHEET } from "@/lib/district-image";
 import { PLAN_DISCLAIMER, PLAN_VIEWBOX } from "@/lib/districts";
+import { chapterPart } from "@/lib/home-chapters";
 import { planDistricts } from "@/lib/plan-props";
 
 /**
- * Home (docs/10-content-v2.md, "Home"; Phase 1 handoff, Home). The hospital-campus section,
- * migration evidence, key facts and partner band moved off Home in the content pack; their
- * components stay in components/home for The Plan and Partner with Us.
+ * Home (docs/17-vision-book-content.md). Since Dec 14, 2026 (owner approval) it runs in seven
+ * chapters, the same seven as the hero film and in the same order (data/home-chapters.json), so the
+ * film works as the page's table of contents: The vision (the hero) · Why Chelan? · What is
+ * planned? · Who is it for? · A day in the life · What comes first? · Our legacy. Each chapter's
+ * first section carries its id (#why-chelan). The words are the Vision Book's and Andy's Vision
+ * Narrative's (data/vision-narrative.json), each Narrative chapter shown short, with "Read the full
+ * chapter" for the rest. Proposal: Claude outputs/home-vision-narrative-proposal-2026-12-14.md.
  *
- * Stacked sheets (owner request, Nov 20, 2026, after villiers.ai): pinned sections hold still once
- * fully in view, and the next one slides up over them. The map isn't pinned, because the district
- * dive measures it on screen and the 3D model shouldn't keep drawing under other sections.
- * From the map on, sections scroll normally (owner request, Nov 21, 2026, to avoid visual fatigue).
- * The tour and doorways still go through StackSection, unpinned, so they paint over the pinned
- * photo steps. "What makes it different" was removed the same day: it repeated the hero and photos.
- *
- * Vision Book rebuild (owner decision, Dec 13, 2026; docs/17-vision-book-content.md): "Why Apple
- * Blossom Commons" is a new sheet over the hero (later the same day it, the photo steps and the hero
- * were unpinned, owner request: the only motion left is the photo steps' own stacking rows); the photo steps became "What makes it
- * different" with specifics on each photo; "A day in the life" follows them; "Close to what matters most"
- * (p. 22) follows the map as its own section; "A vision, not a finished development" sits above the doorways.
+ * Every section goes through StackSection, none pinned: a positioned box paints over earlier ones,
+ * and the map and the photo steps keep their rounded "sheet" tops (stacked sheets, Nov 20, 2026;
+ * pinning removed Nov 21 and Dec 13, 2026). The map isn't pinned, because the district dive
+ * measures it on screen and the 3D model shouldn't keep drawing under other sections.
  */
 export default function Home() {
   // The plan sheet sits inside an SVG <image>, which the browser can't discover early.
   preload(PLAN_SHEET, { as: "image" });
 
+  const dayPart = (id: string) => chapterPart("a-day-in-the-life", id).chapter;
+
   return (
     <>
       <HomeIntro />
-      {/* Not pinned (owner request, Dec 13, 2026): "Why Apple Blossom Commons" follows the hero
-          without sliding over it, so nothing moves on its own as you scroll past. */}
+      {/* 1. The vision */}
       <StackSection>
         <Hero />
       </StackSection>
+
+      {/* 2. Why Chelan? */}
       <StackSection>
-        <WhyItExists />
+        <WhyChelan />
       </StackSection>
-      {/* Not pinned (owner request, Dec 13, 2026): "A day in the life" follows it without sliding over. */}
-      <StackSection sheet>
-        <PhotoSteps />
-      </StackSection>
+
+      {/* 3. What is planned? */}
       <StackSection>
-        <DayInTheLife />
+        <WhatIsPlanned />
       </StackSection>
       <StackSection sheet>
         <HomeMap districts={planDistricts()} viewBox={PLAN_VIEWBOX} imageHref={PLAN_SHEET} disclaimer={PLAN_DISCLAIMER} />
       </StackSection>
-      {/* Its own section since Dec 13, 2026 (owner request): it was a few lines under the map. */}
-      <StackSection className="bg-linen">
-        <CloseToWhatMatters />
-      </StackSection>
-      {/* A background, so the pinned photo steps don't show through before the tour photo loads. */}
+      {/* A background, so nothing shows through before the tour photo loads. */}
       <StackSection className="bg-linen">
         <TourTeaser />
       </StackSection>
+
+      {/* 4. Who is it for? */}
+      <StackSection>
+        <WhoIsItFor />
+      </StackSection>
+
+      {/* 5. A day in the life: the day, the five photo cards, then nearby care. */}
+      <StackSection>
+        <DayInTheLife />
+      </StackSection>
+      <StackSection sheet>
+        <PhotoSteps
+          more={<ChapterDetails chapters={["intelligent-cottage", "freedom-of-movement", "ai-companion", "village"].map(dayPart)} />}
+        />
+      </StackSection>
       <StackSection className="bg-linen">
+        <CloseToWhatMatters />
+      </StackSection>
+
+      {/* 6. What comes first? */}
+      <StackSection>
+        <WhatComesFirst />
+      </StackSection>
+      <StackSection className="bg-linen pb-14 sm:pb-[96px]">
         <PlanNotPromise />
+      </StackSection>
+
+      {/* 7. Our legacy, then the ways in. */}
+      <StackSection>
+        <OurLegacy />
+      </StackSection>
+      <StackSection className="bg-linen">
         <DoorwayCards />
       </StackSection>
     </>
