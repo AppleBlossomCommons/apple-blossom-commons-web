@@ -17,6 +17,8 @@ type Props = {
    */
   layout?: "stack" | "split";
   label?: ReactNode;
+  /** A link under the text, after "Read the full chapter" (the invitation's "Partner with Us"). */
+  action?: ReactNode;
 };
 
 /**
@@ -28,7 +30,7 @@ type Props = {
  * Paragraphs not yet shown are `hidden`, so screen readers skip them too; the button says which
  * chapter it opens (the chapter's name is visually hidden, since the heading shows it).
  */
-export function NarrativeText({ part, as: Heading = "h2", headingId, headingClass = "text-section leading-none", layout = "stack", label }: Props) {
+export function NarrativeText({ part, as: Heading = "h2", headingId, headingClass = "text-section leading-none", layout = "stack", label, action }: Props) {
   const [open, setOpen] = useState(false);
   const textId = useId();
   const button = useRef<HTMLButtonElement>(null);
@@ -90,6 +92,7 @@ export function NarrativeText({ part, as: Heading = "h2", headingId, headingClas
             <ChevronDown className={`size-3.5 transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
           </button>
         )}
+        {action}
       </div>
     </div>
   );

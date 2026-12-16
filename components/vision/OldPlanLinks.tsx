@@ -7,7 +7,7 @@ import { useEffect } from "react";
  * the old Plan overview whose place on Our Vision has a different id, and Our Vision's own renamed
  * chapters. next.config.ts and
  * components/plan/MovedSections.tsx send them here, and this moves the #part to the matching
- * chapter. Ids that stayed the same (#life-plan, #village, #walking, #outdoors, #why-chelan) need nothing.
+ * chapter. Ids that stayed the same (#life-plan, #village, #why-chelan) need nothing.
  */
 const renamed: Record<string, string> = {
   "care-close-by": "nearby",
@@ -18,6 +18,10 @@ const renamed: Record<string, string> = {
   "guiding-ideas": "how-will-it-grow",
   // The chapter's address until Dec 15, 2026, when "What comes first?" became "How will it grow?".
   "what-comes-first": "how-will-it-grow",
+  // Sections taken off Our Vision on Dec 15, 2026: send them to their chapter.
+  walking: "what-is-planned",
+  outdoors: "what-is-planned",
+  map: "what-is-planned",
 };
 
 export function OldPlanLinks() {

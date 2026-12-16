@@ -1,13 +1,26 @@
 @import "tailwindcss";
 
 /*
- * `stack:` applies where the Home photo-step cards stack (components/home/PhotoSteps.tsx): wide
- * screens tall enough to show a whole card, with motion allowed. Elsewhere the cards simply follow
- * one another.
+ * `stack:` applies where the photo-step cards stack (components/home/PhotoSteps.tsx): wide
+ * screens tall enough to show a whole card, with motion allowed, unless PhotoSteps has measured
+ * that its longest card won't fit below the header (data-stack="off", Dec 15, 2026). Elsewhere the
+ * cards simply follow one another.
  */
 @custom-variant stack {
   @media (min-width: 64rem) and (min-height: 45rem) and (prefers-reduced-motion: no-preference) {
-    @slot;
+    &:where([data-stack="on"], [data-stack="on"] *) {
+      @slot;
+    }
+  }
+}
+
+/* The bar under the current place in "Close to what matters most" (components/home/NearbyPhotos.tsx). */
+@keyframes nearby-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 

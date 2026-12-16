@@ -10,7 +10,7 @@ type LinkProps = Omit<ComponentProps<typeof Link>, "href" | "onClick">;
 const isPlainClick = (e: MouseEvent) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 
 /**
- * A link back to the map (on Our Vision) from a district page. With the transitions available it plays the
+ * A link back to the map (on The Plan) from a district page. With the transitions available it plays the
  * return (hero image covers the screen, then closes onto the map); otherwise it's a plain link.
  */
 export function BackToMapLink(props: LinkProps) {

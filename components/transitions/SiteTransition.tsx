@@ -39,10 +39,11 @@ export function useSiteTransition() {
 }
 
 /**
- * The page with the district map that the dive starts from and "Back to the map" returns to. Home
- * until Dec 14, 2026; since then Our Vision, where the map moved when Home became a summary.
+ * The page with the district map that "Back to the map" returns to. Home until Dec 14, 2026, then
+ * Our Vision, where the 3D map moved when Home became a summary; since Dec 15, 2026 The Plan, when
+ * the 3D map was archived (owner). Its map closes the circle through useMapReturn.
  */
-export const MAP_PAGE = "/vision";
+export const MAP_PAGE = "/plan";
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));

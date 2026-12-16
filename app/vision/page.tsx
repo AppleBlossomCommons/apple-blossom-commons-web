@@ -1,24 +1,17 @@
 import type { Metadata } from "next";
-import { preload } from "react-dom";
 import { ChapterDetails } from "@/components/home/ChapterDetails";
 import { HowWillItGrow, OurLegacy, WhatIsPlanned, WhoIsItFor, WhyChelan } from "@/components/home/Chapters";
 import { CloseToWhatMatters } from "@/components/home/CloseToWhatMatters";
-import { DayInTheLife } from "@/components/home/DayInTheLife";
-import { HomeMap } from "@/components/home/HomeMap";
 import { PhotoSteps } from "@/components/home/PhotoSteps";
-import { PlanNotPromise } from "@/components/home/PlanNotPromise";
 import { TourTeaser } from "@/components/home/TourTeaser";
 import { StackSection } from "@/components/motion/StackSection";
 import { LifePlan } from "@/components/plan/LivingSections";
-import { Outdoors, Village, Walking } from "@/components/plan/PlanPlaceSections";
+import { Village } from "@/components/plan/PlanPlaceSections";
 import { DoorwayCards } from "@/components/site/DoorwayCards";
 import { ChapterNav } from "@/components/vision/ChapterNav";
 import { OldPlanLinks } from "@/components/vision/OldPlanLinks";
 import { VisionHeader } from "@/components/vision/VisionHeader";
-import { PLAN_SHEET } from "@/lib/district-image";
-import { PLAN_DISCLAIMER, PLAN_VIEWBOX } from "@/lib/districts";
-import { chapterPart, HOME_CHAPTERS } from "@/lib/home-chapters";
-import { planDistricts } from "@/lib/plan-props";
+import { chapterPart, HOME_CHAPTERS, homeChapter } from "@/lib/home-chapters";
 
 export const metadata: Metadata = {
   title: "Our Vision",
@@ -37,14 +30,19 @@ export const metadata: Metadata = {
  * is planned?". The rest of their copy repeated the Vision Book or predated it. /plan is now the
  * district map, under "The Plan" in the header (docs/02-sitemap.md).
  *
- * The district dive starts from the map here, and "Back to the map" on a district page returns
- * here (components/transitions/SiteTransition.tsx, MAP_PAGE). Sections go through StackSection as
- * they did on Home, so the map and the photo cards keep their rounded "sheet" tops.
+ * Shortened on Dec 15, 2026 (owner: "far too long"). Taken off, and kept on file unused: the 3D map
+ * "Ten neighborhoods, one plan" (HomeMap; Andy's district map now sits beside "A master plan with
+ * a purpose" instead, and "Back to the map" on a district page returns to The Plan), "A
+ * neighborhood designed for walking" and "Parks, trails and open space" (PlanPlaceSections),
+ * "Beautiful homes for different circumstances" (WhoIsItFor) and "A vision, not a finished
+ * development" (PlanNotPromise). "See the land for yourself" (TourTeaser) moved to the end, after
+ * the vision is told.
+ *
+ * Sections go through StackSection as they did on Home, so the photo cards keep their rounded
+ * "sheet" tops.
  */
 export default function VisionPage() {
-  // The plan sheet sits inside an SVG <image>, which the browser can't discover early.
-  preload(PLAN_SHEET, { as: "image" });
-
+  const dayChapter = homeChapter("a-day-in-the-life");
   const dayPart = (id: string) => chapterPart("a-day-in-the-life", id).chapter;
   const chapters = HOME_CHAPTERS.map((c) => ({ id: c.id, label: c.label }));
 
@@ -60,25 +58,13 @@ export default function VisionPage() {
         <WhyChelan />
       </StackSection>
 
-      {/* 3. What is planned? The plan, the map, the village and the land kept open, then the tour. */}
+      {/* 3. What is planned? The plan beside Andy's district map, then the village. */}
       <StackSection>
         <WhatIsPlanned />
       </StackSection>
-      <StackSection sheet>
-        <HomeMap districts={planDistricts()} viewBox={PLAN_VIEWBOX} imageHref={PLAN_SHEET} disclaimer={PLAN_DISCLAIMER} />
-      </StackSection>
+      {/* Linen, like the section above: the village continues the same chapter. */}
       <StackSection className="bg-linen">
         <Village />
-      </StackSection>
-      <StackSection>
-        <Walking />
-      </StackSection>
-      <StackSection className="bg-linen">
-        <Outdoors />
-      </StackSection>
-      {/* A background, so nothing shows through before the tour photo loads. */}
-      <StackSection className="bg-linen">
-        <TourTeaser />
       </StackSection>
 
       {/* 4. Who is it for? Then more support, next door (from Neighborhoods for a lifetime). */}
@@ -89,13 +75,13 @@ export default function VisionPage() {
         <LifePlan />
       </StackSection>
 
-      {/* 5. A day in the life: the day, the five photo cards, then nearby care. */}
-      <StackSection>
-        <DayInTheLife />
-      </StackSection>
+      {/* 5. A day in the life: the day told through the five photo cards, then nearby care. */}
       <StackSection sheet>
         <PhotoSteps
-          more={<ChapterDetails chapters={["intelligent-cottage", "freedom-of-movement", "ai-companion", "village"].map(dayPart)} />}
+          id={dayChapter.id}
+          label={dayChapter.label}
+          cottageOpening={dayPart("intelligent-cottage").paragraphs[0]}
+          more={<ChapterDetails chapters={["day-in-the-life", "intelligent-cottage", "freedom-of-movement", "ai-companion", "village"].map(dayPart)} />}
         />
       </StackSection>
       <StackSection className="bg-linen">
@@ -106,16 +92,17 @@ export default function VisionPage() {
       <StackSection>
         <HowWillItGrow />
       </StackSection>
-      <StackSection className="bg-linen pb-14 sm:pb-[96px]">
-        <PlanNotPromise />
-      </StackSection>
 
-      {/* 7. Our legacy, then the ways in. */}
+      {/* 7. Our legacy, then the ways in, then the site tour once the vision is told. */}
       <StackSection>
         <OurLegacy />
       </StackSection>
       <StackSection className="bg-linen">
         <DoorwayCards />
+      </StackSection>
+      {/* A background, so nothing shows through before the tour photo loads. */}
+      <StackSection className="bg-linen">
+        <TourTeaser />
       </StackSection>
     </>
   );
