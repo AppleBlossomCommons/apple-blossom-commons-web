@@ -104,8 +104,10 @@ const steps: { title: string; text: string; slot: string; standIn: Photo }[] = [
     standIn: vision("home"),
   },
   {
-    title: "A little help each day.",
-    text: "Assisted living, for when everyday routines take more effort.",
+    // Was "A little help each day." until Dec 15, 2026 (owner: "Assisted living" is more concrete);
+    // the text then dropped its own "Assisted living," opening so the words don't repeat.
+    title: "Assisted living.",
+    text: "For when everyday routines take more effort.",
     slot: "Assisted living",
     standIn: standIns.morningMug,
   },
@@ -126,8 +128,8 @@ const steps: { title: string; text: string; slot: string; standIn: Photo }[] = [
 /**
  * "Move in once, stay as your needs change" (#life-plan): the idea in plain words, then the four
  * levels as a photo path. Owner decision (Nov 20, 2026): lead with what it means, not the industry
- * term. "Life Plan Community" appears once, as a small line, for operators, investors and anyone
- * who meets the term elsewhere. The #life-plan id stays so old links keep working.
+ * term. The small line naming "Life Plan Community" (and "continuing care retirement community")
+ * was removed on Dec 15, 2026 (owner). The #life-plan id stays so old links keep working.
  */
 export function LifePlan() {
   return (
@@ -139,9 +141,6 @@ export function LifePlan() {
         <Reveal as="p" kind="fade" className={introClass}>
           Homes for active years and every level of care are planned together in one community. You move in while you&apos;re active and
           independent. If your needs change, more support is available close to your home, your friends and your routines.
-        </Reveal>
-        <Reveal as="p" kind="fade" className="max-w-[640px] text-muted">
-          Planners call this a Life Plan Community. You may also hear the older name, &ldquo;continuing care retirement community&rdquo;.
         </Reveal>
       </div>
 

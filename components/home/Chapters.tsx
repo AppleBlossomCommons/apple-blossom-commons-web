@@ -1,11 +1,17 @@
 import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 import { NarrativeText } from "@/components/home/NarrativeText";
+import { buttonClass } from "@/components/site/buttons";
 import { chapterEyebrow } from "@/components/site/layout";
+import { VisionDistrictMap } from "@/components/vision/VisionDistrictMap";
+import { PLAN_ANDY_BOUNDS } from "@/lib/district-image";
+import { PLAN_DISCLAIMER } from "@/lib/districts";
 import { type ChapterPart, type HomeChapter, homeChapter } from "@/lib/home-chapters";
+import { planDistricts } from "@/lib/plan-props";
+import andyMap from "@/public/plan/districts-sheet-andy.webp";
 import coupleWalking from "@/public/images/home/couple-walking-path.jpg";
 import heritageGarden from "@/public/images/home/heritage-garden-raised-beds.jpg";
 import lakeView from "@/public/images/home/lake-chelan-view.jpg";
-import porch from "@/public/images/home/porch-every-chapter.jpg";
 
 /**
  * The text sections of the vision's seven chapters (owner approval, Dec 14, 2026; docs/17, section 5).
@@ -105,22 +111,37 @@ export function WhyChelan() {
   );
 }
 
-/** Chapter 3, "What is planned?": Narrative ch. 2, then the map and the site tour (app/page.tsx). */
+/**
+ * Chapter 3, "What is planned?": Narrative ch. 2 under its heading, with Andy's district map beside
+ * it (owner, Dec 15, 2026; it replaced the 3D map that followed this section). Then the village
+ * (app/vision/page.tsx).
+ */
 export function WhatIsPlanned() {
   const c = homeChapter("what-is-planned");
+  const part = c.parts[0];
   return (
-    <section id={c.id} tabIndex={-1} aria-labelledby={`${c.parts[0].chapter.id}-title`} className={`bg-linen py-[clamp(56px,7vw,96px)] outline-none ${pad}`}>
-      <NarrativeText part={c.parts[0]} layout="split" label={<ChapterEyebrow chapter={c} />} headingId={`${c.parts[0].chapter.id}-title`} />
+    <section id={c.id} tabIndex={-1} aria-labelledby={`${part.chapter.id}-title`} className={`bg-linen py-[clamp(56px,7vw,96px)] outline-none ${pad}`}>
+      <div className="grid items-start gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <NarrativeText part={part} label={<ChapterEyebrow chapter={c} />} headingId={`${part.chapter.id}-title`} />
+        <div className="lg:sticky lg:top-[calc(96px+var(--page-sticky))]">
+          <VisionDistrictMap districts={planDistricts()} image={andyMap} bounds={PLAN_ANDY_BOUNDS} disclaimer={PLAN_DISCLAIMER} />
+        </div>
+      </div>
     </section>
   );
 }
 
-/** Chapter 4, "Who is it for?": Narrative ch. 3 and ch. 9, each beside a photo. */
+/**
+ * Chapter 4, "Who is it for?": Narrative ch. 3 beside a photo, then the four levels of support
+ * (LifePlan, app/vision/page.tsx). Narrative ch. 9, "Beautiful homes for different circumstances",
+ * followed it until Dec 15, 2026, when the owner archived it so the chapter reads straight through;
+ * it stays the chapter's second part in data/home-chapters.json and isn't shown.
+ */
 export function WhoIsItFor() {
   const c = homeChapter("who-is-it-for");
-  const [aging, homes] = c.parts;
+  const [aging] = c.parts;
   return (
-    <section id={c.id} tabIndex={-1} aria-labelledby={`${aging.chapter.id}-title`} className={`flex flex-col gap-[clamp(64px,8vw,120px)] bg-sand py-[clamp(56px,7vw,104px)] outline-none ${pad}`}>
+    <section id={c.id} tabIndex={-1} aria-labelledby={`${aging.chapter.id}-title`} className={`bg-sand py-[clamp(56px,7vw,104px)] outline-none ${pad}`}>
       <PhotoPart
         part={aging}
         label={c}
@@ -130,21 +151,15 @@ export function WhoIsItFor() {
           focus: "object-[45%_50%]",
         }}
       />
-      <PhotoPart
-        part={homes}
-        flip
-        as="h3"
-        headingClass={partHeading}
-        photo={{
-          src: porch,
-          alt: "A grandmother reads a picture book with her granddaughter at a table on a cottage porch, with blossoming trees and golden hills beyond.",
-        }}
-      />
     </section>
   );
 }
 
-/** Chapter 6, "How will it grow?" (was "What comes first?" until Dec 15, 2026): Narrative ch. 12 and ch. 11 side by side, then "A vision, not a finished development". */
+/**
+ * Chapter 6, "How will it grow?" (was "What comes first?" until Dec 15, 2026): Narrative ch. 12 and
+ * ch. 11 side by side. "A vision, not a finished development" (PlanNotPromise) followed it until
+ * Dec 15, 2026, when the owner took it off Our Vision (the headline read as confusing).
+ */
 export function HowWillItGrow() {
   const c = homeChapter("how-will-it-grow");
   const [reality, resilience] = c.parts;
@@ -161,7 +176,10 @@ export function HowWillItGrow() {
   );
 }
 
-/** Chapter 7, "Our legacy": Narrative ch. 14 beside a photo, then ch. 13, which leads into the doorway cards. */
+/**
+ * Chapter 7, "Our legacy": Narrative ch. 14 beside a photo, then ch. 13, "An invitation to
+ * collaborate", which ends with a link to Partner with Us (owner, Dec 15, 2026; the label is ours).
+ */
 export function OurLegacy() {
   const c = homeChapter("our-legacy");
   const [legacy, invitation] = c.parts;
@@ -172,7 +190,18 @@ export function OurLegacy() {
         label={c}
         photo={{ src: coupleWalking, alt: "An older couple walks arm in arm along a quiet paved path between young trees and golden hills." }}
       />
-      <NarrativeText part={invitation} as="h3" layout="split" headingId={`${invitation.chapter.id}-title`} headingClass={partHeading} />
+      <NarrativeText
+        part={invitation}
+        as="h3"
+        layout="split"
+        headingId={`${invitation.chapter.id}-title`}
+        headingClass={partHeading}
+        action={
+          <Link href="/partners" className={`self-start ${buttonClass("primary", "lg")}`}>
+            Partner with Us
+          </Link>
+        }
+      />
     </section>
   );
 }
