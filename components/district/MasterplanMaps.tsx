@@ -5,13 +5,14 @@ import type { MasterplanMap, Place } from "@/lib/districts";
 
 /**
  * "On the masterplan" (owner request, Dec 15, 2026): maps cut from the masterplan's district sheets
- * (the Wine Village's pages 4 and 5), each with its legend as text, so the legend is the map's HTML
+ * (the Wine Village's pages 4 and 5; the Wellness District's page 7 from Dec 17, 2026), each with its legend as text, so the legend is the map's HTML
  * equivalent. Numbered lines carry the same circled numbers as the map. Shown above "What's planned
  * here"; districts without `masterplanMaps` skip the section.
  *
  * Dec 16, 2026 (owner: the full-width maps took most of the screen and put the legend out of sight):
  * on laptops and up, the legend is a column on the left, as on the masterplan sheet, and the map
  * sits beside it, held in view while the legend scrolls. Phones show the map, then the legend.
+ * Dec 17, 2026 (owner: the map can be slightly bigger): legend one third, map two thirds (was 5:7).
  */
 export function MasterplanMaps({ slug, maps }: { slug: string; maps: MasterplanMap[] }) {
   const shown = maps.flatMap((map) => {
@@ -31,14 +32,14 @@ export function MasterplanMaps({ slug, maps }: { slug: string; maps: MasterplanM
             <Reveal as="h3" kind="head" className="text-[26px] leading-[1.1] tracking-[-0.015em] sm:text-[32px]">
               {map.title}
             </Reveal>
-            <div className="grid grid-cols-1 items-start gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <div className="grid grid-cols-1 items-start gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
               <Reveal as="figure" kind="card" className="flex flex-col gap-3 lg:sticky lg:top-[88px] lg:order-2">
                 <div className="overflow-hidden rounded-card">
                   <Image
                     src={image}
                     alt={map.alt}
                     placeholder="blur"
-                    sizes="(min-width: 1352px) 720px, (min-width: 1024px) 56vw, calc(100vw - 2 * clamp(16px, 4vw, 56px))"
+                    sizes="(min-width: 1352px) 800px, (min-width: 1024px) 62vw, calc(100vw - 2 * clamp(16px, 4vw, 56px))"
                     className="block h-auto w-full"
                   />
                 </div>

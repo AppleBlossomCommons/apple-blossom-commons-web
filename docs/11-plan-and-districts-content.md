@@ -11,7 +11,7 @@ Words in [brackets] are notes for the builder, not copy.
 1. **Get approval before building.** This pack adds five sections to The Plan and one section to every district page, plus a new `places` field in `data/districts.json`. That's a major feature under `CLAUDE.md`. Play back the plan, propose the components, and wait for a yes.
 2. **One source for the data.** The proposed replacement for `data/districts.json` is in `docs/11-districts-proposed.json`. After approval, replace `data/districts.json` with it, update the `District` type and mapping in `lib/districts.ts` to carry `places`, and delete the proposed file. `internalNotes` still never reaches a page.
 3. **Shared text.** The village cards on The Plan read from `places` on the Wine Village entry. Don't type them into a component.
-4. **Never work from the masterplan PDF itself.** The sheets are overlaid with unrelated material: a "Bellissimo" 400+ unit project, a Kidder Mathews lease listing, 103 Golden Ave, Walmart visit counts, a retail parking table and a phasing diagram. None of it is about Apple Blossom Commons. Everything usable is already in this pack (see section 4). *Exception (owner decision, Dec 15, 2026):* the Wine Village maps in section 2.3.
+4. **Never work from the masterplan PDF itself.** The sheets are overlaid with unrelated material: a "Bellissimo" 400+ unit project, a Kidder Mathews lease listing, 103 Golden Ave, Walmart visit counts, a retail parking table and a phasing diagram. None of it is about Apple Blossom Commons. Everything usable is already in this pack (see section 4). *Exceptions (owner decisions, Dec 15 and 17, 2026):* the Wine Village and Wellness District maps in section 2.3.
 5. **Everything here is a concept.** Each district page and the new Plan sections carry the concept note in section 1.9.
 
 ---
@@ -89,8 +89,8 @@ Names and places are ideas from the July 2026 masterplan. They're planning conce
 - **Under the list:** the concept note from section 1.9.
 - Discovery Commons only: show this line above the list, in the same style as the intro: **This is an aspiration, not a commitment.**
 
-### 2.3 On the masterplan [Wine Village only; added Dec 15, 2026, owner decision; directly under the hero, before "What's planned here"]
-The district page shows the maps from pages 4 and 5 of the July 2026 masterplan PDF (the page 6 photos are left out: mood images, and some show crowds). Each map is full width with its legend below as text, so the legend is the map's text equivalent. Data: `masterplanMaps` on the Wine Village entry in `data/districts.json`; images cut by `scripts/plan/district-sheet/wine-village-maps.py`; component `components/district/MasterplanMaps.tsx`. A district without `masterplanMaps` skips the section.
+### 2.3 On the masterplan [Wine Village, added Dec 15, 2026; Wellness District, added Dec 17, 2026; owner decisions; directly under the hero, before "What's planned here"]
+The district page shows the maps from pages 4 and 5 of the July 2026 masterplan PDF (the page 6 photos are left out: mood images, and some show crowds). Each map is full width with its legend below as text, so the legend is the map's text equivalent. Data: `masterplanMaps` on the Wine Village entry in `data/districts.json`; images cut by `scripts/plan/district-sheet/masterplan-maps.py` (named `wine-village-maps.py` until Dec 17, 2026); component `components/district/MasterplanMaps.tsx`. A district without `masterplanMaps` skips the section.
 - **Legend text:** the architect's legend, with light edits approved by the owner on Dec 15, 2026:
 
 | Architect's wording | On the site | Why |
@@ -103,6 +103,16 @@ The district page shows the maps from pages 4 and 5 of the July 2026 masterplan 
 | "is located", "located in this area" | "is planned", "planned in this area" | Planning concepts |
 | "…the North-East corner of the development to the Hospital" | "…the northeast corner of the community and the hospital" | Grammar; the hospital is named only as a neighbor |
 
+- **Wellness District (owner request, Dec 17, 2026):** the map from page 7 of the masterplan PDF, cut the same way, with its four-line legend as text. As on the Wine Village page, "At a glance" steps aside, so its "Two new 12,000 sf buildings (planning concept)" line leaves the Wellness page (The Plan still shows it). Legend edits, **for the owner and Andy to approve**:
+
+| Architect's wording | On the site | Why |
+|---|---|---|
+| "Lake Chelan Community Hospital" (no description) | "Lake Chelan Health Hospital – The existing hospital campus." | The name the site may use (owner decision, Dec 13, 2026); the description is ours and says it already exists, so the legend doesn't read as a new building or a partnership |
+| "Medical Services - Clinics, Physiotherapists, and Rehabilitation Centers in close proximity of the Senior Care homes for ease of access via car and walking" | "Medical Services – Clinics, physical therapists and rehabilitation centers planned close to the senior care homes, for ease of access by car and on foot." | Capitals and plain US wording ("physical therapists", "close to", "on foot"); "planned" (planning concepts) |
+| "Columbia Valley Community Health Center" (no description) | "Columbia Valley Community Health – The existing community health center." | The name the site may use (Dec 13, 2026); our description, as for the hospital |
+| "Lot 17 - Medical Assisted Living" | "Medical Assisted Living – Assisted living with medical support, planned beside the hospital campus." | "Lot 17" is a parcel number, not public language (section 4); the description is the Wellness "places" line already on the page |
+
+  Our words: the map title "The district in the wider plan" and the alt text.
 - **Our words** (to be read by the owner and Andy): the heading "On the masterplan"; the map titles "The village in the wider plan" and "A closer look at the village"; the caption "From the July 2026 masterplan. Illustrative, not a survey or final design."; the link "Open the map full size"; and each map's alt text.
 - **Hero mini-map** (same day, every district page): the locator map from "At a glance" in a small card at the bottom right of the hero, on laptops and up, with the link "See it on the map" (the wording "At a glance" already uses).
 - **Dec 16, 2026 changes (owner):**
