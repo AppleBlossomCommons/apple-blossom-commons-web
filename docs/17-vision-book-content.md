@@ -215,3 +215,15 @@ Order: Hero → Who we're looking for → The future we imagine together (p. 33,
 Photo: `public/images/partners/partners-hero-land.jpg`, the land today from Andy's drone flight DJI_0155 (0:28), with the hospital campus, the town and the lake beyond.
 
 The robot, self-driving and car-free lines that this branch first fixed on the old Plan pages were already replaced on main when those pages moved to Our Vision (Dec 14, 2026). Still open: the Research Library report "Growing older by the lake" (`data/research.json`) lists "robots for routine tasks" as planned. It is research content from Cowork, so it was not changed here.
+
+## 8. Wellness District: What's planned here (added Dec 17, 2026)
+Two points added under the existing three (owner request; `places` on the Wellness entry in `data/districts.json`). The names are ours, chosen for concrete details (owner: "concrete details is the goal"). Andy to read.
+
+| Point (name: ours) | Text | Source |
+|---|---|---|
+| Electric shuttles to the hospital | "A practical initial service might use staffed electric carts and scheduled or on-demand rides. Autonomous operations would begin only when appropriate technology, insurance, safety validation and regulatory permissions are in place." | Narrative ch. 7 "Freedom of movement without dependence on driving", two sentences verbatim, in his order |
+| Prescriptions delivered by robot | "Small delivery robots could one day bring prescriptions from a pharmacy to residents' doors, so a refill doesn't mean a trip." then "Autonomous mobility pilots and more advanced robotics could follow when the technology and operating arrangements are ready." | First sentence ours (the Narrative has no line on deliveries of medicine); second Narrative ch. 12, verbatim |
+
+Left out of the owner's notes on purpose: the pharmacy at Lake Chelan Health or "a partner pharmacy" (the hospital is named only as a neighbor, nobody is called a partner), the hospital as "the primary local point of care", and the Pass 2 cost basis from the Site-Wide Consumption & Spend Study (internal research, not public copy). Shuttles start staffed; self-driving and robots only after testing (CLAUDE.md).
+
+Dec 17, 2026 (owner), later the same day: "Walking routes and rides to the hospital" (Narrative ch. 6, verbatim) was cut as too close to "A short walk to the hospital campus"; the shuttle point was renamed from "Electric shuttles, self-driving in time"; and these two points no longer carry the "Concept" tag (the note under the list still says the places are planning concepts).

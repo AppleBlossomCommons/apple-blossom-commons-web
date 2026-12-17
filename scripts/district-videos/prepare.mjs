@@ -34,6 +34,12 @@ export const VIDEOS = {
   // Dec 15, 2026 (owner): brighter fill and no floating name label, since the hero title names it:
   // add --opacity 0.78 --no-labels --out drone-videos/districts/DJI_0173_districts_36-51s_bright.mp4
   "wine-village": "drone-videos/districts/DJI_0173_districts_36-51s_bright.mp4",
+  // Owner choice, Dec 17, 2026: DJI_0186 0:17–0:32, Wellness District painted on, Wine Village style
+  // (scripts/drone-districts/projects/wellness-district.json, rendered with --start 16.95 --end 32.05
+  // --drawn wellness --hide 9 --hide-fade 2 --opacity 0.78 --no-labels
+  // --out drone-videos/districts/DJI_0186_districts_17-32s.mp4). Owner, Dec 17: the fade-out starts at 9 s
+  // (fully gone at 11 s). Road-side nodes moved onto the S Apple Blossom Dr curb on every keyframe.
+  "wellness-district": "drone-videos/districts/DJI_0186_districts_17-32s.mp4",
 };
 export const videoOut = (slug) => `public/local-video/districts/${slug}.mp4`;
 const stillOut = (slug) => `public/images/districts/${slug}-still.jpg`;
