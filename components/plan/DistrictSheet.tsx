@@ -96,7 +96,7 @@ export function DistrictSheet({
                 <li
                   key={d.key}
                   className={`rounded-chip transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none ${
-                    on ? "bg-linen shadow-[inset_0_0_0_2px_var(--gold)]" : lit ? "bg-linen/70" : ""
+                    on ? "bg-linen shadow-[inset_0_0_0_1.5px_var(--hearth)]" : lit ? "bg-linen/70" : ""
                   }`}
                   onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(d.key)}
                   onPointerLeave={() => setHovered(null)}

@@ -25,6 +25,7 @@ const stills: Record<string, StaticImageData> = {
  */
 const versions: Record<string, number> = {
   "summit-recreation-park": 3, // Dec 7, 2026: thin borders, steady labels, districts fade out to show the ball fields
+  "wine-village": 2, // Dec 15, 2026: brighter fill, no floating name label
 };
 
 const base =

@@ -89,6 +89,12 @@
    */
   --frame-width: 1240px;
   --frame-gutter: max(clamp(56px, 5.5vw, 96px), (100% - var(--frame-width)) / 2);
+  /*
+   * District page hero height (owner request, Dec 15, 2026): 80–120px shorter than the screen under
+   * the 64px header, like the Home hero, so the next section shows below it and people see the page
+   * goes on. The hero, its loading placeholder and the transition overlay all use this one value.
+   */
+  --district-hero-h: max(520px, calc(100svh - 64px - clamp(80px, 11svh, 120px)));
   color-scheme: light;
 }
 

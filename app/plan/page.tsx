@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { MovedSections } from "@/components/plan/MovedSections";
+import { HomeMap } from "@/components/home/HomeMap";
 import { DistrictSheet } from "@/components/plan/DistrictSheet";
 import { DoorwayCards, type Doorway } from "@/components/site/DoorwayCards";
 import { talkDoorways } from "@/lib/doorways";
-import { PLAN_ANDY_BOUNDS } from "@/lib/district-image";
+import { PLAN_ANDY_BOUNDS, PLAN_SHEET } from "@/lib/district-image";
 import andyMap from "@/public/plan/districts-sheet-andy.webp";
-import { PLAN_DISCLAIMER } from "@/lib/districts";
+import { PLAN_DISCLAIMER, PLAN_DISCLAIMER_3D, PLAN_VIEWBOX } from "@/lib/districts";
 import { planDistricts } from "@/lib/plan-props";
 
 export const metadata: Metadata = {
@@ -50,6 +51,17 @@ export default function PlanPage() {
           // One framing line above the map: growth is phased (CLAUDE.md, Tone).
           lede: "A long-range plan near Lake Chelan, meant to grow slowly, one neighborhood at a time.",
         }}
+      />
+      {/* "Ten neighborhoods, one plan", the 3D map from the old Home page, under Andy's district map
+          (owner request, Dec 16, 2026). The sheet above stays the map "Back to the map" returns to. */}
+      <HomeMap
+        districts={planDistricts()}
+        viewBox={PLAN_VIEWBOX}
+        imageHref={PLAN_SHEET}
+        disclaimer={PLAN_DISCLAIMER_3D}
+        id="neighborhoods"
+        card
+        handlesReturn={false}
       />
       <DoorwayCards doorways={[readTheVision, ...talkDoorways]} heading={{ id: "more-title", title: "Where to go next" }} />
     </>

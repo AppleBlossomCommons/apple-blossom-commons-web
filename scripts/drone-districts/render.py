@@ -457,11 +457,12 @@ def solve(frames, ks, n, hull, center, smooth):
 
 # ---------------------------------------------------------------- drawing
 class Painter:
-    def __init__(self, ow, oh, plan, districts, keys, opacity):
+    def __init__(self, ow, oh, plan, districts, keys, opacity, labels=True):
         self.ow, self.oh = ow, oh
         self.plan = plan
         self.items = [(d["key"], d["name"], hexrgb(d["color"])) for d in districts if d["key"] in keys and d["key"] in plan]
         self.opacity = opacity
+        self.show_labels = labels
         self.font = load_font(FONTS_BOLD, max(14, round(oh * 0.0205)))
         self.note_font = load_font(FONTS_REG, max(13, round(oh * 0.021)))
         gh = int(oh * 0.13)
@@ -526,7 +527,7 @@ class Painter:
         # second; long ones (over 12% of the frame width) fade out and back in at the new spot.
         ease = 1 - np.exp(-dt / 0.2)
         ph = self.font.size * 1.75
-        for key, name, rgb, ps, pieces in shapes:
+        for key, name, rgb, ps, pieces in (shapes if self.show_labels else []):
             tw = d.textlength(name, font=self.font)
             pw = tw + self.font.size * 1.3
             bx0, bx1 = pw / 2 + 8, ow - pw / 2 - 8
@@ -593,6 +594,7 @@ def main():
     ap.add_argument("--width", type=int, default=1920, help="output width (default 1920)")
     ap.add_argument("--districts", help="comma-separated keys to draw (default: those on your keyframes)")
     ap.add_argument("--opacity", type=float, default=0.5, help="fill opacity, 0-1 (default 0.5)")
+    ap.add_argument("--no-labels", action="store_true", help="don't draw the district name labels")
     ap.add_argument("--reveal", type=float, help="seconds after --start when districts start fading in (default 0.5)")
     ap.add_argument("--fade", type=float, default=1.2, help="fade-in length in seconds (default 1.2)")
     ap.add_argument("--hide", type=float, help="seconds after --start when districts start fading out (default: never)")
@@ -676,7 +678,7 @@ def main():
     keys = set(args.districts.split(",")) if args.districts else set().union(*[k["keys"] for k in ks])
     if not keys:
         keys = set(plan)
-    painter = Painter(ow, oh, plan, load_districts(), keys, args.opacity)
+    painter = Painter(ow, oh, plan, load_districts(), keys, args.opacity, labels=not args.no_labels)
     drawn = (set(plan) if args.drawn == "all" else set(args.drawn.split(","))) if args.drawn else set()
     gap_order = [k for k, _, _ in painter.items if k in drawn] + [k for k, _, _ in painter.items if k not in drawn]
     if drawn:

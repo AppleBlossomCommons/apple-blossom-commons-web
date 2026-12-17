@@ -40,7 +40,8 @@ It has two parts:
 | `--districts wine,discovery` | Draw these districts instead of the ones on your keyframes |
 | `--reveal 2 --fade 1.5` | Districts start fading in 2 s into the render, over 1.5 s |
 | `--hide 3.3 --hide-fade 0.6` | Districts start fading out 3.3 s into the render, over 0.6 s (the Summit hero uses this to show the ball fields at the end) |
-| `--opacity 0.5` | Fill strength, 0–1 |
+| `--opacity 0.5` | Fill strength, 0–1 (the Wine Village hero uses 0.78) |
+| `--no-labels` | Leave out the floating district name labels (the Wine Village hero, since its title names the district) |
 | `--width 1920` | Output width; height follows the clip |
 | `--previews 3.5,14,28` | Also save stills at these times, to check the result quickly |
 | `--smooth 2` | Smooths small jitter over 2 frames each side; 0 turns it off |

@@ -245,7 +245,7 @@ export function SiteTransition({ children }: { children: React.ReactNode }) {
       <div
         ref={overlay}
         aria-hidden="true"
-        className="pointer-events-none invisible fixed inset-x-0 top-16 z-[25] h-[calc(100svh-64px)] min-h-[520px] overflow-hidden"
+        className="pointer-events-none invisible fixed inset-x-0 top-16 z-[25] h-(--district-hero-h) overflow-hidden"
       >
         <div ref={media} className="absolute inset-x-0 -bottom-[10%] -top-[10%]" />
       </div>

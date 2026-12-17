@@ -98,6 +98,16 @@ const placeImages: Partial<Record<DistrictKey, Record<string, PlaceImage>>> = {
       alt: "Illustrative concept of the Barrel House: a tall timber winery hall at dusk with oak barrels and steel tanks inside, and a couple seated by a fire pit on the terrace.",
       ready: true,
     },
+    // District page only (Dec 16, 2026): Gemini, from the docs/14 §8.1 prompt with Harvest Square as the
+    // style reference. No people. Upscaled from 1248 × 832; original in reference/plan-image-originals/.
+    "Neighborhood shops": {
+      label: "AI image: small corner shop on a quiet lane, timber porch, fruit stand and bench",
+      fill: "#EAF6CF",
+      file: "village-neighborhood-shops.webp",
+      source: "ai",
+      alt: "Illustrative concept of a neighborhood shop: a small dark-sided timber and stone corner store with its doors open, a fruit stand, bench and bistro table on the porch, and homes in the same style down a level path.",
+      ready: true,
+    },
   },
   // Heritage Grove (docs/14, 8.3, slots H1–H10). The pack gives no alt text here, so these are drafts:
   // stock for the four levels of care (people OK, with model releases), AI with no people for the spaces.

@@ -78,8 +78,7 @@ function anchorsOf(districts: PlanDistrict[]) {
   return Object.fromEntries(districts.map((d) => [d.key, new Vector3(d.labels[0][0], 0, d.labels[0][1])])) as Record<string, Vector3>;
 }
 
-// Warm palette v1 (docs/04): gold selection, hearth outlines. Three.js needs literal colors.
-const GOLD = "#F2B544";
+// Warm palette v1 (docs/04): hearth outlines, the selected one included. Three.js needs literal colors.
 const HEARTH = "#3B2F2A";
 const CAMERA_START = HOME_TARGET.clone().addScaledVector(HOME_DIR, CAMERA_DISTANCE).toArray();
 const CAMERA_FLAT = HOME_TARGET.clone().addScaledVector(TOP_DIR, CAMERA_DISTANCE).toArray();
@@ -416,7 +415,8 @@ const Plate = memo(function Plate({ district: d, geo, features, on, hv, dim, pul
                   edges.current[i] = m;
                 }
               }}
-              color={on ? GOLD : HEARTH}
+              // The selected outline is hearth too (Andy, Dec 16, 2026: no gold border); the plate lifts and its roundel turns gold.
+              color={HEARTH}
               transparent
             />
           </lineSegments>

@@ -93,9 +93,8 @@ export function DistrictMap({
           ))}
           {activeDistrict?.polys.map((p, i) => (
             <g key={`line-${i}`} pointerEvents="none">
-              {/* Hearth keyline under the gold outline so it reads on the yellow districts too. */}
-              <path d={p} fill="none" stroke="var(--hearth)" strokeWidth={4.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-              <path d={p} fill="none" stroke="var(--gold)" strokeWidth={2.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+              {/* One thin hearth outline (Andy, Dec 16, 2026: no gold border, then thinner). */}
+              <path d={p} fill="none" stroke="var(--hearth)" strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
             </g>
           ))}
         </svg>

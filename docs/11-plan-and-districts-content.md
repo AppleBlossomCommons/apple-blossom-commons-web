@@ -11,7 +11,7 @@ Words in [brackets] are notes for the builder, not copy.
 1. **Get approval before building.** This pack adds five sections to The Plan and one section to every district page, plus a new `places` field in `data/districts.json`. That's a major feature under `CLAUDE.md`. Play back the plan, propose the components, and wait for a yes.
 2. **One source for the data.** The proposed replacement for `data/districts.json` is in `docs/11-districts-proposed.json`. After approval, replace `data/districts.json` with it, update the `District` type and mapping in `lib/districts.ts` to carry `places`, and delete the proposed file. `internalNotes` still never reaches a page.
 3. **Shared text.** The village cards on The Plan read from `places` on the Wine Village entry. Don't type them into a component.
-4. **Never work from the masterplan PDF itself.** The sheets are overlaid with unrelated material: a "Bellissimo" 400+ unit project, a Kidder Mathews lease listing, 103 Golden Ave, Walmart visit counts, a retail parking table and a phasing diagram. None of it is about Apple Blossom Commons. Everything usable is already in this pack (see section 4).
+4. **Never work from the masterplan PDF itself.** The sheets are overlaid with unrelated material: a "Bellissimo" 400+ unit project, a Kidder Mathews lease listing, 103 Golden Ave, Walmart visit counts, a retail parking table and a phasing diagram. None of it is about Apple Blossom Commons. Everything usable is already in this pack (see section 4). *Exception (owner decision, Dec 15, 2026):* the Wine Village maps in section 2.3.
 5. **Everything here is a concept.** Each district page and the new Plan sections carry the concept note in section 1.9.
 
 ---
@@ -88,6 +88,28 @@ Names and places are ideas from the July 2026 masterplan. They're planning conce
 - **Layout** [a list of cards from `places` in `data/districts.json`: name, then one or two lines of text. Two columns on desktop, one on phones. Add an image slot only where section 3 gives a brief. If a place's text ends with "(concept)", show that word in the muted style rather than in parentheses.]
 - **Under the list:** the concept note from section 1.9.
 - Discovery Commons only: show this line above the list, in the same style as the intro: **This is an aspiration, not a commitment.**
+
+### 2.3 On the masterplan [Wine Village only; added Dec 15, 2026, owner decision; directly under the hero, before "What's planned here"]
+The district page shows the maps from pages 4 and 5 of the July 2026 masterplan PDF (the page 6 photos are left out: mood images, and some show crowds). Each map is full width with its legend below as text, so the legend is the map's text equivalent. Data: `masterplanMaps` on the Wine Village entry in `data/districts.json`; images cut by `scripts/plan/district-sheet/wine-village-maps.py`; component `components/district/MasterplanMaps.tsx`. A district without `masterplanMaps` skips the section.
+- **Legend text:** the architect's legend, with light edits approved by the owner on Dec 15, 2026:
+
+| Architect's wording | On the site | Why |
+|---|---|---|
+| "the development" (4 times) | "the community" | Vocabulary (`docs/01`) |
+| "for convenience and walkability" | "designed for convenience and walking" | Say "designed to be walkable" (CLAUDE.md) |
+| "a proxy tasting room" | "a tasting room" | Plain language |
+| "restuarants", "neighbouring", "wineries/ breweries", "Car/ Boat" | "restaurants", "neighboring", "wineries or breweries", "Car and boat" | Spelling and punctuation |
+| "…the center of Apple Blossom Center East" | "…the center of the village" | Apple Blossom Center is the land platform, not a public place |
+| "is located", "located in this area" | "is planned", "planned in this area" | Planning concepts |
+| "…the North-East corner of the development to the Hospital" | "…the northeast corner of the community and the hospital" | Grammar; the hospital is named only as a neighbor |
+
+- **Our words** (to be read by the owner and Andy): the heading "On the masterplan"; the map titles "The village in the wider plan" and "A closer look at the village"; the caption "From the July 2026 masterplan. Illustrative, not a survey or final design."; the link "Open the map full size"; and each map's alt text.
+- **Hero mini-map** (same day, every district page): the locator map from "At a glance" in a small card at the bottom right of the hero, on laptops and up, with the link "See it on the map" (the wording "At a glance" already uses).
+- **Dec 16, 2026 changes (owner):**
+  - The mini-map is larger (280–360px wide) and becomes a slideshow: the map, then the photos of the places named in `heroPlaces` (Wine Village: The Tasting Courtyard, Market Hall), 5 seconds each, with a pause button and dots. Under a photo the caption is the place name. It holds still under the pointer or keyboard focus, and starts paused with reduced motion.
+  - Each masterplan map sits beside its legend on laptops and up (legend left, map right and held in view), instead of full width with the legend below.
+  - A district with `masterplanMaps` no longer shows "At a glance": the masterplan maps show where it is. For the Wine Village this also drops its `glanceFacts` line ("188,900 sf commercial · ~21 apartments (planning concept)") from the page; The Plan still shows it.
+  - "Related research" on district pages is now the report card with its cover (`ResearchCallout`, as in The Plan's village section) instead of a text link.
 
 ### 2.2 What changes in `data/districts.json`
 The full proposed file is `docs/11-districts-proposed.json`. Summary of changes:
