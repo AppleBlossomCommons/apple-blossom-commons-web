@@ -3,6 +3,7 @@ import summitStill from "@/public/images/districts/summit-recreation-park-still.
 import residenceStill from "@/public/images/districts/apple-blossom-residence-still.jpg";
 import hotelStill from "@/public/images/districts/grand-orchard-hotel-still.jpg";
 import wineStill from "@/public/images/districts/wine-village-still.jpg";
+import wellnessStill from "@/public/images/districts/wellness-district-still.jpg";
 
 /**
  * District hero drone clips. The clips are never committed: scripts/district-videos/prepare.mjs
@@ -17,6 +18,7 @@ const stills: Record<string, StaticImageData> = {
   "apple-blossom-residence": residenceStill,
   "grand-orchard-hotel": hotelStill,
   "wine-village": wineStill,
+  "wellness-district": wellnessStill,
 };
 
 /**
