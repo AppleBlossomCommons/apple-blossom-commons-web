@@ -80,7 +80,7 @@ export function HeroMiniCarousel({
         </Slide>
         {photos.map((p, i) => (
           <Slide key={p.src} on={index === i + 1} reduce={reduce} label={`${i + 2} of ${count}`}>
-            <Image src={p.src} alt={p.alt} fill sizes="360px" className="object-cover" />
+            <Image src={p.src} alt={p.alt} fill sizes="(min-width: 2000px) 480px, (min-width: 1167px) 24vw, 280px" className="object-cover" />
           </Slide>
         ))}
       </div>

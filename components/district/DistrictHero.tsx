@@ -60,7 +60,9 @@ export type DistrictHeroProps = {
  * Bottom right, on laptops and up: a mini-map of the masterplan with this district highlighted
  * (owner request, Dec 15, 2026), linking to the full map, then photos of its `heroPlaces` as a
  * slideshow (Dec 16, 2026; components/district/HeroMiniCarousel.tsx). Phones and tablets skip it: the text
- * takes the width there, and "At a glance" has the same map further down.
+ * takes the width there, and "At a glance" has the same map further down. Its width, --mini-w,
+ * is about a quarter of the screen, 280px to 480px (owner, Dec 16, 2026: up from 360px, so the
+ * photos read on 1440p desktops; laptops up to about 1500px wide are unchanged).
  */
 export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, summary, districts, viewBox, photos }: DistrictHeroProps) {
   const { ref, y } = useParallax<HTMLElement>("top");
@@ -87,7 +89,7 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
     <section
       ref={ref}
       aria-labelledby="district-title"
-      className={`relative isolate flex h-(--district-hero-h) flex-col justify-end overflow-hidden px-[clamp(20px,4.5vw,64px)] pb-[clamp(28px,4.5vw,64px)] ${video ? "text-white" : "text-hearth"}`}
+      className={`relative isolate flex h-(--district-hero-h) [--mini-w:clamp(280px,24vw,480px)] flex-col justify-end overflow-hidden px-[clamp(20px,4.5vw,64px)] pb-[clamp(28px,4.5vw,64px)] ${video ? "text-white" : "text-hearth"}`}
     >
       {video ? (
         <>
@@ -122,8 +124,8 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
         </motion.div>
       )}
 
-      {/* lg: the text stops short of the mini-map (its width plus a 40px gap). */}
-      <div className="flex max-w-[760px] flex-col gap-4 lg:max-w-[min(760px,calc(100%-clamp(280px,24vw,360px)-40px))]">
+      {/* lg: the text stops short of the mini-map (its width, --mini-w, plus a 40px gap). */}
+      <div className="flex max-w-[760px] flex-col gap-4 lg:max-w-[min(760px,calc(100%-var(--mini-w)-40px))]">
         <motion.p {...part(1)} className="flex items-center gap-2.5 text-[17px] font-bold">
           <span
             aria-hidden="true"
@@ -147,7 +149,7 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
 
       <motion.div
         {...part(3)}
-        className="absolute bottom-[clamp(28px,4.5vw,64px)] right-[clamp(20px,4.5vw,64px)] hidden w-[clamp(280px,24vw,360px)] lg:block"
+        className="absolute bottom-[clamp(28px,4.5vw,64px)] right-[clamp(20px,4.5vw,64px)] hidden w-(--mini-w) lg:block"
       >
         <HeroMiniCarousel name={name} districtKey={districtKey} districts={districts} viewBox={viewBox} photos={photos} />
       </motion.div>
