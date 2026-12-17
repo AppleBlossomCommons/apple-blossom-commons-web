@@ -2,9 +2,10 @@
 
 import { motion, type Variants } from "motion/react";
 import NextImage from "next/image";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import type { LocatorDistrict } from "@/components/district/DistrictLocator";
 import { HeroMiniCarousel, type HeroPhoto } from "@/components/district/HeroMiniCarousel";
+import { HeroPhotos, useHeroPhotoStage } from "@/components/district/HeroPhotos";
 import { HeroVideo } from "@/components/home/HeroVideo";
 import { useParallax } from "@/components/motion/useParallax";
 import { PlaceholderLabel } from "@/components/site/ImagePlaceholder";
@@ -13,6 +14,7 @@ import { useSiteTransition } from "@/components/transitions/SiteTransition";
 import { districtImage, PLAN_SHEET } from "@/lib/district-image";
 import { districtVideo } from "@/lib/district-video";
 import { ease, TEXT_PACE } from "@/lib/motion";
+import { useQueryParam } from "@/lib/use-query-param";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 /** Delay before the hero text starts, in seconds (handoff: the sequence begins at 150ms). */
@@ -43,7 +45,7 @@ export type DistrictHeroProps = {
   /** Every district's shapes, for the mini-map (only shapes and colors). */
   districts: LocatorDistrict[];
   viewBox: string;
-  /** Photos that follow the mini-map in the hero's slideshow; may be empty. */
+  /** Photos of the district's places, after the mini-map; may be empty. */
   photos: HeroPhoto[];
 };
 
@@ -58,9 +60,13 @@ export type DistrictHeroProps = {
  * note burned into the clip sits under the hero text).
  *
  * Bottom right, on laptops and up: a mini-map of the masterplan with this district highlighted
- * (owner request, Dec 15, 2026), linking to the full map, then photos of its `heroPlaces` as a
- * slideshow (Dec 16, 2026; components/district/HeroMiniCarousel.tsx). Phones and tablets skip it: the text
- * takes the width there, and "At a glance" has the same map further down. Its width, --mini-w,
+ * (owner request, Dec 15, 2026), linking to the full map. Phones and tablets skip it: the text
+ * takes the width there, and "At a glance" has the same map further down.
+ *
+ * Photos of its `heroPlaces` (Dec 16, 2026): where the clip has a hand-over time, they take the
+ * right half of the hero once the district's color fades off the land, and the card fades away
+ * (components/district/HeroPhotos.tsx). With reduced motion, with `?hero-photos=off`, or with no
+ * clip, they follow the map in the card as a slideshow instead (HeroMiniCarousel.tsx). Its width, --mini-w,
  * is about a quarter of the screen, 280px to 480px (owner, Dec 16, 2026: up from 360px, so the
  * photos read on 1440p desktops; laptops up to about 1500px wide are unchanged).
  */
@@ -81,6 +87,14 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
   }, []);
 
   const video = districtVideo(slug);
+  // The photos leave the card for the hero's right half (HeroPhotos), unless motion is reduced.
+  const offParam = useQueryParam("hero-photos") === "off";
+  const handover = !!video?.photosAt && photos.length > 0 && !reduce && !offParam;
+  const [videoEl, setVideoEl] = useState<HTMLVideoElement | null>(null);
+  const stage = useHeroPhotoStage(handover ? videoEl : null, video?.photosAt, photos.length);
+  // The card stays while focus is inside it, so a keyboard user's place isn't hidden.
+  const [cardFocused, setCardFocused] = useState(false);
+  const cardHidden = handover && stage > 0 && !cardFocused;
 
   const part = (k: number) =>
     ({ "data-enter": "", custom: { k, reduce }, variants: enter, initial: "hidden", animate: leaving ? "leave" : "shown" }) as const;
@@ -97,9 +111,11 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
             src={video.src}
             frameStyle={{ y, background: districtImage(color) }}
             frameClassName="absolute inset-x-0 -bottom-[10%] -top-[10%] -z-10"
+            onVideo={setVideoEl}
             // Decorative: the headline carries the message, so the image has empty alt text.
             still={<NextImage src={video.still} alt="" fill preload sizes="100vw" placeholder="blur" className="object-cover" />}
           />
+          {handover && <HeroPhotos photos={photos} stage={stage} />}
           {/* The same dark fade as the Home hero: white text at 4.5:1 or better over the bright sky and fields.
               On wide screens it eases off to the right of the text block (which ends by 64px + 760px), so the
               district painted on the land keeps its color there (owner, Dec 15, 2026: overlay too subtle). */}
@@ -151,7 +167,22 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
         {...part(3)}
         className="absolute bottom-[clamp(28px,4.5vw,64px)] right-[clamp(20px,4.5vw,64px)] hidden w-(--mini-w) lg:block"
       >
-        <HeroMiniCarousel name={name} districtKey={districtKey} districts={districts} viewBox={viewBox} photos={photos} />
+        <motion.div
+          initial={false}
+          animate={{ opacity: cardHidden ? 0 : 1, y: cardHidden ? 8 : 0 }}
+          transition={{ duration: cardHidden ? 1.2 : 0.6, ease: ease.inOut }}
+          inert={cardHidden}
+          onFocus={() => setCardFocused(true)}
+          onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setCardFocused(false)}
+        >
+          <HeroMiniCarousel
+            name={name}
+            districtKey={districtKey}
+            districts={districts}
+            viewBox={viewBox}
+            photos={handover ? [] : photos}
+          />
+        </motion.div>
       </motion.div>
     </section>
   );

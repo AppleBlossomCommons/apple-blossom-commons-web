@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import Image, { type StaticImageData } from "next/image";
 import { useState } from "react";
-import { ease } from "@/lib/motion";
+import { ease, photoHandover } from "@/lib/motion";
 import { useQueryParam } from "@/lib/use-query-param";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { FILM } from "@/lib/vision-film";
@@ -58,11 +58,9 @@ export function useFilmPhotos() {
   return useQueryParam("hero-photos") !== "off";
 }
 
-/** Seconds: the film first handing over to a photo, and any later photo change. */
-const HANDOVER = 2.4;
-const CROSSFADE = 1.8;
-/** Seconds: going back to the bright film, which only happens on Replay or a jump back. */
-const BACK = 0.8;
+/** Seconds: the film first handing over to a photo, any later photo change, and going back to the
+ * bright film (only on Replay or a jump back). Shared with the district heroes (lib/motion.ts). */
+const { first: HANDOVER, crossfade: CROSSFADE, back: BACK } = photoHandover;
 
 export function FilmPhotos({ line }: { line: number }) {
   const reduce = usePrefersReducedMotion();
