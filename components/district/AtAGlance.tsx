@@ -1,17 +1,7 @@
 import { Reveal } from "@/components/motion/Reveal";
+import { DistrictLocator, type LocatorDistrict } from "@/components/district/DistrictLocator";
 import { BackToMapLink } from "@/components/transitions/TransitionLinks";
-import { PLAN_SHEET } from "@/lib/district-image";
 import { PLAN_DISCLAIMER } from "@/lib/districts";
-
-/** `zones`: painted areas in other colors, drawn over `color` (lib/districts.ts, Zone). */
-type LocatorDistrict = {
-  key: string;
-  n: number;
-  color: string;
-  polys: string[];
-  labels: [number, number][];
-  zones: { color: string; polys: string[] }[];
-};
 
 /** The cream sheet's paper color (matches the 3D model's board edges), shown while the sheet loads. */
 const BOARD = "#EBE5D8";
@@ -41,8 +31,7 @@ export function AtAGlance({
   districts: LocatorDistrict[];
   viewBox: string;
 }) {
-  const [minX, minY, w, h] = viewBox.split(" ").map(Number);
-  const here = districts.find((d) => d.key === current);
+  const [, , w, h] = viewBox.split(" ").map(Number);
   // No facts (Summit, Orchard Preserve): the panel becomes a header band and the map takes the full width.
   const mapOnly = facts.length === 0;
 
@@ -103,48 +92,7 @@ export function AtAGlance({
         >
         {/* A mouse shortcut to the Home map; keyboard and screen-reader users have the link beside it. */}
         <BackToMapLink tabIndex={-1} aria-hidden="true" className="absolute inset-0 block overflow-hidden">
-          <svg viewBox={viewBox} preserveAspectRatio="xMidYMid meet" className="absolute inset-0 size-full">
-            <image href={PLAN_SHEET} x={minX} y={minY} width={w} height={h} preserveAspectRatio="none" />            {districts
-              .filter((d) => d.key !== current)
-              .map((d) => (
-                <g key={d.key}>
-                  {d.polys.map((p, i) => (
-                    <path
-                      key={i}
-                      d={p}
-                      fill={d.color}
-                      fillOpacity={0.35}
-                      stroke="var(--hearth)"
-                      strokeOpacity={0.2}
-                      strokeWidth={1}
-                      vectorEffect="non-scaling-stroke"
-                    />
-                  ))}
-                  {d.zones.map((z, zi) => z.polys.map((p, i) => <path key={`z${zi}-${i}`} d={p} fill={z.color} fillOpacity={0.35} />))}
-                </g>
-              ))}
-            {here?.polys.map((p, i) => <path key={`here-${i}`} d={p} fill={here.color} fillOpacity={0.95} />)}
-            {here?.zones.map((z, zi) => z.polys.map((p, i) => <path key={`here-z${zi}-${i}`} d={p} fill={z.color} fillOpacity={0.95} />))}
-            {here?.polys.map((p, i) => (
-              <g key={`here-line-${i}`}>
-                {/* Hearth keyline under the gold outline, as on the Plan map, so it reads on yellow too. */}
-                <path d={p} fill="none" stroke="var(--hearth)" strokeWidth={4.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-                <path d={p} fill="none" stroke="var(--gold)" strokeWidth={2.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-              </g>
-            ))}
-            {here?.labels.map(([x, y], i) => (
-              <g key={`n-${i}`} transform={`translate(${x} ${y})`}>
-                <circle r={17} fill="var(--gold)" stroke="var(--hearth)" strokeWidth={2.5} />
-                <text
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  className="fill-hearth font-sans text-[17px] font-semibold"
-                >
-                  {here.n}
-                </text>
-              </g>
-            ))}
-          </svg>
+          <DistrictLocator districts={districts} current={current} viewBox={viewBox} className="absolute inset-0 size-full" />
         </BackToMapLink>
         <p className="pointer-events-none absolute bottom-3.5 left-3.5 max-w-[calc(100%-28px)] rounded-[14px] bg-label px-2.5 py-1 text-xs font-medium leading-[1.35] text-hearth sm:px-3 sm:py-1.5 sm:text-[13px]">
           {PLAN_DISCLAIMER}

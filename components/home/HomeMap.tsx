@@ -54,8 +54,31 @@ function centeredTop(frameHeight: number) {
  *
  * Reduced motion: no tilt or camera moves; transitions cross-fade. Without WebGL the 2D plan
  * stays. The chips are the keyboard and screen-reader path; the drawing itself is aria-hidden.
+ *
+ * Dec 16, 2026 (owner request): back on The Plan, under Andy's district map, as a rounded card
+ * (`card`). There the district sheet is the map that "Back to the map" returns to, so this one
+ * passes `handlesReturn={false}` and takes another section id.
  */
-export function HomeMap({ districts, viewBox, imageHref, disclaimer }: { districts: PlanDistrict[]; viewBox: string; imageHref: string; disclaimer: string }) {
+export function HomeMap({
+  districts,
+  viewBox,
+  imageHref,
+  disclaimer,
+  id = "map",
+  card = false,
+  handlesReturn = true,
+}: {
+  districts: PlanDistrict[];
+  viewBox: string;
+  imageHref: string;
+  disclaimer: string;
+  /** The section's id (and the prefix of its heading's id). */
+  id?: string;
+  /** Draw as a rounded sand card inside the page frame, like The Plan's district sheet, instead of a full-width band. */
+  card?: boolean;
+  /** Whether this map plays the return from a district page. Only one map on a page may. */
+  handlesReturn?: boolean;
+}) {
   const router = useRouter();
   const transition = useSiteTransition();
   const reduce = usePrefersReducedMotion();
@@ -63,7 +86,7 @@ export function HomeMap({ districts, viewBox, imageHref, disclaimer }: { distric
 
   // A return from a district page in progress (null on the server and on a normal visit).
   const subscribe = useCallback((onChange: () => void) => transition?.subscribeReturn(onChange) ?? (() => {}), [transition]);
-  const ret = useSyncExternalStore(subscribe, () => transition?.peekReturn() ?? null, () => null);
+  const ret = useSyncExternalStore(subscribe, () => (handlesReturn ? (transition?.peekReturn() ?? null) : null), () => null);
   const retKey = useMemo(() => (ret ? (districts.find((d) => d.slug === ret.slug)?.key ?? null) : null), [ret, districts]);
   // Decided once, when Home mounts.
   const [motionOk] = useState(() => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -253,9 +276,18 @@ export function HomeMap({ districts, viewBox, imageHref, disclaimer }: { distric
   );
 
   return (
-    <section id="map" aria-labelledby="map-title" className="bg-sand px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter) pb-[clamp(64px,7vw,88px)] pt-[clamp(56px,7vw,84px)]">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={
+        card
+          ? "mt-2 scroll-mt-16 px-2 sm:mt-4 sm:px-4 lg:px-(--frame-gutter)"
+          : "bg-sand px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter) pb-[clamp(64px,7vw,88px)] pt-[clamp(56px,7vw,84px)]"
+      }
+    >
+      <div className={card ? "rounded-hero-sm bg-sand px-[clamp(12px,4vw,56px)] pb-[clamp(32px,5vw,64px)] pt-[clamp(32px,5vw,64px)] sm:rounded-hero" : undefined}>
       <div className="mb-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-end gap-x-16 gap-y-4">
-        <Reveal as="h2" kind="head" id="map-title" className="text-section leading-none">
+        <Reveal as="h2" kind="head" id={`${id}-title`} className="text-section leading-none">
           Ten neighborhoods, one plan
         </Reveal>
         <Reveal as="p" kind="fade" className="max-w-[520px] text-xl text-muted">
@@ -331,7 +363,7 @@ export function HomeMap({ districts, viewBox, imageHref, disclaimer }: { distric
               onPointerLeave={() => setHovered(null)}
               onFocus={() => setHovered(d.key)}
               onBlur={() => setHovered(null)}
-              className="inline-flex min-h-11 items-center gap-2.5 rounded-chip bg-linen px-3.5 text-base font-medium text-hearth no-underline transition-shadow duration-300 hover:text-hearth hover:shadow-[inset_0_0_0_2px_#E2C88E]"
+              className="inline-flex min-h-11 items-center gap-2.5 rounded-chip bg-linen px-3.5 text-base font-medium text-hearth no-underline transition-shadow duration-300 hover:text-hearth hover:shadow-[inset_0_0_0_1.5px_var(--hearth)]"
             >
               <span aria-hidden="true" className="size-2.5 rounded-[3px]" style={{ background: d.color }} />
               {d.n}. {d.name}
@@ -340,6 +372,7 @@ export function HomeMap({ districts, viewBox, imageHref, disclaimer }: { distric
         ))}
       </ul>
       <p className="mt-3.5 text-base text-muted">{disclaimer}</p>
+      </div>
     </section>
   );
 }

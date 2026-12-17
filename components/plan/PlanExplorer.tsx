@@ -244,7 +244,7 @@ export function PlanExplorer({
                     onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(d.key)}
                     onPointerLeave={() => setHovered(null)}
                     className={`flex min-h-12 w-full items-center gap-2.5 rounded-chip px-3 text-left transition-[background-color,box-shadow] duration-200 ${
-                      on ? "bg-linen font-bold shadow-[inset_0_0_0_2px_var(--gold)]" : "hover:bg-linen/60"
+                      on ? "bg-linen font-bold shadow-[inset_0_0_0_1.5px_var(--hearth)]" : "hover:bg-linen/60"
                     }`}
                   >
                     <Roundel district={d} />

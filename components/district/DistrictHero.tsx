@@ -3,6 +3,8 @@
 import { motion, type Variants } from "motion/react";
 import NextImage from "next/image";
 import { useEffect } from "react";
+import type { LocatorDistrict } from "@/components/district/DistrictLocator";
+import { HeroMiniCarousel, type HeroPhoto } from "@/components/district/HeroMiniCarousel";
 import { HeroVideo } from "@/components/home/HeroVideo";
 import { useParallax } from "@/components/motion/useParallax";
 import { PlaceholderLabel } from "@/components/site/ImagePlaceholder";
@@ -32,11 +34,17 @@ const enter: Variants = {
 
 export type DistrictHeroProps = {
   slug: string;
+  districtKey: string;
   n: number;
   name: string;
   familyLabel: string;
   color: string;
   summary: string;
+  /** Every district's shapes, for the mini-map (only shapes and colors). */
+  districts: LocatorDistrict[];
+  viewBox: string;
+  /** Photos that follow the mini-map in the hero's slideshow; may be empty. */
+  photos: HeroPhoto[];
 };
 
 /**
@@ -48,8 +56,13 @@ export type DistrictHeroProps = {
  * Districts with a drone clip (lib/district-video.ts) show it instead, played once like the Home
  * hero, with white text on a dark fade and the illustrative-interpretation note in HTML (the
  * note burned into the clip sits under the hero text).
+ *
+ * Bottom right, on laptops and up: a mini-map of the masterplan with this district highlighted
+ * (owner request, Dec 15, 2026), linking to the full map, then photos of its `heroPlaces` as a
+ * slideshow (Dec 16, 2026; components/district/HeroMiniCarousel.tsx). Phones and tablets skip it: the text
+ * takes the width there, and "At a glance" has the same map further down.
  */
-export function DistrictHero({ slug, n, name, familyLabel, color, summary }: DistrictHeroProps) {
+export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, summary, districts, viewBox, photos }: DistrictHeroProps) {
   const { ref, y } = useParallax<HTMLElement>("top");
   const reduce = usePrefersReducedMotion();
   const transition = useSiteTransition();
@@ -74,7 +87,7 @@ export function DistrictHero({ slug, n, name, familyLabel, color, summary }: Dis
     <section
       ref={ref}
       aria-labelledby="district-title"
-      className={`relative isolate flex h-[calc(100svh-64px)] min-h-[520px] flex-col justify-end overflow-hidden px-[clamp(20px,4.5vw,64px)] pb-[clamp(28px,4.5vw,64px)] ${video ? "text-white" : "text-hearth"}`}
+      className={`relative isolate flex h-(--district-hero-h) flex-col justify-end overflow-hidden px-[clamp(20px,4.5vw,64px)] pb-[clamp(28px,4.5vw,64px)] ${video ? "text-white" : "text-hearth"}`}
     >
       {video ? (
         <>
@@ -85,10 +98,12 @@ export function DistrictHero({ slug, n, name, familyLabel, color, summary }: Dis
             // Decorative: the headline carries the message, so the image has empty alt text.
             still={<NextImage src={video.still} alt="" fill preload sizes="100vw" placeholder="blur" className="object-cover" />}
           />
-          {/* The same dark fade as the Home hero: white text at 4.5:1 or better over the bright sky and fields. */}
+          {/* The same dark fade as the Home hero: white text at 4.5:1 or better over the bright sky and fields.
+              On wide screens it eases off to the right of the text block (which ends by 64px + 760px), so the
+              district painted on the land keeps its color there (owner, Dec 15, 2026: overlay too subtle). */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(59_47_42/0.8)_0%,rgb(59_47_42/0.74)_40%,rgb(59_47_42/0.62)_65%,rgb(59_47_42/0)_95%)] lg:bg-[linear-gradient(to_top,rgb(59_47_42/0.74)_0%,rgb(59_47_42/0.66)_30%,rgb(59_47_42/0.5)_55%,rgb(59_47_42/0)_85%)]"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(59_47_42/0.8)_0%,rgb(59_47_42/0.74)_40%,rgb(59_47_42/0.62)_65%,rgb(59_47_42/0)_95%)] lg:bg-[linear-gradient(to_top,rgb(59_47_42/0.74)_0%,rgb(59_47_42/0.66)_30%,rgb(59_47_42/0.5)_55%,rgb(59_47_42/0)_85%)] lg:[mask-image:linear-gradient(to_right,black_0,black_860px,rgb(0_0_0/0.3)_1240px)]"
           />
         </>
       ) : (
@@ -107,7 +122,8 @@ export function DistrictHero({ slug, n, name, familyLabel, color, summary }: Dis
         </motion.div>
       )}
 
-      <div className="flex max-w-[760px] flex-col gap-4">
+      {/* lg: the text stops short of the mini-map (its width plus a 40px gap). */}
+      <div className="flex max-w-[760px] flex-col gap-4 lg:max-w-[min(760px,calc(100%-clamp(280px,24vw,360px)-40px))]">
         <motion.p {...part(1)} className="flex items-center gap-2.5 text-[17px] font-bold">
           <span
             aria-hidden="true"
@@ -128,6 +144,13 @@ export function DistrictHero({ slug, n, name, familyLabel, color, summary }: Dis
           </motion.p>
         )}
       </div>
+
+      <motion.div
+        {...part(3)}
+        className="absolute bottom-[clamp(28px,4.5vw,64px)] right-[clamp(20px,4.5vw,64px)] hidden w-[clamp(280px,24vw,360px)] lg:block"
+      >
+        <HeroMiniCarousel name={name} districtKey={districtKey} districts={districts} viewBox={viewBox} photos={photos} />
+      </motion.div>
     </section>
   );
 }

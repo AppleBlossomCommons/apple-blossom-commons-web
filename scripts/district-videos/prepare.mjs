@@ -6,7 +6,8 @@
 // see with reduced motion on), which is committed with the site.
 //
 // Usage (from the repo root):
-//   node scripts/district-videos/prepare.mjs
+//   node scripts/district-videos/prepare.mjs                 (every district)
+//   node scripts/district-videos/prepare.mjs wine-village    (only the districts named)
 // Output, per district:
 //   public/local-video/districts/<slug>.mp4      (git-ignored; served by the dev server, uploaded by upload.mjs)
 //   public/images/districts/<slug>-still.jpg     (committed)
@@ -30,7 +31,9 @@ export const VIDEOS = {
   // Owner choice, Dec 12, 2026: DJI_0173 0:36–0:51, Wine Village painted on
   // (scripts/drone-districts/projects/wine-village.json, rendered with --start 35.95 --end 51.05
   // --drawn wine --hide 13.1 --hide-fade 2: hand-drawn edges, fades out over the last 2 s).
-  "wine-village": "drone-videos/districts/DJI_0173_districts_36-51s.mp4",
+  // Dec 15, 2026 (owner): brighter fill and no floating name label, since the hero title names it:
+  // add --opacity 0.78 --no-labels --out drone-videos/districts/DJI_0173_districts_36-51s_bright.mp4
+  "wine-village": "drone-videos/districts/DJI_0173_districts_36-51s_bright.mp4",
 };
 export const videoOut = (slug) => `public/local-video/districts/${slug}.mp4`;
 const stillOut = (slug) => `public/images/districts/${slug}-still.jpg`;
@@ -47,7 +50,9 @@ const run = (args) => {
 mkdirSync("public/local-video/districts", { recursive: true });
 mkdirSync("public/images/districts", { recursive: true });
 
+const only = process.argv.slice(2);
 for (const [slug, source] of Object.entries(VIDEOS)) {
+  if (only.length && !only.includes(slug)) continue;
   if (!existsSync(source)) {
     console.error(`Missing ${source}. Put the clip in drone-videos/.`);
     process.exit(1);

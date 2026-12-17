@@ -2,7 +2,7 @@
   "_meta": {
     "asOf": "2026-10-28",
     "source": "July 2026 masterplan (jeffrey mak: architect ltd) and the Aug 25, 2026 plan stats workbook, via the Apple Blossom Commons research project",
-    "note": "All figures are planning concepts. 'publicFacts' and 'places' may be shown on the site; 'internalNotes' must never be rendered. Keys match data/district-geometry-v1.json. 'places' are named places and ideas from the July 2026 masterplan, shown under 'What's planned here' (docs/11-plan-and-districts-content.md). A text ending in '(concept)' is shown with that word muted. 'glanceFacts' (Dec 4, 2026) picks which 'publicFacts' lines the district page's 'At a glance' shows: figures, location and status, not lines that only name a place. Each must match a 'publicFacts' line exactly (checked in lib/districts.ts); the Plan page still shows all 'publicFacts'. 'sheetDescription' (Dec 12, 2026) is the district's line from the legend on page 3 ('Districts') of the July 2026 masterplan PDF, approved by Andy and shown word for word on The Plan page; only two spelling fixes were made ('wineries', 'seniors'). Don't rewrite it without Andy's approval.",
+    "note": "All figures are planning concepts. 'publicFacts' and 'places' may be shown on the site; 'internalNotes' must never be rendered. Keys match data/district-geometry-v1.json. 'places' are named places and ideas from the July 2026 masterplan, shown under 'What's planned here' (docs/11-plan-and-districts-content.md). A text ending in '(concept)' is shown with that word muted. 'glanceFacts' (Dec 4, 2026) picks which 'publicFacts' lines the district page's 'At a glance' shows: figures, location and status, not lines that only name a place. Each must match a 'publicFacts' line exactly (checked in lib/districts.ts); the Plan page still shows all 'publicFacts'. 'sheetDescription' (Dec 12, 2026) is the district's line from the legend on page 3 ('Districts') of the July 2026 masterplan PDF, approved by Andy and shown word for word on The Plan page; only two spelling fixes were made ('wineries', 'seniors'). Don't rewrite it without Andy's approval. 'heroPlaces' (Dec 16, 2026) names up to two 'places' whose photos join the mini-map in the hero's slideshow; the names must match 'places' exactly (checked in lib/districts.ts). 'masterplanMaps' (Dec 15, 2026, Wine Village only so far) are maps cut from the masterplan's district sheets (pages 4 and 5 for the Wine Village), shown on the district page above 'What's planned here' with their legends as text. 'numbered' lines match the circled numbers on the map, in order; 'areas' are legend lines without a number. The text is the architect's legend with light edits for the public copy rules, approved by the owner (docs/11, section 2.3).",
     "families": {
       "residential": {
         "label": "Residential",
@@ -69,6 +69,73 @@
         {
           "name": "Neighborhood shops",
           "text": "Smaller corner shops are planned near each neighborhood, so everyday errands stay close to home."
+        }
+      ],
+      "heroPlaces": [
+        "The Tasting Courtyard",
+        "Market Hall"
+      ],
+      "masterplanMaps": [
+        {
+          "id": "overview",
+          "title": "The village in the wider plan",
+          "alt": "Masterplan map of the eastern part of Apple Blossom Commons. The Chelan Wine Village is shaded pink: a block in the north, a diagonal spine running southwest, and a larger block at its southern end. Circled numbers 1 to 3 mark Services, The Barrel House and Harvest Square.",
+          "areas": [
+            {
+              "name": "Retail High Street",
+              "text": "The Retail High Street through the center of the community provides a connection between the northeast corner of the community and the hospital."
+            },
+            {
+              "name": "Retail Center",
+              "text": "Near the center of the community is a cluster of commercial units designated for small wineries and breweries."
+            },
+            {
+              "name": "Community Retail / Commercial",
+              "text": "Smaller retail areas are meant to serve the sub-neighborhoods, designed for convenience and walking."
+            }
+          ],
+          "numbered": [
+            {
+              "name": "Services",
+              "text": "Car and boat wash amenities and other services planned in this area for the convenience of residents and visitors alike."
+            },
+            {
+              "name": "The Barrel House",
+              "text": "Warehouse-sized spaces designed for major wineries or breweries, with a restaurant."
+            },
+            {
+              "name": "Harvest Square",
+              "text": "A feature retail pavilion to mark the entrance and the center of the village."
+            }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "A closer look at the village",
+          "alt": "Closer masterplan map of the Chelan Wine Village, shaded pink, with its buildings, plazas and paths. Circled numbers 1 to 5 mark The Barrel House, Vintner's Walk, The Tasting Courtyard, Market Hall and Harvest Square.",
+          "areas": [],
+          "numbered": [
+            {
+              "name": "The Barrel House",
+              "text": "Large warehouse units for in-house wine or beer storage with an accompanying restaurant and seating."
+            },
+            {
+              "name": "Vintner's Walk",
+              "text": "Coffee shops and small retail units along the central spine of the community."
+            },
+            {
+              "name": "The Tasting Courtyard",
+              "text": "Plaza with small units reserved for local wineries to set up a tasting room, so visitors can try multiple wineries without driving around Chelan."
+            },
+            {
+              "name": "Market Hall",
+              "text": "To pair with the wineries, a neighboring plaza with small units reserved for local small-scale restaurants is planned nearby, so visitors do not have to venture far to find food choices."
+            },
+            {
+              "name": "Harvest Square",
+              "text": "The main plaza at the center of Chelan Wine Village. This town plaza marks the heart of the village."
+            }
+          ]
         }
       ],
       "status": "verified",

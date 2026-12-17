@@ -1,0 +1,51 @@
+"""Cut the two Chelan Wine Village maps out of the July 2026 masterplan PDF for the district page.
+
+Owner decision, Dec 15, 2026: the Wine Village page shows the maps from pages 4 and 5 of the
+masterplan ("260708 - Apple Blossom Commons - Updated Areas Reduced.pdf"), with the legends as HTML
+text (data/districts.json, "masterplanMaps"). Only the map panel is kept: no title, no legend text,
+no architect's logo.
+
+Usage, from the repo root (the Python set up for the label tool has Pillow):
+
+    scripts/drone-labels/.venv/bin/python scripts/plan/district-sheet/wine-village-maps.py "<path to the PDF>"
+
+Output (committed): public/images/districts/wine-village-map-overview.webp (page 4) and
+wine-village-map-core.webp (page 5).
+"""
+import os
+import subprocess
+import sys
+import tempfile
+
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RENDER = os.path.join(HERE, "render-pdf-page.swift")
+OUT_DIR = "public/images/districts"
+
+# The map panel on both pages, as fractions of the 1224 x 792 pt page (measured on a 4896 px render).
+BOX = (1298 / 4896, 488 / 3168, 4750 / 4896, 2806 / 3168)
+PAGES = {4: "wine-village-map-overview.webp", 5: "wine-village-map-core.webp"}
+RENDER_WIDTH = 4896  # 4 px per pt, so the map comes out about 3450 px wide
+OUT_WIDTH = 2800  # enough for the widest layout (1240 px) on a 2x screen; next/image makes smaller copies
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    pdf = sys.argv[1]
+    with tempfile.TemporaryDirectory() as tmp:
+        for page, name in PAGES.items():
+            png = os.path.join(tmp, f"p{page}.png")
+            subprocess.run(["swift", RENDER, pdf, str(page), png, str(RENDER_WIDTH)], check=True, capture_output=True)
+            im = Image.open(png).convert("RGB")
+            w, h = im.size
+            crop = im.crop((round(BOX[0] * w), round(BOX[1] * h), round(BOX[2] * w), round(BOX[3] * h)))
+            crop = crop.resize((OUT_WIDTH, round(crop.height * OUT_WIDTH / crop.width)), Image.LANCZOS)
+            out = os.path.join(OUT_DIR, name)
+            crop.save(out, "WEBP", quality=84, method=6)
+            print(f"ok  {out}  {crop.width}x{crop.height}  {os.path.getsize(out) / 1e6:.1f} MB")
+
+
+if __name__ == "__main__":
+    main()

@@ -24,6 +24,14 @@ type Point = [number, number];
 export type Place = { name: string; text: string };
 
 /**
+ * A map cut from one of the masterplan's district sheets, with its legend as text (owner decision,
+ * Dec 15, 2026; see `masterplanMaps` in districts.json's _meta). `numbered[i]` is the place marked
+ * with the circled number i + 1 on the map; `areas` are legend lines without a number. The image is
+ * found by district slug and `id` in lib/district-maps.ts.
+ */
+export type MasterplanMap = { id: string; title: string; alt: string; areas: Place[]; numbered: Place[] };
+
+/**
  * A painted area inside a district, in another color, as on the July 2026 masterplan: Apple Blossom
  * Residence's green edge and lawns, Summit Recreation Park's green southern park and its pond. Drawn
  * over the district's own color, in list order, with no outline of its own. The color comes from
@@ -54,6 +62,13 @@ export type District = {
    */
   glanceFacts: string[];
   places: Place[];
+  /**
+   * Places whose photos join the mini-map in the hero's slideshow (owner request, Dec 16, 2026), in
+   * order. Each must name one of `places`. May be empty: the hero then shows the mini-map alone.
+   */
+  heroPlaces: string[];
+  /** Maps from the masterplan's district sheets, shown above "What's planned here". May be empty. */
+  masterplanMaps: MasterplanMap[];
   status: string;
   /**
    * Polygons as stored in the geometry file: pixels of the source sheet, origin at the
@@ -107,6 +122,16 @@ function glanceFor(key: DistrictKey, publicFacts: string[], glance: string[]): s
   return glance;
 }
 
+/** `heroPlaces` must each name one of the district's places, so a typo fails the build. */
+function heroPlacesFor(key: DistrictKey, places: Place[], names: string[]): string[] {
+  for (const name of names) {
+    if (!places.some((p) => p.name === name)) {
+      throw new Error(`District "${key}": heroPlaces "${name}" is not one of its places in districts.json`);
+    }
+  }
+  return names;
+}
+
 export const PLAN_SIZE = geometry.size;
 export const PLAN_VIEWBOX = `${-PLAN_SIZE[0] / 2} ${-PLAN_SIZE[1] / 2} ${PLAN_SIZE[0]} ${PLAN_SIZE[1]}`;
 
@@ -127,6 +152,8 @@ export const districts: District[] = districtData.districts.map((d) => {
     publicFacts: d.publicFacts,
     glanceFacts: glanceFor(key, d.publicFacts, d.glanceFacts),
     places: d.places,
+    heroPlaces: heroPlacesFor(key, d.places, (d as { heroPlaces?: string[] }).heroPlaces ?? []),
+    masterplanMaps: (d as { masterplanMaps?: MasterplanMap[] }).masterplanMaps ?? [],
     status: d.status,
     polys: geometry.polys[key],
     labels: geometry.labels[key],
