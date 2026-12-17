@@ -28,16 +28,26 @@ const versions: Record<string, number> = {
   "wine-village": 2, // Dec 15, 2026: brighter fill, no floating name label
 };
 
+/**
+ * Second of the clip at which the hero's photos start to take over (components/district/HeroPhotos.tsx):
+ * a little before the district's color fades off the land, so the 2.4s hand-over finishes as it
+ * goes (owner, Dec 16, 2026: "slightly earlier" than the fade itself). Check it again after
+ * re-cutting a clip. Without one, the photos stay in the mini-map card.
+ */
+const photosAt: Record<string, number> = {
+  "wine-village": 12, // v2: the pink fades out from 13.5s to 14.6s; the clip ends at 15.1s
+};
+
 const base =
   process.env.NEXT_PUBLIC_DISTRICT_VIDEO_BASE_URL ||
   (process.env.NODE_ENV === "development" ? "/local-video/districts" : "");
 
-export type DistrictVideo = { src: string; still: StaticImageData };
+export type DistrictVideo = { src: string; still: StaticImageData; photosAt?: number };
 
 /** The district's hero clip and still, or undefined when the district has none yet. */
 export function districtVideo(slug: string): DistrictVideo | undefined {
   const still = stills[slug];
   if (!still) return undefined;
   const v = versions[slug];
-  return { src: base ? `${base}/${slug}.mp4${v ? `?v=${v}` : ""}` : "", still };
+  return { src: base ? `${base}/${slug}.mp4${v ? `?v=${v}` : ""}` : "", still, photosAt: photosAt[slug] };
 }

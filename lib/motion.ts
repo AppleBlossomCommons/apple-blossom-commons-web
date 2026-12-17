@@ -28,6 +28,13 @@ export const ease = {
  */
 export const TEXT_PACE = 1.4;
 
+/**
+ * Seconds for a hero handing over from its drone film to photos (Home's film photos, Dec 14, 2026,
+ * and the district heroes, Dec 16): the first hand-over is slow, later photo changes cross-fade,
+ * and going back to the bright film (Replay) is quick.
+ */
+export const photoHandover = { first: 2.4, crossfade: 1.8, back: 0.8 } as const;
+
 /** Scroll reveals play once, when 15% of the element is visible, 6% above the bottom edge. */
 export const revealViewport = { once: true, amount: 0.15, margin: "0px 0px -6% 0px" } as const;
 
