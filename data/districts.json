@@ -2,7 +2,7 @@
   "_meta": {
     "asOf": "2026-10-28",
     "source": "July 2026 masterplan (jeffrey mak: architect ltd) and the Aug 25, 2026 plan stats workbook, via the Apple Blossom Commons research project",
-    "note": "All figures are planning concepts. 'publicFacts' and 'places' may be shown on the site; 'internalNotes' must never be rendered. Keys match data/district-geometry-v1.json. 'places' are named places and ideas from the July 2026 masterplan, shown under 'What's planned here' (docs/11-plan-and-districts-content.md). A text ending in '(concept)' is shown with that word muted. 'glanceFacts' (Dec 4, 2026) picks which 'publicFacts' lines the district page's 'At a glance' shows: figures, location and status, not lines that only name a place. Each must match a 'publicFacts' line exactly (checked in lib/districts.ts); the Plan page still shows all 'publicFacts'. 'sheetDescription' (Dec 12, 2026) is the district's line from the legend on page 3 ('Districts') of the July 2026 masterplan PDF, approved by Andy and shown word for word on The Plan page; only two spelling fixes were made ('wineries', 'seniors'). Don't rewrite it without Andy's approval. 'heroPlaces' (Dec 16, 2026) names up to two 'places' whose photos join the mini-map in the hero's slideshow; the names must match 'places' exactly (checked in lib/districts.ts). 'masterplanMaps' (Dec 15, 2026; Wine Village and, from Dec 17, Wellness District and Orchard Grove) are maps cut from the masterplan's district sheets (pages 4 and 5 for the Wine Village, page 7 for the Wellness District, page 8 for Orchard Grove), shown on the district page above 'What's planned here' with their legends as text. 'numbered' lines match the circled numbers on the map, in order; 'areas' are legend lines without a number. The text is the architect's legend with light edits for the public copy rules, approved by the owner (docs/11, section 2.3). 'homeCounts' (Dec 17, 2026; Orchard Grove so far) stores the district's home counts once, with a source id from data/sources.json; lib/districts.ts fills them into '{homes.<type>}' in the district's publicFacts, glanceFacts and places.",
+    "note": "All figures are planning concepts. 'publicFacts' and 'places' may be shown on the site; 'internalNotes' must never be rendered. Keys match data/district-geometry-v1.json. 'places' are named places and ideas from the July 2026 masterplan, shown under 'What's planned here' (docs/11-plan-and-districts-content.md). A text ending in '(concept)' is shown with that word muted. 'glanceFacts' (Dec 4, 2026) picks which 'publicFacts' lines the district page's 'At a glance' shows: figures, location and status, not lines that only name a place. Each must match a 'publicFacts' line exactly (checked in lib/districts.ts); the Plan page still shows all 'publicFacts'. 'sheetDescription' (Dec 12, 2026) is the district's line from the legend on page 3 ('Districts') of the July 2026 masterplan PDF, approved by Andy and shown word for word on The Plan page; only two spelling fixes were made ('wineries', 'seniors'). Don't rewrite it without Andy's approval. 'heroPlaces' (Dec 16, 2026) names up to two 'places' whose photos join the mini-map in the hero's slideshow; the names must match 'places' exactly (checked in lib/districts.ts). 'masterplanMaps' (Dec 15, 2026; Wine Village and, from Dec 17, Wellness District, Orchard Grove and Heritage Grove) are maps cut from the masterplan's district sheets (pages 4 and 5 for the Wine Village, page 7 for the Wellness District, page 8 for Orchard Grove, pages 9 and 10 for Heritage Grove), shown on the district page above 'What's planned here' with their legends as text. 'numbered' lines match the circled numbers on the map, in order; 'areas' are legend lines without a number; an empty 'text' shows the name alone. Optional 'intro' is the sheet's lead text, shown above the legend; optional 'groups' are headed lists from the sheet (Heritage Grove's club house amenities, page 10). The text is the architect's legend with light edits for the public copy rules, approved by the owner (docs/11, section 2.3). 'homeCounts' (Dec 17, 2026; Orchard Grove so far) stores the district's home counts once, with a source id from data/sources.json; lib/districts.ts fills them into '{homes.<type>}' in the district's publicFacts, glanceFacts and places.",
     "families": {
       "residential": {
         "label": "Residential",
@@ -320,15 +320,15 @@
         },
         {
           "name": "Assisted living",
-          "text": "Help with daily routines for people who no longer want to live alone."
+          "text": "Individuals who require assistance with their daily life will have the support within the Assisted Living homes."
         },
         {
           "name": "Memory care",
-          "text": "Homes designed for people living with Alzheimer's or dementia."
+          "text": "Alzheimer's, dementia, and cognitively impaired seniors require special attention, which the Memory Care homes will be designed for."
         },
         {
           "name": "Nursing care",
-          "text": "Around-the-clock care for people who need it."
+          "text": "Individuals who require more specialized assistance will have support within the Nursing Homes."
         },
         {
           "name": "Garden courtyards",
@@ -336,23 +336,79 @@
         },
         {
           "name": "Shared clubhouses",
-          "text": "One clubhouse for independent and assisted living, with a club room, fitness room, movie room, library, quiet room and guest suites. A second for memory and nursing care, with guest suites, a library, a salon, dining and nursing staff on hand around the clock. (concept)"
+          "text": "One clubhouse for independent and assisted living, with a club room, fitness room, movie room, library, quiet room and guest suites. A second for memory and nursing care, with guest suites, a library, a salon, dining and nursing staff on hand around the clock."
         },
         {
           "name": "Fitness for every age",
-          "text": "Classes built for strength, balance and flexibility, in a fitness room close to home. (concept)"
+          "text": "Classes designed for senior fitness to encourage a healthy lifestyle."
         },
         {
           "name": "Dining",
-          "text": "More than one place to eat, with menus made from local food and choices for different diets. (concept)"
+          "text": "Multiple dining choices in the community for residents to have a variety of cuisines catered to senior health."
         },
         {
           "name": "Activities and classes",
-          "text": "Art, music, reading groups and outings, in every home and at the clubhouses, to keep body and mind active. (concept)"
+          "text": "It is important to keep a healthy body and mind. Senior focused activities will be provided within each home and at the senior club houses."
         },
         {
           "name": "Pet-friendly homes",
-          "text": "Room for a dog or cat, with places nearby for a walk. Pets are good company and good for health. (concept)"
+          "text": "Animal companionship and therapy is very important to a healthy lifestyle. The senior homes will accommodate a pet-friendly environment for residents."
+        }
+      ],
+      "masterplanMaps": [
+        {
+          "id": "overview",
+          "title": "The district in the wider plan",
+          "intro": "Four types of senior housing are proposed in Heritage Grove.",
+          "alt": "Masterplan map of Apple Blossom Commons with Heritage Grove shaded yellow in the east, on both sides of a street running southeast from State Highway 97A, beside the orchard and open space. Circled numbers mark the memory care homes (1) and nursing homes (2) south of the street, assisted living (3) and independent living (4) north of it, and two club houses (5), one on each side. A pink arrow runs from Heritage Grove west along the highway toward the hospital campus on S Apple Blossom Dr.",
+          "areas": [
+            {
+              "name": "The pink route",
+              "text": "Access to Lake Chelan Health Hospital and Clinics."
+            }
+          ],
+          "numbered": [
+            {
+              "name": "Memory Care Homes",
+              "text": "Alzheimer's and Dementia focused care."
+            },
+            {
+              "name": "Nursing Homes",
+              "text": "Homes designed for Seniors who require 24/7 monitoring and care."
+            },
+            {
+              "name": "Assisted Living",
+              "text": "Homes for individuals who can no longer live alone and require assistance with their daily life."
+            },
+            {
+              "name": "Independent Living",
+              "text": "Homes for individuals who can take care of themselves but prefer the convenience of a Seniors Home."
+            },
+            {
+              "name": "Senior Care Home Club Houses",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "A closer look at the senior homes",
+          "intro": "Each Senior Home complex will have access to many amenities without leaving the home. The Courtyard design for each type of home is specifically designed to enclose a protected park space for short walks, sun-bathing, and connect residents and visitors to other parts of the community.",
+          "alt": "Closer masterplan map of Heritage Grove's senior homes, shaded yellow on both sides of the street, each group of buildings around a green courtyard. The same circled numbers as the wider map mark memory care (1), nursing (2), assisted living (3) and independent living (4). Two labels point to the club houses (5): the independent and assisted living guest suites and club house to the north, and the nursing and memory care guest suites and clubhouse to the south. The orchard and open space lie to the east.",
+          "areas": [],
+          "numbered": [],
+          "groups": [
+            {
+              "name": "Independent and Assisted Living club house",
+              "intro": "The Independent and Assisted Living homes will share a communal Community Center, complete with the following amenities:",
+              "items": ["Club Room/ Parlour", "Fitness Center", "Movie Theater", "Spiritual Rooms/ Chapel", "Guest Suites", "Libraries"]
+            },
+            {
+              "name": "Memory Care and Nursing clubhouse",
+              "intro": "The Memory Care and Nursing Homes will share a communal Community Center which caters specifically to the residents and guests needs:",
+              "items": ["Guest Suites", "24/7 Nurse Care", "Libraries", "Beauty Salons", "Restaurants"]
+            }
+          ]
         }
       ],
       "status": "open",

@@ -204,12 +204,17 @@ const placeImages: Partial<Record<DistrictKey, Record<string, PlaceImage>>> = {
   // Heritage Grove (docs/14, 8.3, slots H1–H10). The pack gives no alt text here, so these are drafts:
   // stock for the four levels of care (people OK, with model releases), AI with no people for the spaces.
   heritage: {
+    // Dec 17, 2026: Gemini, from Claude outputs/image-prompts-heritage-grove-2026-12-17.md, 1248 × 832;
+    // originals in reference/plan-image-originals/. The five slots below that were still empty
+    // (Independent living, Garden courtyards, Shared clubhouses, Dining, Activities and classes)
+    // were planned as stock or as rooms with no people; they now show people, as other AI images do.
     "Independent living": {
-      label: "Licensed stock with people: active senior couple on a cottage porch",
+      label: "AI image: three-storey stone and glass residence, covered entry, older couple walking home with groceries",
       fill: "#FFF2B3",
       file: "heritage-independent.webp",
-      source: "stock",
-      alt: "An older couple relaxing together on the porch of a cottage.",
+      source: "ai",
+      alt: "Illustrative concept of a three-storey modern residence of pale stone, charcoal panels and glass with deep overhangs and balconies, where an older couple, one with a cane and one carrying groceries, walks along a level path past lavender and a covered entry with a bench.",
+      ready: true,
     },
     // Assisted living, memory care and nursing care: AI images with people, generated in Gemini
     // (owner decision, Nov 22, 2026), in place of the licensed stock docs/14 planned. Same rule as
@@ -240,18 +245,20 @@ const placeImages: Partial<Record<DistrictKey, Record<string, PlaceImage>>> = {
       ready: true,
     },
     "Garden courtyards": {
-      label: "AI image, no people: sheltered garden courtyard, looping level path, benches in the sun, small fountain, herb beds",
+      label: "AI image: sheltered courtyard between modern wings, resident with a walker and a visitor, neighbor resting on a bench",
       fill: "#EAF6CF",
       file: "heritage-courtyard.webp",
       source: "ai",
-      alt: "Illustrative concept of a garden courtyard: a level path loops past benches, herb beds and a small fountain between low timber-and-stone homes.",
+      alt: "Illustrative concept of a sunny garden courtyard enclosed by a low modern residence, where an older woman with a walker strolls the curving path with a younger visitor and an older man rests on a bench beside raised beds of lavender, with pines, hills and the lake beyond.",
+      ready: true,
     },
     "Shared clubhouses": {
-      label: "AI image, no people: clubhouse library and lounge, bookshelves, stone fireplace, armchairs, card table",
+      label: "AI image: clubhouse lounge and library, two women by the stone fireplace, two men playing cribbage",
       fill: "#FFE6CC",
       file: "heritage-clubhouse.webp",
       source: "ai",
-      alt: "Illustrative concept of a clubhouse lounge: bookshelves, a stone fireplace, armchairs and a card table by a window to the hills.",
+      alt: "Illustrative concept of a tall clubhouse lounge and library with a stone fireplace, wood ceiling and a wall of glass to the hills and lake, where two older women talk and read in armchairs by the fire and two older men play cribbage at a table beside the bookshelves.",
+      ready: true,
     },
     "Fitness for every age": {
       // Stock photo. Source and license still to record (docs/14, 8.3).
@@ -263,18 +270,20 @@ const placeImages: Partial<Record<DistrictKey, Record<string, PlaceImage>>> = {
       ready: true,
     },
     Dining: {
-      label: "AI image, no people: warm bistro dining room set for lunch, linen napkins, bowl of local apples",
+      label: "AI image: bistro dining room, three older friends sharing salmon, grain salad and fruit by open glass doors",
       fill: "#FFF2B3",
       file: "heritage-dining.webp",
       source: "ai",
-      alt: "Illustrative concept of a bistro dining room set for lunch, with wooden tables, a bowl of apples and doors open to a garden patio.",
+      alt: "Illustrative concept of a bright bistro dining room, where three older friends laugh over a lunch of salmon, grain salad, bread and fresh fruit beside glass doors open to lavender and the lake, while a server brings a plate to an older couple by the window.",
+      ready: true,
     },
     "Activities and classes": {
-      label: "AI image, no people: art studio with easels and half-finished watercolor landscapes, tall windows",
+      label: "AI image: watercolor class in a bright activity room, older adults painting, an instructor helping",
       fill: "#FFE1ED",
       file: "heritage-activities.webp",
       source: "ai",
-      alt: "Illustrative concept of an art studio with easels holding watercolor landscapes, lit by tall windows.",
+      alt: "Illustrative concept of a watercolor class in a bright activity room with tall windows to the pines and hills, where an older woman with her walker beside her paints at an easel, a young instructor helps another student, and two older men smile over a finished painting.",
+      ready: true,
     },
     "Pet-friendly homes": {
       // Stock photo, cropped from a 4000 × 6000 portrait. Source and license still to record (docs/14, 8.3).

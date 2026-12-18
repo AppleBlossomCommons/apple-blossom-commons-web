@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
 import { masterplanMapImage } from "@/lib/district-maps";
-import type { MasterplanMap, Place } from "@/lib/districts";
+import type { MasterplanGroup, MasterplanMap, Place } from "@/lib/districts";
 
 /**
  * "On the masterplan" (owner request, Dec 15, 2026): maps cut from the masterplan's district sheets
- * (the Wine Village's pages 4 and 5; the Wellness District's page 7 and Orchard Grove's page 8 from Dec 17, 2026), each with its legend as text, so the legend is the map's HTML
+ * (the Wine Village's pages 4 and 5; the Wellness District's page 7 and Orchard Grove's page 8 and Heritage Grove's pages 9 and 10 from Dec 17, 2026), each with its legend as text, so the legend is the map's HTML
  * equivalent. Numbered lines carry the same circled numbers as the map. Shown above "What's planned
  * here"; districts without `masterplanMaps` skip the section.
  *
@@ -13,6 +13,8 @@ import type { MasterplanMap, Place } from "@/lib/districts";
  * on laptops and up, the legend is a column on the left, as on the masterplan sheet, and the map
  * sits beside it, held in view while the legend scrolls. Phones show the map, then the legend.
  * Dec 17, 2026 (owner: the map can be slightly bigger): legend one third, map two thirds (was 5:7).
+ * Dec 17, 2026 (Heritage Grove): a map may carry the sheet's lead text (`intro`) and headed lists
+ * (`groups`, the club house amenities), shown in the legend column.
  */
 export function MasterplanMaps({ slug, maps }: { slug: string; maps: MasterplanMap[] }) {
   const shown = maps.flatMap((map) => {
@@ -56,8 +58,14 @@ export function MasterplanMaps({ slug, maps }: { slug: string; maps: MasterplanM
                 </figcaption>
               </Reveal>
               <div className="flex flex-col gap-8 lg:order-1">
+                {map.intro && (
+                  <Reveal as="p" kind="fade" className="text-[17px] leading-relaxed">
+                    {map.intro}
+                  </Reveal>
+                )}
                 {map.areas.length > 0 && <Legend places={map.areas} />}
-                <Legend places={map.numbered} numbered />
+                {map.numbered.length > 0 && <Legend places={map.numbered} numbered />}
+                {map.groups?.map((group) => <Group key={group.name} group={group} />)}
               </div>
             </div>
           </div>
@@ -79,10 +87,28 @@ function Legend({ places, numbered = false }: { places: Place[]; numbered?: bool
             </span>
           )}
           <p>
-            <span className="font-bold">{place.name}</span> – {place.text}
+            <span className="font-bold">{place.name}</span>
+            {place.text && <> – {place.text}</>}
           </p>
         </Reveal>
       ))}
     </ul>
+  );
+}
+
+/** A headed list from the sheet, such as one club house's amenities. */
+function Group({ group }: { group: MasterplanGroup }) {
+  return (
+    <Reveal as="div" kind="fade" className="flex flex-col gap-3">
+      <h4 className="text-[19px] font-bold leading-snug">{group.name}</h4>
+      {group.intro && <p className="text-[17px] leading-relaxed">{group.intro}</p>}
+      <ul>
+        {group.items.map((item) => (
+          <li key={item} className="border-t border-line py-2.5 text-[17px] leading-snug last:border-b">
+            {item}
+          </li>
+        ))}
+      </ul>
+    </Reveal>
   );
 }
