@@ -2,7 +2,7 @@
 
 Owner decisions: the Wine Village page shows the maps from pages 4 and 5 of the masterplan
 ("260708 - Apple Blossom Commons - Updated Areas Reduced.pdf"; Dec 15, 2026), the Wellness District
-page the map from page 7 (Dec 17, 2026), with the legends as HTML text (data/districts.json,
+page the map from page 7 and the Orchard Grove page the map from page 8 (Dec 17, 2026), with the legends as HTML text (data/districts.json,
 "masterplanMaps"). Only the map panel is kept: no title, no legend text, no architect's logo.
 
 Usage, from the repo root (the Python set up for the label tool has Pillow):
@@ -10,7 +10,8 @@ Usage, from the repo root (the Python set up for the label tool has Pillow):
     scripts/drone-labels/.venv/bin/python scripts/plan/district-sheet/masterplan-maps.py "<path to the PDF>"
 
 Output (committed), in public/images/districts/: wine-village-map-overview.webp (page 4),
-wine-village-map-core.webp (page 5) and wellness-district-map.webp (page 7).
+wine-village-map-core.webp (page 5), wellness-district-map.webp (page 7) and
+orchard-grove-map.webp (page 8).
 """
 import os
 import subprocess
@@ -25,7 +26,7 @@ OUT_DIR = "public/images/districts"
 
 # The map panel on these pages (the same on each), as fractions of the 1224 x 792 pt page (measured on a 4896 px render).
 BOX = (1298 / 4896, 488 / 3168, 4750 / 4896, 2806 / 3168)
-PAGES = {4: "wine-village-map-overview.webp", 5: "wine-village-map-core.webp", 7: "wellness-district-map.webp"}
+PAGES = {4: "wine-village-map-overview.webp", 5: "wine-village-map-core.webp", 7: "wellness-district-map.webp", 8: "orchard-grove-map.webp"}
 RENDER_WIDTH = 4896  # 4 px per pt, so the map comes out about 3450 px wide
 OUT_WIDTH = 2800  # enough for the widest layout (1240 px) on a 2x screen; next/image makes smaller copies
 

@@ -155,6 +155,52 @@ const placeImages: Partial<Record<DistrictKey, Record<string, PlaceImage>>> = {
       ready: true,
     },
   },
+  // Orchard Grove (Dec 17, 2026): Gemini, from Claude outputs/image-prompts-orchard-grove-2026-12-17.md,
+  // 1248 × 832; originals in reference/plan-image-originals/. The first four were made from the prompts'
+  // first version (cedar, gabled roofs); "Everyday life, taken care of" from the revised, contemporary
+  // Pacific Northwest version.
+  orchardgrove: {
+    "Cottage homes": {
+      label: "AI image: older couple on the porch of a single-storey cottage, more cottages along a gravel path",
+      fill: "#FDEFD6",
+      file: "orchard-cottage-homes.webp",
+      source: "ai",
+      alt: "Illustrative concept of single-storey cottages along a quiet path, where an older couple shares coffee and the newspaper in rocking chairs on a step-free front porch, with a slatted privacy screen, pines and the lake beyond.",
+      ready: true,
+    },
+    "Senior townhomes": {
+      label: "AI image: row of two-storey townhomes with covered entries, two older neighbors chatting on the path",
+      fill: "#FDEFD6",
+      file: "orchard-senior-townhomes.webp",
+      source: "ai",
+      alt: "Illustrative concept of a row of two-storey cedar, stone and dark-sided townhomes with small covered entries, where two older neighbors chat beside a planter on a stone path, with the lake and hills beyond.",
+      ready: true,
+    },
+    Apartments: {
+      label: "AI image: small apartment building, step-free covered entry, resident with a walker and a neighbor with a dog",
+      fill: "#FDEFD6",
+      file: "orchard-apartments.webp",
+      source: "ai",
+      alt: "Illustrative concept of a small apartment building with a step-free covered entry, where an older woman with a rolling walker greets a neighbor on a bench with his dog, while a resident waters plants on a balcony above.",
+      ready: true,
+    },
+    "The Recreation Center": {
+      label: "AI image: older adults playing doubles tennis, friends on the walking path, garden beds and the community hall",
+      fill: "#FDEFD6",
+      file: "orchard-recreation-center.webp",
+      source: "ai",
+      alt: "Illustrative concept of a recreation center, where four older adults play doubles tennis while two friends walk the path beyond, past raised garden beds and a timber and stone community hall, with the lake and hills behind.",
+      ready: true,
+    },
+    "Everyday life, taken care of": {
+      label: "AI image: four older friends and a golden retriever on a hillside trail above modern cottages and the lake",
+      fill: "#FDEFD6",
+      file: "orchard-everyday-life.webp",
+      source: "ai",
+      alt: "Illustrative concept of four older friends and a golden retriever on a hillside trail through golden grass and sagebrush, above a neighborhood of low, modern cottages and the lake.",
+      ready: true,
+    },
+  },
   // Heritage Grove (docs/14, 8.3, slots H1–H10). The pack gives no alt text here, so these are drafts:
   // stock for the four levels of care (people OK, with model releases), AI with no people for the spaces.
   heritage: {

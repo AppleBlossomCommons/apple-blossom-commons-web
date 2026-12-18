@@ -2,7 +2,7 @@
   "_meta": {
     "asOf": "2026-10-28",
     "source": "July 2026 masterplan (jeffrey mak: architect ltd) and the Aug 25, 2026 plan stats workbook, via the Apple Blossom Commons research project",
-    "note": "All figures are planning concepts. 'publicFacts' and 'places' may be shown on the site; 'internalNotes' must never be rendered. Keys match data/district-geometry-v1.json. 'places' are named places and ideas from the July 2026 masterplan, shown under 'What's planned here' (docs/11-plan-and-districts-content.md). A text ending in '(concept)' is shown with that word muted. 'glanceFacts' (Dec 4, 2026) picks which 'publicFacts' lines the district page's 'At a glance' shows: figures, location and status, not lines that only name a place. Each must match a 'publicFacts' line exactly (checked in lib/districts.ts); the Plan page still shows all 'publicFacts'. 'sheetDescription' (Dec 12, 2026) is the district's line from the legend on page 3 ('Districts') of the July 2026 masterplan PDF, approved by Andy and shown word for word on The Plan page; only two spelling fixes were made ('wineries', 'seniors'). Don't rewrite it without Andy's approval. 'heroPlaces' (Dec 16, 2026) names up to two 'places' whose photos join the mini-map in the hero's slideshow; the names must match 'places' exactly (checked in lib/districts.ts). 'masterplanMaps' (Dec 15, 2026; Wine Village and, from Dec 17, Wellness District) are maps cut from the masterplan's district sheets (pages 4 and 5 for the Wine Village, page 7 for the Wellness District), shown on the district page above 'What's planned here' with their legends as text. 'numbered' lines match the circled numbers on the map, in order; 'areas' are legend lines without a number. The text is the architect's legend with light edits for the public copy rules, approved by the owner (docs/11, section 2.3).",
+    "note": "All figures are planning concepts. 'publicFacts' and 'places' may be shown on the site; 'internalNotes' must never be rendered. Keys match data/district-geometry-v1.json. 'places' are named places and ideas from the July 2026 masterplan, shown under 'What's planned here' (docs/11-plan-and-districts-content.md). A text ending in '(concept)' is shown with that word muted. 'glanceFacts' (Dec 4, 2026) picks which 'publicFacts' lines the district page's 'At a glance' shows: figures, location and status, not lines that only name a place. Each must match a 'publicFacts' line exactly (checked in lib/districts.ts); the Plan page still shows all 'publicFacts'. 'sheetDescription' (Dec 12, 2026) is the district's line from the legend on page 3 ('Districts') of the July 2026 masterplan PDF, approved by Andy and shown word for word on The Plan page; only two spelling fixes were made ('wineries', 'seniors'). Don't rewrite it without Andy's approval. 'heroPlaces' (Dec 16, 2026) names up to two 'places' whose photos join the mini-map in the hero's slideshow; the names must match 'places' exactly (checked in lib/districts.ts). 'masterplanMaps' (Dec 15, 2026; Wine Village and, from Dec 17, Wellness District and Orchard Grove) are maps cut from the masterplan's district sheets (pages 4 and 5 for the Wine Village, page 7 for the Wellness District, page 8 for Orchard Grove), shown on the district page above 'What's planned here' with their legends as text. 'numbered' lines match the circled numbers on the map, in order; 'areas' are legend lines without a number. The text is the architect's legend with light edits for the public copy rules, approved by the owner (docs/11, section 2.3). 'homeCounts' (Dec 17, 2026; Orchard Grove so far) stores the district's home counts once, with a source id from data/sources.json; lib/districts.ts fills them into '{homes.<type>}' in the district's publicFacts, glanceFacts and places.",
     "families": {
       "residential": {
         "label": "Residential",
@@ -164,11 +164,11 @@
       "places": [
         {
           "name": "Clinics and therapy",
-          "text": "Clinics, physical therapists and rehabilitation services planned close to the senior homes, within reach on foot or by car. (concept)"
+          "text": "Clinics, physical therapists and rehabilitation services planned close to the senior homes, within reach on foot or by car."
         },
         {
           "name": "Medical assisted living",
-          "text": "Assisted living with medical support, planned beside the hospital campus. (concept)"
+          "text": "Assisted living with medical support, planned beside the hospital campus."
         },
         {
           "name": "A short walk to the hospital campus",
@@ -226,21 +226,32 @@
       "color": "#F4CB89",
       "summary": "Cottage homes, townhomes and apartments for active adults, designed for people who want to stay in their homes as their needs change.",
       "sheetDescription": "55+ apartments, townhomes, and Cottage homes designed with ADA accessibility requirements as priority for age-in-place owners. Designed to be detached single family homes who prefer privacy",
+      "homeCounts": {
+        "cottage": 63,
+        "townhome": 30,
+        "apartment": 23,
+        "source": "masterplan-2026-07",
+        "note": "Aug 25, 2026 plan stats workbook ('260825 Apple Blossom Commons Stats.xlsx', Orchard Grove sheet): 63 cottage homes (53,550 sf at about 850 sf each), 30 townhomes (45,000 sf at about 1,500 sf each), apartments 28,000 sf at about 1,200 sf each = 23.3, shown as about 23. Planning concepts. Filled into {homes.*} in this district's publicFacts, glanceFacts and places."
+      },
       "publicFacts": [
-        "63 cottage homes · 30 townhomes · ~23 apartments (planning concept)",
+        "{homes.cottage} cottage homes · {homes.townhome} townhomes · ~{homes.apartment} apartments (planning concept)",
         "Recreation center with gardens, tennis courts, a walking track and an event hall"
       ],
       "glanceFacts": [
-        "63 cottage homes · 30 townhomes · ~23 apartments (planning concept)"
+        "{homes.cottage} cottage homes · {homes.townhome} townhomes · ~{homes.apartment} apartments (planning concept)"
       ],
       "places": [
         {
           "name": "Cottage homes",
-          "text": "Single-family cottages for individuals and couples, with privacy of their own and community amenities nearby. Designed with accessibility in mind for aging in place."
+          "text": "{homes.cottage} single-family cottages for individuals and couples, with privacy of their own and community amenities nearby. Designed with accessibility in mind for aging in place."
         },
         {
           "name": "Senior townhomes",
-          "text": "A range of townhomes, giving neighbors more than one kind of home to choose from. (concept)"
+          "text": "{homes.townhome} townhomes, giving neighbors more than one kind of home to choose from."
+        },
+        {
+          "name": "Apartments",
+          "text": "About {homes.apartment} apartments, designed with accessibility as a priority for people who want to age in place."
         },
         {
           "name": "The Recreation Center",
@@ -248,7 +259,34 @@
         },
         {
           "name": "Everyday life, taken care of",
-          "text": "Ideas being explored include home and grounds maintenance, shared meals made with local food, group hikes and outings, and pet-friendly homes. (concept)"
+          "text": "Ideas being explored include home and grounds maintenance, shared meals made with local food, group hikes and outings, and pet-friendly homes."
+        }
+      ],
+      "masterplanMaps": [
+        {
+          "id": "overview",
+          "title": "The district in the wider plan",
+          "alt": "Masterplan map of Apple Blossom Commons with Orchard Grove shaded orange in the southeast, south of Isenhart Rd and west of Willmorth Dr, beside the orchard and open space. Circled numbers mark the cottage homes (1), the recreation center with tennis courts and a track (2), and two townhome areas (3), one at the east end and one on Gala Ave to the southwest. A pink arrow runs from the cottage homes along Isenhart Rd toward the hospital campus on S Apple Blossom Dr.",
+          "areas": [
+            {
+              "name": "The pink route",
+              "text": "The way from the cottage homes to Lake Chelan Health Hospital and its clinics."
+            }
+          ],
+          "numbered": [
+            {
+              "name": "Cottage homes",
+              "text": "Single-family detached homes designed for individuals and couples, with community amenities nearby while keeping a level of privacy."
+            },
+            {
+              "name": "The Recreation Center",
+              "text": "Planned to include outdoor gardens, tennis courts, a walking track and a hall for community events."
+            },
+            {
+              "name": "Senior townhomes",
+              "text": "Townhomes planned to offer residents more than one kind of home to choose from."
+            }
+          ]
         }
       ],
       "status": "verified",

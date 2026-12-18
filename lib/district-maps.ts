@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import wineCore from "@/public/images/districts/wine-village-map-core.webp";
 import wineOverview from "@/public/images/districts/wine-village-map-overview.webp";
 import wellnessMap from "@/public/images/districts/wellness-district-map.webp";
+import orchardGroveMap from "@/public/images/districts/orchard-grove-map.webp";
 
 /**
  * Images for `masterplanMaps` in data/districts.json, by district slug and map id. They are cut from
@@ -12,6 +13,7 @@ const images: Record<string, StaticImageData> = {
   "wine-village/overview": wineOverview,
   "wine-village/core": wineCore,
   "wellness-district/overview": wellnessMap,
+  "orchard-grove/overview": orchardGroveMap,
 };
 
 export function masterplanMapImage(slug: string, id: string): StaticImageData | undefined {
