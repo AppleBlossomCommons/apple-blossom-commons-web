@@ -37,6 +37,8 @@ export type PlaceImage = {
    * (components/site/CompareSlider.tsx). `before` is on the left, `after` on the right.
    */
   compare?: { before: CompareSide; after: CompareSide };
+  /** For a `compare` pair: the side that stands for the place as a single picture (the district hero's photos). */
+  single?: "before" | "after";
 };
 
 export type CompareSide = {
@@ -371,6 +373,8 @@ const placeImages: Partial<Record<DistrictKey, Record<string, PlaceImage>>> = {
       dir: SUMMIT_DIR,
       source: "ai",
       ready: true,
+      // The hero's photos show the ice rink (owner, Dec 18, 2026).
+      single: "after",
       compare: {
         before: {
           file: "rink-summer.webp",
@@ -429,8 +433,21 @@ export function getPlaceImage(district: DistrictKey, placeName: string): PlaceIm
 }
 
 /**
+ * The place's one picture, when it is ready: its `file`, or for a before/after pair the side named
+ * in `single`. Undefined for a pair without `single`.
+ */
+export function singlePicture(image: PlaceImage | undefined): { src: string; alt: string } | undefined {
+  if (!image?.ready) return undefined;
+  const dir = image.dir ?? PLAN_IMAGE_DIR;
+  const side = image.single && image.compare?.[image.single];
+  if (side) return { src: `${dir}/${side.file}`, alt: side.alt };
+  return image.file && image.alt ? { src: `${dir}/${image.file}`, alt: image.alt } : undefined;
+}
+
+/**
  * One picture standing for a district, for the "Next district" card: the first of its hero photos
- * (`heroPlaces`), else the first of its places whose picture is ready. Before/after pairs are skipped.
+ * (`heroPlaces`), else the first of its places whose picture is ready. Before/after pairs are skipped
+ * unless they name a `single` side.
  * Undefined when the district has no picture yet.
  */
 export function districtCoverImage(
@@ -439,8 +456,8 @@ export function districtCoverImage(
   places: { name: string }[],
 ): { src: string } | undefined {
   for (const name of [...heroPlaces, ...places.map((p) => p.name)]) {
-    const image = getPlaceImage(district, name);
-    if (image?.ready && image.file) return { src: `${image.dir ?? PLAN_IMAGE_DIR}/${image.file}` };
+    const picture = singlePicture(getPlaceImage(district, name));
+    if (picture) return { src: picture.src };
   }
   return undefined;
 }

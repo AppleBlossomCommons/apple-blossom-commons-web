@@ -571,6 +571,50 @@
         "Trails linking the districts"
       ],
       "glanceFacts": [],
+      "heroPlaces": [
+        "Seasonal rink",
+        "Children's discovery park"
+      ],
+      "masterplanMaps": [
+        {
+          "id": "overview",
+          "title": "The park in the wider plan",
+          "intro": "The park has two parts: the existing fields and the rink in the north (1 and 2), and the playground, pond and a new field in the south (3 to 5).",
+          "alt": "Masterplan map of Apple Blossom Commons with Summit Recreation Park in two parts. In the northwest, shaded blue, circled number 2 marks the existing soccer and baseball fields, and circled number 1 the sports rink beside them across N Apple Blossom Dr. In the south, shaded green off Gala Ave, circled numbers mark the playground (3), the pond (4) and another sports field (5). A dashed green line marks the hiking trails along the eastern edge and through the community; solid green lines mark the pedestrian streets linking the neighborhoods.",
+          "areas": [
+            {
+              "name": "Trails",
+              "text": "Hiking trail is proposed for the east boundary of Chelan Wine Village and connects throughout the entire development. These trails are for people on foot, not carts."
+            },
+            {
+              "name": "Pedestrian streets",
+              "text": "Streets designed for walking, proposed to link each sub-community to each other. Slow, low-speed carts could share them."
+            }
+          ],
+          "numbered": [
+            {
+              "name": "Sports rink",
+              "text": "Rink that could be utilized as a roller rink during the warm months of the year and converted into an ice rink in the winter."
+            },
+            {
+              "name": "Sports field",
+              "text": "Existing sports fields in proximity to proposed recreational facilities."
+            },
+            {
+              "name": "Playground",
+              "text": "Area in Apple Blossom Commons for children and families."
+            },
+            {
+              "name": "Decorative pond",
+              "text": "Proposed artificial pond to enhance the ecosystem of Apple Blossom Commons."
+            },
+            {
+              "name": "Sports field",
+              "text": "Additional sports field for informal play."
+            }
+          ]
+        }
+      ],
       "places": [
         {
           "name": "Seasonal rink",
@@ -582,7 +626,7 @@
         },
         {
           "name": "Children's discovery park",
-          "text": "Nature-inspired play for kids, next to an interactive water feature."
+          "text": "Nature-inspired play encourages creativity, exploration, and outdoor fun for children and families."
         },
         {
           "name": "The pond",
@@ -590,7 +634,7 @@
         },
         {
           "name": "Vineyard hiking trail",
-          "text": "Trails with native planting that tie the park to the village and the neighborhoods."
+          "text": "Scenic trails with native landscaping promote wellness, connection to nature, and the beauty of Chelan."
         }
       ],
       "status": "verified",

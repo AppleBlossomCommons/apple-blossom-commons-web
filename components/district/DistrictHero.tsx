@@ -159,6 +159,9 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
         {video && (
           <motion.p {...part(3)} className="text-[15px] leading-snug text-white/90">
             Illustrative interpretation of the July 2026 masterplan. Not a survey or final design.
+            <br />
+            {/* Owner request, Dec 18, 2026: on every district drone clip. */}
+            Some land shown in the drone video and on the masterplan is not owned by Chelan Village, LP.
           </motion.p>
         )}
       </div>

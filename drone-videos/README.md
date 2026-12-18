@@ -15,7 +15,7 @@ rule is "never commit video to this repo". Keep a backup of the originals elsewh
 | `DJI_0152.MP4` | Home hero film, Independence (hospital campus) | 0:10–0:12.8 |
 | `DJI_0198.MP4` | Home hero film, Independence (open slope) | 0:27–0:34.6 |
 | `DJI_0152.MP4` | Home hero film, Belonging and Our legacy (lake, held at the end) | 0:42.4–0:55.8 |
-| `districts/DJI_0171_districts_6-13s_33-42s.mp4` | Summit Recreation Park hero | whole clip (already cut) |
+| `districts/DJI_0171_districts_6-13s_33-42s_bright.mp4` | Summit Recreation Park hero | whole clip (already cut) |
 | `DJI_0150.MP4` | Our Vision, "Close to what matters most" (`public/images/home/nearby-hospital.jpg`) | still at 0:24, whole frame at 16:9 |
 | `DJI_0194.MP4` | Our Vision, "Close to what matters most" (`public/images/home/nearby-cvch.jpg`) | still at 0:38, 16:9, the right part of the frame (the CVCH clinic) |
 | `DJI_0166.MP4` | Our Vision, "Close to what matters most" (`public/images/home/nearby-walmart.jpg`) | still at 0:43, 16:9, the upper left of the frame (Walmart Supercenter) |

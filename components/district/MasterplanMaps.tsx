@@ -5,7 +5,7 @@ import type { MasterplanGroup, MasterplanMap, Place } from "@/lib/districts";
 
 /**
  * "On the masterplan" (owner request, Dec 15, 2026): maps cut from the masterplan's district sheets
- * (the Wine Village's pages 4 and 5; the Wellness District's page 7, Orchard Grove's page 8, Heritage Grove's pages 9 and 10 and Apple Blossom Residence's page 12 from Dec 17, 2026; Harvest Crossing's page 13 from Dec 18, 2026), each with its legend as text, so the legend is the map's HTML
+ * (the Wine Village's pages 4 and 5; the Wellness District's page 7, Orchard Grove's page 8, Heritage Grove's pages 9 and 10 and Apple Blossom Residence's page 12 from Dec 17, 2026; Harvest Crossing's page 13 and Summit Recreation Park's page 14 from Dec 18, 2026), each with its legend as text, so the legend is the map's HTML
  * equivalent. Numbered lines carry the same circled numbers as the map. Shown above "What's planned
  * here"; districts without `masterplanMaps` skip the section.
  *
@@ -80,7 +80,7 @@ function Legend({ places, numbered = false }: { places: Place[]; numbered?: bool
   return (
     <ul>
       {places.map((place, i) => (
-        <Reveal as="li" kind="fade" key={place.name} className="flex gap-3.5 border-t border-line py-3.5 text-[17px] leading-snug last:border-b">
+        <Reveal as="li" kind="fade" key={`${i}-${place.name}`} className="flex gap-3.5 border-t border-line py-3.5 text-[17px] leading-snug last:border-b">
           {numbered && (
             <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border-[1.5px] border-hearth text-[15px] font-bold leading-none">
               {i + 1}

@@ -20,7 +20,11 @@ import { createRequire } from "node:module";
 /** District slug → source clip in drone-videos/. Add a district here and to lib/district-video.ts. */
 export const VIDEOS = {
   // Owner choice, Dec 2, 2026: DJI_0171 with the districts painted on, 0:06–0:13 and 0:33–0:42.
-  "summit-recreation-park": "drone-videos/districts/DJI_0171_districts_6-13s_33-42s.mp4",
+  // Dec 18, 2026 (owner): brighter fill and no floating name label, as on the Wine Village. Each half
+  // rendered from scripts/drone-districts/projects/DJI_0171.json with --opacity 0.78 --no-labels
+  // (--start 6 --end 13; and --start 33 --end 42 --reveal 0 --fade 0 --hide 3.3 --hide-fade 0.6, so the
+  // ball fields show at the end), each with --out ..._bright.mp4, then joined with ffmpeg xfade (fade, 1 s, offset 6.01).
+  "summit-recreation-park": "drone-videos/districts/DJI_0171_districts_6-13s_33-42s_bright.mp4",
   // Owner choice, Dec 9, 2026: DJI_0151 0:03–0:12, 1 s crossfade, DJI_0188 0:00–0:12, Residence painted on
   // (scripts/drone-districts/projects/apple-blossom-residence.json, rendered with --drawn abr).
   // Dec 18, 2026 (owner): brighter fill and no floating name label, as on the Wine Village, and the

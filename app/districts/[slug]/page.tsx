@@ -9,7 +9,7 @@ import { WhatsPlannedHere } from "@/components/district/WhatsPlannedHere";
 import { ResearchCallout } from "@/components/research/ResearchCallout";
 import { DoorwayCards } from "@/components/site/DoorwayCards";
 import { districts, getDistrict, PLAN_VIEWBOX, polyToPath } from "@/lib/districts";
-import { districtCoverImage, getPlaceImage, PLAN_IMAGE_DIR } from "@/lib/place-images";
+import { districtCoverImage, getPlaceImage, singlePicture } from "@/lib/place-images";
 import { districtVideo } from "@/lib/district-video";
 import { districtResearch, getReport } from "@/lib/research";
 
@@ -59,10 +59,8 @@ async function District({ params }: { params: PageProps<"/districts/[slug]">["pa
   const glance = district.masterplanMaps.length === 0;
   // Photos for the hero's slideshow, after the mini-map: only places whose image is ready.
   const photos = district.heroPlaces.flatMap((placeName) => {
-    const image = getPlaceImage(district.key, placeName);
-    return image?.ready && image.file && image.alt
-      ? [{ name: placeName, src: `${image.dir ?? PLAN_IMAGE_DIR}/${image.file}`, alt: image.alt }]
-      : [];
+    const picture = singlePicture(getPlaceImage(district.key, placeName));
+    return picture ? [{ name: placeName, ...picture }] : [];
   });
 
   return (
