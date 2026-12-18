@@ -44,6 +44,13 @@ export type MasterplanMap = {
 };
 
 /**
+ * A headed list with one picture, shown instead of "What's planned here" (owner request, Dec 18,
+ * 2026; Discovery Commons, from page 18 of the July 16, 2026 masterplan). The picture is found by
+ * `image` in lib/district-feature.ts. The district's `places` still feed The Plan page.
+ */
+export type DistrictFeature = { title: string; items: Place[]; image: string; alt: string };
+
+/**
  * A painted area inside a district, in another color, as on the July 2026 masterplan: Apple Blossom
  * Residence's green edge and lawns, Summit Recreation Park's green southern park and its pond. Drawn
  * over the district's own color, in list order, with no outline of its own. The color comes from
@@ -81,6 +88,8 @@ export type District = {
   heroPlaces: string[];
   /** Maps from the masterplan's district sheets, shown above "What's planned here". May be empty. */
   masterplanMaps: MasterplanMap[];
+  /** Shown in place of "What's planned here" when present. */
+  feature?: DistrictFeature;
   status: string;
   /**
    * Polygons as stored in the geometry file: pixels of the source sheet, origin at the
@@ -187,6 +196,7 @@ export const districts: District[] = districtData.districts.map((d) => {
     places: d.places.map((p) => ({ ...p, text: fillHomes(key, p.text, homes(d)) })),
     heroPlaces: heroPlacesFor(key, d.places, (d as { heroPlaces?: string[] }).heroPlaces ?? []),
     masterplanMaps: (d as { masterplanMaps?: MasterplanMap[] }).masterplanMaps ?? [],
+    feature: (d as { feature?: DistrictFeature }).feature,
     status: d.status,
     polys: geometry.polys[key],
     labels: geometry.labels[key],

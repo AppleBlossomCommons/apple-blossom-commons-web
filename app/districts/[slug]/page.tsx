@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AtAGlance } from "@/components/district/AtAGlance";
+import { DistrictFeatureSection } from "@/components/district/DistrictFeatureSection";
 import { DistrictHero } from "@/components/district/DistrictHero";
 import { MasterplanMaps } from "@/components/district/MasterplanMaps";
 import { NextDistrict } from "@/components/district/NextDistrict";
@@ -80,7 +81,13 @@ async function District({ params }: { params: PageProps<"/districts/[slug]">["pa
         photos={photos}
       />
       <MasterplanMaps slug={district.slug} maps={district.masterplanMaps} />
-      <WhatsPlannedHere districtKey={district.key} places={district.places} aspirational={district.status === "aspirational"} />
+      {/* A district with a feature (Discovery Commons, owner request, Dec 18, 2026) shows it instead
+          of "What's planned here", which repeated the masterplan legend above it. */}
+      {district.feature ? (
+        <DistrictFeatureSection feature={district.feature} />
+      ) : (
+        <WhatsPlannedHere districtKey={district.key} places={district.places} aspirational={district.status === "aspirational"} />
+      )}
       {glance && (
         <AtAGlance
           name={district.name}
