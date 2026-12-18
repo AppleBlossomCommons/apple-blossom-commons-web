@@ -6,7 +6,7 @@
 
 - **Heritage Grove:** ~419 is either units or beds. Unresolved.
 - **Grand Orchard Hotel:** the masterplan text says 65 cottages; the stats workbook says 115 keys. Both may be right if 115 is 65 cottages plus about 50 hotel apartments. Confirm with the architect before publishing any count. ("65 hotel cottages" was removed from the public facts on Oct 28, 2026.)
-- **Apple Blossom Residence:** a 75,000 sf building appears on the PDF but not in the workbook. The unit count ranges from 126 to 332 depending on the tab.
+- **Apple Blossom Residence:** a 75,000 sf building appears on the PDF but not in the workbook. The unit count ranges from 126 to 332 depending on the tab. *Dec 17, 2026 (owner):* the site now shows about 231 apartments (the workbook's three apartment buildings at about 800 sf each), with 64 townhomes and 37 duplex / single-family homes. Still no district total; confirm with the architect whether the 75,000 sf building adds apartments.
 - **Apple Blossom Residence outline:** retraced from the masterplan on Nov 18, 2026 to include its green edge along the roads and creek (`docs/04-design-direction.md`, "Painted areas"). It is a traced interpretation; confirm the district boundary with the architect before stating any acreage for it.
 - **Heritage Grove and Orchard Preserve outlines:** Heritage Grove's outline and the Preserve's piece between Discovery Commons and Heritage Grove were retraced from the masterplan on Nov 18, 2026 to fill their whole areas. Same caveat: traced interpretations, not survey boundaries.
 - **Site-wide unit total:** ~986 to ~1,121 depending on the source. Don't publish one.
