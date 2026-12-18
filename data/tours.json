@@ -1735,7 +1735,7 @@
     }
    ],
    "id": "rising-over-the-land",
-   "order": 1,
+   "order": 2,
    "title": "Rising over the open land",
    "subtitle": "A slow climb above the gravel track, with the hills, the town and Lake Chelan opening up beyond",
    "duration": 47.38,
@@ -1831,7 +1831,7 @@
     }
    ],
    "id": "across-the-land",
-   "order": 2,
+   "order": 1,
    "title": "Across the land toward the hospital campus",
    "subtitle": "A low flight over the open fields toward the hospital campus",
    "duration": 31.03,

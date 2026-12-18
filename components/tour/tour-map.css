@@ -58,6 +58,28 @@
   line-height: 1.4;
 }
 
+/* One line, so a small map keeps its picture; the full credit opens on hover or keyboard focus
+   (Esri Leaflet's own pattern). The corner spans the map's width so the line can shorten from
+   its end, and "Powered by Esri" always shows. */
+.tour-map .leaflet-bottom.leaflet-right {
+  left: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.tour-map .leaflet-control-attribution {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tour-map .leaflet-control-attribution:hover,
+.tour-map .leaflet-control-attribution:focus-within {
+  white-space: normal;
+}
+
 .tour-map .leaflet-control-attribution a {
   color: var(--hearth);
   text-decoration: underline;

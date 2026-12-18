@@ -2,14 +2,14 @@
 
 import { type SyntheticEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { buttonClass } from "@/components/site/buttons";
-import { ChevronLeft, ChevronRight, Collapse, Expand, Pause, Play } from "@/components/site/icons";
+import { Collapse, Expand, Pause, Play } from "@/components/site/icons";
 import { scrollToElement } from "@/lib/smooth-scroll";
 import { fmt, type LatLng } from "@/lib/tour-core";
 import type { MapDistrict } from "@/lib/tour-districts";
 import { modeOf, type Tour, type TourMode } from "@/lib/tours";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { DistrictsTag, KindTag, TourList } from "./TourList";
-import { TourMap } from "./TourMap";
+import { DistrictLegend, TourMap } from "./TourMap";
 import { TourProgress } from "./TourProgress";
 
 /*
@@ -47,9 +47,6 @@ const noSubscribe = () => () => {};
 /** What we know about the clip on screen. It resets whenever a different tour is shown. */
 type Clip = { id: string; time: number; duration: number | null; ended: boolean; failed: boolean };
 const freshClip = (id: string): Clip => ({ id, time: 0, duration: null, ended: false, failed: false });
-
-/** Landmark chips take the home page tints in turn; the one playing turns gold (selection). */
-const chipTints = ["bg-tint-pink", "bg-tint-lime", "bg-tint-sky", "bg-tint-butter"];
 
 /** How a tour was chosen: from the list or Previous/Next (plays unless reduced motion), "Up next" (plays), or just shown. */
 type SelectHow = "autoplay" | "play" | "show";
@@ -91,9 +88,10 @@ function frameAt(v: HTMLVideoElement, t: number): Promise<void> {
 const ILLUSTRATIVE = "Illustrative interpretation of the July 2026 masterplan. Not a survey or final design.";
 
 /**
- * The Site Tour stage (docs/13 §5, §7, §8, §10): full-bleed sand, the From above / On the ground
- * switch, the current clip's heading and Previous/Next, the video with custom controls beside the
- * map, landmark chips, the caption and the list of the mode's clips. Only the selected clip loads,
+ * The Site Tour stage (docs/13 §5, §7, §8, §10): full-bleed sand, the current clip's heading, a
+ * large video with custom controls, and a side column with the map, the From above / On the ground
+ * switch, the clip's landmarks and the mode's clips. Full screen shows the video with the map in its
+ * top-right corner. Below 1100px everything stacks: video, then the column. Only the selected clip loads,
  * and it plays muted. Aerial clips with a districts version get a Show districts switch.
  */
 export function TourExperience({
@@ -122,7 +120,7 @@ export function TourExperience({
   const cleanRef = useRef<HTMLVideoElement>(null);
   const paintedRef = useRef<HTMLVideoElement>(null);
   const swapping = useRef(false);
-  const playerRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const stageTopRef = useRef<HTMLDivElement>(null);
   const autoplay = useRef(false);
   const pendingSeek = useRef<number | null>(null);
@@ -130,6 +128,19 @@ export function TourExperience({
   const [districts, setDistricts] = useState(false);
   // Which layer is showing for this clip. It changes only once the crossfade has started.
   const [layer, setLayer] = useState<{ id: string; painted: boolean }>({ id: "", painted: false });
+  // In full screen the map sits in the video's corner and can be folded away there. The District map
+  // layer stays on from clip to clip.
+  const [mapOpen, setMapOpen] = useState(true);
+  const [mapDistrictsShown, setMapDistrictsShown] = useState(false);
+  const clipBoxRef = useRef<HTMLDivElement>(null);
+  // Hiding or showing the map moves keyboard focus to the button that takes its place.
+  const mapToggleRef = useRef<HTMLButtonElement>(null);
+  const moveFocus = useRef(false);
+  useEffect(() => {
+    if (!moveFocus.current) return;
+    moveFocus.current = false;
+    mapToggleRef.current?.focus();
+  }, [mapOpen]);
 
   // Nothing downloads until the visitor chooses a tour or presses play (preload="none" before that).
   const [activated, setActivated] = useState(false);
@@ -170,6 +181,16 @@ export function TourExperience({
       window.scrollTo({ top: Math.max(0, stageTopRef.current.getBoundingClientRect().top + window.scrollY - 80), behavior: "instant" });
     }
   }, [tours]);
+
+  // Keep the chosen clip in view inside the side column's scrolling list (without scrolling the page).
+  useEffect(() => {
+    const box = clipBoxRef.current;
+    const row = box?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!box || !row || box.scrollHeight <= box.clientHeight) return;
+    const top = row.offsetTop - box.offsetTop;
+    if (top < box.scrollTop) box.scrollTop = top;
+    else if (top + row.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = top + row.offsetHeight - box.clientHeight;
+  }, [tour.id]);
 
   // After a tour change, play the new clip if that's how it was chosen.
   useEffect(() => {
@@ -296,10 +317,10 @@ export function TourExperience({
   };
 
   const toggleFullscreen = () => {
-    const player = playerRef.current;
+    const stage = stageRef.current;
     const v = videoRef.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
     if (document.fullscreenElement) void document.exitFullscreen();
-    else if (document.fullscreenEnabled && player) void player.requestFullscreen();
+    else if (document.fullscreenEnabled && stage) void stage.requestFullscreen();
     else v?.webkitEnterFullscreen?.(); // iPhone: the system player is the only full-screen option
   };
 
@@ -332,253 +353,290 @@ export function TourExperience({
   };
 
   const n = modeTours.length;
-  const prev = index > 0 ? index - 1 : null;
   const next = index < n - 1 ? index + 1 : null;
   const upNext = clip.ended && next !== null ? modeTours[next] : null;
   // The landmark whose moment is playing: the last one reached.
   const activeLandmark = tour.landmarks.reduce((found, l, i) => (l.t <= time + 0.05 ? i : found), -1);
 
-  const ratio = tour.orientation === "portrait" ? "3 / 4" : "16 / 9";
-  const navButton = `${buttonClass("secondary", "sm")} px-4 aria-disabled:pointer-events-none aria-disabled:opacity-40`;
+  // Tall (portrait) clips keep their shape on narrow screens; on wide ones every clip plays in a
+  // 16:9 stage, so the page doesn't jump between clips.
+  const frameShape = tour.orientation === "portrait" ? "aspect-[3/4] min-[1100px]:aspect-video" : "aspect-video";
   const iconButton = "inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-[background-color,scale] duration-150 ease-out active:scale-[0.97]";
+  const columnHeading = "text-[1.0625rem] font-bold leading-snug";
 
   return (
-    <section aria-label="Tour player" className="bg-sand px-5 py-10 sm:px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter) sm:py-16">
+    <section aria-label="Tour player" className="bg-sand px-5 py-10 sm:px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter) sm:py-14">
       <div className="mx-auto max-w-[1600px]">
-        {/* From above / On the ground */}
-        <div role="group" aria-label="Choose how to see the land" className="mb-8 inline-flex gap-1 rounded-full bg-linen p-1 sm:mb-10">
-          {modes.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              aria-pressed={m.id === mode}
-              onClick={() => chooseMode(m.id)}
-              className={`h-11 rounded-full px-[18px] text-base text-hearth transition-colors duration-150 ease-out ${
-                m.id === mode ? "bg-gold font-bold" : "font-medium hover:bg-sand"
-              }`}
-            >
-              {m.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Current clip */}
-        <div ref={stageTopRef} className="flex flex-col gap-5 min-[900px]:flex-row min-[900px]:items-end min-[900px]:justify-between min-[900px]:gap-10">
-          <div className="min-w-0">
-            <h2 className="text-[28px] leading-[1.08] sm:text-[clamp(30px,2.6vw,40px)]">{tour.title}</h2>
-            <p id="tour-clip-description" className="mt-2 max-w-[64ch] text-muted">
-              {tour.subtitle}
-            </p>
-            <p className="mt-3 flex items-center gap-2 text-[0.9375rem] tabular text-muted">
-              <KindTag kind={tour.kind} />
-              {tour.districtsVideo && <DistrictsTag />}
-              {fmt(tour.duration)}
-            </p>
-          </div>
-          <div className="flex shrink-0 items-center gap-3">
-            <button
-              type="button"
-              className={navButton}
-              aria-disabled={prev === null || undefined}
-              onClick={() => prev !== null && select(prev, "autoplay")}
-            >
-              <ChevronLeft />
-              Previous
-            </button>
-            <span className="min-w-[4.5em] whitespace-nowrap text-center text-[0.9375rem] tabular text-muted">
-              {index + 1} of {n}
+        <div ref={stageTopRef}>
+          <h2 className="text-[28px] leading-[1.08] sm:text-[clamp(30px,2.6vw,40px)]">{tour.title}</h2>
+          <p id="tour-clip-description" className="mt-2 max-w-[64ch] text-muted">
+            {tour.subtitle}
+          </p>
+          <p className="mt-3 flex flex-wrap items-center gap-2 text-[0.9375rem] tabular text-muted">
+            <KindTag kind={tour.kind} />
+            {tour.districtsVideo && <DistrictsTag />}
+            <span>{fmt(tour.duration)}</span>
+            <span aria-hidden="true">·</span>
+            <span>
+              Clip {index + 1} of {n}
             </span>
-            <button
-              type="button"
-              className={navButton}
-              aria-disabled={next === null || undefined}
-              onClick={() => next !== null && select(next, "autoplay")}
-            >
-              Next
-              <ChevronRight />
-            </button>
-          </div>
+          </p>
         </div>
         <p className="sr-only" aria-live="polite">
           {hash ? `Showing clip ${index + 1} of ${n}: ${tour.title}` : ""}
         </p>
 
-        {/* Video and map */}
-        <div className="mt-6 grid gap-4 sm:mt-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-6">
-          <div
-            ref={playerRef}
-            data-fullscreen={isFullscreen || undefined}
-            className="group/player flex min-w-0 flex-col gap-3 data-fullscreen:bg-map-frame data-fullscreen:p-4"
-          >
-            <div
-              // Capped at 70% of the screen height, and low enough that the title and controls still fit.
-              className="relative w-full overflow-hidden rounded-card bg-map-frame max-h-[min(70vh,calc(100dvh-18rem))] group-data-fullscreen/player:max-h-none group-data-fullscreen/player:flex-1"
-              style={{ aspectRatio: isFullscreen ? undefined : ratio }}
-            >
-              <video
-                ref={cleanRef}
-                key={tour.id}
-                src={src}
-                poster={tour.poster}
-                muted
-                playsInline
-                preload={activated ? "metadata" : "none"}
-                aria-hidden={painted || undefined}
-                aria-label={painted ? undefined : tour.title}
-                // The clips are silent: the subtitle (and the landmark list) is their text description.
-                aria-describedby={painted ? undefined : "tour-clip-description"}
-                {...playerEvents}
-                className="absolute inset-0 size-full cursor-pointer object-contain"
-              />
-              {tour.districtsVideo && (
-                // The districts version, stacked on top: it fades in and out over the clean clip.
+        <div
+          ref={stageRef}
+          data-fullscreen={isFullscreen || undefined}
+          className="group/stage relative mt-6 grid gap-8 data-fullscreen:flex data-fullscreen:flex-col data-fullscreen:bg-map-frame data-fullscreen:p-4 min-[1100px]:grid-cols-[minmax(0,1fr)_300px] min-[1100px]:gap-7 xl:grid-cols-[minmax(0,1fr)_340px] sm:mt-7"
+        >
+          {/* Main: the player and the notes */}
+          <div className="min-w-0 group-data-fullscreen/stage:flex group-data-fullscreen/stage:min-h-0 group-data-fullscreen/stage:flex-1 group-data-fullscreen/stage:flex-col">
+            <div className="flex min-w-0 flex-col gap-3 group-data-fullscreen/stage:min-h-0 group-data-fullscreen/stage:flex-1">
+              <div
+                // Capped so the title and controls still fit on screen.
+                className={`relative w-full overflow-hidden rounded-card bg-map-frame max-h-[min(72vh,calc(100dvh-17rem))] group-data-fullscreen/stage:aspect-auto group-data-fullscreen/stage:max-h-none group-data-fullscreen/stage:flex-1 ${frameShape}`}
+              >
                 <video
-                  ref={paintedRef}
-                  key={`${tour.id}-districts`}
-                  src={paintedSrc}
+                  ref={cleanRef}
+                  key={tour.id}
+                  src={src}
                   poster={tour.poster}
                   muted
                   playsInline
-                  preload={activated && painted ? "metadata" : "none"}
-                  aria-hidden={!painted || undefined}
-                  aria-label={painted ? `${tour.title}, with the masterplan districts painted on` : undefined}
-                  aria-describedby={painted ? "tour-clip-description" : undefined}
+                  preload={activated ? "metadata" : "none"}
+                  aria-hidden={painted || undefined}
+                  aria-label={painted ? undefined : tour.title}
+                  // The clips are silent: the subtitle (and the landmark list) is their text description.
+                  aria-describedby={painted ? undefined : "tour-clip-description"}
                   {...playerEvents}
-                  style={{ opacity: painted ? 1 : 0, transitionDuration: reduce ? "0ms" : `${FADE_MS}ms` }}
-                  className={`absolute inset-0 size-full cursor-pointer object-contain transition-opacity ease-in-out ${
-                    painted ? "" : "pointer-events-none"
-                  }`}
+                  className="absolute inset-0 size-full cursor-pointer object-contain"
                 />
-              )}
+                {tour.districtsVideo && (
+                  // The districts version, stacked on top: it fades in and out over the clean clip.
+                  <video
+                    ref={paintedRef}
+                    key={`${tour.id}-districts`}
+                    src={paintedSrc}
+                    poster={tour.poster}
+                    muted
+                    playsInline
+                    preload={activated && painted ? "metadata" : "none"}
+                    aria-hidden={!painted || undefined}
+                    aria-label={painted ? `${tour.title}, with the masterplan districts painted on` : undefined}
+                    aria-describedby={painted ? "tour-clip-description" : undefined}
+                    {...playerEvents}
+                    style={{ opacity: painted ? 1 : 0, transitionDuration: reduce ? "0ms" : `${FADE_MS}ms` }}
+                    className={`absolute inset-0 size-full cursor-pointer object-contain transition-opacity ease-in-out ${
+                      painted ? "" : "pointer-events-none"
+                    }`}
+                  />
+                )}
 
-              {/* A large play mark over the poster: a mouse shortcut; the Play button below is the control. */}
-              {!playing && !upNext && !(clip.failed || !src) && (
+                {/* A large play mark over the poster: a mouse shortcut; the Play button below is the control. */}
+                {!playing && !upNext && !(clip.failed || !src) && (
+                  <button
+                    type="button"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    onClick={togglePlay}
+                    className="absolute left-1/2 top-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-linen/95 text-hearth transition-[scale] duration-200 ease-out hover:scale-105 sm:size-24"
+                  >
+                    <Play className="ml-1 size-8 sm:size-9" />
+                  </button>
+                )}
+
+                {(clip.failed || !src) && (
+                  <div className="absolute inset-0 flex items-center justify-center p-6">
+                    <p className="max-w-[32ch] rounded-card bg-linen px-5 py-4 text-center text-muted">
+                      Video unavailable right now. The map and landmarks still work.
+                    </p>
+                  </div>
+                )}
+
+                {/* Show districts: a switch in the video's bottom-right corner (hidden while "Up next" shows). */}
+                {tour.districtsVideo && !upNext && (
+                  <button
+                    type="button"
+                    aria-pressed={painted}
+                    aria-describedby="tour-districts-note"
+                    onClick={toggleDistricts}
+                    className={`${buttonClass("linen", "sm")} absolute bottom-3 right-3 z-[1] aria-pressed:bg-gold aria-pressed:hover:bg-gold/90 sm:bottom-4 sm:right-4`}
+                  >
+                    Show districts
+                  </button>
+                )}
+
+                <div role="status" className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4">
+                  {upNext && (
+                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-card bg-linen px-4 py-3 sm:px-5">
+                      <p className="min-w-0">
+                        <span className="text-muted">Up next: </span>
+                        <span className="font-bold">{upNext.title}</span>
+                      </p>
+                      <button type="button" className={buttonClass("primary", "sm")} onClick={() => select(index + 1, "play")}>
+                        <Play className="size-4" />
+                        Play
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Controls */}
+              <div className="flex items-center gap-2 sm:gap-3">
                 <button
                   type="button"
-                  tabIndex={-1}
-                  aria-hidden="true"
                   onClick={togglePlay}
-                  className="absolute left-1/2 top-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-linen/95 text-hearth transition-[scale] duration-200 ease-out hover:scale-105 sm:size-24"
+                  aria-label={playing ? "Pause" : "Play"}
+                  className={`${iconButton} bg-orange text-hearth hover:bg-orange-hover`}
                 >
-                  <Play className="ml-1 size-8 sm:size-9" />
+                  {playing ? <Pause /> : <Play className="ml-0.5 size-5" />}
                 </button>
+                <TourProgress time={time} duration={duration} landmarks={tour.landmarks} onSeek={seek} />
+                <span className="shrink-0 text-[0.875rem] tabular text-muted sm:text-[0.9375rem]">
+                  {fmt(time)} / {fmt(duration)}
+                </span>
+                {canFullscreen && (
+                  <button
+                    type="button"
+                    onClick={toggleFullscreen}
+                    aria-label={isFullscreen ? "Exit full screen" : "Full screen"}
+                    className={`${iconButton} border-[1.5px] border-hearth text-hearth hover:bg-linen`}
+                  >
+                    {isFullscreen ? <Collapse /> : <Expand />}
+                  </button>
+                )}
+              </div>
+
+              {tour.districtsVideo && (
+                // The line every districts render carries (CLAUDE.md rule 3), as text under the player.
+                <p id="tour-districts-note" className="text-[0.875rem] leading-snug text-muted">
+                  {ILLUSTRATIVE}
+                </p>
               )}
 
-              {(clip.failed || !src) && (
-                <div className="absolute inset-0 flex items-center justify-center p-6">
-                  <p className="max-w-[32ch] rounded-card bg-linen px-5 py-4 text-center text-muted">
-                    Video unavailable right now. The map and landmarks still work.
-                  </p>
+            </div>
+
+            <p className="mt-6 max-w-[80ch] text-[0.875rem] leading-relaxed text-muted group-data-fullscreen/stage:hidden">
+              {mode === "above"
+                ? "Filmed by drone on October 28, 2026. Flight paths are worked out from landmarks matched between the footage and the map, so the drone's position and the direction it faces are approximate. Clips play without sound."
+                : "Filmed September 27, 2026. Routes are matched to the footage by hand; between pinned moments the map marker's position is approximate. Clips play without sound."}
+            </p>
+
+            <div className="mt-6 group-data-fullscreen/stage:hidden">
+              <DistrictLegend districts={mapDistricts} shown={mapDistrictsShown} />
+            </div>
+          </div>
+
+          {/* Side column: the map, the mode switch, this clip's landmarks and the clip list (which scrolls inside on wide screens). */}
+          <aside aria-label="Map and clips" className="min-w-0">
+            <div className="flex flex-col gap-6 rounded-card bg-linen p-4 sm:p-5 group-data-fullscreen/stage:bg-transparent group-data-fullscreen/stage:p-0">
+              {/*
+               * The map, at the top of the column. In full screen it moves to the video's top-right
+               * corner (and can be folded away there). It is rendered once and never remounted.
+               */}
+              <div className="flex flex-col items-end group-data-fullscreen/stage:absolute group-data-fullscreen/stage:right-7 group-data-fullscreen/stage:top-7 group-data-fullscreen/stage:z-10 group-data-fullscreen/stage:w-[clamp(300px,28%,560px)]">
+                <div data-closed={!mapOpen || undefined} className="relative w-full group-data-fullscreen/stage:rounded-[18px] group-data-fullscreen/stage:bg-linen group-data-fullscreen/stage:p-1.5 group-data-fullscreen/stage:data-closed:hidden">
+                  <TourMap
+                    tours={modeTours}
+                    index={index}
+                    time={time}
+                    playing={playing}
+                    reduce={reduce}
+                    start={mapStart}
+                    onSeek={seek}
+                    onSelect={chooseFromMap}
+                    districts={mapDistricts}
+                    showDistricts={mapDistrictsShown}
+                    onToggleDistricts={() => setMapDistrictsShown((s) => !s)}
+                    frameClassName="aspect-[4/3] w-full max-h-[min(60vh,460px)] min-[1100px]:max-h-none group-data-fullscreen/stage:max-h-none"
+                  />
+                  {isFullscreen && (
+                    <button
+                      type="button"
+                      ref={mapOpen ? mapToggleRef : undefined}
+                      onClick={() => {
+                        moveFocus.current = true;
+                        setMapOpen(false);
+                      }}
+                      aria-label="Hide map"
+                      className={`${iconButton} absolute right-3 top-3 z-10 bg-linen text-hearth hover:bg-white`}
+                    >
+                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="size-5">
+                        <path d="M5 10h10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                      </svg>
+                    </button>
+                  )}
+                </div>
+                {isFullscreen && !mapOpen && (
+                  <button
+                    ref={mapToggleRef}
+                    type="button"
+                    onClick={() => {
+                      moveFocus.current = true;
+                      setMapOpen(true);
+                    }}
+                    className={buttonClass("linen", "sm")}
+                  >
+                    Show map
+                  </button>
+                )}
+              </div>
+
+              {/* From above / On the ground */}
+              <div role="group" aria-label="Choose how to see the land" className="grid shrink-0 grid-cols-2 group-data-fullscreen/stage:hidden gap-1 rounded-full bg-sand p-1">
+                {modes.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    aria-pressed={m.id === mode}
+                    onClick={() => chooseMode(m.id)}
+                    className={`h-11 whitespace-nowrap rounded-full px-3 text-[0.9375rem] text-hearth xl:text-base transition-colors duration-150 ease-out ${
+                      m.id === mode ? "bg-gold font-bold" : "font-medium hover:bg-linen"
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+
+              {tour.landmarks.length > 0 && (
+                <div className="shrink-0 group-data-fullscreen/stage:hidden">
+                  <h2 className={columnHeading}>In this clip</h2>
+                  <ol aria-label="Landmarks in this clip" className="mt-2 flex flex-col gap-0.5">
+                    {tour.landmarks.map((l, i) => (
+                      <li key={`${l.t}-${l.label}`}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setActivated(true);
+                            seek(l.t);
+                          }}
+                          aria-current={i === activeLandmark ? "time" : undefined}
+                          className="flex min-h-11 w-full items-baseline gap-3 rounded-[10px] px-3 py-2 text-left text-[0.9375rem] leading-snug transition-colors duration-150 ease-out hover:bg-sand aria-[current=time]:bg-gold"
+                        >
+                          <span className="w-9 shrink-0 font-bold tabular">{fmt(l.t)}</span>
+                          <span className="sr-only">, </span>
+                          <span>{l.label}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
               )}
 
-              <div role="status" className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4">
-                {upNext && (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-card bg-linen px-4 py-3 sm:px-5">
-                    <p className="min-w-0">
-                      <span className="text-muted">Up next: </span>
-                      <span className="font-bold">{upNext.title}</span>
-                    </p>
-                    <button type="button" className={buttonClass("primary", "sm")} onClick={() => select(index + 1, "play")}>
-                      <Play className="size-4" />
-                      Play
-                    </button>
-                  </div>
-                )}
+              <div className="flex min-h-0 flex-1 flex-col group-data-fullscreen/stage:hidden">
+                <h2 className={columnHeading}>
+                  All clips <span className="font-normal text-muted">· {n}</span>
+                </h2>
+                <div ref={clipBoxRef} className="-mx-2 mt-2 overscroll-contain px-2 min-[1100px]:max-h-[min(60vh,560px)] min-[1100px]:overflow-y-auto">
+                  <TourList tours={modeTours} current={index} onSelect={chooseFromList} />
+                </div>
               </div>
             </div>
-
-            {/* Controls */}
-            <div className="flex items-center gap-2 sm:gap-3">
-              <button
-                type="button"
-                onClick={togglePlay}
-                aria-label={playing ? "Pause" : "Play"}
-                className={`${iconButton} bg-orange text-hearth hover:bg-orange-hover`}
-              >
-                {playing ? <Pause /> : <Play className="ml-0.5 size-5" />}
-              </button>
-              <TourProgress time={time} duration={duration} landmarks={tour.landmarks} onSeek={seek} />
-              <span className="shrink-0 text-[0.875rem] tabular text-muted sm:text-[0.9375rem]">
-                {fmt(time)} / {fmt(duration)}
-              </span>
-              {canFullscreen && (
-                <button
-                  type="button"
-                  onClick={toggleFullscreen}
-                  aria-label={isFullscreen ? "Exit full screen" : "Full screen"}
-                  className={`${iconButton} border-[1.5px] border-hearth text-hearth hover:bg-linen`}
-                >
-                  {isFullscreen ? <Collapse /> : <Expand />}
-                </button>
-              )}
-            </div>
-
-            {tour.districtsVideo && (
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <button
-                  type="button"
-                  aria-pressed={painted}
-                  aria-describedby="tour-districts-note"
-                  onClick={toggleDistricts}
-                  className={`${buttonClass("secondary", "sm")} aria-pressed:bg-gold aria-pressed:hover:bg-gold/80`}
-                >
-                  Show districts
-                </button>
-                <p id="tour-districts-note" className="min-w-0 flex-1 basis-[28ch] text-[0.875rem] leading-snug text-muted">
-                  {ILLUSTRATIVE}
-                </p>
-              </div>
-            )}
-          </div>
-
-          <div className="flex min-h-[320px] min-w-0 flex-col">
-            <TourMap
-              tours={modeTours}
-              index={index}
-              time={time}
-              playing={playing}
-              reduce={reduce}
-              start={mapStart}
-              onSeek={seek}
-              onSelect={chooseFromMap}
-              districts={mapDistricts}
-            />
-          </div>
-        </div>
-
-        {/* Landmarks */}
-        {tour.landmarks.length > 0 && (
-          <div role="group" aria-label="Landmarks in this clip" className="mt-5 flex flex-wrap gap-2 sm:mt-6">
-            {tour.landmarks.map((l, i) => (
-              <button
-                key={`${l.t}-${l.label}`}
-                type="button"
-                onClick={() => {
-                  setActivated(true);
-                  seek(l.t);
-                }}
-                aria-current={i === activeLandmark ? "time" : undefined}
-                className={`inline-flex min-h-11 items-center gap-2.5 rounded-chip px-3.5 py-2 text-left text-[0.9375rem] leading-snug transition-[background-color,filter] duration-150 ease-out hover:brightness-[0.96] aria-[current=time]:bg-gold ${chipTints[i % chipTints.length]}`}
-              >
-                <span className="font-bold tabular">{fmt(l.t)}</span>
-                <span className="sr-only">, </span>
-                <span>{l.label}</span>
-              </button>
-            ))}
-          </div>
-        )}
-
-        <p className="mt-6 max-w-[80ch] text-[0.875rem] leading-relaxed text-muted">
-          {mode === "above"
-            ? "Filmed by drone on October 28, 2026. Flight paths are worked out from landmarks matched between the footage and the map, so the drone's position and the direction it faces are approximate. Clips play without sound."
-            : "Filmed September 27, 2026. Routes are matched to the footage by hand; between pinned moments the map marker's position is approximate. Clips play without sound."}
-        </p>
-
-        {/* All clips */}
-        <h2 className="sr-only">All clips</h2>
-        <div className="mt-10 sm:mt-14">
-          <TourList tours={modeTours} current={index} onSelect={chooseFromList} />
+          </aside>
         </div>
       </div>
     </section>
