@@ -9,7 +9,8 @@ import { WhatsPlannedHere } from "@/components/district/WhatsPlannedHere";
 import { ResearchCallout } from "@/components/research/ResearchCallout";
 import { DoorwayCards } from "@/components/site/DoorwayCards";
 import { districts, getDistrict, PLAN_VIEWBOX, polyToPath } from "@/lib/districts";
-import { getPlaceImage, PLAN_IMAGE_DIR } from "@/lib/place-images";
+import { districtCoverImage, getPlaceImage, PLAN_IMAGE_DIR } from "@/lib/place-images";
+import { districtVideo } from "@/lib/district-video";
 import { districtResearch, getReport } from "@/lib/research";
 
 export function generateStaticParams() {
@@ -99,7 +100,14 @@ async function District({ params }: { params: PageProps<"/districts/[slug]">["pa
           <ResearchCallout slug={research.slug} size="large" />
         </div>
       )}
-      <NextDistrict slug={next.slug} n={next.n} name={next.name} color={next.color} />
+      <NextDistrict
+        slug={next.slug}
+        n={next.n}
+        name={next.name}
+        color={next.color}
+        image={districtCoverImage(next.key, next.heroPlaces, next.places)}
+        still={districtVideo(next.slug)?.still}
+      />
       <DoorwayCards />
     </>
   );
