@@ -28,8 +28,20 @@ export type Place = { name: string; text: string };
  * Dec 15, 2026; see `masterplanMaps` in districts.json's _meta). `numbered[i]` is the place marked
  * with the circled number i + 1 on the map; `areas` are legend lines without a number. The image is
  * found by district slug and `id` in lib/district-maps.ts.
+ * `intro` (optional) is the sheet's lead text, shown above the legend; `groups` (optional) are headed
+ * lists from the sheet, such as Heritage Grove's club house amenities (page 10). A legend line with an
+ * empty `text` shows its name alone.
  */
-export type MasterplanMap = { id: string; title: string; alt: string; areas: Place[]; numbered: Place[] };
+export type MasterplanGroup = { name: string; intro?: string; items: string[] };
+export type MasterplanMap = {
+  id: string;
+  title: string;
+  alt: string;
+  intro?: string;
+  areas: Place[];
+  numbered: Place[];
+  groups?: MasterplanGroup[];
+};
 
 /**
  * A painted area inside a district, in another color, as on the July 2026 masterplan: Apple Blossom
