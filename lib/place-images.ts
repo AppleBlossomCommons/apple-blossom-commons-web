@@ -332,6 +332,35 @@ const placeImages: Partial<Record<DistrictKey, Record<string, PlaceImage>>> = {
       ready: true,
     },
   },
+  // Harvest Crossing (Dec 18, 2026): Gemini, from
+  // Claude outputs/image-prompts-harvest-crossing-2026-12-18.md, 1248 × 832; originals in
+  // reference/plan-image-originals/. Homes for people who work in Chelan, so the people are working-age adults.
+  harvest: {
+    "Apartments near the village": {
+      label: "AI image: three-storey apartment building on a walking path, a nurse walking home and a man wheeling a bicycle",
+      fill: "#F2EADF",
+      file: "harvest-apartments.webp",
+      source: "ai",
+      alt: "Illustrative concept of a modern three-storey stone and charcoal apartment building with small balconies along a walking path, where a nurse in scrubs walks home with a tote bag and a man wheels his bicycle with a bag of groceries, beside a trail through native grasses and pines.",
+      ready: true,
+    },
+    Townhomes: {
+      label: "AI image: row of two-storey townhomes on a planted lane, a man home from work and a neighbor watering her garden",
+      fill: "#F2EADF",
+      file: "harvest-townhomes.webp",
+      source: "ai",
+      alt: "Illustrative concept of a row of modern two-storey stone and charcoal townhomes with balconies on a planted lane, where a man home from work sets down his bag at the door as his partner greets him holding their toddler, and a neighbor waters her front garden, with pine-covered hills and the lake beyond.",
+      ready: true,
+    },
+    "Live-work zone": {
+      label: "AI image: two-storey live-work buildings with ground-floor studios, a potter and a designer at work",
+      fill: "#F2EADF",
+      file: "harvest-live-work.webp",
+      source: "ai",
+      alt: "Illustrative concept of modern two-storey live-work buildings on a quiet lane, with a potter at her wheel and a designer at his drafting table in glass-fronted ground-floor studios, homes with balconies above, and a woman carrying flowers into the next studio.",
+      ready: true,
+    },
+  },
   // Summit Recreation Park (Dec 4, 2026). AI images upscaled from 1264 × 848 (originals in
   // reference/plan-image-originals/, prefixed "summit-"), except the sports fields, a photo of the
   // existing fields whose source and license are still to record.
