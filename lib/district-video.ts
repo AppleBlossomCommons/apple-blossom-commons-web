@@ -28,6 +28,7 @@ const stills: Record<string, StaticImageData> = {
 const versions: Record<string, number> = {
   "summit-recreation-park": 3, // Dec 7, 2026: thin borders, steady labels, districts fade out to show the ball fields
   "wine-village": 2, // Dec 15, 2026: brighter fill, no floating name label
+  "apple-blossom-residence": 2, // Dec 18, 2026: brighter fill, no floating name label, color fades out at the end
 };
 
 /**
@@ -39,6 +40,7 @@ const versions: Record<string, number> = {
 const photosAt: Record<string, number> = {
   "wine-village": 12, // v2: the pink fades out from 13.5s to 14.6s; the clip ends at 15.1s
   "wellness-district": 8, // the pink fades out from 9.5s to 10.4s; the clip ends at 15.1s
+  "apple-blossom-residence": 14.5, // v2: the color fades out from 18s to 20s; the clip ends at 20.05s. Owner, Dec 18: earlier than 16.5
 };
 
 const base =

@@ -295,6 +295,43 @@ const placeImages: Partial<Record<DistrictKey, Record<string, PlaceImage>>> = {
       ready: true,
     },
   },
+  // Apple Blossom Residence (Dec 18, 2026): Gemini, from
+  // Claude outputs/image-prompts-apple-blossom-residence-2026-12-17.md, 1248 × 832; originals in
+  // reference/plan-image-originals/. Not senior housing, so the people are of all ages.
+  abr: {
+    Townhomes: {
+      label: "AI image: row of modern family townhomes on a landscaped lane, a father with his children on a bike and a scooter",
+      fill: "#EFEAE5",
+      file: "residence-townhomes.webp",
+      source: "ai",
+      alt: "Illustrative concept of a row of modern stone and charcoal family townhomes with balconies along a landscaped lane, where a father walks beside his daughter on a bicycle and her brother on a scooter, and a woman waves up to a neighbor on a balcony.",
+      ready: true,
+    },
+    Apartments: {
+      label: "AI image: four-storey apartment building beside a courtyard lawn, a young family on a picnic blanket",
+      fill: "#EFEAE5",
+      file: "residence-apartments.webp",
+      source: "ai",
+      alt: "Illustrative concept of a modern four-storey stone and glass apartment building with balconies, beside a courtyard lawn where a young family sits on a picnic blanket and two children play on a timber balance beam.",
+      ready: true,
+    },
+    "Detached homes": {
+      label: "AI image: private backyard of a single-storey modern home, a family playing ball with their dog",
+      fill: "#EFEAE5",
+      file: "residence-detached-homes.webp",
+      source: "ai",
+      alt: "Illustrative concept of the private backyard of a modern single-storey stone and glass home behind a slatted wood fence, where a mother and son kick a ball with their dog while the father sets the table on the covered terrace.",
+      ready: true,
+    },
+    "Green buffers": {
+      label: "AI image: gravel path through native grasses and pines, a jogger and a couple walking a dog",
+      fill: "#EFEAE5",
+      file: "residence-green-buffers.webp",
+      source: "ai",
+      alt: "Illustrative concept of a gravel path through native grasses, sage and pines, where a woman jogs and a couple walks a small dog, with low modern homes among the trees and the lake and hills beyond.",
+      ready: true,
+    },
+  },
   // Summit Recreation Park (Dec 4, 2026). AI images upscaled from 1264 × 848 (originals in
   // reference/plan-image-originals/, prefixed "summit-"), except the sports fields, a photo of the
   // existing fields whose source and license are still to record.

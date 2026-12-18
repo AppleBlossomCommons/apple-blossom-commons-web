@@ -100,6 +100,10 @@ async function District({ params }: { params: PageProps<"/districts/[slug]">["pa
           <ResearchCallout slug={research.slug} size="large" />
         </div>
       )}
+      {/* The Next district card has no top space of its own; "At a glance" or the research card
+          usually gives it. A district with neither (Apple Blossom Residence, Dec 18, 2026) gets the
+          research card's bottom space, so the card doesn't sit right under the concept note. */}
+      {!glance && !research && <div aria-hidden="true" className="h-[clamp(64px,7vw,88px)]" />}
       <NextDistrict
         slug={next.slug}
         n={next.n}

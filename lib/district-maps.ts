@@ -5,6 +5,7 @@ import wellnessMap from "@/public/images/districts/wellness-district-map.webp";
 import orchardGroveMap from "@/public/images/districts/orchard-grove-map.webp";
 import heritageOverview from "@/public/images/districts/heritage-grove-map-overview.webp";
 import heritageCore from "@/public/images/districts/heritage-grove-map-core.webp";
+import residenceMap from "@/public/images/districts/apple-blossom-residence-map.webp";
 
 /**
  * Images for `masterplanMaps` in data/districts.json, by district slug and map id. They are cut from
@@ -18,6 +19,7 @@ const images: Record<string, StaticImageData> = {
   "orchard-grove/overview": orchardGroveMap,
   "heritage-grove/overview": heritageOverview,
   "heritage-grove/core": heritageCore,
+  "apple-blossom-residence/overview": residenceMap,
 };
 
 export function masterplanMapImage(slug: string, id: string): StaticImageData | undefined {
