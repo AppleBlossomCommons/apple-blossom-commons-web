@@ -5,7 +5,7 @@ import type { MasterplanMap, Place } from "@/lib/districts";
 
 /**
  * "On the masterplan" (owner request, Dec 15, 2026): maps cut from the masterplan's district sheets
- * (the Wine Village's pages 4 and 5; the Wellness District's page 7 from Dec 17, 2026), each with its legend as text, so the legend is the map's HTML
+ * (the Wine Village's pages 4 and 5; the Wellness District's page 7 and Orchard Grove's page 8 from Dec 17, 2026), each with its legend as text, so the legend is the map's HTML
  * equivalent. Numbered lines carry the same circled numbers as the map. Shown above "What's planned
  * here"; districts without `masterplanMaps` skip the section.
  *

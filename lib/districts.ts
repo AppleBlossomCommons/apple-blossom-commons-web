@@ -122,6 +122,27 @@ function glanceFor(key: DistrictKey, publicFacts: string[], glance: string[]): s
   return glance;
 }
 
+/**
+ * Home counts (`homeCounts` in districts.json, Dec 17, 2026; Orchard Grove so far): each count is
+ * stored once, with its source, and filled into `{homes.<type>}` in the district's publicFacts,
+ * glanceFacts and places. A placeholder with no count, or one left over, fails the build.
+ */
+type HomeCounts = Record<string, number | string>;
+
+function fillHomes(key: DistrictKey, text: string, counts: HomeCounts | undefined): string {
+  const filled = text.replace(/\{homes\.([a-z]+)\}/g, (_, type: string) => {
+    const n = counts?.[type];
+    if (typeof n !== "number") throw new Error(`District "${key}": "{homes.${type}}" has no number in its homeCounts in districts.json`);
+    return String(n);
+  });
+  if (/[{}]/.test(filled)) throw new Error(`District "${key}": unfilled placeholder in "${text}"`);
+  return filled;
+}
+
+function homes(d: unknown): HomeCounts | undefined {
+  return (d as { homeCounts?: HomeCounts }).homeCounts;
+}
+
 /** `heroPlaces` must each name one of the district's places, so a typo fails the build. */
 function heroPlacesFor(key: DistrictKey, places: Place[], names: string[]): string[] {
   for (const name of names) {
@@ -149,9 +170,9 @@ export const districts: District[] = districtData.districts.map((d) => {
     color: d.color,
     summary: d.summary,
     sheetDescription: d.sheetDescription,
-    publicFacts: d.publicFacts,
-    glanceFacts: glanceFor(key, d.publicFacts, d.glanceFacts),
-    places: d.places,
+    publicFacts: d.publicFacts.map((f) => fillHomes(key, f, homes(d))),
+    glanceFacts: glanceFor(key, d.publicFacts, d.glanceFacts).map((f) => fillHomes(key, f, homes(d))),
+    places: d.places.map((p) => ({ ...p, text: fillHomes(key, p.text, homes(d)) })),
     heroPlaces: heroPlacesFor(key, d.places, (d as { heroPlaces?: string[] }).heroPlaces ?? []),
     masterplanMaps: (d as { masterplanMaps?: MasterplanMap[] }).masterplanMaps ?? [],
     status: d.status,
