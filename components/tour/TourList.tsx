@@ -29,7 +29,7 @@ export function DistrictsTag() {
 }
 
 /**
- * The ruled list of all clips (docs/13 §7, §10): an <ol> of buttons on the sand stage. The
+ * The ruled list of all clips (docs/13 §7, §10): an <ol> of buttons in the side column. The
  * selected row has a gold tint and aria-current. Memoized so it doesn't redraw as the video plays.
  */
 export const TourList = memo(function TourList({
@@ -42,14 +42,14 @@ export const TourList = memo(function TourList({
   onSelect: (index: number) => void;
 }) {
   return (
-    <ol className="border-b border-hearth/15 min-[900px]:columns-2 min-[900px]:gap-x-10 min-[900px]:border-b-0">
+    <ol>
       {tours.map((t, i) => (
-        <li key={t.id} className="break-inside-avoid border-t border-hearth/15">
+        <li key={t.id} className="border-t border-hearth/12 first:border-t-0">
           <button
             type="button"
             onClick={() => onSelect(i)}
             aria-current={i === current ? "true" : undefined}
-            className="group flex min-h-16 w-full items-baseline gap-4 px-3 py-3.5 text-left transition-colors duration-150 ease-out hover:bg-linen aria-[current=true]:bg-gold/35"
+            className="group flex min-h-14 w-full items-baseline gap-3 rounded-[10px] px-2.5 py-3 text-left transition-colors duration-150 ease-out hover:bg-sand aria-[current=true]:bg-gold/40"
           >
             <span className="w-6 shrink-0 text-[0.9375rem] font-bold tabular text-muted group-aria-[current=true]:text-hearth">
               {String(t.order).padStart(2, "0")}

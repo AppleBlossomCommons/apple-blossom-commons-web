@@ -61,7 +61,7 @@ L.tileLayer(`${STATIC}arcgis/streets/static/tile/{z}/{y}/{x}?token=${KEY}`,
   { tileSize: 512, zoomOffset: -1, maxNativeZoom: 19, maxZoom: 20, attribution: `${POWERED} | Esri, TomTom, Garmin, FAO, NOAA, USGS, © OpenStreetMap contributors` });
 ```
 
-- **Attribution is a license condition.** Keep Leaflet's attribution control visible at the bottom right of the map, restyled in the site's sans at 12px, hearth on linen at 90% opacity. Don't hide or collapse it. Call `map.attributionControl.setPrefix(false)`.
+- **Attribution is a license condition.** Keep Leaflet's attribution control visible at the bottom right of the map, restyled in the site's sans at 12px, hearth on linen at 90% opacity. Don't hide it. It is one line, shortened at its end so "Powered by Esri" always shows, and opens in full on hover or keyboard focus (Esri Leaflet's own pattern; owner-approved layout, Dec 18, 2026). Call `map.attributionControl.setPrefix(false)`.
 - **Check on first run** that the labels overlay lines up with the imagery and isn't blurry at zoom 17–19. If it is, adjust `maxNativeZoom` on that layer only.
 - The Satellite/Streets switch is optional. If it stays, build it as the site's segmented control rather than Leaflet's layer control.
 - Starting view: `config.siteCenter`, `config.siteZoom`. Fit to the active route with 40px padding and max zoom 18.
@@ -97,13 +97,15 @@ The source of truth is what has shipped: `app/globals.css` tokens, `components/s
 | Marker | blossom-pink dot, pulsing | Hearth dot with a linen 3px ring and a linen heading arrow. **No pulse.** |
 | Landmark dots and ticks | blossom pink | Orange dots with a hearth 1.5px stroke on the map. Progress-bar ticks in hearth at 60%. |
 | Landmark chips | pink-bordered pills | Sand-on-linen pills, `--radius-chip`, mono time and sans label. The chip whose moment is playing gets a gold fill. |
-| Buttons (Previous/Next, Follow, Whole route) | grey/green | `buttonClass("secondary","sm")`. Follow is a pressed toggle (`aria-pressed`) with a gold fill when on. |
+| Buttons (District map) | grey/green | `buttonClass("secondary","sm")`. District map is a pressed toggle (`aria-pressed`) with a gold fill when on. |
 | Progress bar | green fill | Rail in `line`, fill in hearth, knob linen with a 2px hearth ring. |
 | Map controls and attribution | Leaflet default | Restyled: linen buttons, hearth icons, no shadow, 12px sans attribution. |
 
+**Layout (owner decisions, Dec 18, 2026).** At 1100px and wider: the video fills the main column, and a side column holds the map (with its District map switch), the From above / On the ground switch, the clip's landmarks ("In this clip") and the mode's clips ("All clips", scrolling inside the column). In full screen the video fills the screen and the map moves to its top-right corner, where Hide map / Show map can fold it away. Previous/Next were dropped: the side list replaces them, and "Up next" still appears when a clip ends. Follow and Whole route were dropped too: the map always follows the marker. On aerial clips with a districts version, Show districts sits in the video's bottom-right corner (it hides while "Up next" shows), and the illustrative line sits under the controls. "Across the land toward the hospital campus" is aerial clip 1, so the page opens on it. Below 1100px everything stacks: heading, video, controls, then the column.
+
 ## 8. Behavior to keep, change, or drop
 
-**Keep:** the synced marker and travelled line, click-route-to-seek, landmark chips and ticks that seek, Previous/Next, the "Up next" prompt when a clip ends, Follow / Whole route, deep links (`/tour#isenhart-edwin`, update with `history.replaceState`), and the keyboard slider (←/→ ±5 s, Home/End).
+**Keep:** the synced marker and travelled line, click-route-to-seek, landmarks and progress ticks that seek, the "Up next" prompt when a clip ends, deep links (`/tour#isenhart-edwin`, update with `history.replaceState`), and the keyboard slider (←/→ ±5 s, Home/End).
 
 **Change:** use custom controls instead of native video controls: play/pause, the progress slider, current time / duration, and fullscreen. That keeps the dark native control bar off the page. Selecting a tour from the list autoplays (it's a user gesture), **except under reduced motion, where video never autoplays**. Map pans jump instead of animating under reduced motion.
 

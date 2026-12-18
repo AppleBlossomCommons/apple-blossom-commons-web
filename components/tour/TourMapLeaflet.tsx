@@ -26,9 +26,6 @@ export type TourMapProps = {
   index: number;
   time: number;
   playing: boolean;
-  follow: boolean;
-  /** Increases each time the visitor asks for the whole route. */
-  fitRequest: number;
   reduce: boolean;
   start: { center: LatLng; zoom: number };
   onSeek: (t: number) => void;
@@ -47,7 +44,7 @@ type Active = {
 };
 
 export function TourMapLeaflet(props: TourMapProps) {
-  const { apiKey, tours, index, time, playing, follow, fitRequest, reduce, start, showDistricts } = props;
+  const { apiKey, tours, index, time, playing, reduce, start, showDistricts } = props;
   const el = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const otherLayer = useRef<L.LayerGroup | null>(null);
@@ -241,26 +238,19 @@ export function TourMapLeaflet(props: TourMapProps) {
     const view = icon?.querySelector<SVGElement>(".tour-marker-view");
     if (view && look !== null) view.style.transform = `rotate(${look}deg)`;
     if (timeline.path.pts.length >= 2) a.travelled.setLatLngs(timeline.path.slice(0, pos.m));
-    // Pan only when the marker nears the edge, so pressing Play doesn't move a freshly fitted view.
-    if (follow && playing && !map.getBounds().pad(-0.08).contains(pos.ll)) {
+    // The map always follows the marker. It pans only when the marker nears the edge, so pressing
+    // Play doesn't move a freshly fitted view.
+    if (playing && !map.getBounds().pad(-0.08).contains(pos.ll)) {
       map.panTo(pos.ll, { animate: !reduce, duration: 0.6 });
     }
-  }, [time, timeline, follow, playing, reduce, index]);
+  }, [time, timeline, playing, reduce, index]);
 
   // Show or hide the districts (the fade is in tour-map.css).
   useEffect(() => {
     mapRef.current?.getPane("districts")?.toggleAttribute("data-hidden", !showDistricts);
   }, [showDistricts]);
 
-  // "Whole route".
-  useEffect(() => {
-    if (fitRequest > 0 && mapRef.current) {
-      autoView.current = true;
-      fitToRoute(mapRef.current, timeline.path.pts as LatLng[], live.current.reduce, maxZoomRef.current);
-    }
-  }, [fitRequest, timeline]);
-
-  return <div ref={el} role="region" aria-label="Map of the tour route" className="tour-map size-full min-h-[380px] lg:min-h-[320px]" />;
+  return <div ref={el} role="region" aria-label="Map of the tour route" className="tour-map size-full" />;
 }
 
 /** Each district in its color with a linen edge, its painted areas on top, and its number. */
