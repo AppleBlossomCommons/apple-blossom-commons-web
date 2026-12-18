@@ -135,7 +135,7 @@ function glanceFor(key: DistrictKey, publicFacts: string[], glance: string[]): s
 }
 
 /**
- * Home counts (`homeCounts` in districts.json, Dec 17, 2026; Orchard Grove so far): each count is
+ * Home counts (`homeCounts` in districts.json, Dec 17, 2026; Orchard Grove, Apple Blossom Residence and Harvest Crossing): each count is
  * stored once, with its source, and filled into `{homes.<type>}` in the district's publicFacts,
  * glanceFacts and places. A placeholder with no count, or one left over, fails the build.
  */
