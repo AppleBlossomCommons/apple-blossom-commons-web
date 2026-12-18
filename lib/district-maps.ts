@@ -9,6 +9,7 @@ import residenceMap from "@/public/images/districts/apple-blossom-residence-map.
 import harvestMap from "@/public/images/districts/harvest-crossing-map.webp";
 import summitMap from "@/public/images/districts/summit-recreation-park-map.webp";
 import discoveryMap from "@/public/images/districts/discovery-commons-map.webp";
+import preserveMap from "@/public/images/districts/orchard-preserve-map.webp";
 
 /**
  * Images for `masterplanMaps` in data/districts.json, by district slug and map id. They are cut from
@@ -26,6 +27,7 @@ const images: Record<string, StaticImageData> = {
   "harvest-crossing/overview": harvestMap,
   "summit-recreation-park/overview": summitMap,
   "discovery-commons/overview": discoveryMap,
+  "orchard-preserve/overview": preserveMap,
 };
 
 export function masterplanMapImage(slug: string, id: string): StaticImageData | undefined {

@@ -363,6 +363,35 @@ const placeImages: Partial<Record<DistrictKey, Record<string, PlaceImage>>> = {
       ready: true,
     },
   },
+  // Orchard Preserve (Dec 18, 2026): Gemini, from
+  // Claude outputs/image-prompts-orchard-preserve-2026-12-18.md, 1248 × 832; originals in
+  // reference/plan-image-originals/. Open land for every generation, so the people range from children to seventies.
+  preserve: {
+    "Green space": {
+      label: "AI image: open golden hillside with scattered pines, an older couple on a bench and a father and daughter flying a kite",
+      fill: "#E3F1E8",
+      file: "preserve-green-space.webp",
+      source: "ai",
+      alt: "Illustrative concept of open, golden hillside with sagebrush, yellow wildflowers and scattered ponderosa pines, where an older couple sits on a stone and wood bench and a father and daughter fly a kite beside a winding path that leads to a few modern stone-and-glass homes.",
+      ready: true,
+    },
+    "Common areas": {
+      label: "AI image: modern open-sided pavilion with a stone wall, three generations sharing a picnic and neighbors at the next table",
+      fill: "#E3F1E8",
+      file: "preserve-common-areas.webp",
+      source: "ai",
+      alt: "Illustrative concept of a modern open-sided pavilion with a flat wood-lined roof, slim steel posts and a stacked-stone wall among pines, where three generations of a family share a meal at one table and neighbors talk at the next, with golden hills and the lake beyond.",
+      ready: true,
+    },
+    "Bike trails": {
+      label: "AI image: paved trail winding across a golden hillside above the lake, a woman and her grandson cycling and a man walking his dog",
+      fill: "#E3F1E8",
+      file: "preserve-bike-trails.webp",
+      source: "ai",
+      alt: "Illustrative concept of a paved trail winding across a golden hillside with sagebrush and ponderosa pines, where a woman and her grandson ride bicycles and a man walks his dog, past a few modern homes above the lake.",
+      ready: true,
+    },
+  },
   // Summit Recreation Park (Dec 4, 2026). AI images upscaled from 1264 × 848 (originals in
   // reference/plan-image-originals/, prefixed "summit-"), except the sports fields, a photo of the
   // existing fields whose source and license are still to record.
