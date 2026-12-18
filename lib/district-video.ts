@@ -38,6 +38,7 @@ const versions: Record<string, number> = {
  */
 const photosAt: Record<string, number> = {
   "wine-village": 12, // v2: the pink fades out from 13.5s to 14.6s; the clip ends at 15.1s
+  "wellness-district": 8, // the pink fades out from 9.5s to 10.4s; the clip ends at 15.1s
 };
 
 const base =

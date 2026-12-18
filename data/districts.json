@@ -183,6 +183,10 @@
           "text": "Small delivery robots could one day bring prescriptions from a pharmacy to residents' doors, so a refill doesn't mean a trip. Autonomous mobility pilots and more advanced robotics could follow when the technology and operating arrangements are ready."
         }
       ],
+      "heroPlaces": [
+        "Medical assisted living",
+        "Clinics and therapy"
+      ],
       "masterplanMaps": [
         {
           "id": "overview",

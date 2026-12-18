@@ -109,6 +109,52 @@ const placeImages: Partial<Record<DistrictKey, Record<string, PlaceImage>>> = {
       ready: true,
     },
   },
+  // Wellness District (Dec 17, 2026): Gemini, from Claude outputs/image-prompts-wellness-2026-12-17.md,
+  // 1248 × 832; originals in reference/plan-image-originals/. The medical campus is generic on purpose
+  // (no name or logo; Lake Chelan Health is a neighbor only). The shuttle is self-driving with no driver
+  // (owner request, Dec 17, 2026): a later phase, as the card's text says.
+  wellness: {
+    "Clinics and therapy": {
+      label: "AI image: physical therapy studio, therapist beside an older man at wooden parallel bars",
+      fill: "#FFE1ED",
+      file: "wellness-clinics-therapy.webp",
+      source: "ai",
+      alt: "Illustrative concept of a bright physical therapy studio, where a therapist walks beside an older man at wooden parallel bars while an older woman exercises with resistance bands, with pines and the lake outside the tall windows.",
+      ready: true,
+    },
+    "Medical assisted living": {
+      label: "AI image: assisted living common room, nurse kneeling beside a resident by the window",
+      fill: "#ECE7FC",
+      file: "wellness-medical-assisted-living.webp",
+      source: "ai",
+      alt: "Illustrative concept of a sunny assisted living common room, where a nurse kneels to talk with a smiling resident by the window while two neighbors share tea behind them, near a stone fireplace.",
+      ready: true,
+    },
+    "A short walk to the hospital campus": {
+      label: "AI image: older couple walking a landscaped path toward a low timber-and-stone medical building",
+      fill: "#EAF6CF",
+      file: "wellness-short-walk.webp",
+      source: "ai",
+      alt: "Illustrative concept of an older couple walking arm in arm along a lavender-lined path toward a nearby timber-and-stone medical building, with pine-dotted golden hills and the lake beyond.",
+      ready: true,
+    },
+    "Electric shuttles to the hospital": {
+      label: "AI image: small self-driving electric shuttle at a level stop, older couple boarding",
+      fill: "#EAF6FD",
+      file: "wellness-electric-shuttle.webp",
+      source: "ai",
+      alt: "Illustrative concept of a small self-driving electric shuttle stopped beside a landscaped path, as an older woman steps aboard and an older man with a cane waits, with cottages, pines and the lake behind.",
+      ready: true,
+    },
+    "Prescriptions delivered by robot": {
+      label: "AI image: small wheeled delivery robot on a cottage front walk, resident lifting out a pharmacy bag",
+      fill: "#FFF2B3",
+      file: "wellness-prescription-robot.webp",
+      source: "ai",
+      alt: "Illustrative concept of a small wheeled delivery robot on a cottage front walk, its lid open as an older woman lifts out her prescription bag.",
+      ready: true,
+    },
+  },
   // Heritage Grove (docs/14, 8.3, slots H1–H10). The pack gives no alt text here, so these are drafts:
   // stock for the four levels of care (people OK, with model releases), AI with no people for the spaces.
   heritage: {
@@ -259,6 +305,23 @@ const placeImages: Partial<Record<DistrictKey, Record<string, PlaceImage>>> = {
 
 export function getPlaceImage(district: DistrictKey, placeName: string): PlaceImage | undefined {
   return placeImages[district]?.[placeName];
+}
+
+/**
+ * One picture standing for a district, for the "Next district" card: the first of its hero photos
+ * (`heroPlaces`), else the first of its places whose picture is ready. Before/after pairs are skipped.
+ * Undefined when the district has no picture yet.
+ */
+export function districtCoverImage(
+  district: DistrictKey,
+  heroPlaces: string[],
+  places: { name: string }[],
+): { src: string } | undefined {
+  for (const name of [...heroPlaces, ...places.map((p) => p.name)]) {
+    const image = getPlaceImage(district, name);
+    if (image?.ready && image.file) return { src: `${image.dir ?? PLAN_IMAGE_DIR}/${image.file}` };
+  }
+  return undefined;
 }
 
 /**
