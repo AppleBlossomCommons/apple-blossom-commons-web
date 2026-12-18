@@ -2,7 +2,7 @@
   "_meta": {
     "asOf": "2026-10-28",
     "source": "July 2026 masterplan (jeffrey mak: architect ltd) and the Aug 25, 2026 plan stats workbook, via the Apple Blossom Commons research project",
-    "note": "All figures are planning concepts. 'publicFacts' and 'places' may be shown on the site; 'internalNotes' must never be rendered. Keys match data/district-geometry-v1.json. 'places' are named places and ideas from the July 2026 masterplan, shown under 'What's planned here' (docs/11-plan-and-districts-content.md). A text ending in '(concept)' is shown with that word muted. 'glanceFacts' (Dec 4, 2026) picks which 'publicFacts' lines the district page's 'At a glance' shows: figures, location and status, not lines that only name a place. Each must match a 'publicFacts' line exactly (checked in lib/districts.ts); the Plan page still shows all 'publicFacts'. 'sheetDescription' (Dec 12, 2026) is the district's line from the legend on page 3 ('Districts') of the July 2026 masterplan PDF, approved by Andy and shown word for word on The Plan page; only two spelling fixes were made ('wineries', 'seniors'). Don't rewrite it without Andy's approval. 'heroPlaces' (Dec 16, 2026) names up to two 'places' whose photos join the mini-map in the hero's slideshow; the names must match 'places' exactly (checked in lib/districts.ts). 'masterplanMaps' (Dec 15, 2026; Wine Village and, from Dec 17, Wellness District, Orchard Grove, Heritage Grove, Apple Blossom Residence and Harvest Crossing) are maps cut from the masterplan's district sheets (pages 4 and 5 for the Wine Village, page 7 for the Wellness District, page 8 for Orchard Grove, pages 9 and 10 for Heritage Grove, page 12 for Apple Blossom Residence, page 13 for Harvest Crossing), shown on the district page above 'What's planned here' with their legends as text. 'numbered' lines match the circled numbers on the map, in order; 'areas' are legend lines without a number; an empty 'text' shows the name alone. Optional 'intro' is the sheet's lead text, shown above the legend; optional 'groups' are headed lists from the sheet (Heritage Grove's club house amenities, page 10). The text is the architect's legend with light edits for the public copy rules, approved by the owner (docs/11, section 2.3). 'homeCounts' (Dec 17, 2026; Orchard Grove, Apple Blossom Residence and, from Dec 18, Harvest Crossing) stores the district's home counts once, with a source id from data/sources.json; lib/districts.ts fills them into '{homes.<type>}' in the district's publicFacts, glanceFacts and places.",
+    "note": "All figures are planning concepts. 'publicFacts' and 'places' may be shown on the site; 'internalNotes' must never be rendered. Keys match data/district-geometry-v1.json. 'places' are named places and ideas from the July 2026 masterplan, shown under 'What's planned here' (docs/11-plan-and-districts-content.md). A text ending in '(concept)' is shown with that word muted. 'glanceFacts' (Dec 4, 2026) picks which 'publicFacts' lines the district page's 'At a glance' shows: figures, location and status, not lines that only name a place. Each must match a 'publicFacts' line exactly (checked in lib/districts.ts); the Plan page still shows all 'publicFacts'. 'sheetDescription' (Dec 12, 2026) is the district's line from the legend on page 3 ('Districts') of the July 2026 masterplan PDF, approved by Andy and shown word for word on The Plan page; only two spelling fixes were made ('wineries', 'seniors'). Don't rewrite it without Andy's approval. 'heroPlaces' (Dec 16, 2026) names up to two 'places' whose photos join the mini-map in the hero's slideshow; the names must match 'places' exactly (checked in lib/districts.ts). 'masterplanMaps' (Dec 15, 2026; Wine Village and, from Dec 17, Wellness District, Orchard Grove, Heritage Grove, Apple Blossom Residence and Harvest Crossing) are maps cut from the masterplan's district sheets (pages 4 and 5 for the Wine Village, page 7 for the Wellness District, page 8 for Orchard Grove, pages 9 and 10 for Heritage Grove, page 12 for Apple Blossom Residence, page 13 for Harvest Crossing), shown on the district page above 'What's planned here' with their legends as text. 'numbered' lines match the circled numbers on the map, in order; 'areas' are legend lines without a number; an empty 'text' shows the name alone. Optional 'intro' is the sheet's lead text, shown above the legend; optional 'groups' are headed lists from the sheet (Heritage Grove's club house amenities, page 10). The text is the architect's legend with light edits for the public copy rules, approved by the owner (docs/11, section 2.3). 'feature' (Dec 18, 2026; Discovery Commons only) is a headed list with one picture, from page 18 of the July 16, 2026 masterplan; a district with it shows it instead of 'What's planned here', and its 'places' stay for The Plan page (docs/11, section 2.1). 'homeCounts' (Dec 17, 2026; Orchard Grove, Apple Blossom Residence and, from Dec 18, Harvest Crossing) stores the district's home counts once, with a source id from data/sources.json; lib/districts.ts fills them into '{homes.<type>}' in the district's publicFacts, glanceFacts and places.",
     "families": {
       "residential": {
         "label": "Residential",
@@ -658,6 +658,40 @@
         "Aspirational, not a commitment",
         "150,000 sf shown as a concept"
       ],
+      "masterplanMaps": [
+        {
+          "id": "overview",
+          "title": "The district in the wider plan",
+          "intro": "This is an aspiration, not a commitment. The masterplan marks where a school, a community center and a library could one day go.",
+          "alt": "Masterplan map of Apple Blossom Commons with Discovery Commons shaded purple in the northeast, south of State Highway 97A and north of Isenhart Rd, beside the green open space and orchard rows to the east. Circled numbers mark the education zone (1) on the west side, the community center (2) at the north edge, and the library (3) to the east, near a running track and green space.",
+          "areas": [],
+          "numbered": [
+            {
+              "name": "Education",
+              "text": "Potential zone for education buildings such as K-12 schools."
+            },
+            {
+              "name": "Community center",
+              "text": "Areas for community gatherings and events as well as indoor recreational facilities."
+            },
+            {
+              "name": "Library",
+              "text": "Community library conveniently located near the education and recreation zones to encourage young and mature minds alike to read and write."
+            }
+          ]
+        }
+      ],
+      "feature": {
+        "title": "A hub for lifelong learning, connection, and community engagement",
+        "items": [
+          { "name": "Learn", "text": "Programs and resources for all ages." },
+          { "name": "Engage", "text": "Spaces that bring people together." },
+          { "name": "Thrive", "text": "Support for well-being and personal growth." },
+          { "name": "Belong", "text": "A welcoming place for every generation." }
+        ],
+        "image": "discovery-education-center",
+        "alt": "Illustrative concept of a learning campus at the foot of a dry, pine-dotted hillside in late-afternoon light: low wood-and-stone buildings with deep roof overhangs and a two-story glass library with bookshelves inside. On the plaza in front, an older couple walks, two older adults share a bench, and a few people sit at café tables among lavender and grasses."
+      },
       "places": [
         {
           "name": "A place to learn",
