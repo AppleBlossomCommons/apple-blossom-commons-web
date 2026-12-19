@@ -10,7 +10,7 @@ import { WhatsPlannedHere } from "@/components/district/WhatsPlannedHere";
 import { ResearchCallout } from "@/components/research/ResearchCallout";
 import { DoorwayCards } from "@/components/site/DoorwayCards";
 import { districts, getDistrict, PLAN_VIEWBOX, polyToPath } from "@/lib/districts";
-import { districtCoverImage, getPlaceImage, singlePicture } from "@/lib/place-images";
+import { districtCoverImage, getPlaceImage, heroPictures } from "@/lib/place-images";
 import { districtVideo } from "@/lib/district-video";
 import { districtResearch, getReport } from "@/lib/research";
 
@@ -59,10 +59,9 @@ async function District({ params }: { params: PageProps<"/districts/[slug]">["pa
   // "At a glance" steps aside where the masterplan's own maps show the district (owner, Dec 16, 2026).
   const glance = district.masterplanMaps.length === 0;
   // Photos for the hero's slideshow, after the mini-map: only places whose image is ready.
-  const photos = district.heroPlaces.flatMap((placeName) => {
-    const picture = singlePicture(getPlaceImage(district.key, placeName));
-    return picture ? [{ name: placeName, ...picture }] : [];
-  });
+  const photos = district.heroPlaces.flatMap((placeName) =>
+    heroPictures(getPlaceImage(district.key, placeName)).map((picture) => ({ name: placeName, ...picture })),
+  );
 
   return (
     <>

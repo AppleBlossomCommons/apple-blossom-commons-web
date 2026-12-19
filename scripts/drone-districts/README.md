@@ -45,6 +45,7 @@ It has two parts:
 | `--width 1920` | Output width; height follows the clip |
 | `--keyframes 17.95,22.95` | Use only the keyframes at these times. Leave out a keyframe whose points put far land in the wrong place (all its points near the camera), and tracking carries on from the others. The Orchard Preserve hero (DJI_0192) uses the first two of its four |
 | `--track-near preserve` | Track the ground on and around these districts only, instead of the whole site. For a district on a far hillside, which moves differently on screen from the near ground. `--track-margin 40` sets how far around them (px at 960 wide). The Orchard Preserve hero uses it |
+| `--zones abr` | Also paint these districts' areas in other colors (or `all`), as on the masterplan: the Residence's green edge and lawns, Summit's park and pond, Heritage Grove's lawns, the Preserve's meadow. Shapes from `zones` in `data/district-geometry-v1.json`, colors from `data/districts.json`. They stay inside the district's edge, hand-drawn ones included. The Apple Blossom Residence hero uses it |
 | `--previews 3.5,14,28` | Also save stills at these times, to check the result quickly |
 | `--smooth 2` | Smooths small jitter over 2 frames each side; 0 turns it off |
 | `--gap 5` | Closes gaps between neighboring districts up to 5 plan px wide (the masterplan file leaves thin gutters between districts, which show up close to the drone). Wider gaps, such as roads, stay. 0 turns it off |

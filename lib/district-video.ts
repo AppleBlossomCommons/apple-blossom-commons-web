@@ -31,7 +31,7 @@ const versions: Record<string, number> = {
   "summit-recreation-park": 4, // Dec 18, 2026: brighter fill, no floating name label (v3, Dec 7: thin borders, fade out to show the ball fields)
   "wine-village": 2, // Dec 15, 2026: brighter fill, no floating name label
   "grand-orchard-hotel": 2, // Dec 18, 2026: brighter fill, no floating name label
-  "apple-blossom-residence": 2, // Dec 18, 2026: brighter fill, no floating name label, color fades out at the end
+  "apple-blossom-residence": 3, // Dec 19, 2026: green edge and lawns painted on (v2, Dec 18: brighter fill, no floating name label, color fades out at the end)
 };
 
 /**
@@ -50,7 +50,15 @@ const photosAt: Record<string, number> = {
 };
 
 /** Districts whose hero photos keep cycling after the last one, instead of it staying (HeroPhotos.tsx). */
-const photosLoop = new Set(["orchard-preserve"]); // owner, Dec 19, 2026: "they should cycle"
+const photosLoop = new Set([
+  "orchard-preserve", // owner, Dec 19, 2026: "they should cycle"
+  // Owner, Dec 19, 2026: every "What's planned here" photo cycles, as on the Preserve.
+  "wine-village",
+  "wellness-district",
+  "apple-blossom-residence",
+  "summit-recreation-park",
+  "grand-orchard-hotel",
+]);
 
 const base =
   process.env.NEXT_PUBLIC_DISTRICT_VIDEO_BASE_URL ||

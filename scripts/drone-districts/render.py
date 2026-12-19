@@ -87,6 +87,24 @@ def load_plan():
     return plan, (W, H)
 
 
+def load_zones(keys):
+    """Painted areas in other colors (the masterplan's green edges, lawns, ponds), per district:
+    {key: [(rgb, [plan polygons])]}. Shapes from the geometry file's zones, colors from districts.json."""
+    g = json.load(open(os.path.join(DATA, "district-geometry-v1.json")))
+    W, H = g["size"]
+    colors = {(d["key"], z["key"]): z["color"] for d in load_districts() for z in d.get("zones", [])}
+    out = {}
+    for key, zs in g.get("zones", {}).items():
+        if key not in keys:
+            continue
+        for z in zs:
+            c = colors.get((key, z["key"]))
+            if c:
+                polys = [np.array([[x + W / 2, H / 2 - y] for x, y in p], np.float64) for p in z["polys"]]
+                out.setdefault(key, []).append((hexrgb(c), polys))
+    return out
+
+
 def load_districts():
     d = json.load(open(os.path.join(DATA, "districts.json")))
     lst = d["districts"] if isinstance(d, dict) else d
@@ -470,8 +488,9 @@ def solve(frames, ks, n, hull, center, smooth, near=None, near_px=40):
 
 # ---------------------------------------------------------------- drawing
 class Painter:
-    def __init__(self, ow, oh, plan, districts, keys, opacity, labels=True):
+    def __init__(self, ow, oh, plan, districts, keys, opacity, labels=True, zones=None):
         self.ow, self.oh = ow, oh
+        self.zones = zones or {}
         self.plan = plan
         self.items = [(d["key"], d["name"], hexrgb(d["color"])) for d in districts if d["key"] in keys and d["key"] in plan]
         self.opacity = opacity
@@ -519,7 +538,24 @@ class Painter:
             cv2.fillPoly(m, [np.round((q - [x0, y0]) * 16).astype(np.int32) for q in ps], 255, cv2.LINE_AA, shift=4)
             a = (m.astype(np.float32) * (self.opacity * fade / 255))[..., None]
             roi = f[y0:y1 + 1, x0:x1 + 1].astype(np.float32)
-            f[y0:y1 + 1, x0:x1 + 1] = (roi + (np.array(rgb, np.float32) - roi) * a).astype(np.uint8)
+            col = np.array(rgb, np.float32)
+            if key in self.zones:
+                # painted areas over the main color, kept inside the district's (possibly hand-drawn) edge
+                col = np.broadcast_to(col, roi.shape).copy()
+                for zrgb, zpolys in self.zones[key]:
+                    zq = []
+                    for zp in zpolys:
+                        q = clip_w(homog(H, zp), wmin)
+                        if len(q) >= 3:
+                            q = clip_rect(q, -ow, -ow, 2 * ow, oh + ow)
+                        if len(q) >= 3:
+                            zq.append(np.round((q - [x0, y0]) * 16).astype(np.int32))
+                    if zq:
+                        zm = np.zeros(m.shape, np.uint8)
+                        cv2.fillPoly(zm, zq, 255, cv2.LINE_AA, shift=4)
+                        za = (zm.astype(np.float32) / 255)[..., None]
+                        col += (np.array(zrgb, np.float32) - col) * za
+            f[y0:y1 + 1, x0:x1 + 1] = (roi + (col - roi) * a).astype(np.uint8)
         if fade > 0:
             over = f.copy()
             # one thin edge in the district's own color, slightly see-through (no white halo)
@@ -625,6 +661,8 @@ def main():
                     "instead of the whole site (for a district on a far hillside, which moves differently from the near ground)")
     ap.add_argument("--track-margin", type=float, default=40, help="with --track-near: also track this many px around "
                     "the districts, at 960 px wide (default 40)")
+    ap.add_argument("--zones", help="comma-separated keys, or all: also paint these districts' areas in other colors, "
+                    "as on the masterplan (the Residence's green edge and lawns, Summit's park and pond; zones in the data files)")
     ap.add_argument("--previews", help="comma-separated times (s) to also save as .jpg for checking")
     ap.add_argument("--crf", type=int, default=20, help="H.264 quality, lower is better (default 20)")
     ap.add_argument("--out", help="output file (default drone-videos/districts/...)")
@@ -701,7 +739,9 @@ def main():
     keys = set(args.districts.split(",")) if args.districts else set().union(*[k["keys"] for k in ks])
     if not keys:
         keys = set(plan)
-    painter = Painter(ow, oh, plan, load_districts(), keys, args.opacity, labels=not args.no_labels)
+    zkeys = (set(plan) if args.zones == "all" else set(args.zones.split(","))) if args.zones else set()
+    painter = Painter(ow, oh, plan, load_districts(), keys, args.opacity, labels=not args.no_labels,
+                      zones=load_zones(zkeys & keys))
     drawn = (set(plan) if args.drawn == "all" else set(args.drawn.split(","))) if args.drawn else set()
     gap_order = [k for k, _, _ in painter.items if k in drawn] + [k for k, _, _ in painter.items if k not in drawn]
     if drawn:

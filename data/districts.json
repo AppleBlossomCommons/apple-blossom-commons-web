@@ -73,7 +73,11 @@
       ],
       "heroPlaces": [
         "The Tasting Courtyard",
-        "Market Hall"
+        "Market Hall",
+        "Harvest Square",
+        "Vintner's Walk",
+        "The Barrel House",
+        "Neighborhood shops"
       ],
       "masterplanMaps": [
         {
@@ -185,7 +189,10 @@
       ],
       "heroPlaces": [
         "Medical assisted living",
-        "Clinics and therapy"
+        "Clinics and therapy",
+        "A short walk to the hospital campus",
+        "Electric shuttles to the hospital",
+        "Prescriptions delivered by robot"
       ],
       "masterplanMaps": [
         {
@@ -429,7 +436,9 @@
       "sheetDescription": "Market-rate residential apartments, townhomes, and condos",
       "heroPlaces": [
         "Townhomes",
-        "Detached homes"
+        "Detached homes",
+        "Apartments",
+        "Green buffers"
       ],
       "homeCounts": {
         "townhome": 64,
@@ -573,7 +582,10 @@
       "glanceFacts": [],
       "heroPlaces": [
         "Seasonal rink",
-        "Children's discovery park"
+        "Children's discovery park",
+        "Sports fields",
+        "The pond",
+        "Vineyard hiking trail"
       ],
       "masterplanMaps": [
         {
@@ -798,7 +810,8 @@
       ],
       "heroPlaces": [
         "Hotel cottages",
-        "Event space"
+        "Event space",
+        "Self-serve shop"
       ],
       "places": [
         {
