@@ -43,6 +43,8 @@ It has two parts:
 | `--opacity 0.5` | Fill strength, 0–1 (the Wine Village hero uses 0.78) |
 | `--no-labels` | Leave out the floating district name labels (the Wine Village hero, since its title names the district) |
 | `--width 1920` | Output width; height follows the clip |
+| `--keyframes 17.95,22.95` | Use only the keyframes at these times. Leave out a keyframe whose points put far land in the wrong place (all its points near the camera), and tracking carries on from the others. The Orchard Preserve hero (DJI_0192) uses the first two of its four |
+| `--track-near preserve` | Track the ground on and around these districts only, instead of the whole site. For a district on a far hillside, which moves differently on screen from the near ground. `--track-margin 40` sets how far around them (px at 960 wide). The Orchard Preserve hero uses it |
 | `--previews 3.5,14,28` | Also save stills at these times, to check the result quickly |
 | `--smooth 2` | Smooths small jitter over 2 frames each side; 0 turns it off |
 | `--gap 5` | Closes gaps between neighboring districts up to 5 plan px wide (the masterplan file leaves thin gutters between districts, which show up close to the drone). Wider gaps, such as roads, stay. 0 turns it off |

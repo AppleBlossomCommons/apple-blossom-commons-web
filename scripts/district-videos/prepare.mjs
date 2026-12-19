@@ -51,6 +51,13 @@ export const VIDEOS = {
   // --out drone-videos/districts/DJI_0186_districts_17-32s.mp4). Owner, Dec 17: the fade-out starts at 9 s
   // (fully gone at 11 s). Road-side nodes moved onto the S Apple Blossom Dr curb on every keyframe.
   "wellness-district": "drone-videos/districts/DJI_0186_districts_17-32s.mp4",
+  // Owner choice, Dec 18, 2026: DJI_0192 0:18–0:33, Orchard Preserve painted on, Wine Village style but
+  // brighter, since the Preserve sits far off on the hillside (owner: "bright and obvious")
+  // (scripts/drone-districts/projects/orchard-preserve.json, plan shapes, rendered with --start 17.95 --end 33.05
+  // --opacity 0.85 --no-labels --hide 13.1 --hide-fade 2 --keyframes 17.95,22.95 --track-near preserve
+  // --out drone-videos/districts/DJI_0192_districts_18-33s.mp4). The keyframes at 27.95 s and 32.95 s are left out:
+  // they have one point on the Preserve hillside, so the shape lifted off the slope; tracking the hillside itself carries on instead.
+  "orchard-preserve": "drone-videos/districts/DJI_0192_districts_18-33s.mp4",
 };
 export const videoOut = (slug) => `public/local-video/districts/${slug}.mp4`;
 const stillOut = (slug) => `public/images/districts/${slug}-still.jpg`;

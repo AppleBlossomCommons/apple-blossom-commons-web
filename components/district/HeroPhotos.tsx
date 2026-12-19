@@ -11,19 +11,24 @@ const PHOTO_SECONDS = 5;
 
 /**
  * Which photo is on screen: 0 while the drone film shows the district (the mini-map card is up),
- * then 1, 2… from `at` seconds into the clip, one every 5 seconds; the last one stays.
+ * then 1, 2… from `at` seconds into the clip, one every 5 seconds; the last one stays. With `loop`
+ * (lib/district-video.ts), they keep cycling, 1, 2, 3, 1… instead (owner, Dec 19, 2026: Orchard Preserve).
  *
  * It follows the clip's own time, so Pause holds it and Replay goes back to the map. The clip ends
  * before the last photo is due, holding its last frame: from there a timer brings the remaining
- * photo in, the only change after the clip has stopped.
+ * photos in (and, with `loop`, keeps them cycling), the only change after the clip has stopped.
  */
-export function useHeroPhotoStage(video: HTMLVideoElement | null, at: number | undefined, count: number) {
+export function useHeroPhotoStage(video: HTMLVideoElement | null, at: number | undefined, count: number, loop = false) {
   const [stage, setStage] = useState(0);
 
   useEffect(() => {
     if (!video || at === undefined || count === 0) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const stageAt = (t: number) => (t < at ? 0 : Math.min(count, 1 + Math.floor((t - at) / PHOTO_SECONDS)));
+    const stageAt = (t: number) => {
+      if (t < at) return 0;
+      const k = Math.floor((t - at) / PHOTO_SECONDS);
+      return loop ? 1 + (k % count) : Math.min(count, 1 + k);
+    };
 
     const onTime = () => {
       if (video.ended) return; // the timer below takes over
@@ -31,10 +36,10 @@ export function useHeroPhotoStage(video: HTMLVideoElement | null, at: number | u
       setStage(stageAt(video.currentTime));
     };
     const step = (t: number) => {
-      const s = stageAt(t);
-      setStage(s);
-      if (s >= count) return;
-      const next = at + s * PHOTO_SECONDS; // when the next photo is due
+      setStage(stageAt(t));
+      const k = t < at ? -1 : Math.floor((t - at) / PHOTO_SECONDS);
+      if (!loop && k + 1 >= count) return;
+      const next = at + (k + 1) * PHOTO_SECONDS; // when the next photo is due
       timer = setTimeout(() => step(next), (next - t) * 1000);
     };
     const onEnded = () => {
@@ -54,7 +59,7 @@ export function useHeroPhotoStage(video: HTMLVideoElement | null, at: number | u
       video.removeEventListener("ended", onEnded);
       video.removeEventListener("play", onPlay);
     };
-  }, [video, at, count]);
+  }, [video, at, count, loop]);
 
   return stage;
 }

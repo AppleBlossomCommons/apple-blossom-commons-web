@@ -756,6 +756,11 @@
           ]
         }
       ],
+      "heroPlaces": [
+        "Green space",
+        "Common areas",
+        "Bike trails"
+      ],
       "places": [
         {
           "name": "Green space",

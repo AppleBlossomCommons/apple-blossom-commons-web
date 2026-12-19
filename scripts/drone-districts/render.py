@@ -344,8 +344,9 @@ def keyframes(project, video_name, start, end, fps, vw, vh):
 
 
 class Tracker:
-    def __init__(self, frames, hull, plan_pts, center):
+    def __init__(self, frames, hull, plan_pts, center, near=None, near_px=40):
         self.frames, self.hull, self.plan_pts, self.center = frames, hull, plan_pts, center
+        self.near, self.near_px = near, near_px   # --track-near: plan pieces to track around instead of the site
         self.misses = 0
         h, w = frames.shape[1:]
         self.w, self.h = w, h
@@ -356,6 +357,18 @@ class Tracker:
 
     def mask(self, H):
         m = np.zeros((self.h, self.w), np.uint8)
+        if self.near:
+            # only the ground on and around these districts (a far hillside moves differently from the near ground)
+            for p in self.near:
+                q = clip_w(homog(H, p), self.wmin(H))
+                if len(q) >= 3:
+                    q = clip_rect(q, -10, -10, self.w + 10, self.h + 10)
+                if len(q) >= 3:
+                    cv2.fillPoly(m, [np.round(q).astype(np.int32)], 255)
+            if m.mean() >= 255 * 0.003:
+                k = 2 * self.near_px + 1
+                return cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+            m[:] = 0
         poly = clip_w(homog(H, self.hull), self.wmin(H))
         if len(poly) >= 3:
             poly = clip_rect(poly, -10, -10, self.w + 10, self.h + 10)
@@ -405,10 +418,10 @@ def smoothstep(x):
     return x * x * (3 - 2 * x)
 
 
-def solve(frames, ks, n, hull, center, smooth):
+def solve(frames, ks, n, hull, center, smooth, near=None, near_px=40):
     """Per-frame plan -> tracking-frame homographies."""
     plan_pts = np.vstack([k["plan_pts"] for k in ks])
-    tr = Tracker(frames, hull, plan_pts, center)
+    tr = Tracker(frames, hull, plan_pts, center, near, near_px)
     Hf = [None] * n
     first, last = ks[0], ks[-1]
     total = n
@@ -606,6 +619,12 @@ def main():
                     "instead of data/district-geometry-v1.json (for fixing districts by hand in one video)")
     ap.add_argument("--snap", type=float, default=40.0, help="with --drawn: when a drawn shape has a different number "
                     "of corners than the plan, move plan corners within this many plan px onto it (default 40, 0 = off)")
+    ap.add_argument("--keyframes", help="comma-separated times (s) of the keyframes to use (default: all in the render); "
+                    "leave out a keyframe whose points put far land in the wrong place, and tracking carries on from the others")
+    ap.add_argument("--track-near", help="comma-separated keys: track the ground on and around these districts only, "
+                    "instead of the whole site (for a district on a far hillside, which moves differently from the near ground)")
+    ap.add_argument("--track-margin", type=float, default=40, help="with --track-near: also track this many px around "
+                    "the districts, at 960 px wide (default 40)")
     ap.add_argument("--previews", help="comma-separated times (s) to also save as .jpg for checking")
     ap.add_argument("--crf", type=int, default=20, help="H.264 quality, lower is better (default 20)")
     ap.add_argument("--out", help="output file (default drone-videos/districts/...)")
@@ -623,6 +642,9 @@ def main():
     start = max(0.0, args.start)
     end = min(dur, args.end if args.end else dur)
     ks = keyframes(project, vname, start, end, fps, vw, vh)
+    if args.keyframes:
+        want = [float(x) for x in args.keyframes.split(",")]
+        ks = [k for k in ks if any(abs(k["t"] - t) < 0.05 for t in want)]
     if not ks:
         sys.exit(f"No keyframes for {vname} between {start:.1f}s and {end:.1f}s. A keyframe is a frame with 4 or more matched points.")
     log(f"{vname}: {vw}x{vh} at {fps:.2f} fps, rendering {start:.2f}-{end:.2f}s with {len(ks)} keyframe(s) at "
@@ -666,7 +688,8 @@ def main():
     for k in ks:
         k["i"] = min(k["i"], n - 1)
     try:
-        Ht, plan_pts = solve(frames, ks, n, hull, center, args.smooth)
+        near = [p for key in args.track_near.split(",") for p in plan[key]] if args.track_near else None
+        Ht, plan_pts = solve(frames, ks, n, hull, center, args.smooth, near, args.track_margin)
     finally:
         del frames
         os.unlink(tmp.name)

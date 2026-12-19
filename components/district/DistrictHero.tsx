@@ -91,7 +91,7 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
   const offParam = useQueryParam("hero-photos") === "off";
   const handover = !!video?.photosAt && photos.length > 0 && !reduce && !offParam;
   const [videoEl, setVideoEl] = useState<HTMLVideoElement | null>(null);
-  const stage = useHeroPhotoStage(handover ? videoEl : null, video?.photosAt, photos.length);
+  const stage = useHeroPhotoStage(handover ? videoEl : null, video?.photosAt, photos.length, video?.photosLoop);
   // The card stays while focus is inside it, so a keyboard user's place isn't hidden.
   const [cardFocused, setCardFocused] = useState(false);
   const cardHidden = handover && stage > 0 && !cardFocused;
