@@ -12,7 +12,7 @@ const PHOTO_SECONDS = 5;
 /**
  * Which photo is on screen: 0 while the drone film shows the district (the mini-map card is up),
  * then 1, 2… from `at` seconds into the clip, one every 5 seconds; the last one stays. With `loop`
- * (lib/district-video.ts), they keep cycling, 1, 2, 3, 1… instead (owner, Dec 19, 2026: Orchard Preserve).
+ * (lib/district-video.ts), they keep cycling, 1, 2, 3, 1… instead (owner, Dec 19, 2026: every district with a hero clip).
  *
  * It follows the clip's own time, so Pause holds it and Replay goes back to the map. The clip ends
  * before the last photo is due, holding its last frame: from there a timer brings the remaining

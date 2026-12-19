@@ -39,6 +39,8 @@ export type PlaceImage = {
   compare?: { before: CompareSide; after: CompareSide };
   /** For a `compare` pair: the side that stands for the place as a single picture (the district hero's photos). */
   single?: "before" | "after";
+  /** For a `compare` pair with `single`: the district hero shows the other side too, right after it. */
+  heroBoth?: boolean;
 };
 
 export type CompareSide = {
@@ -432,8 +434,9 @@ const placeImages: Partial<Record<DistrictKey, Record<string, PlaceImage>>> = {
       dir: SUMMIT_DIR,
       source: "ai",
       ready: true,
-      // The hero's photos show the ice rink (owner, Dec 18, 2026).
+      // The hero's photos show the ice rink (owner, Dec 18, 2026), then the summer roller rink (owner, Dec 19, 2026).
       single: "after",
+      heroBoth: true,
       compare: {
         before: {
           file: "rink-summer.webp",
@@ -501,6 +504,18 @@ export function singlePicture(image: PlaceImage | undefined): { src: string; alt
   const side = image.single && image.compare?.[image.single];
   if (side) return { src: `${dir}/${side.file}`, alt: side.alt };
   return image.file && image.alt ? { src: `${dir}/${image.file}`, alt: image.alt } : undefined;
+}
+
+/**
+ * The place's pictures for the district hero: its one picture, and for a before/after pair with
+ * `heroBoth`, the other side right after it. Empty when the picture is not ready.
+ */
+export function heroPictures(image: PlaceImage | undefined): { src: string; alt: string }[] {
+  const first = singlePicture(image);
+  if (!first) return [];
+  if (!image?.heroBoth || !image.single || !image.compare) return [first];
+  const other = image.compare[image.single === "after" ? "before" : "after"];
+  return [first, { src: `${image.dir ?? PLAN_IMAGE_DIR}/${other.file}`, alt: other.alt }];
 }
 
 /**

@@ -50,7 +50,15 @@ const photosAt: Record<string, number> = {
 };
 
 /** Districts whose hero photos keep cycling after the last one, instead of it staying (HeroPhotos.tsx). */
-const photosLoop = new Set(["orchard-preserve"]); // owner, Dec 19, 2026: "they should cycle"
+const photosLoop = new Set([
+  "orchard-preserve", // owner, Dec 19, 2026: "they should cycle"
+  // Owner, Dec 19, 2026: every "What's planned here" photo cycles, as on the Preserve.
+  "wine-village",
+  "wellness-district",
+  "apple-blossom-residence",
+  "summit-recreation-park",
+  "grand-orchard-hotel",
+]);
 
 const base =
   process.env.NEXT_PUBLIC_DISTRICT_VIDEO_BASE_URL ||
