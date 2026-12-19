@@ -791,6 +791,10 @@
       "glanceFacts": [
         "Hotel apartments, 3 storeys, 30,000 sf (planning concept)"
       ],
+      "heroPlaces": [
+        "Hotel cottages",
+        "Event space"
+      ],
       "places": [
         {
           "name": "Hotel cottages",
@@ -802,7 +806,29 @@
         },
         {
           "name": "Self-serve shop",
-          "text": "A small shop open around the clock for guests' everyday needs. (concept)"
+          "text": "A small shop open around the clock for guests' everyday needs."
+        }
+      ],
+      "masterplanMaps": [
+        {
+          "id": "overview",
+          "title": "The hotel in the wider plan",
+          "alt": "Masterplan map of Apple Blossom Commons with the Grand Orchard Hotel in the middle of the site, on the east side of S Apple Blossom Dr where it curves south of State Highway 97A. Circled numbers mark the hotel (1) as a row of buildings along the road, the hotel amenity space (2) at its southern end beside the green park with a pond, and the retail building (3), shaded pink, just east of the hotel.",
+          "areas": [],
+          "numbered": [
+            {
+              "name": "Hotel",
+              "text": "Limited service hotel with cottage style units for families. The hotel can also host events and conferences in the larger amenity space."
+            },
+            {
+              "name": "Hotel amenity space",
+              "text": "Amenity space including event space and other gathering spaces."
+            },
+            {
+              "name": "Retail",
+              "text": "24 hour automated retail spaces for visitors' convenience."
+            }
+          ]
         }
       ],
       "status": "open",

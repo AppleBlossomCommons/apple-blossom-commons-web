@@ -392,6 +392,36 @@ const placeImages: Partial<Record<DistrictKey, Record<string, PlaceImage>>> = {
       ready: true,
     },
   },
+  // Grand Orchard Hotel (Dec 18, 2026): Gemini, from
+  // Claude outputs/image-prompts-grand-orchard-hotel-2026-12-18.md, 1248 × 832; originals in
+  // reference/plan-image-originals/. The self-serve shop is a vending lounge with a hot-meal machine
+  // (owner, Dec 18, 2026), the masterplan's "24 hour automated retail". People are shown using it; no robots.
+  hotel: {
+    "Hotel cottages": {
+      label: "AI image: a family with a suitcase walking a path past small modern stone cottages with deep roof overhangs",
+      fill: "#EEF8E8",
+      file: "hotel-cottages.webp",
+      source: "ai",
+      alt: "Illustrative concept of small single-storey hotel cottages of pale stone and dark metal with flat, wood-lined roof overhangs and wood decks, where a mother with a rolling suitcase, a father and their young daughter walk a curving path through sagebrush and lavender, with golden pine-dotted hills behind.",
+      ready: true,
+    },
+    "Event space": {
+      label: "AI image: light-filled event hall at dusk with round tables, an older woman arranging flowers and two people setting up",
+      fill: "#EEF8E8",
+      file: "hotel-event-space.webp",
+      source: "ai",
+      alt: "Illustrative concept of an event hall at dusk with a wood ceiling, a stone wall and a tall glass wall facing a terrace and pine-dotted hills, where an older woman arranges lavender on round tables set with cream linen while a man and a young woman get the room ready.",
+      ready: true,
+    },
+    "Self-serve shop": {
+      label: "AI image: vending lounge with built-in machines, a father lifting a hot ramen bowl from a pickup window beside his son",
+      fill: "#EEF8E8",
+      file: "hotel-self-serve-shop.webp",
+      source: "ai",
+      alt: "Illustrative concept of a small self-serve room in the evening, with vending machines for drinks, snacks and travel items built into a wood surround on a stone wall, where a father lifts a steaming ramen bowl from a hot-meal machine's pickup window while his son holds a bottle of juice, beside a window counter looking out on a lit path.",
+      ready: true,
+    },
+  },
   // Summit Recreation Park (Dec 4, 2026). AI images upscaled from 1264 × 848 (originals in
   // reference/plan-image-originals/, prefixed "summit-"), except the sports fields, a photo of the
   // existing fields whose source and license are still to record.

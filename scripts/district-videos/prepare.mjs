@@ -36,7 +36,9 @@ export const VIDEOS = {
   // Owner choice, Dec 9, 2026: DJI_0176 0:30–0:45, Hotel painted on
   // (scripts/drone-districts/projects/grand-orchard-hotel.json, rendered with --start 30 --end 45.1
   // --drawn hotel --hide 13.1 --hide-fade 2: hand-drawn edge along S Apple Blossom Dr, fades out over the last 2 s).
-  "grand-orchard-hotel": "drone-videos/districts/DJI_0176_districts_30-45s.mp4",
+  // Dec 18, 2026 (owner): brighter fill and no floating name label, as on the Wine Village:
+  // add --opacity 0.78 --no-labels --out drone-videos/districts/DJI_0176_districts_30-45s_bright.mp4
+  "grand-orchard-hotel": "drone-videos/districts/DJI_0176_districts_30-45s_bright.mp4",
   // Owner choice, Dec 12, 2026: DJI_0173 0:36–0:51, Wine Village painted on
   // (scripts/drone-districts/projects/wine-village.json, rendered with --start 35.95 --end 51.05
   // --drawn wine --hide 13.1 --hide-fade 2: hand-drawn edges, fades out over the last 2 s).
