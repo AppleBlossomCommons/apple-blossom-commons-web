@@ -31,7 +31,7 @@ const versions: Record<string, number> = {
   "summit-recreation-park": 4, // Dec 18, 2026: brighter fill, no floating name label (v3, Dec 7: thin borders, fade out to show the ball fields)
   "wine-village": 2, // Dec 15, 2026: brighter fill, no floating name label
   "grand-orchard-hotel": 2, // Dec 18, 2026: brighter fill, no floating name label
-  "apple-blossom-residence": 2, // Dec 18, 2026: brighter fill, no floating name label, color fades out at the end
+  "apple-blossom-residence": 3, // Dec 19, 2026: green edge and lawns painted on (v2, Dec 18: brighter fill, no floating name label, color fades out at the end)
 };
 
 /**

@@ -32,7 +32,9 @@ export const VIDEOS = {
   // --drawn abr --opacity 0.78 --no-labels (DJI_0151: --video drone-videos/DJI_0151.MP4 --start 3 --end 12;
   // DJI_0188: --video drone-videos/DJI_0188.MP4 --start 0 --end 12 --reveal 0 --fade 0 --hide 10 --hide-fade 2),
   // each with --out ..._bright.mp4, then joined with ffmpeg xfade (fade, 1 s, offset 8.009).
-  "apple-blossom-residence": "drone-videos/districts/ABR_districts_0151-3-12s_0188-0-12s_bright.mp4",
+  // Dec 19, 2026 (Andy, via owner): show the masterplan's green edge and lawns, not grey only. Same renders
+  // with --zones abr added, each with --out ..._green.mp4, joined the same way.
+  "apple-blossom-residence": "drone-videos/districts/ABR_districts_0151-3-12s_0188-0-12s_green.mp4",
   // Owner choice, Dec 9, 2026: DJI_0176 0:30–0:45, Hotel painted on
   // (scripts/drone-districts/projects/grand-orchard-hotel.json, rendered with --start 30 --end 45.1
   // --drawn hotel --hide 13.1 --hide-fade 2: hand-drawn edge along S Apple Blossom Dr, fades out over the last 2 s).
