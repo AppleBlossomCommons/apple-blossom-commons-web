@@ -41,9 +41,11 @@ It has two parts:
 | `--reveal 2 --fade 1.5` | Districts start fading in 2 s into the render, over 1.5 s |
 | `--hide 3.3 --hide-fade 0.6` | Districts start fading out 3.3 s into the render, over 0.6 s (the Summit hero uses this to show the ball fields at the end) |
 | `--opacity 0.5` | Fill strength, 0–1 (the Wine Village hero uses 0.78) |
+| `--saturation 0.6 --lightness 0.62` | Deepen a pale district color for the video, keeping its hue (0–1 each). The Discovery Commons hero uses these, since the masterplan's pale lavender reads as grey on dry grass |
+| `--edge 3` | Edge line, this many times the usual width (the Discovery Commons hero uses 3) |
 | `--no-labels` | Leave out the floating district name labels (the Wine Village hero, since its title names the district) |
 | `--width 1920` | Output width; height follows the clip |
-| `--keyframes 17.95,22.95` | Use only the keyframes at these times. Leave out a keyframe whose points put far land in the wrong place (all its points near the camera), and tracking carries on from the others. The Orchard Preserve hero (DJI_0192) uses the first two of its four |
+| `--keyframes 17.95,22.95` | Use only the keyframes at these times. Leave out a keyframe whose points put far land in the wrong place (all its points near the camera), and tracking carries on from the others. The Orchard Preserve hero (DJI_0192) uses the first two of its four. The Discovery Commons hero (DJI_0147) uses only the one at 0 s: the later ones had no point near the district's east end, so that end sloped down. Each keyframe should have a point near every end of the districts it draws |
 | `--track-near preserve` | Track the ground on and around these districts only, instead of the whole site. For a district on a far hillside, which moves differently on screen from the near ground. `--track-margin 40` sets how far around them (px at 960 wide). The Orchard Preserve hero uses it |
 | `--zones abr` | Also paint these districts' areas in other colors (or `all`), as on the masterplan: the Residence's green edge and lawns, Summit's park and pond, Heritage Grove's lawns, the Preserve's meadow. Shapes from `zones` in `data/district-geometry-v1.json`, colors from `data/districts.json`. They stay inside the district's edge, hand-drawn ones included. The Apple Blossom Residence hero uses it |
 | `--previews 3.5,14,28` | Also save stills at these times, to check the result quickly |

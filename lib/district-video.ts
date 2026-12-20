@@ -5,6 +5,7 @@ import hotelStill from "@/public/images/districts/grand-orchard-hotel-still.jpg"
 import wineStill from "@/public/images/districts/wine-village-still.jpg";
 import wellnessStill from "@/public/images/districts/wellness-district-still.jpg";
 import preserveStill from "@/public/images/districts/orchard-preserve-still.jpg";
+import discoveryStill from "@/public/images/districts/discovery-commons-still.jpg";
 
 /**
  * District hero drone clips. The clips are never committed: scripts/district-videos/prepare.mjs
@@ -21,6 +22,7 @@ const stills: Record<string, StaticImageData> = {
   "wine-village": wineStill,
   "wellness-district": wellnessStill,
   "orchard-preserve": preserveStill,
+  "discovery-commons": discoveryStill,
 };
 
 /**
@@ -46,7 +48,17 @@ const photosAt: Record<string, number> = {
   "summit-recreation-park": 8, // v4: the color fades out from 9.3s to 9.9s; the clip ends at 15.0s
   "grand-orchard-hotel": 10, // v2: the green fades out from 13.1s and is gone by about 14.3s; the clip ends at 15.1s. Owner, Dec 18: earlier than 12
   "orchard-preserve": 10, // the green fades out from 13.1s and is gone by 15.1s, the clip's end; same timing as the Hotel
+  "discovery-commons": 10, // the feature's picture (one, so it stays); the color fades out from 13.1s and is gone by the clip's end at 15.05s, as on the Hotel
   "apple-blossom-residence": 14.5, // v2: the color fades out from 18s to 20s; the clip ends at 20.05s. Owner, Dec 18: earlier than 16.5
+};
+
+/**
+ * Second of the clip at which the hero's mini-map card fades in, for a clip whose district is painted
+ * where the card sits. Before then the card is hidden so the district shows. Without one, the card
+ * shows from the start.
+ */
+const cardAt: Record<string, number> = {
+  "discovery-commons": 4, // owner, Dec 19, 2026: the district sits low on the right, under the card
 };
 
 /** Districts whose hero photos keep cycling after the last one, instead of it staying (HeroPhotos.tsx). */
@@ -64,12 +76,12 @@ const base =
   process.env.NEXT_PUBLIC_DISTRICT_VIDEO_BASE_URL ||
   (process.env.NODE_ENV === "development" ? "/local-video/districts" : "");
 
-export type DistrictVideo = { src: string; still: StaticImageData; photosAt?: number; photosLoop?: boolean };
+export type DistrictVideo = { src: string; still: StaticImageData; photosAt?: number; photosLoop?: boolean; cardAt?: number };
 
 /** The district's hero clip and still, or undefined when the district has none yet. */
 export function districtVideo(slug: string): DistrictVideo | undefined {
   const still = stills[slug];
   if (!still) return undefined;
   const v = versions[slug];
-  return { src: base ? `${base}/${slug}.mp4${v ? `?v=${v}` : ""}` : "", still, photosAt: photosAt[slug], photosLoop: photosLoop.has(slug) };
+  return { src: base ? `${base}/${slug}.mp4${v ? `?v=${v}` : ""}` : "", still, photosAt: photosAt[slug], photosLoop: photosLoop.has(slug), cardAt: cardAt[slug] };
 }

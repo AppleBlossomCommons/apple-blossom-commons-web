@@ -116,6 +116,16 @@ def hexrgb(c):
     return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
 
 
+def recolor(rgb, saturation=None, lightness=None):
+    """The same hue with its saturation and/or lightness (0-1) set, for a pale color that washes out on dry grass."""
+    if saturation is None and lightness is None:
+        return rgb
+    import colorsys
+    h, l, s = colorsys.rgb_to_hls(*(v / 255 for v in rgb))
+    r, g, b = colorsys.hls_to_rgb(h, l if lightness is None else lightness, s if saturation is None else saturation)
+    return tuple(int(round(v * 255)) for v in (r, g, b))
+
+
 def darker(rgb, k=0.55):
     return tuple(int(v + (t - v) * k) for v, t in zip(rgb, HEARTH))
 
@@ -488,11 +498,12 @@ def solve(frames, ks, n, hull, center, smooth, near=None, near_px=40):
 
 # ---------------------------------------------------------------- drawing
 class Painter:
-    def __init__(self, ow, oh, plan, districts, keys, opacity, labels=True, zones=None):
+    def __init__(self, ow, oh, plan, districts, keys, opacity, labels=True, zones=None,
+                 saturation=None, lightness=None, edge=1.0):
         self.ow, self.oh = ow, oh
         self.zones = zones or {}
         self.plan = plan
-        self.items = [(d["key"], d["name"], hexrgb(d["color"])) for d in districts if d["key"] in keys and d["key"] in plan]
+        self.items = [(d["key"], d["name"], recolor(hexrgb(d["color"]), saturation, lightness)) for d in districts if d["key"] in keys and d["key"] in plan]
         self.opacity = opacity
         self.show_labels = labels
         self.font = load_font(FONTS_BOLD, max(14, round(oh * 0.0205)))
@@ -504,6 +515,7 @@ class Painter:
         self.grad_col = np.array([46, 32, 22], np.float32)
         self.labels = {}   # key -> [x, y, alpha, last anchor on screen or None, piece index, fading to move]
         self.lw = max(1, round(oh / 540))
+        self.edge = edge
         # each piece of a district has one fixed ground point (its middle on the plan) for the label
         self.anchors = {key: [area_centroid(p)[1] for p in plan[key]] for key, _, _ in self.items}
 
@@ -562,7 +574,7 @@ class Painter:
             for key, name, rgb, ps, _ in shapes:
                 pts = [np.round(q * 16).astype(np.int32) for q in ps]
                 if pts:
-                    cv2.polylines(over, pts, True, rgb, max(1, round(0.6 * self.lw)), cv2.LINE_AA, shift=4)
+                    cv2.polylines(over, pts, True, rgb, max(1, round(0.6 * self.lw * self.edge)), cv2.LINE_AA, shift=4)
             cv2.addWeighted(over, fade * 0.8, f, 1 - fade * 0.8, 0, dst=f)
         # note gradient
         r = f[self.grad_y0:].astype(np.float32)
@@ -643,6 +655,10 @@ def main():
     ap.add_argument("--width", type=int, default=1920, help="output width (default 1920)")
     ap.add_argument("--districts", help="comma-separated keys to draw (default: those on your keyframes)")
     ap.add_argument("--opacity", type=float, default=0.5, help="fill opacity, 0-1 (default 0.5)")
+    ap.add_argument("--saturation", type=float, help="set the districts' color saturation, 0-1, hue kept "
+                    "(default: the color in data/districts.json)")
+    ap.add_argument("--lightness", type=float, help="set the districts' color lightness, 0-1, hue kept")
+    ap.add_argument("--edge", type=float, default=1.0, help="edge line width, times the usual (default 1)")
     ap.add_argument("--no-labels", action="store_true", help="don't draw the district name labels")
     ap.add_argument("--reveal", type=float, help="seconds after --start when districts start fading in (default 0.5)")
     ap.add_argument("--fade", type=float, default=1.2, help="fade-in length in seconds (default 1.2)")
@@ -741,7 +757,8 @@ def main():
         keys = set(plan)
     zkeys = (set(plan) if args.zones == "all" else set(args.zones.split(","))) if args.zones else set()
     painter = Painter(ow, oh, plan, load_districts(), keys, args.opacity, labels=not args.no_labels,
-                      zones=load_zones(zkeys & keys))
+                      zones=load_zones(zkeys & keys), saturation=args.saturation, lightness=args.lightness,
+                      edge=args.edge)
     drawn = (set(plan) if args.drawn == "all" else set(args.drawn.split(","))) if args.drawn else set()
     gap_order = [k for k, _, _ in painter.items if k in drawn] + [k for k, _, _ in painter.items if k not in drawn]
     if drawn:

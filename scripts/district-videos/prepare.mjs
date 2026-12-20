@@ -60,6 +60,14 @@ export const VIDEOS = {
   // --out drone-videos/districts/DJI_0192_districts_18-33s.mp4). The keyframes at 27.95 s and 32.95 s are left out:
   // they have one point on the Preserve hillside, so the shape lifted off the slope; tracking the hillside itself carries on instead.
   "orchard-preserve": "drone-videos/districts/DJI_0192_districts_18-33s.mp4",
+  // Owner choice, Dec 19, 2026: DJI_0147 0:00–0:15, Discovery Commons painted on, "bright and obvious"
+  // (scripts/drone-districts/projects/discovery-commons.json, plan shapes, rendered with --start 0 --end 15.05
+  // --opacity 0.85 --saturation 0.6 --lightness 0.62 --edge 3 --no-labels --hide 13.1 --hide-fade 2 --keyframes 0
+  // --out drone-videos/districts/DJI_0147_districts_0-15s.mp4). The masterplan's pale lavender read as grey on the
+  // dry grass, so the render deepens it (same hue) and draws a thicker edge. Only the keyframe at 0 s is used: it is
+  // the only one with a point near the district's east end, so with the later ones (5, 10, 15 s, all their points
+  // further west) the east end sloped down into the hillside. Tracking from 0 s still lands on their west points.
+  "discovery-commons": "drone-videos/districts/DJI_0147_districts_0-15s.mp4",
 };
 export const videoOut = (slug) => `public/local-video/districts/${slug}.mp4`;
 const stillOut = (slug) => `public/images/districts/${slug}-still.jpg`;
