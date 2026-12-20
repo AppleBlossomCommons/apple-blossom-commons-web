@@ -12,6 +12,7 @@ import { DoorwayCards } from "@/components/site/DoorwayCards";
 import { districts, getDistrict, PLAN_VIEWBOX, polyToPath } from "@/lib/districts";
 import { districtCoverImage, getPlaceImage, heroPictures } from "@/lib/place-images";
 import { districtVideo } from "@/lib/district-video";
+import { featureImage } from "@/lib/district-feature";
 import { districtResearch, getReport } from "@/lib/research";
 
 export function generateStaticParams() {
@@ -62,6 +63,11 @@ async function District({ params }: { params: PageProps<"/districts/[slug]">["pa
   const photos = district.heroPlaces.flatMap((placeName) =>
     heroPictures(getPlaceImage(district.key, placeName)).map((picture) => ({ name: placeName, ...picture })),
   );
+  // A district with a feature (Discovery Commons) shows the feature's picture there too (owner, Dec 20, 2026).
+  const featurePicture = district.feature && featureImage(district.feature.image);
+  if (district.feature && featurePicture) {
+    photos.push({ name: district.feature.title, src: featurePicture.src, alt: district.feature.alt });
+  }
 
   return (
     <>

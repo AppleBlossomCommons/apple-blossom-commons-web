@@ -69,6 +69,10 @@ export type DistrictHeroProps = {
  * clip, they follow the map in the card as a slideshow instead (HeroMiniCarousel.tsx). Its width, --mini-w,
  * is about a quarter of the screen, 280px to 480px (owner, Dec 16, 2026: up from 360px, so the
  * photos read on 1440p desktops; laptops up to about 1500px wide are unchanged).
+ *
+ * A clip with a `cardAt` time (Discovery Commons, Dec 19, 2026) holds the card back until then, so the
+ * district painted under it shows first. It shows at once with reduced motion, when the clip is
+ * paused, and when keyboard focus reaches it.
  */
 export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, summary, districts, viewBox, photos }: DistrictHeroProps) {
   const { ref, y } = useParallax<HTMLElement>("top");
@@ -94,6 +98,7 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
   const stage = useHeroPhotoStage(handover ? videoEl : null, video?.photosAt, photos.length, video?.photosLoop);
   // The card stays while focus is inside it, so a keyboard user's place isn't hidden.
   const [cardFocused, setCardFocused] = useState(false);
+  const cardWaiting = useCardWaiting(reduce ? null : videoEl, video?.cardAt) && !cardFocused;
   const cardHidden = handover && stage > 0 && !cardFocused;
 
   const part = (k: number) =>
@@ -172,8 +177,8 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
       >
         <motion.div
           initial={false}
-          animate={{ opacity: cardHidden ? 0 : 1, y: cardHidden ? 8 : 0 }}
-          transition={{ duration: cardHidden ? 1.2 : 0.6, ease: ease.inOut }}
+          animate={{ opacity: cardHidden || cardWaiting ? 0 : 1, y: cardHidden || cardWaiting ? 8 : 0 }}
+          transition={{ duration: cardHidden ? 1.2 : cardWaiting ? 0 : 0.9, ease: ease.inOut }}
           inert={cardHidden}
           onFocus={() => setCardFocused(true)}
           onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setCardFocused(false)}
@@ -189,4 +194,33 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
       </motion.div>
     </section>
   );
+}
+
+/**
+ * True until the clip reaches `at` seconds (or is paused or ends) while the card waits to fade in.
+ * False with no clip element or no time, so the card shows as usual.
+ */
+function useCardWaiting(video: HTMLVideoElement | null, at: number | undefined) {
+  const [waiting, setWaiting] = useState(true);
+
+  useEffect(() => {
+    if (!video || at === undefined) return;
+    // Before the clip first plays it counts as waiting (no flash of the card); a pause after that shows it.
+    let started = !video.paused || video.currentTime > 0;
+    const check = () => {
+      if (!video.paused) started = true;
+      setWaiting(!video.ended && video.currentTime < at && !(started && video.paused));
+    };
+    // If the clip never starts (autoplay blocked), show the card once its time has passed anyway.
+    const fallback = setTimeout(() => !started && setWaiting(false), (at + 2) * 1000);
+    const events = ["timeupdate", "seeked", "play", "pause", "ended"] as const;
+    for (const e of events) video.addEventListener(e, check);
+    return () => {
+      clearTimeout(fallback);
+      for (const e of events) video.removeEventListener(e, check);
+    };
+  }, [video, at]);
+
+  // No clip to wait for (reduced motion, or no address) or no time: the card shows as usual.
+  return !!video && at !== undefined && waiting;
 }
