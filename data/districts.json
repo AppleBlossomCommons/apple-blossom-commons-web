@@ -512,6 +512,11 @@
       "color": "#F2DBBB",
       "summary": "Homes for people who work in Chelan, close to the village's shops and services, with a live-work zone.",
       "sheetDescription": "Workforce residence",
+      "heroPlaces": [
+        "Apartments near the village",
+        "Townhomes",
+        "Live-work zone"
+      ],
       "homeCounts": {
         "apartment": 200,
         "townhome": 32,

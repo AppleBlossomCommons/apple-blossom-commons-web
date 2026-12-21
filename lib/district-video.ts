@@ -6,6 +6,7 @@ import wineStill from "@/public/images/districts/wine-village-still.jpg";
 import wellnessStill from "@/public/images/districts/wellness-district-still.jpg";
 import preserveStill from "@/public/images/districts/orchard-preserve-still.jpg";
 import discoveryStill from "@/public/images/districts/discovery-commons-still.jpg";
+import harvestStill from "@/public/images/districts/harvest-crossing-still.jpg";
 
 /**
  * District hero drone clips. The clips are never committed: scripts/district-videos/prepare.mjs
@@ -23,6 +24,7 @@ const stills: Record<string, StaticImageData> = {
   "wellness-district": wellnessStill,
   "orchard-preserve": preserveStill,
   "discovery-commons": discoveryStill,
+  "harvest-crossing": harvestStill,
 };
 
 /**
@@ -49,6 +51,7 @@ const photosAt: Record<string, number> = {
   "grand-orchard-hotel": 10, // v2: the green fades out from 13.1s and is gone by about 14.3s; the clip ends at 15.1s. Owner, Dec 18: earlier than 12
   "orchard-preserve": 10, // the green fades out from 13.1s and is gone by 15.1s, the clip's end; same timing as the Hotel
   "discovery-commons": 10, // the feature's picture (one, so it stays); the color fades out from 13.1s and is gone by the clip's end at 15.05s, as on the Hotel
+  "harvest-crossing": 10, // the color fades out from 13.1s and is gone by the clip's end at 15.05s, as on the Hotel
   "apple-blossom-residence": 14.5, // v2: the color fades out from 18s to 20s; the clip ends at 20.05s. Owner, Dec 18: earlier than 16.5
 };
 
@@ -70,6 +73,7 @@ const photosLoop = new Set([
   "apple-blossom-residence",
   "summit-recreation-park",
   "grand-orchard-hotel",
+  "harvest-crossing", // Dec 20, 2026: cycles, as on the others
 ]);
 
 const base =

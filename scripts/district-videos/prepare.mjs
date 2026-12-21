@@ -68,6 +68,15 @@ export const VIDEOS = {
   // the only one with a point near the district's east end, so with the later ones (5, 10, 15 s, all their points
   // further west) the east end sloped down into the hillside. Tracking from 0 s still lands on their west points.
   "discovery-commons": "drone-videos/districts/DJI_0147_districts_0-15s.mp4",
+  // Owner choice, Dec 20, 2026: DJI_0173 0:00–0:15, Harvest Crossing painted on, "bright and obvious"
+  // (scripts/drone-districts/projects/harvest-crossing.json, plan shapes, rendered with --districts harvest
+  // --start 0 --end 15.05 --opacity 0.85 --saturation 0.85 --lightness 0.55 --edge 3 --no-labels --hide 13.1
+  // --hide-fade 2 --keyframes 0,15 --out drone-videos/districts/DJI_0173_harvest_0-15s.mp4). The masterplan's pale
+  // tan matched the dry grass, so the render deepens it to amber (same hue). The tracer's keyframes have Heritage
+  // Grove ticked, so --districts picks Harvest Crossing. Owner, Dec 20: the keyframe at 10 s made the near (west)
+  // half swell from about 3 s to the end and spill onto Isenhart Rd, so only 0 s and 15 s are used. With 5 s added,
+  // the west tip touched the road's edge around 7.5 s.
+  "harvest-crossing": "drone-videos/districts/DJI_0173_harvest_0-15s.mp4",
 };
 export const videoOut = (slug) => `public/local-video/districts/${slug}.mp4`;
 const stillOut = (slug) => `public/images/districts/${slug}-still.jpg`;
