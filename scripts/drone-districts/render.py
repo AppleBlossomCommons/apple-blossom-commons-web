@@ -675,7 +675,7 @@ def main():
                     "leave out a keyframe whose points put far land in the wrong place, and tracking carries on from the others")
     ap.add_argument("--track-near", help="comma-separated keys: track the ground on and around these districts only, "
                     "instead of the whole site (for a district on a far hillside, which moves differently from the near ground)")
-    ap.add_argument("--track-margin", type=float, default=40, help="with --track-near: also track this many px around "
+    ap.add_argument("--track-margin", type=int, default=40, help="with --track-near: also track this many px around "
                     "the districts, at 960 px wide (default 40)")
     ap.add_argument("--zones", help="comma-separated keys, or all: also paint these districts' areas in other colors, "
                     "as on the masterplan (the Residence's green edge and lawns, Summit's park and pond; zones in the data files)")

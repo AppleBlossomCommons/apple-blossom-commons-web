@@ -123,10 +123,11 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
           {handover && <HeroPhotos photos={photos} stage={stage} />}
           {/* The same dark fade as the Home hero: white text at 4.5:1 or better over the bright sky and fields.
               On wide screens it eases off to the right of the text block (which ends by 64px + 760px), so the
-              district painted on the land keeps its color there (owner, Dec 15, 2026: overlay too subtle). */}
+              district painted on the land keeps its color there (owner, Dec 15, 2026: overlay too subtle).
+              With `shortFade` it eases off sooner, just past the text's longest line. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(59_47_42/0.8)_0%,rgb(59_47_42/0.74)_40%,rgb(59_47_42/0.62)_65%,rgb(59_47_42/0)_95%)] lg:bg-[linear-gradient(to_top,rgb(59_47_42/0.74)_0%,rgb(59_47_42/0.66)_30%,rgb(59_47_42/0.5)_55%,rgb(59_47_42/0)_85%)] lg:[mask-image:linear-gradient(to_right,black_0,black_860px,rgb(0_0_0/0.3)_1240px)]"
+            className={`pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(59_47_42/0.8)_0%,rgb(59_47_42/0.74)_40%,rgb(59_47_42/0.62)_65%,rgb(59_47_42/0)_95%)] lg:bg-[linear-gradient(to_top,rgb(59_47_42/0.74)_0%,rgb(59_47_42/0.66)_30%,rgb(59_47_42/0.5)_55%,rgb(59_47_42/0)_85%)] ${video.shortFade ? "lg:[mask-image:linear-gradient(to_right,black_0,black_720px,rgb(0_0_0/0.1)_920px)]" : "lg:[mask-image:linear-gradient(to_right,black_0,black_860px,rgb(0_0_0/0.3)_1240px)]"}`}
           />
         </>
       ) : (

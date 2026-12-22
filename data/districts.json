@@ -312,6 +312,18 @@
       ],
       "summary": "Homes for seniors who prefer or need support, from independent living to assisted living, memory care and nursing care, planned around garden courtyards.",
       "sheetDescription": "Zone for homes designed for seniors who prefer/ require assistance.",
+      "heroPlaces": [
+        "Independent living",
+        "Assisted living",
+        "Memory care",
+        "Nursing care",
+        "Garden courtyards",
+        "Shared clubhouses",
+        "Fitness for every age",
+        "Dining",
+        "Activities and classes",
+        "Pet-friendly homes"
+      ],
       "publicFacts": [
         "Independent living · assisted living",
         "Memory care · nursing",

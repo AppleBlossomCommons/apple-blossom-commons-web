@@ -7,6 +7,7 @@ import wellnessStill from "@/public/images/districts/wellness-district-still.jpg
 import preserveStill from "@/public/images/districts/orchard-preserve-still.jpg";
 import discoveryStill from "@/public/images/districts/discovery-commons-still.jpg";
 import harvestStill from "@/public/images/districts/harvest-crossing-still.jpg";
+import heritageStill from "@/public/images/districts/heritage-grove-still.jpg";
 
 /**
  * District hero drone clips. The clips are never committed: scripts/district-videos/prepare.mjs
@@ -25,6 +26,7 @@ const stills: Record<string, StaticImageData> = {
   "orchard-preserve": preserveStill,
   "discovery-commons": discoveryStill,
   "harvest-crossing": harvestStill,
+  "heritage-grove": heritageStill,
 };
 
 /**
@@ -52,6 +54,7 @@ const photosAt: Record<string, number> = {
   "orchard-preserve": 10, // the green fades out from 13.1s and is gone by 15.1s, the clip's end; same timing as the Hotel
   "discovery-commons": 10, // the feature's picture (one, so it stays); the color fades out from 13.1s and is gone by the clip's end at 15.05s, as on the Hotel
   "harvest-crossing": 10, // the color fades out from 13.1s and is gone by the clip's end at 15.05s, as on the Hotel
+  "heritage-grove": 10, // the color fades out from 13.1s and is gone by the clip's end at 15.05s, as on the Hotel
   "apple-blossom-residence": 14.5, // v2: the color fades out from 18s to 20s; the clip ends at 20.05s. Owner, Dec 18: earlier than 16.5
 };
 
@@ -62,7 +65,17 @@ const photosAt: Record<string, number> = {
  */
 const cardAt: Record<string, number> = {
   "discovery-commons": 4, // owner, Dec 19, 2026: the district sits low on the right, under the card
+  "heritage-grove": 4, // Dec 21, 2026: same, the district runs under the card
 };
+
+/**
+ * Districts whose clip has the color painted right beside the hero text: the dark fade behind the text
+ * ends just past it (on wide screens), so the color stays bright there. Check the text's contrast
+ * before adding one: its longest line must end within 720px.
+ */
+const shortFade = new Set([
+  "heritage-grove", // owner, Dec 21, 2026: overlay "bright and obvious"
+]);
 
 /** Districts whose hero photos keep cycling after the last one, instead of it staying (HeroPhotos.tsx). */
 const photosLoop = new Set([
@@ -74,18 +87,19 @@ const photosLoop = new Set([
   "summit-recreation-park",
   "grand-orchard-hotel",
   "harvest-crossing", // Dec 20, 2026: cycles, as on the others
+  "heritage-grove", // Dec 21, 2026: cycles, as on the others
 ]);
 
 const base =
   process.env.NEXT_PUBLIC_DISTRICT_VIDEO_BASE_URL ||
   (process.env.NODE_ENV === "development" ? "/local-video/districts" : "");
 
-export type DistrictVideo = { src: string; still: StaticImageData; photosAt?: number; photosLoop?: boolean; cardAt?: number };
+export type DistrictVideo = { src: string; still: StaticImageData; photosAt?: number; photosLoop?: boolean; cardAt?: number; shortFade?: boolean };
 
 /** The district's hero clip and still, or undefined when the district has none yet. */
 export function districtVideo(slug: string): DistrictVideo | undefined {
   const still = stills[slug];
   if (!still) return undefined;
   const v = versions[slug];
-  return { src: base ? `${base}/${slug}.mp4${v ? `?v=${v}` : ""}` : "", still, photosAt: photosAt[slug], photosLoop: photosLoop.has(slug), cardAt: cardAt[slug] };
+  return { src: base ? `${base}/${slug}.mp4${v ? `?v=${v}` : ""}` : "", still, photosAt: photosAt[slug], photosLoop: photosLoop.has(slug), cardAt: cardAt[slug], shortFade: shortFade.has(slug) };
 }
