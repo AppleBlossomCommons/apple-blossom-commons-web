@@ -77,6 +77,14 @@ export const VIDEOS = {
   // half swell from about 3 s to the end and spill onto Isenhart Rd, so only 0 s and 15 s are used. With 5 s added,
   // the west tip touched the road's edge around 7.5 s.
   "harvest-crossing": "drone-videos/districts/DJI_0173_harvest_0-15s.mp4",
+  // Owner choice, Dec 21, 2026: DJI_0173 0:20–0:35, Heritage Grove painted on, "bright and obvious"
+  // (scripts/drone-districts/projects/heritage-grove.json, rendered with --start 19.95 --end 35 --drawn heritage
+  // --opacity 0.85 --saturation 0.85 --lightness 0.55 --edge 3 --no-labels --hide 13.1 --hide-fade 2
+  // --track-near heritage --track-margin 10 --out drone-videos/districts/DJI_0173_heritage_20-35s.mp4). The masterplan's
+  // pale yellow matched the dry grass, so the render deepens it (same hue). The hand-drawn shape follows the road, where
+  // the plan's own edge is jagged. The project's keyframe at 29.96 s was adjusted in the repo: its points were all far
+  // away, so the near edge swelled; it now uses the tracked ground with the road edge traced in the tracer.
+  "heritage-grove": "drone-videos/districts/DJI_0173_heritage_20-35s.mp4",
 };
 export const videoOut = (slug) => `public/local-video/districts/${slug}.mp4`;
 const stillOut = (slug) => `public/images/districts/${slug}-still.jpg`;
