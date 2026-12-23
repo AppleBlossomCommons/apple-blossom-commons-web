@@ -105,7 +105,8 @@ export function DoorwayCards({ id, doorways = homeDoorways, heading }: Props) {
           Find your way in
         </h2>
       )}
-      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] overflow-hidden rounded-card">
+      {/* Tablets: two across, and a last odd card takes the full row, so the group keeps its four corners. */}
+      <ul className="grid overflow-hidden rounded-card sm:max-lg:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))]">
         {doorways.map((d, i) => (
           <motion.li
             key={d.href}
@@ -114,7 +115,7 @@ export function DoorwayCards({ id, doorways = homeDoorways, heading }: Props) {
             initial="hidden"
             whileInView="shown"
             viewport={revealViewport}
-            className="flex"
+            className="flex sm:max-lg:last:odd:col-span-2"
           >
             <MotionLink
               href={d.href}

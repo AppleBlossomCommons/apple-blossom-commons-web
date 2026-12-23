@@ -1,6 +1,8 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { buttonClass } from "@/components/site/buttons";
+import { Unbroken } from "@/components/vision/Unbroken";
+import { quoteFrom, VISION_FRAMEWORK, VISION_OPENING } from "@/lib/developer-vision";
 import { chapterHref, HOME_CHAPTERS, VISION_PAGE } from "@/lib/home-chapters";
 import coupleWalking from "@/public/images/home/couple-walking-path.jpg";
 import heritageGarden from "@/public/images/home/heritage-garden-raised-beds.jpg";
@@ -13,9 +15,10 @@ import landToday from "@/public/images/home/vision-land-today.jpg";
  * "The vision in brief": Home's summary of the Our Vision page, right under the hero (Andy's
  * feedback, Dec 14, 2026). Since Dec 15, 2026 (owner) a list of questions and answers: each
  * chapter's question (its blue label) answered with a concrete detail, not a tagline, which read
- * as an abstract punchline ("answer" in data/home-chapters.json: Narrative sentences word for
- * word, or our words where the Narrative has none). The answer sits right under its question,
- * with a large photo beside them (below them on phones), so its details can be seen. Each whole
+ * as an abstract punchline ("answer" in data/home-chapters.json). Since Dec 23, 2026 (owner) every
+ * answer is from Andy's Complete Developer Vision, the text of Our Vision, word for word. Above the
+ * list is his one sentence that says what the project is, and below it his note that the plans are
+ * conceptual, both as on Our Vision. The answer sits right under its question, with a large photo beside them (below them on phones), so its details can be seen. Each whole
  * row links to its chapter on Our Vision.
  *
  * Rows are split by hairlines, like the FAQ (docs/04 rule 9 allows dividers between questions).
@@ -27,6 +30,12 @@ import landToday from "@/public/images/home/vision-land-today.jpg";
  * which sits above a large heading there.
  */
 const question = "text-[1.375rem] font-extrabold uppercase leading-tight tracking-[0.04em] text-lake-deep sm:text-[1.75rem]";
+
+/** What the project is, in one sentence: the same one that opens Our Vision (VisionHeader). */
+const statement = quoteFrom(
+  VISION_OPENING.blocks,
+  "Our vision for Apple Blossom Commons is to establish a technology-assisted, senior-friendly, age-in-place community that embraces the natural beauty of Chelan, the convenience of modern living, the reassurance of nearby healthcare and the possibilities of emerging technologies.",
+);
 
 const photos: Record<string, { src: StaticImageData; focus?: string }> = {
   "why-chelan": { src: lakeView, focus: "object-[50%_55%]" },
@@ -51,11 +60,15 @@ export function VisionBrief() {
       className="bg-sand px-[clamp(16px,4vw,56px)] pb-[clamp(56px,7vw,104px)] pt-[clamp(24px,3vw,44px)] outline-none lg:px-(--frame-gutter)"
     >
       {/* Its top shows in the band the hero leaves free, so the heading comes first and stays short. */}
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-5 sm:mb-10">
+      {/* On phones the button follows the sentence it leads on from; on wider screens it sits beside the heading. */}
+      <div className="mb-10 grid justify-items-start gap-x-10 gap-y-6 sm:mb-12 sm:grid-cols-[1fr_auto] sm:items-end sm:gap-y-8">
         <h2 id="brief-title" className="text-section leading-none">
           The vision in brief
         </h2>
-        <Link href={VISION_PAGE} className={buttonClass("secondary", "md")}>
+        <p className="max-w-[60ch] text-[21px] leading-lead text-pretty sm:col-span-2 sm:row-start-2 sm:text-[27px]">
+          <Unbroken>{statement}</Unbroken>
+        </p>
+        <Link href={VISION_PAGE} className={`${buttonClass("secondary", "md")} sm:col-start-2 sm:row-start-1`}>
           Read our vision
         </Link>
       </div>
@@ -78,7 +91,7 @@ export function VisionBrief() {
                     {c.label}
                   </Link>
                 </h3>
-                <p className="text-[1.125rem] leading-[1.45] text-pretty sm:text-[1.25rem]">{c.answer?.text}</p>
+                <p className="text-[1.125rem] leading-[1.45] text-pretty sm:text-[1.25rem]">{c.answer && <Unbroken>{c.answer}</Unbroken>}</p>
                 <p aria-hidden="true" className="mt-1 font-bold text-hearth underline decoration-sage-deep decoration-2 underline-offset-4 group-hover:decoration-hearth">
                   Read the chapter&nbsp;→
                 </p>
@@ -97,6 +110,7 @@ export function VisionBrief() {
           );
         })}
       </ul>
+      <p className="mt-6 max-w-[72ch] text-base leading-lead text-muted">{VISION_FRAMEWORK.disclaimer}</p>
     </section>
   );
 }

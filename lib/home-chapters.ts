@@ -1,7 +1,7 @@
 import chapterData from "@/data/home-chapters.json";
-import districtData from "@/data/districts.json";
 import keyFactData from "@/data/key-facts.json";
 import narrativeData from "@/data/vision-narrative.json";
+import { say } from "@/lib/developer-vision";
 
 /**
  * Home's seven chapters (data/home-chapters.json) and the Vision Narrative text they show
@@ -22,18 +22,12 @@ export type HomeChapter = {
   parts: ChapterPart[];
   /**
    * The chapter's answer to its own question, for Home's "The vision in brief" list: whole
-   * Narrative sentences, word for word, or our words where the Narrative has none ("ours").
+   * sentences of Andy's Complete Developer Vision, word for word (the build checks them).
    */
-  answer: { text: string; ours: boolean } | null;
+  answer: string | null;
 };
 
-const NUMBER_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
-const districtCount = districtData.districts.length;
-
-const fill = (text: string) =>
-  text
-    .replaceAll("{siteAcres}", String(keyFactData.siteAcres.value))
-    .replaceAll("{DistrictCount}", NUMBER_WORDS[districtCount] ?? String(districtCount));
+const fill = (text: string) => text.replaceAll("{siteAcres}", String(keyFactData.siteAcres.value));
 
 const narrative = new Map<string, NarrativeChapter>(
   narrativeData.chapters.map((c) => [c.id, { id: c.id, number: c.number, title: c.title, paragraphs: c.paragraphs.map(fill) }]),
@@ -41,28 +35,13 @@ const narrative = new Map<string, NarrativeChapter>(
 
 /** The JSON's shape. TypeScript can't infer it from the file: its chapters differ in which keys they have. */
 type RawPart = { narrative: string; lead?: number[]; closing?: { text: string; page: string } };
-type RawAnswer = { text: string; narrative?: string; ours?: string };
+type RawAnswer = { text: string; vision: string };
 type RawChapter = { id: string; label: string; parts?: RawPart[]; answer?: RawAnswer };
-
-/** An answer, filled in; one quoted from the Narrative must appear in that chapter word for word. */
-function answerOf(c: RawChapter): HomeChapter["answer"] {
-  if (!c.answer) return null;
-  const text = fill(c.answer.text);
-  if (c.answer.narrative) {
-    const source = narrative.get(c.answer.narrative);
-    if (!source?.paragraphs.some((p) => p.includes(text))) {
-      throw new Error(`home-chapters.json: the answer for "${c.id}" is not word for word in "${c.answer.narrative}"`);
-    }
-  } else if (!c.answer.ours) {
-    throw new Error(`home-chapters.json: the answer for "${c.id}" needs "narrative" or "ours"`);
-  }
-  return { text, ours: !c.answer.narrative };
-}
 
 export const HOME_CHAPTERS: HomeChapter[] = (chapterData.chapters as RawChapter[]).map((c) => ({
   id: c.id,
   label: c.label,
-  answer: answerOf(c),
+  answer: c.answer ? say(c.answer.vision, c.answer.text) : null,
   parts: (c.parts ?? []).map((p) => {
     const chapter = narrative.get(p.narrative);
     if (!chapter) throw new Error(`home-chapters.json: unknown narrative chapter "${p.narrative}"`);
