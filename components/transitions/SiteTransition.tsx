@@ -4,7 +4,7 @@ import { animate, type AnimationPlaybackControls } from "motion/react";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { districtImage } from "@/lib/district-image";
-import { districtVideo } from "@/lib/district-video";
+import { districtHeroStill } from "@/lib/district-video";
 import { ease } from "@/lib/motion";
 
 export type DistrictRef = { slug: string; color: string };
@@ -99,8 +99,8 @@ export function SiteTransition({ children }: { children: React.ReactNode }) {
   const show = ({ slug, color }: DistrictRef) => {
     stop();
     const ov = overlay.current!;
-    // A district with a drone clip: its first frame (the hero's still), over the flat color.
-    const still = districtVideo(slug)?.still.src;
+    // The picture the hero opens on (a drone clip's first frame, or the first photo), over the flat color.
+    const still = districtHeroStill(slug)?.src;
     media.current!.style.background = still ? `url(${still}) center / cover no-repeat, ${districtImage(color)}` : districtImage(color);
     media.current!.style.transform = "";
     ov.style.opacity = "1";
