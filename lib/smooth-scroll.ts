@@ -7,7 +7,7 @@ import { ease } from "./motion";
  * How far below the top of the screen a target lands: `scroll-padding-top` on <html>
  * (app/globals.css), which clears the sticky header, and on Our Vision the chapter list too.
  */
-function headerClearance() {
+export function headerClearance() {
   return parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 80;
 }
 
@@ -23,8 +23,8 @@ function layoutTop(el: HTMLElement) {
 
 /**
  * Glide the page to an element (in-page links). The duration grows with the distance, from 0.5s
- * to 1.2s, on the handoff's in-out curve. A wheel, touch or key press stops it at once, so it
- * never fights the visitor. With reduced motion it jumps. Resolves when it lands or is stopped.
+ * to 1.2s, on the handoff's in-out curve. With reduced motion it jumps. Resolves when it lands or
+ * is stopped.
  */
 export function scrollToElement(el: HTMLElement): Promise<void> {
   const target = Math.max(0, layoutTop(el) - headerClearance());
@@ -34,10 +34,18 @@ export function scrollToElement(el: HTMLElement): Promise<void> {
     return Promise.resolve();
   }
 
+  return glideTo(target, Math.min(1.2, Math.max(0.5, distance / 2400)), ease.inOut);
+}
+
+/**
+ * Glide the page to a scroll position. A wheel, touch or key press stops it at once, so it never
+ * fights the visitor. Resolves when it lands or is stopped.
+ */
+export function glideTo(target: number, duration: number, curve: (typeof ease)[keyof typeof ease]): Promise<void> {
   return new Promise((resolve) => {
     const controls = animate(window.scrollY, target, {
-      duration: Math.min(1.2, Math.max(0.5, distance / 2400)),
-      ease: ease.inOut,
+      duration,
+      ease: curve,
       onUpdate: (y) => window.scrollTo({ top: y, behavior: "instant" }),
       onComplete: finish,
     });

@@ -243,19 +243,37 @@ Andy supplied a third document, **"Apple Blossom Commons | Complete Developer Vi
 | First screen (`VisionHeader.tsx`) | The cover's label, headline and subhead; "Our vision for Apple Blossom Commons is to establish…"; "A community where people can continue to live independently…". Photo `step-neighborhood.jpg`. Replaced the title "Our vision" and the two Vision Book cover lines | V |
 | One connected community (`VisionFramework.tsx`) | The framework table from the last page as a diagram, moved to the top because it explains the vision at a glance; the disclaimer in full under it. Each of the four parts links to its chapter | V |
 | Inspired by Nature… (`VisionOpening.tsx`) | The slogan and both aspirations, then the whole opening section | V |
-| Possibilities of Chelan (`#why-chelan`) | Section 2; the hospital, CVCH and Walmart photos with their names only | V |
+| Possibilities of Chelan (`#why-chelan`) | Section 2. The hospital, CVCH and Walmart photos came off on Dec 22, 2026 (owner), for the planned "Why Chelan?" page; they are also on the Wellness District page | V |
 | Master planning (`#what-is-planned`) | Section 3; Andy's district map | V |
-| Aging in place (`#who-is-it-for`) | Section 4, with its ten kinds of homes and care as a photo grid; sections 5 to 8 | V |
+| Aging in place (`#who-is-it-for`) | Section 4, with its ten kinds of homes and care as one large photo beside the list of names; sections 5 to 8 | V |
 | Imagine a day (`#a-day-in-the-life`) | Section 9 whole, as five photo cards; section 10 | V |
 | A complete community (`#community-living`) | Sections 11 to 15 | V |
 | Responsible development (`#how-will-it-grow`) | Sections 16 to 18; section 19 whole, as three steps and two tracks; section 20 | V |
 | A legacy (`#our-legacy`) | Section 21, ending on the document's last lines | V |
 | Chapter names in the sticky list | Each is a phrase from the document. The earlier ids didn't change, so old links work; `#community-living` is new | V |
-| "Read the full section", "Show less", "Show the full text", "Explore Chelan Wine Village", "Partner with Us" | Buttons and links | Ours |
+| "Read the full section", "Show less", "Explore Chelan Wine Village", "Partner with Us" | Buttons and links | Ours |
 
-**Opening a section hides its preview** (owner, Dec 22, 2026), so no sentence shows twice; "Show less" brings it back. Photos, the district map and the photo grid of homes and care stay. The two "Our aspiration…" lines beside the slogan stay too: they come from the document's cover, so the full text doesn't repeat them. The rule is `data-preview` in `app/globals.css`.
+**Opening a section hides its preview** (owner, Dec 22, 2026), so no sentence shows twice; "Show less" brings it back. Photos, the district map and the photo list of homes and care stay. The two "Our aspiration…" lines beside the slogan stay too: they come from the document's cover, so the full text doesn't repeat them. The rule is `data-preview` in `app/globals.css`.
 
-Sentences that set limits (care, prices, privacy, land rights, funding) are part of the preview and of the full text, so they show whether a section is open or closed.
+Sentences that set limits (care, prices, privacy, land rights, funding) are part of the preview and of the full text, so they show whether a section is open or closed. Two exceptions show only in the full text (owner, Dec 22, 2026): "The platform must remain accessible to people who do not use smartphones…" ("With appropriate consent and privacy safeguards" stays in that preview) and, in "Exploring a new model", "No funding, partnership or public endorsement is assumed.", which follows the collaboration it limits.
+
+**Formatting pass (owner approved, Dec 22, 2026; branch `vision-page-formatting`).** No wording or order changed.
+
+- **Chapter list:** kept, because the page is long, but slimmer (44px): plain names with a sage underline on the current one, so it no longer looks like a second copy of the header.
+- **One connected community:** the four parts are photos filling their cards, white text on a dark fade like the district heroes (4.5:1 or better at every width checked).
+- **"Show the full text" is gone.** It opened every section at once, but beside "Read the full section" it read as the same button twice.
+- **Imagine a day:** the heading is on top and the cards use the full width, photo beside text. The side list, which repeated each card's first words, is gone. Clock times weren't added because the document gives none.
+- **Creating an intelligent and connected community:** `vision-technology.webp` (the helper robot) is beside the opening lines. Andy hasn't approved this picture yet (`docs/09`).
+- **Strategic collaboration:** the text runs on beside "We welcome" instead of starting again under it.
+- **The sage line at the side of a paragraph** now marks only the sentences that set limits.
+- **Phones:** the first photo sits right under the headline.
+- **Polish pass (same day).** Neighborhood mobility, Chelan Wine Village and "Exploring a new model" put the heading on the left and the text on the right (`Wide` in `VisionChapters.tsx`), so no section leaves half its row empty. Hyphenated words stay on one line (`Unbroken.tsx`; the characters don't change). Phones: step numbers sit beside their text, and the district links are 44px tall.
+- **Sections slide open and closed** (owner, Dec 22, 2026; `lib/section-slide.ts`). About 0.4 seconds; the button glides to its new place and the page follows it if it would leave the screen. With reduced motion the section switches at once.
+- **The ten kinds of homes and care are one large photo and a list** (owner, Dec 22, 2026; `HomesAndCare.tsx`), instead of ten small photos. All ten names stay in view, in Andy's order; pointing at, tapping or tabbing to one shows its photo. A carousel was considered and left out: it would hide most of the range the sentence is about.
+- **What the AI assistant "could help" with is a bulleted list** under Andy's sentence, beside the robot photo, instead of six colored tiles that looked like buttons.
+- **Opened text starts right under its heading** (owner, Dec 22, 2026). In "Beautiful homes…" and "Creating an intelligent and connected community" it used to start below the photo and left a gap; now it runs beside the photo (`Beside` in `VisionChapters.tsx`).
+- **"Exploring a new model" preview** now opens with the challenges communities face, then what Apple Blossom Commons could demonstrate. The sentence about "these strengths" is only in the full text, because the strengths it refers to are named there.
+- **Line spacing is 1.32** for paragraphs, lists and captions (owner, Dec 23, 2026), on this page only; it was 1.4 to 1.5. See `docs/04`, Typography.
 
 **Where the page's earlier text went (Dec 22, 2026).** The words are unchanged.
 
