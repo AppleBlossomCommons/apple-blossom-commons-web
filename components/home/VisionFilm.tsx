@@ -234,7 +234,8 @@ export function VisionFilm({
 
       <div className="grid items-end gap-[clamp(20px,4vw,64px)] lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div aria-hidden="true" className="min-w-0">
-          <p data-intro-el="tag" className="mb-3 h-5 text-[0.8125rem] font-bold uppercase tracking-[0.08em] text-orange sm:mb-4">
+          {/* Two lines tall on phones, where the first label wraps; a one-line label sits on the lower. */}
+          <p data-intro-el="tag" className="mb-3 flex h-10 items-end text-[0.8125rem] font-bold leading-5 uppercase tracking-[0.08em] text-orange sm:mb-4 sm:h-5">
             <AnimatePresence initial={false} mode="wait">
               <motion.span
                 key={section}
@@ -244,7 +245,7 @@ export function VisionFilm({
                 exit={{ opacity: 0, transition: { duration: LEAVE, ease: ease.out } }}
                 transition={{ duration: reduce ? 0.2 : 0.5, ease: ease.out }}
               >
-                {FILM.sections[section].label}
+                {FILM.sections[section].eyebrow}
               </motion.span>
             </AnimatePresence>
           </p>
@@ -252,9 +253,13 @@ export function VisionFilm({
               them are laid out, invisibly, in the same grid cell), so each line starts in the same
               place and the label above never moves. */}
           <div className="grid">
-            {FILM.lines.map((l) => (
-              <p key={l.start} className={`invisible col-start-1 row-start-1 ${LINE_TYPE}`}>
-                {l.phrases.length > 0 ? l.phrases.map((p) => <span key={p.text} className="block">{p.text}</span>) : l.text}
+            {FILM.lines.map((l, i) => (
+              <p key={l.start} className={`invisible col-start-1 row-start-1 ${lineType(l.text)}`}>
+                {i === 0
+                  ? HEADLINE.map((s) => <span key={s} className="block">{s}</span>)
+                  : l.phrases.length > 0
+                    ? l.phrases.map((p) => <span key={p.text} className="block">{p.text}</span>)
+                    : l.text}
               </p>
             ))}
             <AnimatePresence initial={false} mode="wait">
@@ -264,16 +269,21 @@ export function VisionFilm({
               animate={arrive.animate}
               exit={{ ...arrive.exit, transition: { duration: reduce ? 0.15 : LEAVE, ease: ease.out } }}
               transition={timing}
-              className={`col-start-1 row-start-1 ${LINE_TYPE}`}
+              className={`col-start-1 row-start-1 ${lineType(current.text)}`}
             >
               {line === 0 ? (
-                // The first line is the hero's headline: HomeIntro blurs it in word by word.
-                current.text.split(" ").map((word, i) => (
-                  <span key={i}>
-                    {i > 0 && " "}
-                    <span data-intro-el="word" className="inline-block">
-                      <FilmText text={word} highlight={current.highlight} on={highlights} />
-                    </span>
+                // The first line is the hero's headline: HomeIntro blurs it in word by word. Each of
+                // its short sentences starts a new line, as on Our Vision.
+                HEADLINE.map((sentence) => (
+                  <span key={sentence} className="block">
+                    {sentence.split(" ").map((word, i) => (
+                      <span key={i}>
+                        {i > 0 && " "}
+                        <span data-intro-el="word" className="inline-block">
+                          <FilmText text={word} highlight={current.highlight} on={highlights} />
+                        </span>
+                      </span>
+                    ))}
                   </span>
                 ))
               ) : current.phrases.length > 0 ? (
@@ -295,7 +305,8 @@ export function VisionFilm({
             </AnimatePresence>
           </div>
         </div>
-        <div className="flex flex-wrap gap-3 pb-1">{actions}</div>
+        {/* On wide screens they end where the controls below them end. */}
+        <div className="flex flex-wrap gap-3 pb-1 lg:justify-end">{actions}</div>
       </div>
 
       {/* The film's sections: each segment fills as the film plays, and jumps there when pressed. */}
@@ -355,9 +366,17 @@ export function VisionFilm({
   );
 }
 
-/** The film's words: the site's display face, sized between the section and hero titles. */
-const LINE_TYPE =
-  "max-w-[24ch] font-display text-[clamp(30px,3.1vw,46px)] font-semibold leading-[1.06] tracking-[-0.025em] text-balance";
+/** The headline's sentences ("150 acres." and so on), each on its own line. */
+const HEADLINE = FILM.lines[0].text.split(/(?<=\.) /);
+
+/**
+ * The film's words: the site's display face, sized between the section and hero titles. Andy's long
+ * sentences are a step smaller, so the tallest line doesn't push the block up over the view.
+ */
+function lineType(text: string) {
+  const size = text.length > 100 ? "max-w-[30ch] text-[clamp(24px,2.5vw,37px)] leading-[1.12]" : "max-w-[24ch] text-[clamp(30px,3.1vw,46px)] leading-[1.06]";
+  return `font-display font-semibold tracking-[-0.025em] text-balance ${size}`;
+}
 
 /** Moves the film to a moment (the video belongs to HeroVideo; this only drives it). */
 function seek(video: HTMLVideoElement, t: number) {

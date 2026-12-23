@@ -21,6 +21,8 @@ export type FilmLine = {
 export type FilmSection = {
   id: string;
   label: string;
+  /** What shows above the section's lines: its label, or a longer title of its own. */
+  eyebrow: string;
   /** Index of its first line, and one past its last. */
   first: number;
   end: number;
@@ -51,6 +53,7 @@ const sections: FilmSection[] = filmData.sections.map((s, i) => {
   return {
     id: s.id,
     label: s.label,
+    eyebrow: "eyebrow" in s && s.eyebrow ? s.eyebrow : s.label,
     first,
     end,
     from: lines[first].start,

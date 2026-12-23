@@ -48,6 +48,8 @@ Order: Hero → Why Apple Blossom Commons → The future of independent living (
 
 ### Hero (`components/home/Hero.tsx`, `components/home/VisionFilm.tsx`)
 
+*Superseded Dec 23, 2026: the film's lines now come from the Complete Developer Vision (section 10). How the film works is unchanged.*
+
 *Dec 14, 2026 (Andy's phone feedback; proposal in `Claude outputs/home-vision-film-proposal-2026-12-14.md`):* the hero card is 80–120px shorter than the screen, so the top of the next section shows below it (Andy took the full-screen hero for the whole page). The drone clip became a 67.5-second film of seven sections from the clips Andy picked (`scripts/home-video/prepare.mjs`), one per act of the planned one-minute vision film. *Revised Dec 14, 2026 (owner):* the three slogans sit in the opening, after the 150-acre line; the sections after it follow the book's own p. 2 framework, Beauty · Independence · Belonging, then Our legacy, with one or two closing lines each (13 lines in all, every one verbatim). On screen the first is labelled "Why Chelan?" (ours), because "Beauty" alone could read as a beauty business, and the label above each line shows the section only, no page numbers (owner decisions, same day). The film was re-timed to this script and re-uploaded the same day: shots change at 0:11, 0:17, 0:27, 0:34, 0:39 and 0:50. *Dec 15, 2026 (owner):* "Honor those who have shaped Chelan. Welcome those who will help shape its future." (p. 29) moved from Belonging to the end of Why Chelan?, over its own shot of the lake and the town (`DJI_0147`, a return to the opening view); the lines after it start 6 seconds later and the closing shot is 6 seconds shorter, so the film still runs 67.5 seconds. Later that day (owner) "Beauty and dignity should not depend on the price of a home." (p. 21) was cut from the film (it stays on Our Vision, in "Who is it for?"), and its 5.5 seconds went to the three photo lines before it, so there is more time to read and look: technology 6 seconds (was 3.5), care 6.5 (was 5), getting around 7 (was 5.5). Shots now change at 0:11, 0:17, 0:27, 0:33, 0:42.5, 0:49 and 0:56; the film still runs 67.5 seconds. Belonging keeps one line, "A place to meet an old friend or make a new one." The re-cut film is in `public/local-video/`; the live site's copy is uploaded with `scripts/home-video/upload.mjs`.
 
 *Built Dec 14, 2026 (owner's go-ahead; the script still goes to Andy):* the words are real text over the film, "The vision in one minute", one line at a time, following the video's clock. They live in `data/vision-film.json` (lines, start times, section labels; the page numbers there are for checking only). A bar of the five sections fills as the film plays and jumps there when pressed, with Pause/Play/Replay and a "Continue" link to the next section (it turns light at the end). "Explore the plan" and "Take the site tour" stay on screen throughout. With reduced motion, or without a video, nothing plays on its own: Back and Next step through the lines, and Play starts the film from the line on screen. Screen readers get the heading and the whole script as a list, and hear a line only when they choose one. The film pauses while the hero is scrolled out of view. To change a line, edit the JSON; to change when lines change, edit the JSON and `scripts/home-video/prepare.mjs` together, then re-cut and re-upload the film.
@@ -287,6 +289,48 @@ Sentences that set limits (care, prices, privacy, land rights, funding) are part
 | Narrative chapters the new document covers (master plan with a purpose, day in the life, freedom of movement, AI companion, homes for different circumstances, responsible growth, vision to reality, invitation, legacy) | On file in `data/vision-narrative.json`, not shown on `/vision` |
 | "See the land for yourself" (`TourTeaser.tsx`) | Off the page: its words aren't Andy's. Site Tour is in the header |
 
-The district sections are in `components/district/DistrictStories.tsx`. Home's "The vision in brief" still quotes the Vision Narrative.
+The district sections are in `components/district/DistrictStories.tsx`. Home quotes this document too since Dec 23, 2026 (section 10).
 
 For Andy: "share experience with younger generations" ("Healthy living, recreation and lifelong learning") may be meant as "experiences"; kept as written.
+
+## 10. Home in Andy's "Complete Developer Vision" (Dec 23, 2026)
+
+Owner request: with Our Vision rebuilt around "Master Plan Vision & Community Legacy", Home should tell the same story, the words over the drone film included, so a first-time visitor quickly understands what the project is for. Every line below is a whole sentence (or cover line) of the document, and the build stops if one isn't word for word (`lib/vision-film-check.ts`, `lib/home-chapters.ts`). Home keeps to the site's excluded words ("luxury", "public agencies"); no line chosen uses them.
+
+**Hero film** (`data/vision-film.json`). The document's title sits above the first section's lines, and the first line is Our Vision's headline. The footage is the same file: the words are re-timed to it, so nothing was re-cut or re-uploaded.
+
+| Starts | Section | Line | From |
+|---|---|---|---|
+| 0:00 | Our vision | 150 acres. One connected community. A lifetime of possibilities. | cover |
+| 0:05 | Our vision | A Community for Healthy Living, Active Aging, and Lasting Connections. | cover |
+| 0:11 | Our vision | Inspired by Nature. Guided by Humanity. Empowered by Technology. | cover |
+| 0:17 | Why Chelan? | Our intention is not to change what makes Chelan special, but to discover, connect and enhance its existing qualities through thoughtful master planning. | discovering-chelan |
+| 0:27 | Independence | A community where people can continue to live independently, actively and meaningfully throughout the different seasons of their lives. | opening |
+| 0:35 | Independence | We envision intelligent homes that can adapt to preferences and evolving needs. | technology-assisted-living |
+| 0:41 | Independence | One of the most compelling advantages of Apple Blossom Commons is its proximity to established healthcare facilities. | healthcare |
+| 0:48.5 | Independence | Growing older should not necessarily mean losing the freedom to go places. | neighborhood-mobility |
+| 0:54.5 | Belonging | A place where everyday activities naturally create opportunities for human connection. | complete-community |
+| 1:00.5 | Our legacy | Embracing the Beauty of Chelan. Reimagining the Future of Community Living. Creating a Legacy for Generations. | legacy |
+
+Sentences over 100 characters are a step smaller, so they don't push the text up over the view. The last line's three sentences appear one at a time, like the slogan, each on its own line.
+
+**The vision in brief** (`components/home/VisionBrief.tsx`) opens with the sentence that says what the project is ("Our vision for Apple Blossom Commons is to establish…", as at the top of Our Vision) and ends with the document's note that the plans are conceptual. The six rows, photos and links are the same; the answers are new, and "A day in the life" is now "Imagine a day", as on Our Vision.
+
+| Row | Answer | From |
+|---|---|---|
+| Why Chelan? | The presence of a modern community hospital, established healthcare services, everyday shopping conveniences, recreation and regional infrastructure creates a compelling foundation for senior-friendly development. | discovering-chelan |
+| What is planned? | Apple Blossom Commons envisions a thoughtful mix of residential, healthcare, commercial, recreational, hospitality and civic uses. | complete-community |
+| Who is it for? | For longtime residents of Chelan and Manson, we hope to create opportunities to downsize without leaving the community they love. For retirees seeking a new chapter, we hope to offer an attractive alternative to conventional retirement communities. For households with more modest resources, we seek housing choices that allow them to participate in the same welcoming community. | beautiful-homes |
+| Imagine a day | Later, you decide to meet a friend for coffee. You simply ask your personal AI assistant to arrange a ride to the neighborhood café. An intelligent electric neighborhood cart arrives outside your cottage. | imagine-a-day |
+| How will it grow? | Initial phases could focus on essential physical foundations, accessible housing, pedestrian connectivity and complementary commercial opportunities. Additional independent living, assisted living, nursing care, healthcare, civic and recreation facilities could follow as suitable operators and resources become available. | vision-to-reality |
+| Our legacy | A place where growing older does not necessarily mean growing apart from the people, places and experiences that make life meaningful. | legacy |
+
+**Polish pass (Dec 23, 2026).** No wording changed.
+
+- **Dark fade behind the film's words** (`Hero.tsx`): on wide screens a soft pool of the same brown sits behind the words only, so the view beside them stays bright. On phones the fade is measured in pixels, because the words are about as tall on a short phone as on a long one. The small label, the hardest text to read, typically measures 4.5:1 or better at every size checked (320 to 1440px wide); a few bright spots dip to about 4:1 on an iPhone SE and a tablet.
+- **Small phones:** the hero card grows to fit its words (its label was cut off at 320px), and the header's name takes two lines below 360px so Menu fits.
+- **Hero buttons** end where the controls under them end, on wide screens.
+- **The vision in brief:** on phones "Read our vision" comes after the sentence, not before it.
+- **Doorway cards** (`DoorwayCards.tsx`, every page that has them): on tablets the third card fills the second row, instead of leaving a gap beside it.
+
+Replaced on Home: the Vision Book film lines (section 3), the Vision Narrative answers, and the two answers in our own words (section 6). For Andy to review: which lines were chosen, and the yellow keywords.
