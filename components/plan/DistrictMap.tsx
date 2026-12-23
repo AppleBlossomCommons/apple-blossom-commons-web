@@ -123,7 +123,7 @@ export function DistrictMap({
           )}
         </div>
       </div>
-      <figcaption className="px-2 text-[15px] leading-[1.45] text-muted sm:px-0 sm:text-base">{disclaimer}</figcaption>
+      <figcaption className="px-2 text-[15px] leading-[var(--lines,1.45)] text-muted sm:px-0 sm:text-base">{disclaimer}</figcaption>
     </figure>
   );
 }

@@ -36,19 +36,22 @@ export default function VisionPage() {
   return (
     <>
       <OldPlanLinks />
-      {/* 1. The first screen, the same vision in one picture, then the opening section. */}
-      <VisionHeader />
-      <ChapterNav items={VISION_CHAPTERS} />
-      <VisionFramework />
-      <VisionOpening />
-      {/* 2 to 8, in the document's order */}
-      <PossibilitiesOfChelan />
-      <MasterPlanning />
-      <AgingInPlace />
-      <ImagineADay />
-      <CompleteCommunity />
-      <ResponsibleDevelopment />
-      <LegacyForGenerations />
+      {/* No box of its own (`contents`), so the chapter list still sticks for the whole page. */}
+      <div className="lines-tight contents">
+        {/* 1. The first screen, the same vision in one picture, then the opening section. */}
+        <VisionHeader />
+        <ChapterNav items={VISION_CHAPTERS} />
+        <VisionFramework />
+        <VisionOpening />
+        {/* 2 to 8, in the document's order */}
+        <PossibilitiesOfChelan />
+        <MasterPlanning />
+        <AgingInPlace />
+        <ImagineADay />
+        <CompleteCommunity />
+        <ResponsibleDevelopment />
+        <LegacyForGenerations />
+      </div>
       <DoorwayCards />
     </>
   );

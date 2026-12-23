@@ -15,9 +15,18 @@
 }
 
 /*
+ * Tighter lines for paragraphs, lists and captions (owner, Dec 23, 2026). Our Vision only so far;
+ * to use it on every page, set the two values above and the body line height to 1.32 and drop this class.
+ */
+.lines-tight {
+  --lines: 1.32;
+  line-height: 1.32;
+}
+
+/*
  * Our Vision: opening a section's full text hides its preview (`data-preview`), because every
- * preview sentence is in the full text (owner, Dec 22, 2026). Photos, the map and the photo grid stay.
- * CSS only, so it also holds for "Show the full text" and the browser's page search.
+ * preview sentence is in the full text (owner, Dec 22, 2026). Photos, the map and the photo list stay.
+ * CSS only, so it also holds when the browser's page search opens a section.
  */
 :is(section, [data-vision-section]):has(details[data-vision-text][open]) [data-preview] {
   display: none;
@@ -160,10 +169,10 @@
   /*
    * Line spacing for reading text (owner request, Dec 13, 2026: tighter throughout). Body text is
    * 1.45 (set on body below); `leading-lead` is for larger lead paragraphs (20–23px), and text-lg
-   * (18px) matches the body instead of Tailwind's own 1.56.
+   * (18px) matches the body instead of Tailwind's own 1.56. `lines-tight` below sets both closer.
    */
-  --leading-lead: 1.4;
-  --text-lg--line-height: 1.45;
+  --leading-lead: var(--lines, 1.4);
+  --text-lg--line-height: var(--lines, 1.45);
 
   /* Radii from the handoff: hero 32px (24px on phones), cards, tiles and map 16px, chips 12px. */
   --radius-hero: 32px;
@@ -187,13 +196,13 @@
   }
 
   /* Our Vision: anchor targets and sticky parts (photos, headings, the photo cards) also clear the
-     sticky chapter list under the header (ChapterNav, 60px tall). Sticky tops add --page-sticky. */
+     sticky chapter list under the header (ChapterNav, 44px tall). Sticky tops add --page-sticky. */
   html {
     --page-sticky: 0px;
   }
   html:has(#chapter-nav) {
-    --page-sticky: 60px;
-    scroll-padding-top: 8.75rem;
+    --page-sticky: 44px;
+    scroll-padding-top: 7.75rem;
   }
 
   a,
