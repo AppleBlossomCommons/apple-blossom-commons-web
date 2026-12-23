@@ -3,25 +3,26 @@
 import { useEffect } from "react";
 
 /**
- * Sections of the retired Plan story pages (/plan/neighborhoods, /plan/village-and-chelan) and of
- * the old Plan overview whose place on Our Vision has a different id, and Our Vision's own renamed
- * chapters. next.config.ts and
- * components/plan/MovedSections.tsx send them here, and this moves the #part to the matching
- * chapter. Ids that stayed the same (#life-plan, #village, #why-chelan) need nothing.
+ * Old addresses inside Our Vision, sent to the section that covers the same ground now: sections of
+ * the retired Plan story pages, and Our Vision's own sections before Dec 22, 2026, when the page was
+ * rebuilt in the words of Andy's Complete Developer Vision. next.config.ts and
+ * components/plan/MovedSections.tsx send the old pages here. Chapter ids (#why-chelan,
+ * #a-day-in-the-life…) stayed the same and need nothing.
  */
 const renamed: Record<string, string> = {
-  "care-close-by": "nearby",
-  technology: "a-day-in-the-life",
-  "why-life-plan": "who-is-it-for",
+  nearby: "healthcare",
+  "care-close-by": "healthcare",
+  technology: "technology-assisted-living",
+  "life-plan": "aging-in-place",
+  "why-life-plan": "aging-in-place",
   vision: "the-vision",
   fits: "what-is-planned",
-  "guiding-ideas": "how-will-it-grow",
-  // The chapter's address until Dec 15, 2026, when "What comes first?" became "How will it grow?".
-  "what-comes-first": "how-will-it-grow",
-  // Sections taken off Our Vision on Dec 15, 2026: send them to their chapter.
-  walking: "what-is-planned",
-  outdoors: "what-is-planned",
   map: "what-is-planned",
+  village: "chelan-wine-village",
+  walking: "walkable-green",
+  outdoors: "healthy-living",
+  "guiding-ideas": "how-will-it-grow",
+  "what-comes-first": "how-will-it-grow",
 };
 
 export function OldPlanLinks() {

@@ -8,7 +8,7 @@ The owner and Andy approved this as the starting structure. Page layouts and fin
 
 ```
 /                          Home: the hero film, "The vision in brief" (six questions and answers) + audience doorways
-├── /vision                Our Vision: the seven chapters in full, with a sticky chapter list
+├── /vision                Our Vision: Andy's Complete Developer Vision in full, with a sticky chapter list
 ├── /plan                  The Plan: Andy's district map and legend (no 3D model)
 ├── /districts/[slug]      District page: one shared template, ten pages (no index page, see below)
 ├── /tour                  Virtual Site Tour (16 verified tours)
@@ -56,6 +56,8 @@ The owner and Andy approved this as the starting structure. Page layouts and fin
 
 *Updated Dec 15, 2026 (owner): Our Vision shortened* ("far too long"). Taken off the page, with their components kept on file unused: the 3D map "Ten neighborhoods, one plan" (`HomeMap`), "A neighborhood designed for walking" and "Parks, trails and open space" (`PlanPlaceSections`), "Beautiful homes for different circumstances" and "A vision, not a finished development" (`PlanNotPromise`). Andy's district map from `/plan` now sits beside "A master plan with a purpose" (`components/vision/VisionDistrictMap.tsx`, sharing `components/plan/DistrictMap.tsx` with The Plan), with a short numbered list of the districts linking to their pages and an "Explore The Plan" button. "See the land for yourself" moved to the end of the page, after the doorways. "An invitation to collaborate" ends with a "Partner with Us" button. "Back to the map" on a district page now returns to `/plan`, where the district just left shows as chosen (`MAP_PAGE`, `components/transitions/useMapReturn.ts`); this replaces the bullet above about the 3D map.
 
+*Updated Dec 22, 2026 (owner):* **Our Vision's text is now Andy's Complete Developer Vision** (`docs/17`, section 9). Its sections follow the document's order, in eight chapters named in his words; the seven earlier addresses still work. Earlier text about one district moved to the Chelan Wine Village, Wellness District, Orchard Grove and Heritage Grove pages (`components/district/DistrictStories.tsx`), and the tour teaser came off. `/connected-community` now goes to `/vision#healthcare`. **Planned, not built:** a "Why Chelan?" page introducing Chelan to potential partners; the text held for it is listed in `docs/17`, section 9.
+
 **Current header (Dec 14, 2026; supersedes the header lines above):** Our Vision · The Plan (menu: the ten district pages and "See the whole plan", was "Districts") · Site Tour · How Can I Participate? · About Us · Research, with Partner with Us as the button. Source of truth: `components/site/nav.ts`.
 
 ## District slugs (legend order)
@@ -67,7 +69,7 @@ The owner and Andy approved this as the starting structure. Page layouts and fin
 | Page | Purpose | Primary audience | Key content | Tier |
 |---|---|---|---|---|
 | Home | The vision in brief; route each audience | All | The hero film, one question and answer per vision chapter, audience doorways | Public |
-| Our Vision | The whole vision, in seven chapters (Dec 14, 2026; took in Neighborhoods for a lifetime and The Village and Chelan) | All | Andy's Vision Book and Vision Narrative, the district map with the 3D model, the village, walking, parks, the four levels of support, a day in the life | Public |
+| Our Vision | The whole vision, in seven chapters (Dec 14, 2026; took in Neighborhoods for a lifetime and The Village and Chelan) | All | Andy's Complete Developer Vision (Dec 22, 2026), whole, with his district map | Public |
 | The Plan | The ten districts on the masterplan map | All | Andy's district map and legend, each district linking to its page | Public |
 | District page (×10) | One district in depth | Varies | Role in the community, what's planned, map highlight, neighbors, related research, "see this from the road" tour clips (later) | Public |
 | Site Tour | Remote site visit | Investors, land buyers | Virtual Site Tour (see `06-virtual-site-tour.md`) | Public |

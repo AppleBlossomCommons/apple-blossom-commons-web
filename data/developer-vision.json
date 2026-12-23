@@ -1,0 +1,496 @@
+{
+  "_meta": {
+    "asOf": "2026-12-19",
+    "note": "Andy's 'Apple Blossom Commons | Complete Developer Vision' (Word document, last saved by Andy Dec 19, 2026, kept outside the repo): the exact language for the Our Vision page (/vision). Copied from the document by script, word for word, in its order. Owner decision, Dec 22, 2026: keep the document's language as written, 'luxury', 'public agencies' and 'master developers' included. Three mechanical changes only: the acreage is {siteAcres}, filled from data/key-facts.json; doubled spaces are single; and the stray '19.' before 'From vision to reality' is dropped. 'opening' is the cover page and first section, 'sections' the headed sections ('number' counts the opening as 1), 'framework' the table on the last page. A block's 'kind' is 'subhead' or 'caption'; without one it is a paragraph. Read through lib/developer-vision.ts."
+  },
+  "opening": {
+    "title": "Apple Blossom Commons",
+    "label": "Master Plan Vision & Community Legacy",
+    "headline": "{siteAcres} acres. One connected community. A lifetime of possibilities.",
+    "subhead": "A Community for Healthy Living, Active Aging, and Lasting Connections.",
+    "aspirations": [
+      "Our aspiration is an environment where there are always meaningful reasons to look forward to tomorrow.",
+      "Our aspiration is to create something meaningful for Chelan while exploring a development model that could offer insights to other communities confronting similar challenges."
+    ],
+    "slogan": "Inspired by Nature. Guided by Humanity. Empowered by Technology.",
+    "blocks": [
+      {
+        "text": "Every meaningful development begins with recognizing the potential of a place, understanding its unique characteristics, and envisioning what it could become through thoughtful planning and responsible development. In Chelan, Washington, we see such an opportunity."
+      },
+      {
+        "text": "Surrounded by the extraordinary natural beauty of the Pacific Northwest, Apple Blossom Commons presents an opportunity to create a new generation of community living. With Lake Chelan Health Hospital, Columbia Valley Community Health (CVCH), emergency medical services, Walmart Supercenter, retail stores, drive-through coffee shops, pickleball courts and other everyday conveniences nearby, many of the fundamental elements of a complete living community are already in place."
+      },
+      {
+        "text": "As master developers, we see an opportunity to build upon these existing strengths, connect them with future development, and respond to the evolving needs of an aging population. Our vision for Apple Blossom Commons is to establish a technology-assisted, senior-friendly, age-in-place community that embraces the natural beauty of Chelan, the convenience of modern living, the reassurance of nearby healthcare and the possibilities of emerging technologies."
+      },
+      {
+        "text": "A community where people can continue to live independently, actively and meaningfully throughout the different seasons of their lives."
+      }
+    ]
+  },
+  "framework": {
+    "label": "Integrated development framework",
+    "title": "One connected community",
+    "rows": [
+      {
+        "id": "location",
+        "name": "Existing location advantages",
+        "detail": "Hospital, CVCH, EMS, Walmart, coffee, retail, pickleball, natural beauty and regional infrastructure."
+      },
+      {
+        "id": "plan",
+        "name": "{siteAcres}-acre integrated master plan",
+        "detail": "Land stewardship, architecture, infrastructure, placemaking, pedestrian connectivity and phased development."
+      },
+      {
+        "id": "residential",
+        "name": "Residential neighborhoods",
+        "detail": "Luxury, cottages, attainable and affordable housing."
+      },
+      {
+        "id": "senior",
+        "name": "Senior living & care",
+        "detail": "Independent, assisted living, memory care, skilled nursing."
+      },
+      {
+        "id": "healthcare",
+        "name": "Healthcare & wellness",
+        "detail": "Telehealth, rehabilitation and home-based support."
+      },
+      {
+        "id": "commercial",
+        "name": "Commercial & civic uses",
+        "detail": "Retail, cafés, wine village, education and recreation."
+      },
+      {
+        "id": "technology",
+        "name": "Connecting technology platform",
+        "detail": "AI assistants, assistive robotics, connected healthcare, intelligent homes, autonomous mobility and digital infrastructure."
+      },
+      {
+        "id": "community",
+        "name": "A technology-assisted, age-in-place community",
+        "detail": "Independence, dignity, healthy aging, continuity of care and belonging."
+      }
+    ],
+    "disclaimer": "The proposed homes, care facilities, amenities, technologies and services are conceptual; implementation is subject to feasibility, infrastructure, approvals, licensing, financing and qualified development partnerships. Existing nearby services are not represented as committed partners."
+  },
+  "sections": [
+    {
+      "id": "discovering-chelan",
+      "number": 2,
+      "title": "Discovering the possibilities of Chelan",
+      "blocks": [
+        {
+          "text": "There is something extraordinary about Chelan. Its sparkling lake, majestic mountains, rolling vineyards, orchards, changing seasons and welcoming small-town character inspire people not only to visit, but to imagine making Chelan their permanent home."
+        },
+        {
+          "text": "Beyond its natural beauty, we believe Chelan has the potential to become a distinctive destination for healthy living, active aging, wellness and retirement. The presence of a modern community hospital, established healthcare services, everyday shopping conveniences, recreation and regional infrastructure creates a compelling foundation for senior-friendly development."
+        },
+        {
+          "text": "Our intention is not to change what makes Chelan special, but to discover, connect and enhance its existing qualities through thoughtful master planning. We hope to celebrate the beauty of the valley while introducing new possibilities for how people live, age, socialize and remain connected."
+        }
+      ]
+    },
+    {
+      "id": "master-planning",
+      "number": 3,
+      "title": "Master planning with a greater purpose",
+      "blocks": [
+        {
+          "text": "The opportunity before us extends far beyond the development of individual parcels of land. The scale of Apple Blossom Commons allows us to consider how residential neighborhoods, healthcare facilities, senior living communities, commercial developments, recreation, civic uses and intelligent infrastructure can complement one another."
+        },
+        {
+          "text": "Rather than allowing individual developments to evolve independently, we envision an integrated master plan guided by a common development philosophy, architectural character and long-term community purpose. The original Apple Blossom Center land and planning heritage provide a foundation for this broader vision."
+        },
+        {
+          "text": "One vision, many complementary developments",
+          "kind": "subhead"
+        },
+        {
+          "text": "Residential neighborhoods; senior care; healthcare; commercial and civic uses; recreation; connected infrastructure."
+        },
+        {
+          "text": "Chelan Wine Village is envisioned as the complementary wine, brewery, commercial and lifestyle district within the larger Apple Blossom Commons identity."
+        },
+        {
+          "text": "We envision the location of residential cottages being considered in relation to healthcare, shopping, recreation and social gathering places. Commercial developments would serve residents' daily needs while creating opportunities for local businesses. Civic spaces would encourage learning and intergenerational connections. Landscaped trails and greenways would connect individual neighborhoods into a cohesive living environment."
+        },
+        {
+          "text": "The true value of master planning lies not simply in determining what can be built on the land, but in understanding how everything we build can work together to enrich the lives of the people who will call it home."
+        }
+      ]
+    },
+    {
+      "id": "aging-in-place",
+      "number": 4,
+      "title": "A community designed around aging in place",
+      "blocks": [
+        {
+          "text": "As people grow older, their housing preferences, mobility, healthcare needs and routines naturally evolve. Too often, these changes require individuals to leave familiar neighborhoods, friendships and family to seek appropriate housing or care elsewhere. For many seniors, this can mean leaving behind a community they have spent decades helping to build."
+        },
+        {
+          "text": "At Apple Blossom Commons, we envision a different approach. What if an entire community could be planned around the evolving needs of its residents? What if people could begin their retirement in a beautiful independent residence, transition into a more supportive environment when necessary, and remain connected to familiar surroundings throughout the different stages of aging?"
+        },
+        {
+          "text": "Our master plan seeks to accommodate a broad continuum of residential living and care: traditional neighborhoods; elegant luxury residences; senior-friendly cottage communities; attainable and affordable housing; independent senior living; assisted living facilities; memory care; skilled nursing and long-term care facilities; rehabilitation and wellness services; and home-based healthcare and supportive living services."
+        },
+        {
+          "text": "By encouraging these complementary uses within one community, we hope to create an environment where changing needs do not necessarily mean leaving the community behind. Residents should be able to preserve their independence for as long as safely and reasonably possible while accessing appropriate levels of professional care when their circumstances require it. Specialized facilities would require qualified operators, licensing, funding and approvals; no care arrangement is represented as currently available through the project."
+        }
+      ]
+    },
+    {
+      "id": "beautiful-homes",
+      "number": 5,
+      "title": "Beautiful homes for different lifestyles and circumstances",
+      "blocks": [
+        {
+          "text": "Beautiful community living should accommodate people with different aspirations, lifestyles and financial circumstances. Apple Blossom Commons envisions a diverse residential environment ranging from elegant luxury residences to charming cottages, compact homes, attainable housing and affordable rental opportunities."
+        },
+        {
+          "text": "Inspired by the warmth of Pacific Northwest architecture, neighborhoods would emphasize natural materials, welcoming front porches, landscaped gardens, comfortable outdoor spaces and a cohesive architectural character. Senior-friendly design would consider single-level living, accessible entrances, wider doorways, adaptable bathrooms, convenient pedestrian access and opportunities to integrate assistive technology as needs evolve."
+        },
+        {
+          "text": "For longtime residents of Chelan and Manson, we hope to create opportunities to downsize without leaving the community they love. For retirees seeking a new chapter, we hope to offer an attractive alternative to conventional retirement communities. For households with more modest resources, we seek housing choices that allow them to participate in the same welcoming community."
+        },
+        {
+          "text": "Attainability depends on the total cost of living, including land, construction, utilities, financing and ongoing fees. Income-qualified affordable housing is a distinct model requiring appropriate funding and compliance. Workforce housing could support healthcare workers, educators and others who sustain the local economy. We will seek to evaluate these options without promising specific prices or unit counts."
+        },
+        {
+          "text": "Our objective is to create neighborhoods that are beautiful, comfortable, accessible and adaptable, recognizing that a fulfilling life can take many different forms."
+        }
+      ]
+    },
+    {
+      "id": "healthcare",
+      "number": 6,
+      "title": "Healthcare as a foundation for community living",
+      "blocks": [
+        {
+          "text": "One of the most compelling advantages of Apple Blossom Commons is its proximity to established healthcare facilities. Lake Chelan Health Hospital, Columbia Valley Community Health, emergency medical services and an expanding list of surrounding providers offer a foundation upon which to envision a more connected approach to senior living."
+        },
+        {
+          "text": "We see opportunities to explore how residential development, digital healthcare, preventive wellness, rehabilitation, home-based assistance and specialized senior care could complement existing healthcare infrastructure."
+        },
+        {
+          "text": "Imagine a beautifully designed cottage where routine healthcare consultations can take place in the comfort and privacy of one's own home. Connected health devices could help residents monitor blood pressure and other wellness indicators, with appropriate information shared with authorized professionals. Routine follow-ups could take place through telehealth when clinically appropriate, while physical healthcare remains nearby when examinations, diagnostic procedures or treatment are needed."
+        },
+        {
+          "text": "As needs evolve, visiting healthcare professionals, rehabilitation services, home care providers, assisted living operators and nursing care facilities could offer additional support through appropriate service arrangements. Our vision is a community-wide living environment that helps residents spend more time enjoying life and less time arranging life around healthcare."
+        }
+      ]
+    },
+    {
+      "id": "technology-assisted-living",
+      "number": 7,
+      "title": "Preparing for technology-assisted living",
+      "blocks": [
+        {
+          "text": "The evolution of artificial intelligence, robotics, intelligent home systems, digital healthcare and autonomous transportation presents an opportunity to rethink how communities are designed. As master developers, we believe communities planned today should anticipate technologies that may become part of everyday life tomorrow."
+        },
+        {
+          "text": "Rather than treating technology as an optional feature attached to isolated homes, Apple Blossom Commons seeks to explore it as part of the overall community infrastructure. We envision intelligent homes that can adapt to preferences and evolving needs. With consent, ambient sensors could help identify unusual inactivity, potential falls or household hazards. Voice assistants could manage lighting, temperature, reminders, appointments, communication and service requests. Assistive robotics could progressively support household tasks, cleaning and deliveries."
+        },
+        {
+          "text": "Digital platforms could help residents remain connected to loved ones, healthcare professionals, neighbors and community activities. Reliable connectivity, adaptable electrical systems, accessible controls and maintainable equipment should be considered early. Personal monitoring must be optional, transparent and respectful of privacy, with human support and manual controls available."
+        },
+        {
+          "text": "Our objective is not to replace human relationships or professional caregivers with machines. It is to explore how technology can preserve independence, enhance connections, provide appropriate reassurance and allow people to enjoy their lives with dignity."
+        }
+      ]
+    },
+    {
+      "id": "neighborhood-mobility",
+      "number": 8,
+      "title": "Reimagining the freedom of neighborhood mobility",
+      "blocks": [
+        {
+          "text": "For many seniors, losing the ability to drive is one of the greatest challenges to independent living. Activities that were once simple - grocery shopping, visiting friends, attending appointments, enjoying coffee or participating in community events - can become difficult."
+        },
+        {
+          "text": "We envision pedestrian-first residential neighborhoods complemented by intelligent, low-speed electric transportation. Accessible pathways, landscaped greenways, convenient boarding areas and charging infrastructure could support an evolving network of on-demand mobility services. As autonomous transportation matures, we hope to explore self-driving neighborhood carts operating in appropriately designed and validated environments."
+        },
+        {
+          "text": "Residents could request a ride through a voice command, personal device, telephone or neighborhood service platform. Vehicles could connect cottages and residential neighborhoods with healthcare facilities, grocery stores, cafés, retail shops, recreation and civic gathering spaces, where routes and permissions allow."
+        },
+        {
+          "text": "The physical layout would separate pedestrians and vehicle movements where practical and preserve necessary emergency, service, delivery and accessible private vehicle access. Staffed electric carts could precede autonomous trials; accessible boarding, weather, emergency stopping, human assistance, insurance and regulatory requirements would guide implementation."
+        },
+        {
+          "text": "The objective is a community where residents can remain mobile and socially active without depending entirely on their ability to operate a conventional automobile. Growing older should not necessarily mean losing the freedom to go places."
+        },
+        {
+          "text": "Conceptual neighborhood cart and accessible village environment.",
+          "kind": "caption"
+        }
+      ]
+    },
+    {
+      "id": "imagine-a-day",
+      "number": 9,
+      "title": "Imagine a day at Apple Blossom Commons",
+      "blocks": [
+        {
+          "text": "Imagine waking up in your own beautiful cottage, surrounded by landscaped gardens, peaceful walking trails and the extraordinary scenery of Chelan. Your intelligent home gently adjusts the lighting and temperature to your preferences. Your personal assistant reminds you of your morning medication and scheduled healthcare consultation."
+        },
+        {
+          "text": "After breakfast, you attend a routine telehealth appointment from the comfort of your living room. There is no need to arrange transportation or spend the morning traveling to an office. If an in-person consultation is necessary, healthcare facilities are conveniently nearby."
+        },
+        {
+          "text": "Later, you decide to meet a friend for coffee. You simply ask your personal AI assistant to arrange a ride to the neighborhood café. An intelligent electric neighborhood cart arrives outside your cottage. It greets you by name and, with your permission, remembers your favorite destinations and preferences. It knows how you like your coffee and asks whether you would like to place your usual order. By the time you arrive, your favorite coffee is being prepared."
+        },
+        {
+          "text": "After spending time with friends, you decide to visit Walmart Supercenter to pick up groceries, using a suitable connection. Perhaps you stop at the community garden on the way home, enjoy lunch at a neighborhood restaurant or spend the afternoon playing pickleball. Your assistant reminds you that a painting class is taking place at the community center later that day."
+        },
+        {
+          "text": "In the evening, you meet your family for dinner at Chelan Wine Village or enjoy a peaceful walk through the gardens. You return home whenever you wish. You remain in control of your day, your choices, your activities and your relationships."
+        },
+        {
+          "text": "This imagined day illustrates the future we aspire to create: not a life defined by age or physical limitations, but a life enriched by thoughtful design, accessible services, emerging technologies and meaningful human connections."
+        },
+        {
+          "text": "Conceptual illustration of future neighborhood mobility.",
+          "kind": "caption"
+        }
+      ]
+    },
+    {
+      "id": "connected-community",
+      "number": 10,
+      "title": "Creating an intelligent and connected community",
+      "blocks": [
+        {
+          "text": "The future of technology-assisted living extends beyond the boundaries of an individual residence. Apple Blossom Commons envisions the possibility of an integrated community technology platform connecting residents with services, businesses, amenities and activities around them."
+        },
+        {
+          "text": "A personal AI assistant could become an intuitive interface between the resident and the neighborhood. With appropriate consent and privacy safeguards, it could help arrange transportation, coordinate appointments, order groceries, reserve recreational facilities, discover events and communicate with loved ones. Participating businesses could offer convenient personalized services, while healthcare providers could explore appropriate connected care and remote consultations. Operators could coordinate transportation, maintenance and resident services."
+        },
+        {
+          "text": "The platform must remain accessible to people who do not use smartphones or wish to share personal information. Purchases should be confirmed, medical data appropriately protected, and human support available during technology failures. Interoperable systems would allow the community to evolve without dependence on a single technology provider."
+        },
+        {
+          "text": "Our aspiration is not simply to develop smart homes. It is to create the physical and digital foundations of an intelligent community that progressively adapts to residents' needs - a community where technology serves people, rather than requiring people to adapt their lives around it."
+        }
+      ]
+    },
+    {
+      "id": "walkable-green",
+      "number": 11,
+      "title": "A walkable, green and pedestrian-friendly environment",
+      "blocks": [
+        {
+          "text": "The physical character of Apple Blossom Commons is central to our vision. Inspired by the beauty of Chelan and the warmth of Pacific Northwest communities, we envision outdoor living, pedestrian connectivity, green spaces and human-scale architecture."
+        },
+        {
+          "text": "Connected walking trails, landscaped greenways, tree-lined pathways, shaded seating, community gardens, parks and outdoor courtyards would encourage residents to spend time outside. Thoughtful pedestrian connections could link residential neighborhoods with healthcare, shopping, recreation, dining and civic amenities."
+        },
+        {
+          "text": "We hope to create residential environments where conventional automobile traffic does not dominate everyday life. Pedestrian-first design, complemented by accessible electric transportation, could provide a comfortable neighborhood experience while preserving necessary emergency, service and residential vehicle access."
+        },
+        {
+          "text": "The master plan would seek wildfire-resilient landscaping, water-conscious design, appropriate tree canopy, accessible pathways and responsible environmental stewardship. A beautiful neighborhood should encourage residents to step outside, enjoy their surroundings, encounter neighbors and remain physically and socially active."
+        }
+      ]
+    },
+    {
+      "id": "complete-community",
+      "number": 12,
+      "title": "A complete community beyond residential living",
+      "blocks": [
+        {
+          "text": "A successful community requires more than beautiful homes and healthcare facilities. It needs places that bring people together, businesses that serve everyday needs, recreation and opportunities for meaningful participation."
+        },
+        {
+          "text": "Apple Blossom Commons envisions a thoughtful mix of residential, healthcare, commercial, recreational, hospitality and civic uses. Neighborhood retail shops, cafés, restaurants, wellness studios, personal services and other everyday conveniences could complement established surrounding businesses."
+        },
+        {
+          "text": "Community plazas, gardens, recreational facilities and outdoor gathering spaces could accommodate farmers markets, concerts, seasonal celebrations and social activities. Civic and educational facilities could support lifelong learning, arts and culture, volunteer activities and intergenerational experiences."
+        },
+        {
+          "text": "We envision a community where residents can meet friends for coffee, walk to a neighborhood shop, attend a wellness class, participate in events or simply enjoy the landscape. A place where everyday activities naturally create opportunities for human connection."
+        }
+      ]
+    },
+    {
+      "id": "chelan-wine-village",
+      "number": 13,
+      "title": "Chelan Wine Village - celebrating the lifestyle of Chelan",
+      "blocks": [
+        {
+          "text": "As a complementary commercial and lifestyle district within Apple Blossom Commons, Chelan Wine Village would celebrate the distinctive character of the valley. Inspired by its vineyards, wineries, agricultural heritage, culinary experiences and outdoor lifestyle, we envision a destination for residents and visitors alike."
+        },
+        {
+          "text": "The district could incorporate winery and brewery production and related businesses, tasting rooms, restaurants, artisan shops, specialty retail, live-work opportunities, boutique hospitality and community gathering spaces. Thoughtful architecture, landscaped plazas, outdoor dining and seasonal programming could contribute to a vibrant four-season environment."
+        },
+        {
+          "text": "The village would create opportunities for local entrepreneurs, winemakers, culinary professionals, artists and hospitality operators to participate in the broader development vision. While welcoming visitors, its role would also be to enrich the lives of permanent residents and contribute to year-round vitality."
+        },
+        {
+          "text": "A place where the pleasures of living in Chelan can be experienced, shared and celebrated throughout the year."
+        }
+      ]
+    },
+    {
+      "id": "healthy-living",
+      "number": 14,
+      "title": "Healthy living, recreation and lifelong learning",
+      "blocks": [
+        {
+          "text": "Healthy aging involves much more than medical care. It involves remaining physically active, intellectually engaged, socially connected and emotionally fulfilled."
+        },
+        {
+          "text": "The master plan seeks to build upon Chelan's existing recreational amenities, including nearby pickleball courts, while exploring walking, cycling, gardening, outdoor exercise, wellness and community recreation. We envision spaces to discover hobbies, participate in educational programs, attend workshops, enjoy music and the arts, and share experience with younger generations."
+        },
+        {
+          "text": "Through potential collaboration with schools, educational institutions, community organizations, healthcare providers and technology partners, Apple Blossom Commons could encourage lifelong learning, mentoring and intergenerational engagement."
+        },
+        {
+          "text": "Retirement need not represent the end of personal growth. It can be an opportunity to explore new interests, give back, build friendships and discover new sources of fulfillment."
+        }
+      ]
+    },
+    {
+      "id": "rooted-in-chelan",
+      "number": 15,
+      "title": "Rooted in Chelan, welcoming to new neighbors",
+      "blocks": [
+        {
+          "text": "The long-term success of Apple Blossom Commons should be measured not only by the quality of development, but also by the value it creates for the broader community."
+        },
+        {
+          "text": "For the people of Chelan and Manson who have spent their lives in this valley, we hope to create opportunities to remain as housing and healthcare needs evolve. We recognize the importance of attainable housing, downsizing opportunities, accessible residences, supportive senior living and affordable rental alternatives."
+        },
+        {
+          "text": "At the same time, we welcome new permanent residents who appreciate the beauty, character and lifestyle of Chelan. A thriving year-round residential community could support local businesses, create employment, strengthen demand for local services and contribute to economic vitality. Growth should be balanced against housing costs, infrastructure and service capacity."
+        },
+        {
+          "text": "Our vision is not an isolated retirement enclave, but a welcoming, senior-friendly community that remains connected to the broader valley. A community where different generations, backgrounds, lifestyles and economic circumstances can coexist within a thoughtfully planned environment."
+        }
+      ]
+    },
+    {
+      "id": "regional-infrastructure",
+      "number": 16,
+      "title": "Building upon regional infrastructure advantages",
+      "blocks": [
+        {
+          "text": "A forward-looking community requires more than attractive architecture and innovative concepts. It requires dependable infrastructure capable of supporting long-term residential, commercial, healthcare and technological needs."
+        },
+        {
+          "text": "The region's hydropower resources, fiber-optic connectivity, healthcare infrastructure, established retail services and regional utility systems are important considerations for Apple Blossom Commons. We seek to evaluate how those resources can support future development and emerging technologies rather than assume capacity at every parcel."
+        },
+        {
+          "text": "Reliable digital connectivity will be especially important for telehealth, intelligent homes, remote monitoring, AI and neighborhood mobility. Electrical infrastructure will need to anticipate electric transportation, connected buildings and assistive technologies. Water, sewer, transportation, emergency access and other essential infrastructure require assessment and coordinated planning."
+        },
+        {
+          "text": "Our objective is an adaptable development platform that can accommodate future innovations while remaining grounded in practical infrastructure requirements, economic feasibility and responsible resource management."
+        }
+      ]
+    },
+    {
+      "id": "land-stewardship",
+      "number": 17,
+      "title": "Responsible development and long-term land stewardship",
+      "blocks": [
+        {
+          "text": "As master developers, we recognize that decisions about this land today will influence the character and functionality of the community for decades. Our responsibility extends beyond individual projects to thoughtful stewardship, coordination of infrastructure, preservation of natural characteristics, architectural principles and a cohesive long-term framework."
+        },
+        {
+          "text": "Development should occur progressively in response to market conditions, community needs, infrastructure capacity, technological maturity and qualified partners. The master-planning process would encompass land-use assessment, feasibility, environmental considerations, infrastructure, residential and commercial programming, architectural guidelines, community engagement and phased implementation."
+        },
+        {
+          "text": "Wildfire resilience, water-conscious landscaping, evacuation and emergency access, and long-term maintenance must be considered early. The approximately {siteAcres}-acre vision is an umbrella planning area, not a representation that all land has identical ownership, zoning, infrastructure or approved development rights. These must be established for individual projects."
+        },
+        {
+          "text": "Developments may be undertaken by different developers and specialized operators over many years. Nevertheless, the overarching community vision should remain consistent. Through responsible planning and stewardship, we hope to create a community that remains attractive, functional, resilient and relevant as future generations inherit it."
+        }
+      ]
+    },
+    {
+      "id": "strategic-collaboration",
+      "number": 18,
+      "title": "A development platform for strategic collaboration",
+      "blocks": [
+        {
+          "text": "Apple Blossom Commons is envisioned not simply as an individual real estate project, but as a master-planned platform for collaboration. The scale and diversity of the community create opportunities for organizations with different expertise to participate in realizing individual components."
+        },
+        {
+          "text": "We welcome residential and cottage developers; luxury, attainable and affordable housing developers; independent and assisted living operators; skilled nursing, memory care and rehabilitation providers; healthcare institutions; AI and robotics companies; autonomous mobility providers; retail, restaurant, winery and hospitality operators; educational and civic organizations; infrastructure and utility partners; research institutions; strategic land purchasers and long-term investment partners."
+        },
+        {
+          "text": "Our role as master developers is to establish the overarching vision, coordinate the development framework and create opportunities for qualified partners to bring individual components to life. Potential structures could include land transactions, separately negotiated joint development and operating partnerships. Each project must establish its own market feasibility, capital requirements, approvals and operating responsibilities."
+        },
+        {
+          "text": "Through collaboration, we hope to attract the expertise, resources, innovation and investment necessary to transform the potential of the land into a meaningful living community."
+        }
+      ]
+    },
+    {
+      "id": "vision-to-reality",
+      "number": 19,
+      "title": "From vision to reality",
+      "blocks": [
+        {
+          "text": "Apple Blossom Commons is a long-term vision requiring thoughtful planning, patience, collaboration and responsible execution. Not every element needs to be developed simultaneously."
+        },
+        {
+          "text": "First, engage residents and institutions, establish guiding principles and assess land, environmental constraints, access and utilities. Next, evaluate alternative land-use concepts and development feasibility, coordinate complementary uses and refine architectural and infrastructure standards. Then, attract qualified developers and operators and establish project-specific financing and approvals."
+        },
+        {
+          "text": "Initial phases could focus on essential physical foundations, accessible housing, pedestrian connectivity and complementary commercial opportunities. Additional independent living, assisted living, nursing care, healthcare, civic and recreation facilities could follow as suitable operators and resources become available."
+        },
+        {
+          "text": "Technology-assisted living could evolve progressively, beginning with reliable digital connectivity, telehealth-ready residences, accessible home systems and staffed electric transportation. Opt-in connected services could be piloted next. As AI, robotics and autonomous mobility mature, additional services could be evaluated and introduced where practical, safe and appropriate."
+        },
+        {
+          "text": "Each phase should contribute to the whole while being economically viable independently. Monitor resident experience, housing delivery, accessibility, service performance and infrastructure capacity, then adapt subsequent phases. The master plan should remain flexible in execution while consistent in purpose."
+        }
+      ]
+    },
+    {
+      "id": "new-model",
+      "number": 20,
+      "title": "Exploring a new model for the future of senior living",
+      "blocks": [
+        {
+          "text": "Across the country, communities face the challenges of aging populations, housing costs, healthcare accessibility, caregiver shortages, transportation limitations and social isolation. Smaller communities often experience these challenges differently from major cities, yet possess important strengths: closer social connections, natural environments, distinctive local character and opportunities for a personal quality of life."
+        },
+        {
+          "text": "Chelan presents an opportunity to explore how these strengths can be combined with emerging technologies and thoughtful development. Apple Blossom Commons could offer a demonstration of how master planning, healthcare accessibility, diverse housing, intelligent mobility, AI, robotics and community-oriented design work together to support healthy aging."
+        },
+        {
+          "text": "Potential collaboration with healthcare institutions, the hospital district, school district, universities, technology companies, research organizations, public agencies and specialized developers could advance practical innovations in senior-friendly living."
+        },
+        {
+          "text": "Where appropriate, public-private collaboration and grant-supported initiatives could advance shared objectives involving rural healthcare, attainable senior housing, education, accessible transportation, infrastructure and resilience. Eligible public-benefit projects would require appropriate sponsors, budgets, measurable outcomes and program compliance. No funding, partnership or public endorsement is assumed."
+        }
+      ]
+    },
+    {
+      "id": "legacy",
+      "number": 21,
+      "title": "A legacy for generations",
+      "blocks": [
+        {
+          "text": "Apple Blossom Commons represents more than the development potential of approximately {siteAcres} acres of land. It represents an opportunity to make a meaningful and lasting contribution to the future of Chelan."
+        },
+        {
+          "text": "An opportunity to create beautiful neighborhoods, expand housing choices, encourage healthy living, improve everyday accessibility and help people remain independent and connected as they grow older. An opportunity to support local businesses, welcome new permanent residents, encourage innovation and create a more vibrant year-round community. An opportunity to help the people of Chelan and Manson continue enjoying the community they love throughout the different stages of their lives."
+        },
+        {
+          "text": "As master developers and long-term land stewards, we hope the community envisioned today will continue to enrich lives long after individual buildings have been completed."
+        },
+        {
+          "text": "We envision a place where the beauty of nature, the warmth of human connection, the reassurance of healthcare and the possibilities of technology come together. A place where people can live beautifully, age gracefully, remain independent and continue discovering new possibilities. A place where growing older does not necessarily mean growing apart from the people, places and experiences that make life meaningful."
+        },
+        {
+          "text": "This is our vision for Apple Blossom Commons."
+        },
+        {
+          "text": "Embracing the Beauty of Chelan. Reimagining the Future of Community Living. Creating a Legacy for Generations."
+        }
+      ]
+    }
+  ]
+}

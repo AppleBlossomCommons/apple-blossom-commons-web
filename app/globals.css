@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /*
- * `stack:` applies where the photo-step cards stack (components/home/PhotoSteps.tsx): wide
- * screens tall enough to show a whole card, with motion allowed, unless PhotoSteps has measured
+ * `stack:` applies where the photo-step cards stack (components/vision/DayCards.tsx): wide
+ * screens tall enough to show a whole card, with motion allowed, unless DayCards has measured
  * that its longest card won't fit below the header (data-stack="off", Dec 15, 2026). Elsewhere the
  * cards simply follow one another.
  */
@@ -12,6 +12,15 @@
       @slot;
     }
   }
+}
+
+/*
+ * Our Vision: opening a section's full text hides its preview (`data-preview`), because every
+ * preview sentence is in the full text (owner, Dec 22, 2026). Photos, the map and the photo grid stay.
+ * CSS only, so it also holds for "Show the full text" and the browser's page search.
+ */
+:is(section, [data-vision-section]):has(details[data-vision-text][open]) [data-preview] {
+  display: none;
 }
 
 /* The bar under the current place in "Close to what matters most" (components/home/NearbyPhotos.tsx). */

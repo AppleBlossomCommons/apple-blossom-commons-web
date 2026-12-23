@@ -88,6 +88,13 @@ export function chapterPart(chapterId: string, narrativeId: string): ChapterPart
   return p;
 }
 
+/** A whole Narrative chapter with some paragraphs in view, for a page outside Home's chapters (district pages). */
+export function narrativePart(narrativeId: string, lead: number[]): ChapterPart {
+  const chapter = narrative.get(narrativeId);
+  if (!chapter) throw new Error(`vision-narrative.json: unknown chapter "${narrativeId}"`);
+  return { chapter, lead, closing: null };
+}
+
 /** The Our Vision page, where the chapters are told in full (since Dec 14, 2026; Home keeps a summary). */
 export const VISION_PAGE = "/vision";
 
