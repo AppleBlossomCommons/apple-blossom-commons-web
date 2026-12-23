@@ -7,6 +7,7 @@ import { talkDoorways } from "@/lib/doorways";
 import { PLAN_ANDY_BOUNDS, PLAN_SHEET } from "@/lib/district-image";
 import andyMap from "@/public/plan/districts-sheet-andy.webp";
 import { PLAN_DISCLAIMER, PLAN_DISCLAIMER_3D, PLAN_VIEWBOX } from "@/lib/districts";
+import { VISION_OPENING } from "@/lib/developer-vision";
 import { planDistricts } from "@/lib/plan-props";
 
 export const metadata: Metadata = {
@@ -18,7 +19,8 @@ export const metadata: Metadata = {
 const readTheVision: Doorway = {
   href: "/vision",
   title: "Read our vision.",
-  text: "Why Chelan, who it is for, a day in the life and how it will grow, in seven short chapters.",
+  // The subhead of Andy's Complete Developer Vision, word for word.
+  text: VISION_OPENING.subhead,
   cta: "Our Vision",
   fill: "#FFF2B3",
 };

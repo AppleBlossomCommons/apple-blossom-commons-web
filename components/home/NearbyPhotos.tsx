@@ -6,12 +6,12 @@ import { Pause, Play } from "@/components/site/icons";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 export type NearbyPlace = {
-  /** Vision Book p. 22's whole sentence for this place, word for word. Read by screen readers. */
-  line: string;
+  /** The whole sentence for this place, word for word, read by screen readers. Without one, they get the name. */
+  line?: string;
   /** The place's name, as in the sentence. Shown large over the photo. */
   name: string;
-  /** The rest of the sentence after its verb, as the owner set it out (Dec 15, 2026). */
-  detail: string;
+  /** The rest of the sentence after its verb, as the owner set it out (Dec 15, 2026). Our Vision shows the name only. */
+  detail?: string;
   photo: StaticImageData;
   alt: string;
   /** Which part of the photo stays in view when a narrow screen crops it (Tailwind object-position class). */
@@ -89,7 +89,7 @@ export function NearbyPhotos({ places }: { places: NearbyPlace[] }) {
       {/* Vision Book p. 22, whole, for screen readers. */}
       <ul className="sr-only">
         {places.map((p) => (
-          <li key={p.name}>{p.line}</li>
+          <li key={p.name}>{p.line ?? p.name}</li>
         ))}
       </ul>
 
@@ -106,7 +106,7 @@ export function NearbyPhotos({ places }: { places: NearbyPlace[] }) {
               }`}
             >
               <p className="text-[clamp(32px,4vw,60px)] font-bold leading-[1] tracking-[-0.02em]">{p.name}</p>
-              <p className="max-w-[600px] text-[clamp(19px,1.6vw,22px)] leading-lead">{p.detail}</p>
+              {p.detail && <p className="max-w-[600px] text-[clamp(19px,1.6vw,22px)] leading-lead">{p.detail}</p>}
             </div>
           ))}
         </div>

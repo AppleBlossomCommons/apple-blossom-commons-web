@@ -9,7 +9,7 @@ type Item = { id: string; label: string };
 const READING_LINE = 0.35;
 
 /**
- * The Our Vision page's table of contents (Andy's feedback, Dec 14, 2026): the seven chapters in a
+ * The Our Vision page's table of contents (Andy's feedback, Dec 14, 2026): the chapters in a
  * row that sticks under the site header. The chapter being read is marked, and pressing a chapter
  * glides there (lib/smooth-scroll.ts) and moves focus to it. On phones the row scrolls sideways
  * and keeps the current chapter in view.
@@ -82,7 +82,7 @@ export function ChapterNav({ items }: { items: Item[] }) {
                 setActive(item.id);
                 void jumpTo(`#${item.id}`);
               }}
-              className="flex min-h-11 items-center whitespace-nowrap rounded-[10px] px-3 text-[0.9375rem] text-hearth no-underline transition-colors duration-150 hover:bg-sand hover:text-hearth aria-[current=location]:bg-sand aria-[current=location]:font-bold sm:text-base"
+              className="flex min-h-11 items-center whitespace-nowrap rounded-[10px] px-3 lg:px-2 min-[1400px]:px-3 text-[0.9375rem] text-hearth no-underline transition-colors duration-150 hover:bg-sand hover:text-hearth aria-[current=location]:bg-sand aria-[current=location]:font-bold sm:text-base"
             >
               {item.label}
             </a>

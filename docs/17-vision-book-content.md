@@ -227,3 +227,48 @@ Two points added under the existing three (owner request; `places` on the Wellne
 Left out of the owner's notes on purpose: the pharmacy at Lake Chelan Health or "a partner pharmacy" (the hospital is named only as a neighbor, nobody is called a partner), the hospital as "the primary local point of care", and the Pass 2 cost basis from the Site-Wide Consumption & Spend Study (internal research, not public copy). Shuttles start staffed; self-driving and robots only after testing (CLAUDE.md).
 
 Dec 17, 2026 (owner), later the same day: "Walking routes and rides to the hospital" (Narrative ch. 6, verbatim) was cut as too close to "A short walk to the hospital campus"; the shuttle point was renamed from "Electric shuttles, self-driving in time"; and these two points no longer carry the "Concept" tag (the note under the list still says the places are planning concepts).
+
+## 9. Our Vision in Andy's "Complete Developer Vision" (Dec 22, 2026)
+
+Andy supplied a third document, **"Apple Blossom Commons | Complete Developer Vision"** (Word, last saved Dec 19, 2026, kept outside the repo; about 4,200 words, an opening, 20 headed sections and a one-page framework). It holds the exact language he wants on `/vision`. The owner approved the content plan on Dec 22, 2026 (`Claude outputs/vision-page-content-plan-2026-12-22.md`, not in git) with one condition: **keep the language seen in the document**. So "luxury", "public agencies" and "master developers" stay where Andy wrote them, on this page only; the plan's suggestions to remove them were not taken.
+
+**The text** is in `data/developer-vision.json`, copied from the Word file by script and compared with it (identical). Three mechanical changes: the acreage is `{siteAcres}`, doubled spaces are single, and the stray "19." before "From vision to reality" is dropped. `lib/developer-vision.ts` reads it, and `quoteFrom` stops the build if a pulled line isn't word for word.
+
+**The whole page is built (Dec 22, 2026), and only the document's text is on the page** (owner: "making sure not to paraphrase or summarize the content"). Each section shows its heading, whole sentences from it and a picture, then every paragraph in order behind "Read the full section". `lib/developer-vision.ts` stops the build if a line shown isn't whole and word for word. What isn't from the document: button and link labels, the district map's names and disclaimer, photo descriptions, and the doorway cards that end the site's pages. Checked against the Word file in both directions: every paragraph is on the page.
+
+**Order (owner, Dec 22, 2026): the sections follow the document**, and so do the lines shown from each (`Lines` in `VisionChapters.tsx` sorts them). One exception: "One connected community", the document's last page, sits near the top so the vision can be understood at a glance.
+
+| Part | What it shows | Source |
+|---|---|---|
+| First screen (`VisionHeader.tsx`) | The cover's label, headline and subhead; "Our vision for Apple Blossom Commons is to establish…"; "A community where people can continue to live independently…". Photo `step-neighborhood.jpg`. Replaced the title "Our vision" and the two Vision Book cover lines | V |
+| One connected community (`VisionFramework.tsx`) | The framework table from the last page as a diagram, moved to the top because it explains the vision at a glance; the disclaimer in full under it. Each of the four parts links to its chapter | V |
+| Inspired by Nature… (`VisionOpening.tsx`) | The slogan and both aspirations, then the whole opening section | V |
+| Possibilities of Chelan (`#why-chelan`) | Section 2; the hospital, CVCH and Walmart photos with their names only | V |
+| Master planning (`#what-is-planned`) | Section 3; Andy's district map | V |
+| Aging in place (`#who-is-it-for`) | Section 4, with its ten kinds of homes and care as a photo grid; sections 5 to 8 | V |
+| Imagine a day (`#a-day-in-the-life`) | Section 9 whole, as five photo cards; section 10 | V |
+| A complete community (`#community-living`) | Sections 11 to 15 | V |
+| Responsible development (`#how-will-it-grow`) | Sections 16 to 18; section 19 whole, as three steps and two tracks; section 20 | V |
+| A legacy (`#our-legacy`) | Section 21, ending on the document's last lines | V |
+| Chapter names in the sticky list | Each is a phrase from the document. The earlier ids didn't change, so old links work; `#community-living` is new | V |
+| "Read the full section", "Show less", "Show the full text", "Explore Chelan Wine Village", "Partner with Us" | Buttons and links | Ours |
+
+**Opening a section hides its preview** (owner, Dec 22, 2026), so no sentence shows twice; "Show less" brings it back. Photos, the district map and the photo grid of homes and care stay. The two "Our aspiration…" lines beside the slogan stay too: they come from the document's cover, so the full text doesn't repeat them. The rule is `data-preview` in `app/globals.css`.
+
+Sentences that set limits (care, prices, privacy, land rights, funding) are part of the preview and of the full text, so they show whether a section is open or closed.
+
+**Where the page's earlier text went (Dec 22, 2026).** The words are unchanged.
+
+| Earlier text | Now |
+|---|---|
+| Narrative "A village worth stepping outside for" | Chelan Wine Village page |
+| "Close to what matters most" (Vision Book p. 22) and Narrative "Healthcare close to home" | Wellness District page |
+| Narrative "Growing older without growing apart" and "The intelligent cottage" | Orchard Grove page |
+| "Move in once, stay as your needs change" (opening paragraph; the page already lists the four levels) | Heritage Grove page |
+| Narrative "The beauty of Chelan, the promise of tomorrow", the Vision Book p. 4 line, and the migration figures (`MigrationEvidence.tsx`) | **Held for the planned "Why Chelan?" page** for potential partners. Section 2 of the Complete Developer Vision and the nearby photos would suit it too |
+| Narrative chapters the new document covers (master plan with a purpose, day in the life, freedom of movement, AI companion, homes for different circumstances, responsible growth, vision to reality, invitation, legacy) | On file in `data/vision-narrative.json`, not shown on `/vision` |
+| "See the land for yourself" (`TourTeaser.tsx`) | Off the page: its words aren't Andy's. Site Tour is in the header |
+
+The district sections are in `components/district/DistrictStories.tsx`. Home's "The vision in brief" still quotes the Vision Narrative.
+
+For Andy: "share experience with younger generations" ("Healthy living, recreation and lifelong learning") may be meant as "experiences"; kept as written.

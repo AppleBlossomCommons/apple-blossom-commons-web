@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AtAGlance } from "@/components/district/AtAGlance";
 import { DistrictFeatureSection } from "@/components/district/DistrictFeatureSection";
+import { DistrictStories } from "@/components/district/DistrictStories";
 import { DistrictHero } from "@/components/district/DistrictHero";
 import { MasterplanMaps } from "@/components/district/MasterplanMaps";
 import { NextDistrict } from "@/components/district/NextDistrict";
@@ -93,6 +94,7 @@ async function District({ params }: { params: PageProps<"/districts/[slug]">["pa
       ) : (
         <WhatsPlannedHere districtKey={district.key} places={district.places} aspirational={district.status === "aspirational"} />
       )}
+      <DistrictStories districtKey={district.key} />
       {glance && (
         <AtAGlance
           name={district.name}
