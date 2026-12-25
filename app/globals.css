@@ -108,6 +108,11 @@
   --frame-width: 1240px;
   --frame-gutter: max(clamp(56px, 5.5vw, 96px), (100% - var(--frame-width)) / 2);
   /*
+   * Site Tour only (Andy's request, Dec 24, 2026): a wider frame, so the video, map and clip list
+   * use most of the screen. It stops growing at 1,800px wide.
+   */
+  --wide-gutter: max(clamp(24px, 2.2vw, 40px), (100% - 1800px) / 2);
+  /*
    * District page hero height (owner request, Dec 15, 2026): 80–120px shorter than the screen under
    * the 64px header, like the Home hero, so the next section shows below it and people see the page
    * goes on. The hero, its loading placeholder and the transition overlay all use this one value.
