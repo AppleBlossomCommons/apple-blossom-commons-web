@@ -15,6 +15,7 @@
 Report 0 is an overview, not a seventh topic. Suggested treatment [propose, don't build without a yes]:
 - On `/research`, show it as a wide "Start here" card above the report grid, not as "Report 0" in the grid. The PDF cover's eyebrow says "Overview".
 - Its page uses the same template. Its `extraSections` items carry an optional `href` to each report page (new optional field).
+- *Updated Dec 24, 2026 (owner asked for a simpler page):* the Report 0 page no longer uses the shared template. It shows the header, the lead, one list of the five findings (each with what's planned in answer and links to the reports behind it, as mapped on page 2 of the PDF), the closing finding, and a short "About the data" with the update list. "Twelve numbers", "Report by report", "What this means for you", "What comes next" and the sources table are off the page; their text stays in `data/research.json` and in the PDF. Reports 1 to 6 follow the same simpler design, with their charts and sources (docs/15, section 4).
 - Once Reports 0–2 are live, the library has seven documents. docs/15, section 2, says to revisit adding Research to the main nav at six or more. That has already happened (commit `ca05da1`), so no change is needed.
 
 ## 2. What the three reports say (summary for reviewers)

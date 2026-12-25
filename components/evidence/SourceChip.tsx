@@ -41,7 +41,7 @@ export function SourceChip({
     variant === "pill"
       ? `inline-flex items-center self-start rounded-full border px-[9px] py-1 text-[0.6875rem] leading-[1.35] border-line hover:border-muted`
       : // Plain chips are inline text so they can wrap inside a sentence.
-        "inline self-start text-left text-[0.65625rem] leading-[1.5] hover:underline";
+        "inline self-start text-left text-[0.65625rem] leading-normal hover:underline";
 
   return (
     <>

@@ -217,7 +217,7 @@ export function PlanExplorer({
               {show3D ? (topDown ? "Scroll to zoom · Select a district" : "Drag to rotate · Scroll to zoom · Select a district") : "Select a district"}
             </p>
           </div>
-          <p className="mx-2 text-[15px] leading-[1.45] text-muted sm:mx-0 sm:text-base">{disclaimer}</p>
+          <p className="mx-2 text-[15px] leading-normal text-muted sm:mx-0 sm:text-base">{disclaimer}</p>
         </div>
 
         {/* Desktop: the card follows the selection, with the list under it. */}
@@ -338,7 +338,7 @@ function DistrictCardBody({ district: d, reduce }: { district: PlanDistrict; red
       <motion.p {...part(2)} className="text-[17px]">
         {d.summary}
       </motion.p>
-      <motion.ul {...part(3)} className="list-disc pl-[18px] text-base leading-[1.6] text-muted">
+      <motion.ul {...part(3)} className="list-disc pl-[18px] text-base leading-normal text-muted">
         {d.publicFacts.map((f) => (
           <li key={f}>{stripNote(f)}</li>
         ))}

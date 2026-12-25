@@ -52,7 +52,7 @@ export function MigrationChart() {
         })}
       </div>
 
-      <figcaption className="font-sans text-[0.65625rem] font-medium leading-[1.5] text-muted sm:order-1 sm:text-[0.9375rem] sm:font-semibold sm:text-hearth">
+      <figcaption className="font-sans text-[0.65625rem] font-medium leading-normal text-muted sm:order-1 sm:text-[0.9375rem] sm:font-semibold sm:text-hearth">
         <span className="hidden sm:inline">{migration.title}</span>
         <span className="sm:hidden">
           {migration.titleShort}. {migration.caveatShort}

@@ -274,7 +274,7 @@ Sentences that set limits (care, prices, privacy, land rights, funding) are part
 - **What the AI assistant "could help" with is a bulleted list** under Andy's sentence, beside the robot photo, instead of six colored tiles that looked like buttons.
 - **Opened text starts right under its heading** (owner, Dec 22, 2026). In "Beautiful homes…" and "Creating an intelligent and connected community" it used to start below the photo and left a gap; now it runs beside the photo (`Beside` in `VisionChapters.tsx`).
 - **"Exploring a new model" preview** now opens with the challenges communities face, then what Apple Blossom Commons could demonstrate. The sentence about "these strengths" is only in the full text, because the strengths it refers to are named there.
-- **Line spacing is 1.32** for paragraphs, lists and captions (owner, Dec 23, 2026), on this page only; it was 1.4 to 1.5. See `docs/04`, Typography.
+- **Line spacing is 1.32** for paragraphs, lists and captions (owner, Dec 23, 2026); on every page since Dec 24, 2026. See `docs/04`, Typography.
 
 **Where the page's earlier text went (Dec 22, 2026).** The words are unchanged.
 
