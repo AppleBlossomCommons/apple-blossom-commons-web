@@ -13,7 +13,7 @@ import siteFromAbove from "@/public/images/home/build-with-us-site.jpg";
 
 export type Doorway = {
   href: string;
-  /** Small line above the title. Optional: the About Us cards have none. */
+  /** Small line above the title. Optional: the Plan and Research Library cards may have none. */
   audience?: string;
   title: string;
   text: string;
@@ -81,7 +81,7 @@ type Props = {
 
 /**
  * Three audience doorways. They end Home and every district page (content pack, Districts).
- * About Us passes its own cards and a visible heading.
+ * About Us shows the same cards under its own visible heading; other pages can pass their own cards.
  */
 export function DoorwayCards({ id, doorways = homeDoorways, heading }: Props) {
   const reduce = usePrefersReducedMotion();

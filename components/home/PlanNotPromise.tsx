@@ -40,7 +40,7 @@ export function PlanNotPromise() {
           <p className="max-w-[560px] text-xl leading-lead">
             Our role is to nurture the vision, coordinate opportunities and invite others to help create something lasting.
           </p>
-          <Link href="/about#who-we-are" className={`mt-2 self-start ${buttonClass("secondary", "md")}`}>
+          <Link href="/about#our-story" className={`mt-2 self-start ${buttonClass("secondary", "md")}`}>
             Who we are
           </Link>
         </div>
