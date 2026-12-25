@@ -26,13 +26,13 @@ Words in [brackets] are notes for the builder, not copy. Everything about Andy n
 
 ---
 
-## 2. Intro [soft image header, no dark background]
+## 2. Intro [photo header; white text on a soft dark-brown fade since Dec 24, 2026, owner request]
 
 - **Eyebrow:** About us
 - **Heading:** A place to call home, planned with patience
 - **Text:** Apple Blossom Commons is a community being planned near Lake Chelan for people at every stage of life. Behind it are people who care about this place and want to get it right, even if that takes time.
 
-[Header image: AI, no people. See section 8.]
+[Header image: the real Lake Chelan photo from the Research Library intro, `research/library-hero-lake.jpg` (owner request, Dec 24, 2026). It replaced the AI orchard lane, `about/about-hero-orchard-lane.jpg`, which is no longer used on the page.]
 
 ---
 
@@ -45,6 +45,12 @@ Words in [brackets] are notes for the builder, not copy. Everything about Andy n
   When Andy Yeung looked at it, he saw the start of a village. A place where retirees and young families could live side by side. Where a cup of coffee, a visit to the doctor and a walk among the trees could all be close to home. Where people could stay in the community they love as their needs change.
 
   That idea became Apple Blossom Commons. It is still taking shape, and it will grow slowly, one neighborhood at a time, over many years.
+
+  At Chelan Village, LP, we think of ourselves as caretakers. We aren't planning to build every home ourselves. Our job is to shape the plan, take care of the land, and welcome builders, care providers and local businesses who share our long view.
+
+  Like any proposal, each neighborhood goes through Chelan's public review process before it is built. You can read what we've learned so far in our Research Library. [Link → /research]
+
+[The last two paragraphs came from "Who we are" (section 6), merged here Dec 24, 2026, owner request.]
 
 [Image beside the text: AI, no people, labeled "Illustrative concept". Apple blossoms in the foreground with an orchard row behind. See section 8.]
 
@@ -60,7 +66,7 @@ Words in [brackets] are notes for the builder, not copy. Everything about Andy n
 - **Text:**
   Apple Blossom Commons began with Andy Yeung's vision of a community with a true village feel, a place that welcomes seniors and families alike.
 
-  Andy leads Chelan Village, LP, which looks after the land and the long-term plan. He has guided Apple Blossom Commons from the beginning, and his idea is still at its heart: a place where people feel at home, with neighbors close by and care within reach.
+  Andy leads Chelan Village, LP, which looks after the land and the long-term plan. He has guided Apple Blossom Commons from the beginning, and his idea is still at its heart: a place where people feel at home, with neighbors close by and medical care within reach.
 
 - **Pull quote (optional, Andy to approve):**
   > "Our vision was to create a master-planned community with a village feel... a lifestyle that balances comfort, convenience, and community."
@@ -70,29 +76,49 @@ Words in [brackets] are notes for the builder, not copy. Everything about Andy n
 
 ---
 
+## 4b. Meet Huy [id="huy"; under Andy, same layout. Added Dec 24, 2026, owner request]
+
+- **Photo:** none yet. The page holds a 4:5 space showing his initials. When the photo arrives (1200 x 1500), save it as `public/images/about/huy-phung-portrait.webp` and use it there.
+- **Name line:** Huy Phung
+- **Title line:** Co-founder [owner; the supplied profile says "Manager, Apple Blossom Center Holdings"]
+- **Text:**
+  Huy Phung co-manages Apple Blossom Center Holdings and helps lead the vision behind Apple Blossom Commons. He has 30 years of technology leadership and more than 25 years of real estate investing. He applies both to one goal: building Chelan into a place where people want to live, work and gather year-round.
+
+  In 2021 Huy helped lead the purchase of Apple Blossom Center. Since then he has guided the property through entitlements, lot sales and infrastructure planning. Looking ahead, he is focused on senior housing and development that serves Chelan residents all year.
+
+  His technology career began at Accenture and includes nearly two decades at Microsoft, where he led global programs in e-commerce, security and Microsoft 365. That background shapes how he runs Apple Blossom Commons, with clear plans, measurable milestones and open communication.
+
+[Condensed from the long profile the owner supplied. Changed to follow the public copy rules: "ABC Commons" became "Apple Blossom Commons". Left out: his work with the City, the 368-home and 60-acre figures, water infrastructure, and the debt and member distribution details. Also left out for length: Creekside Development Group, his current employer, his degree and home city.]
+
+---
+
+## 4c. Meet Erik [id="erik"; under Huy, same layout. Added Dec 24, 2026, owner request]
+
+- **Photo:** none yet. The page holds a 4:5 space showing Erik's initials. When the photo arrives (1200 x 1500), save it as `public/images/about/erik-hunter-portrait.webp` and use it there.
+- **Name line:** Erik Hunter
+- **Title line:** Co-founder
+- **Text:** none supplied yet, so the page shows only the name and title. Never invent facts about Erik.
+
+---
+
 ## 5. What we care about [id="values"; five short items with small icons or photos]
 
 - **Heading:** What we care about
 - **Items:**
   1. **Taking our time.** Good places aren't built in a rush. Each neighborhood comes when there's real need for it.
   2. **A home for every chapter.** Families, active adults and people who need more care, all in one community, so a move doesn't mean leaving your neighbors.
-  3. **Care, close by.** Senior homes are planned within a short walk of the hospital campus.
+  3. **Medical care, close by.** Senior homes are planned within a short walk of the hospital campus.
   4. **Protecting what makes Chelan special.** The views, the open space, the orchards and a small-town pace. A large orchard preserve is part of the plan.
   5. **Adding to downtown, not competing with it.** The village is sized for the people who live nearby, so it adds to what downtown Chelan already offers.
 
+- **Photos (owner request, Dec 24, 2026; all already on the site):** 1 `home/vision-land-today.jpg`, 2 `home/porch-every-chapter.jpg`, 3 `home/nearby-hospital.jpg`, 4 `home/lake-chelan-view.jpg`, 5 `plan/village-neighborhood-shops.webp`. 1, 3 and 4 are real places; 2 and 5 are illustrations, and their alt text says so.
 - **Closing line:** And we listen. Supportive, critical or undecided, every view helps make a better plan. [Link "every view helps make a better plan" → /participate#neighbors]
 
 ---
 
-## 6. Who we are [id="who-we-are"]
+## 6. Who we are [removed Dec 24, 2026, owner request]
 
-- **Heading:** Who we are
-- **Text:**
-  Chelan Village, LP owns the land and looks after the long-term plan. Think of us as caretakers. We aren't planning to build every home ourselves. Our job is to shape the plan, take care of the land, and welcome builders, care providers and local businesses who share our long view.
-
-  Like any proposal, each neighborhood goes through Chelan's public review process before it is built.
-
-- **Removed (owner decision, Dec 4, 2026):** the "Center or Commons?" card is no longer on the page.
+Merged into "Our story" (section 3). The line "Chelan Village, LP owns the land" was dropped: how it relates to Apple Blossom Center Holdings (section 4b) is not confirmed.
 
 ---
 
@@ -100,10 +126,7 @@ Words in [brackets] are notes for the builder, not copy. Everything about Andy n
 
 - **Heading:** Come say hello
 - **Text:** Whether you live in Chelan, are thinking about living here or want to build something with us, we'd love to hear from you.
-- **Cards:**
-  - **Stay in the loop.** Get news as homes and care options take shape. → Join the update list [/participate#update-list]
-  - **Share your views.** Tell us what you think about the plan, whatever that is. → Give feedback [/participate#neighbors]
-  - **Build with us.** For investors, operators and land buyers. → Partner with Us [/partners]
+- **Cards:** the same three photo cards as Home (For neighbors, For future residents, For investors and land buyers), from `DoorwayCards.tsx`. They replaced this page's own text-only cards on Dec 24, 2026.
 
 ---
 
@@ -113,7 +136,7 @@ Rules from the Phase 1 pack still apply: AI images show **no people**, anything 
 
 | Slot | Source | Brief |
 |---|---|---|
-| Intro header | AI, no people | Quiet orchard lane in spring bloom, lake glimpsed between the trees, soft morning light |
+| Intro header | Real photo, shared with the Research Library | View over Lake Chelan (see section 2) |
 | Our story | AI, no people (label: Illustrative concept) | Close-up of apple blossoms on a branch, orchard rows softly out of focus behind |
 | Meet Andy | Andy's photo (supplied) | Files below |
 | What we care about | Optional icons, or reuse collage images | Keep small; this section should read quickly |
@@ -138,7 +161,9 @@ Rules from the Phase 1 pack still apply: AI images show **no people**, anything 
 2. **Pull quote:** keep the 2023 quote, use the shorter version, write a new line in his own words, or drop it.
 3. **Photo:** OK with this photo, the crop and the logo removal? A wine glass fits Chelan's wine country, but if he'd rather have a photo without one, a new outdoor photo with the lake behind would work in the same slot.
 4. **Our story:** the page says the land was orchard country without naming the former owner. Name them only if Andy wants to and they agree.
-5. **More people later?** The page is built so a "Our team" row can be added under Meet Andy if others should be introduced.
+5. **Huy's section (4b):** Huy to approve the text and the "Co-founder" title, and supply a portrait. Confirm how Apple Blossom Center Holdings relates to Chelan Village, LP, and which one owns the land.
+6. **Erik's section (4c):** supply a bio and a portrait. Erik to approve the text and the "Co-founder" title.
+7. **More people later?** The page is built so a "Our team" row can be added under Meet Andy if others should be introduced.
 
 ---
 
