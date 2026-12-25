@@ -91,7 +91,7 @@ export function VisionBrief() {
                     {c.label}
                   </Link>
                 </h3>
-                <p className="text-[1.125rem] leading-[1.45] text-pretty sm:text-[1.25rem]">{c.answer && <Unbroken>{c.answer}</Unbroken>}</p>
+                <p className="text-[1.125rem] leading-normal text-pretty sm:text-[1.25rem]">{c.answer && <Unbroken>{c.answer}</Unbroken>}</p>
                 <p aria-hidden="true" className="mt-1 font-bold text-hearth underline decoration-sage-deep decoration-2 underline-offset-4 group-hover:decoration-hearth">
                   Read the chapter&nbsp;→
                 </p>

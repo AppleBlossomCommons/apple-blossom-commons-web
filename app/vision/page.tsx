@@ -37,7 +37,7 @@ export default function VisionPage() {
     <>
       <OldPlanLinks />
       {/* No box of its own (`contents`), so the chapter list still sticks for the whole page. */}
-      <div className="lines-tight contents">
+      <div className="contents">
         {/* 1. The first screen, the same vision in one picture, then the opening section. */}
         <VisionHeader />
         <ChapterNav items={VISION_CHAPTERS} />

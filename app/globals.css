@@ -15,15 +15,6 @@
 }
 
 /*
- * Tighter lines for paragraphs, lists and captions (owner, Dec 23, 2026). Our Vision only so far;
- * to use it on every page, set the two values above and the body line height to 1.32 and drop this class.
- */
-.lines-tight {
-  --lines: 1.32;
-  line-height: 1.32;
-}
-
-/*
  * Our Vision: opening a section's full text hides its preview (`data-preview`), because every
  * preview sentence is in the full text (owner, Dec 22, 2026). Photos, the map and the photo list stay.
  * CSS only, so it also holds when the browser's page search opens a section.
@@ -99,6 +90,8 @@
   /* Map container ground behind the 3D model. */
   --map-frame: #e9dfcc;
   --plan-fill-opacity: 0.86;
+  /* Line height of all reading text (owner, Dec 24, 2026; was 1.45, and 1.55 before Dec 13). docs/04, Typography. */
+  --lines: 1.32;
   /*
    * Desktop page frame (owner request, Nov 22, 2026: content felt "in your face" on desktop).
    * Used as lg:px-(--frame-gutter) on section wrappers, so section backgrounds still run edge to edge
@@ -172,12 +165,19 @@
   --text-card--line-height: 1;
 
   /*
-   * Line spacing for reading text (owner request, Dec 13, 2026: tighter throughout). Body text is
-   * 1.45 (set on body below); `leading-lead` is for larger lead paragraphs (20–23px), and text-lg
-   * (18px) matches the body instead of Tailwind's own 1.56. `lines-tight` below sets both closer.
+   * Line spacing for reading text: one value, --lines (:root above), on every page (owner, Dec 24,
+   * 2026). These replace Tailwind's own looser line heights, so the text-* and leading-* classes
+   * all follow it. Headings set their own.
    */
-  --leading-lead: var(--lines, 1.4);
-  --text-lg--line-height: var(--lines, 1.45);
+  --leading-lead: var(--lines);
+  --leading-snug: var(--lines);
+  --leading-normal: var(--lines);
+  --leading-relaxed: var(--lines);
+  --text-xs--line-height: var(--lines);
+  --text-sm--line-height: var(--lines);
+  --text-base--line-height: var(--lines);
+  --text-lg--line-height: var(--lines);
+  --text-xl--line-height: var(--lines);
 
   /* Radii from the handoff: hero 32px (24px on phones), cards, tiles and map 16px, chips 12px. */
   --radius-hero: 32px;
@@ -221,8 +221,7 @@
     color: var(--hearth);
     font-family: var(--font-sans);
     font-size: 1.125rem;
-    /* 1.45 since Dec 13, 2026 (owner: body spacing felt loose); was 1.55. docs/04, Typography. */
-    line-height: 1.45;
+    line-height: var(--lines);
     -webkit-font-smoothing: antialiased;
   }
 

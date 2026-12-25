@@ -24,7 +24,7 @@ export function ChapterDetails({ chapters, className = "" }: { chapters: Narrati
               +
             </span>
           </summary>
-          <div className="flex max-w-[760px] flex-col gap-[0.85em] pb-7 text-lg leading-[1.5] sm:pr-16 sm:text-xl sm:leading-lead">
+          <div className="flex max-w-[760px] flex-col gap-[0.85em] pb-7 text-lg leading-normal sm:pr-16 sm:text-xl sm:leading-lead">
             {c.paragraphs.map((p) => (
               <p key={p.slice(0, 40)}>{p}</p>
             ))}
