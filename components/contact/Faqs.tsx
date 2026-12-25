@@ -101,6 +101,9 @@ const groups: { title: string; items: { q: string; a: ReactNode }[] }[] = [
 ];
 
 /**
+ * ARCHIVED, not shown on any page (owner, Dec 24, 2026: too many answers were "It's too early to say").
+ * Kept so it can return on /contact once there are firmer answers; reread every answer first.
+ *
  * FAQs (#faqs): FaqItem disclosures in four groups. The first is open.
  */
 export function Faqs() {

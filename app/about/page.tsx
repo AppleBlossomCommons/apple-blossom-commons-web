@@ -42,14 +42,14 @@ const values = [
 // Pale fills differ from the Home doorways so the pages don't look copied. No images are planned for these cards.
 const helloCards: Doorway[] = [
   {
-    href: "/participate#update-list",
+    href: "/contact#update-list",
     title: "Stay in the loop.",
     text: "Get news as homes and care options take shape.",
     cta: "Join the update list",
     fill: "#FFE6CC",
   },
   {
-    href: "/participate#neighbors",
+    href: "/contact",
     title: "Share your views.",
     text: "Tell us what you think about the plan, whatever that is.",
     cta: "Give feedback",
@@ -192,7 +192,7 @@ export default function AboutPage() {
         </ul>
         <Reveal as="p" kind="fade" className="mt-12 max-w-[640px] text-lg sm:mt-16 sm:text-xl">
           And we listen. Supportive, critical or undecided,{" "}
-          <Link href="/participate#neighbors" className={inlineLink}>
+          <Link href="/contact" className={inlineLink}>
             every view helps make a better plan
           </Link>
           .

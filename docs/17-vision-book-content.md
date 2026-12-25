@@ -191,7 +191,7 @@ Still open: the copy kept from the old Plan pages (the village, walking, parks, 
 
 `app/partners/page.tsx`. **Approved by the owner, Dec 15, 2026,** as built: p. 30 left out, "This vision book" kept word for word, and "Technology innovator or entrepreneur" added as a partner type.
 
-Order: Hero → Who we're looking for → The future we imagine together (p. 33, added Dec 15, 2026: the owner found it the strongest narrative) → A disciplined path to investment → Become a Partner (form). Order set by the owner, Dec 15, 2026. p. 30 ("Shared opportunities for public benefit") is left out because its list of partners names "public agencies", and Andy's sentences aren't shortened (approved Dec 15, 2026). The book's small labels (Developers · Operators · Innovators; Due diligence · Agreement · Execution) are left out, as on Home. Checked against the PDF text by script (0 differences, p. 33 included).
+Order since Dec 23, 2026 (owner): Hero → Build a part of it with us → Become a Partner (form). p. 30 ("Shared opportunities for public benefit") is left out because its list of partners names "public agencies", and Andy's sentences aren't shortened (approved Dec 15, 2026). The book's small labels (Developers · Operators · Innovators; Due diligence · Agreement · Execution) are left out, as on Home.
 
 | Text | Source |
 |---|---|
@@ -199,20 +199,19 @@ Order: Hero → Who we're looking for → The future we imagine together (p. 33,
 | Help bring the vision to life | V, p. 31 (heading) |
 | Bring your expertise. Share your imagination. Help create something lasting. | V, p. 31 (closing line, used under the hero heading) |
 | Become a Partner (button, section heading) | Ours (`docs/07`) |
-| The future we imagine together | V, p. 33 (heading) |
-| We believe growing older should be celebrated, independence and dignity are worth preserving, and beautiful living should take many forms. We believe thoughtful technology can help people remain connected to life and to one another. | V, p. 33 |
-| Apple Blossom Commons is a vision in the making. Its proposed homes, amenities, technologies and services remain subject to feasibility, approvals, financing and qualified development partners. We invite residents, institutions and prospective partners to help shape the journey. | V, p. 33 |
-| Inspired by the beauty of Chelan. Designed around people. Envisioned for generations. | V, p. 33 (closing line; also closes "Our legacy" on Our Vision) |
-| Who we're looking for (heading) | Ours |
-| Apple Blossom Commons invites qualified residential developers, land purchasers, senior living operators, healthcare organizations, technology innovators and entrepreneurs to explore complementary opportunities. We seek partners who bring both execution capability and respect for the broader vision. | V, p. 31 |
-| Potential structures may include land transactions, joint development arrangements, operating partnerships and other separately negotiated collaborations. Each opportunity must be evaluated for market demand, financing, infrastructure, design compatibility and long-term operational responsibilities. | V, p. 31 |
-| A disciplined path to investment | V, p. 32 (heading) |
-| The master plan provides a common vision, but individual projects must stand on their own merits. Prospective partners should undertake due diligence on land rights, approvals, infrastructure, costs, demand and operating assumptions before making commitments. | V, p. 32 |
-| A phased approach may allow lessons from early projects to inform later development. Partner selection should consider experience, financial capacity, design quality and alignment with the guiding principles. This vision book is an invitation to discussion, not an offer of securities, a financial projection or a representation of committed funding. | V, p. 32 (says "This vision book"; kept word for word, approved Dec 15, 2026) |
-| Commercial viability and community purpose should reinforce each other. | V, p. 32 (closing line) |
+| Build a part of it with us (heading) | Ours (owner's choice, Dec 24, 2026) |
+| All four paragraphs under it | Complete Developer Vision, section 18, verbatim, read from `data/developer-vision.json`. The "We welcome" sentence is shown as a list |
 | Tell us who you are and what you have in mind. A member of Chelan Village, LP will follow up. | Ours |
-| Form labels, errors, "Send inquiry", "Thank you for your inquiry. A member of Chelan Village, LP will follow up." | Ours (`docs/07`) |
+| Form labels, errors, "Send inquiry", "Thank you. We've received your inquiry, and a member of Chelan Village, LP will follow up." | Ours (`docs/07`; reworded Dec 24, 2026) |
 | Page description (search results) | Ours, built from p. 31's list |
+| This vision book is an invitation to discussion, not an offer of securities, a financial projection or a representation of committed funding. (last line of the form) | V, p. 32, verbatim. It says "This vision book"; Andy to confirm wording that covers the website |
+
+**Dec 23, 2026 (owner), to keep the page simple:**
+
+- Section 18 of the Complete Developer Vision came in, in full although Our Vision has it too, so "luxury" and "master developers" appear in it as Andy wrote them. Its own heading ("A development platform for strategic collaboration") stays on Our Vision; here the owner asked for a different one.
+- "A disciplined path to investment" (p. 32) went, except its securities sentence, now at the bottom of the form.
+- "Who we're looking for" (p. 31) went: its partner types and deal structures repeat section 18. Lost with it: "We seek partners who bring both execution capability and respect for the broader vision."
+- "The future we imagine together" (p. 33) went: it is about beliefs and residents, which Our Vision covers.
 
 Photo: `public/images/partners/partners-hero-land.jpg`, the land today from Andy's drone flight DJI_0155 (0:28), with the hospital campus, the town and the lake beyond.
 

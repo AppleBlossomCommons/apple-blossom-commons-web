@@ -31,11 +31,11 @@ export type Doorway = {
 // Copy from docs/10-content-v2.md, Home section 6 "Doorways". Image notes from the Phase 1 handoff.
 const homeDoorways: Doorway[] = [
   {
-    href: "/participate",
+    href: "/contact",
     audience: "For neighbors",
     title: "Have a say.",
-    text: "Learn how the plan is reviewed and share your views.",
-    cta: "How Can I Participate?",
+    text: "Share your views on the plan, whatever they are.",
+    cta: "Contact us",
     image: "Stock photo (people): two neighbors talking over a garden fence",
     fill: "#DDF1FC",
     // EXPERIMENT: AI image with people, not yet allowed by docs/10-content-v2.md (needs sign-off).
@@ -43,11 +43,11 @@ const homeDoorways: Doorway[] = [
     focus: "object-[50%_55%]",
   },
   {
-    href: "/participate#update-list",
+    href: "/contact#update-list",
     audience: "For future residents",
     title: "Be the first to know.",
     text: "Join the update list for news as homes and care options take shape.",
-    cta: "How Can I Participate?",
+    cta: "Join the update list",
     image: "AI image, no people · Illustrative concept: cottage front door with a wreath and blossoms",
     fill: "#FFE1ED",
     // AI image of a building. docs/10-content-v2.md asks for an "Illustrative concept" label on these;

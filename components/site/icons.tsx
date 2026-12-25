@@ -81,3 +81,11 @@ export function ChevronDown({ className = "size-3.5" }: IconProps) {
     </svg>
   );
 }
+
+export function Check({ className = "size-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className={className}>
+      <path d="M3 8.5l3.5 3.5L13 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}

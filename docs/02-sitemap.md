@@ -58,7 +58,9 @@ The owner and Andy approved this as the starting structure. Page layouts and fin
 
 *Updated Dec 22, 2026 (owner):* **Our Vision's text is now Andy's Complete Developer Vision** (`docs/17`, section 9). Its sections follow the document's order, in eight chapters named in his words; the seven earlier addresses still work. Earlier text about one district moved to the Chelan Wine Village, Wellness District, Orchard Grove and Heritage Grove pages (`components/district/DistrictStories.tsx`), and the tour teaser came off. `/connected-community` now goes to `/vision#healthcare`. **Planned, not built:** a "Why Chelan?" page introducing Chelan to potential partners; the text held for it is listed in `docs/17`, section 9.
 
-**Current header (Dec 14, 2026; supersedes the header lines above):** Our Vision · The Plan (menu: the ten district pages and "See the whole plan", was "Districts") · Site Tour · How Can I Participate? · About Us · Research, with Partner with Us as the button. Source of truth: `components/site/nav.ts`.
+*Updated Dec 24, 2026 (owner):* **How Can I Participate? became Contact** (`/contact`): one short form for thoughts and the update list. `/participate` forwards there (temporary, 307). The FAQs are archived. In the header, Contact comes last, after Research; the footer columns are now Explore, Get involved, About and Legal.
+
+**Header, Dec 14 to 24, 2026:** Our Vision · The Plan (menu: the ten district pages and "See the whole plan", was "Districts") · Site Tour · How Can I Participate? · About Us · Research, with Partner with Us as the button. Source of truth: `components/site/nav.ts`.
 
 ## District slugs (legend order)
 
