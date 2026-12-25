@@ -219,7 +219,7 @@ Motion explains space and never decorates. One ease-out curve, short interface t
 ### Accents
 - **Orange** (`orange`): primary buttons (hearth text, `orange-hover` on hover) and the next-district arrow. Never text.
 - **Sky, lime, pink, lavender** (`sky`, `lime`, `pink`, `lavender`): fills only, with hearth text on top. Lime marks a sent form; all four color the map districts and placeholder imagery. Never text.
-- **Soft tints** (`tint-sky`, `tint-pink`, `tint-lime`, `tint-butter`): the pale colors of the home page cards, for large surfaces and chips: the Site Tour intro (sky) and closing card (pink), and its landmark chips in turn. Hearth and muted text both pass 4.5:1 on all four. Added Oct 28, 2026.
+- **Soft tints** (`tint-sky`, `tint-pink`, `tint-lime`, `tint-butter`): the pale colors of the home page cards, for large surfaces and chips: the Site Tour landmark buttons, in turn. Hearth and muted text both pass 4.5:1 on all four. Added Oct 28, 2026.
 - **Gold** (`gold`): selection only: the selected district (outline, roundel, list row tint, active map tool), the current page, form focus, the tour route. Never text.
 - **Lake-deep** (`lake-deep`): links (hearth on hover), the global focus ring, the King County chart bar.
 - **Sage-deep** (`sage-deep`): the logo mark and the Chelan County chart bar. Never text.
