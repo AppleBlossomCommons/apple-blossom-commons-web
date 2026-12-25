@@ -8,10 +8,11 @@ export const mainNav = [
   { href: "/vision", label: "Our Vision" },
   { href: "/plan", label: "The Plan", menu: "districts" },
   { href: "/tour", label: "Site Tour" },
-  { href: "/participate", label: "How Can I Participate?" },
   { href: "/about", label: "About Us" },
   // Research Library joined the main nav (owner decision, Nov 22, 2026; supersedes docs/15, section 2).
   { href: "/research", label: "Research" },
+  // Replaced How Can I Participate? (owner decision, Dec 24, 2026).
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export const partnerLink = { href: "/partners", label: "Partner with Us" } as const;
@@ -28,9 +29,9 @@ export const footerColumns = [
   {
     title: "Get involved",
     items: [
-      { href: "/participate", label: "How Can I Participate?" },
-      { href: "/participate#update-list", label: "Join the update list" },
-      { href: "/participate#faqs", label: "FAQs" },
+      partnerLink,
+      { href: "/contact", label: "Contact" },
+      { href: "/contact#update-list", label: "Join the update list" },
     ],
   },
   {
@@ -41,10 +42,8 @@ export const footerColumns = [
     ],
   },
   {
-    title: "Connect",
+    title: "Legal",
     items: [
-      partnerLink,
-      { href: "/contact", label: "Contact" },
       { href: "/privacy", label: "Privacy" },
       { href: "/terms", label: "Terms" },
     ],

@@ -5,14 +5,16 @@ import { PartnerInquiryForm } from "@/components/partners/PartnerInquiryForm";
 import { buttonClass } from "@/components/site/buttons";
 import { JumpLink } from "@/components/site/JumpLink";
 import { eyebrow } from "@/components/site/layout";
+import { Unbroken } from "@/components/vision/Unbroken";
+import { listAfter, phrase, visionSection } from "@/lib/developer-vision";
 import { districts } from "@/lib/districts";
 import hero from "@/public/images/partners/partners-hero-land.jpg";
 
 /**
- * Partner with Us (Dec 13, 2026), from Andy's Vision Book, pp. 31–33, word for word (docs/17,
- * section 7). p. 33 ("The future we imagine together") sits between pp. 31 and 32 (owner, Dec 15, 2026). p. 30 is left out because its list of partners names "public agencies" (CLAUDE.md),
- * and his sentences aren't shortened. The public reports live only on /research (owner decision,
- * Nov 22, 2026), so there is no research band here.
+ * Partner with Us (Dec 13, 2026): a hero from Andy's Vision Book, p. 31, section 18 of his Complete
+ * Developer Vision, and the inquiry form (docs/17, section 7). Cut to these on Dec 23, 2026 (owner)
+ * to keep the page simple. The public reports live only on /research (owner decision, Nov 22, 2026),
+ * so there is no research band here.
  */
 export const metadata: Metadata = {
   title: "Partner with Us",
@@ -20,32 +22,21 @@ export const metadata: Metadata = {
     "Apple Blossom Commons invites qualified developers, land purchasers, senior living operators, healthcare organizations, technology innovators and entrepreneurs to start a conversation with Chelan Village, LP.",
 };
 
-// Vision Book, p. 33 ("The future we imagine together", the book's closing page).
-const future = [
-  "We believe growing older should be celebrated, independence and dignity are worth preserving, and beautiful living should take many forms. We believe thoughtful technology can help people remain connected to life and to one another.",
-  "Apple Blossom Commons is a vision in the making. Its proposed homes, amenities, technologies and services remain subject to feasibility, approvals, financing and qualified development partners. We invite residents, institutions and prospective partners to help shape the journey.",
-];
-const futureClosing = "Inspired by the beauty of Chelan. Designed around people. Envisioned for generations.";
-
-// Vision Book, p. 31 ("Help bring the vision to life").
-const invitation =
-  "Apple Blossom Commons invites qualified residential developers, land purchasers, senior living operators, healthcare organizations, technology innovators and entrepreneurs to explore complementary opportunities. We seek partners who bring both execution capability and respect for the broader vision.";
-const structures =
-  "Potential structures may include land transactions, joint development arrangements, operating partnerships and other separately negotiated collaborations. Each opportunity must be evaluated for market demand, financing, infrastructure, design compatibility and long-term operational responsibilities.";
+// Vision Book, p. 31 ("Help bring the vision to life", closing line).
 const invitationClosing = "Bring your expertise. Share your imagination. Help create something lasting.";
 
-// Vision Book, p. 32 ("A disciplined path to investment").
-const investment = [
-  "The master plan provides a common vision, but individual projects must stand on their own merits. Prospective partners should undertake due diligence on land rights, approvals, infrastructure, costs, demand and operating assumptions before making commitments.",
-  "A phased approach may allow lessons from early projects to inform later development. Partner selection should consider experience, financial capacity, design quality and alignment with the guiding principles. This vision book is an invitation to discussion, not an offer of securities, a financial projection or a representation of committed funding.",
-];
-const investmentClosing = "Commercial viability and community purpose should reinforce each other.";
+// Andy's Complete Developer Vision, section 18: the same text as on Our Vision, all of it. Its
+// heading here is ours, not Andy's (owner's choice, Dec 24, 2026).
+const collaboration = visionSection("strategic-collaboration");
+const partnerTypes = listAfter(collaboration.id, "We welcome");
+// The "We welcome" sentence is shown as the list, so the paragraphs around it are the rest.
+const welcomeAt = collaboration.blocks.findIndex((b) => b.text.startsWith("We welcome"));
+const beforeWelcome = collaboration.blocks.slice(0, welcomeAt);
+const afterWelcome = collaboration.blocks.slice(welcomeAt + 1);
 
 const sectionPad = "px-5 py-14 sm:px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter) sm:py-[96px]";
 const twoColumns = "grid items-start gap-6 min-[1000px]:grid-cols-[5fr_7fr] min-[1000px]:gap-20";
 const sectionTitle = "text-4xl leading-none sm:text-section min-[1000px]:max-w-[14ch]";
-const lead = "max-w-[640px] text-xl leading-lead sm:text-[23px]";
-const closingLine = "max-w-[640px] border-l-[3px] border-sage-deep pl-4 font-display text-[19px] font-semibold leading-snug sm:text-[21px]";
 
 export default function PartnersPage() {
   return (
@@ -84,41 +75,47 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      {/* Who we're looking for (p. 31) */}
-      <section id="who" aria-labelledby="who-title" className={`${twoColumns} ${sectionPad}`}>
-        <Reveal as="h2" kind="head" id="who-title" className={sectionTitle}>
-          Who we&apos;re looking for
+      {/* Build a part of it with us (Complete Developer Vision, section 18). The
+          list spans both rows on the right; phones and screen readers get the document's order. */}
+      <section
+        id="strategic-collaboration"
+        aria-labelledby="collaboration-title"
+        className={`grid items-start gap-x-20 gap-y-6 min-[1000px]:gap-y-4 min-[1000px]:grid-cols-2 min-[1000px]:grid-rows-[auto_1fr] ${sectionPad}`}
+      >
+        <div className="flex flex-col gap-6">
+          <Reveal as="h2" kind="head" id="collaboration-title" className="text-4xl leading-none sm:text-section">
+            Build a part of it with us
+          </Reveal>
+          {beforeWelcome.map((b) => (
+            <Reveal key={b.text} as="p" kind="fade" className="max-w-[640px] sm:text-xl">
+              <Unbroken>{b.text}</Unbroken>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal
+          kind="fade"
+          className="-mx-2 rounded-[20px] bg-sand px-5 py-6 sm:mx-0 sm:rounded-[24px] sm:p-10 min-[1000px]:col-start-2 min-[1000px]:row-span-2 min-[1000px]:row-start-1"
+        >
+          <h3 id="welcome-title" className="mb-5 text-[24px] leading-none sm:text-[28px]">
+            {phrase(collaboration.id, "We welcome")}
+          </h3>
+          <ul aria-labelledby="welcome-title" className="flex flex-col gap-3 text-lg leading-lead">
+            {partnerTypes.map((type) => (
+              <li key={type} className="flex gap-3">
+                <span aria-hidden className="mt-[0.5em] size-2 shrink-0 rounded-full bg-sage-deep" />
+                <span>
+                  <Unbroken>{type}</Unbroken>
+                </span>
+              </li>
+            ))}
+          </ul>
         </Reveal>
-        <Reveal kind="fade" className="flex flex-col gap-[0.75em]">
-          <p className={lead}>{invitation}</p>
-          <p className="mt-1 max-w-[640px] sm:text-xl">{structures}</p>
-        </Reveal>
-      </section>
-
-      {/* The future we imagine together (p. 33) */}
-      <section id="future" aria-labelledby="future-title" className={`bg-sand ${twoColumns} ${sectionPad}`}>
-        <Reveal as="h2" kind="head" id="future-title" className={sectionTitle}>
-          The future we imagine together
-        </Reveal>
-        <Reveal kind="fade" className="flex flex-col gap-[0.75em]">
-          <p className={lead}>{future[0]}</p>
-          <p className="mt-1 max-w-[640px] sm:text-xl">{future[1]}</p>
-          <p className={`mt-4 sm:mt-5 ${closingLine}`}>{futureClosing}</p>
-        </Reveal>
-      </section>
-
-      {/* A disciplined path to investment (p. 32), including "not an offer of securities" */}
-      <section id="investment" aria-labelledby="investment-title" className={`${twoColumns} ${sectionPad}`}>
-        <Reveal as="h2" kind="head" id="investment-title" className={sectionTitle}>
-          A disciplined path to investment
-        </Reveal>
-        <Reveal kind="fade" className="flex flex-col gap-[0.75em] sm:text-xl">
-          {investment.map((p) => (
-            <p key={p.slice(0, 24)} className="max-w-[640px]">
-              {p}
+        <Reveal kind="fade" className="flex flex-col gap-4 sm:text-xl min-[1000px]:col-start-1 min-[1000px]:row-start-2">
+          {afterWelcome.map((b) => (
+            <p key={b.text} className="max-w-[640px]">
+              <Unbroken>{b.text}</Unbroken>
             </p>
           ))}
-          <p className={`mt-4 sm:mt-5 ${closingLine}`}>{investmentClosing}</p>
         </Reveal>
       </section>
 

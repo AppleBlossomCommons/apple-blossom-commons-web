@@ -256,7 +256,7 @@ export function WhatsNext({ report }: { report: Report }) {
           ))}
         </ul>
       </Reveal>
-      <Link href="/participate#update-list" className={`mt-10 ${buttonClass("primary", "lg")}`}>
+      <Link href="/contact#update-list" className={`mt-10 ${buttonClass("primary", "lg")}`}>
         Join the update list
       </Link>
     </Section>

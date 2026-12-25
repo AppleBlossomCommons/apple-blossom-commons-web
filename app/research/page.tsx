@@ -26,7 +26,7 @@ const approach = [
 
 const stayInTouch: Doorway[] = [
   {
-    href: "/participate#update-list",
+    href: "/contact#update-list",
     title: "Get updates.",
     text: "We'll let you know when new reports are published.",
     cta: "Join the update list",
