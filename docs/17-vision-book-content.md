@@ -272,3 +272,25 @@ Sentences that set limits (care, prices, privacy, land rights, funding) are part
 The district sections are in `components/district/DistrictStories.tsx`. Home's "The vision in brief" still quotes the Vision Narrative.
 
 For Andy: "share experience with younger generations" ("Healthy living, recreation and lifelong learning") may be meant as "experiences"; kept as written.
+
+## 10. Why Chelan? (built Dec 22, 2026)
+
+`app/why-chelan/page.tsx`, at `/why-chelan`: introduces Chelan to potential partners. The owner approved the plan on Dec 22, 2026. Andy's paragraphs are shown whole and read from the data files, never typed into the page; the build stops if one can't be found. The page as served was compared with the data files by script: all identical. **V** = Complete Developer Vision, **N** = Vision Narrative, **B** = Vision Book.
+
+| Part | Text | Source |
+|---|---|---|
+| Opening | Label "Why Chelan?" | Ours |
+| | "The beauty of Chelan, the promise of tomorrow" (heading) | N, ch. 1 |
+| | "The intention is to reveal and celebrate what makes Chelan special, not to replace it." Photo `lake-chelan-view.jpg` | B, p. 4 |
+| The valley and the vision (no heading of its own) | All five paragraphs, ending with "This is a vision in the making, not a representation of a completed, approved or funded development…", set off by a rule. Photo `hero-still.jpg` | N, ch. 1 |
+| Close to what matters most | Heading | B, p. 22 |
+| | "Beyond its natural beauty…" | V, section 2, second paragraph |
+| | "The region's hydropower resources…" Sits right after the paragraph above, which lists "regional infrastructure" as an advantage: it says capacity is not assumed. Keep the two together | V, section 16, second paragraph |
+| | Hospital, CVCH and Walmart photos (`NearbyPhotos.tsx`), as on Wellness District. Screen readers get p. 22's whole sentences; the captions on the photos are shortened from them | B, p. 22 |
+| | "Apple Blossom Commons benefits from the presence of… Their presence does not establish a formal partnership…" | N, ch. 6 |
+| Who is moving to Chelan (`MigrationEvidence.tsx`) | Label, heading, explanation with the "a pattern, not a proven flow" caveat, link to the Who Chooses Chelan report, source footnote (`data/sources.json`, `uw-apl-migration-2010-2020`) | Ours (homepage mockup, Oct 16, 2026) |
+| Next step | "Partner with Us", "Read our vision" | Ours |
+
+Left out because they repeat the lines above: the first and third paragraphs of the Complete Developer Vision's section 2. The section is whole on Our Vision.
+
+**For Andy to confirm:** (1) "regional infrastructure" on a page for partners, with the section 16 paragraph beside it; (2) the shortened photo captions; (3) using the Vision Narrative's text here; (4) the migration section, whose words are ours.

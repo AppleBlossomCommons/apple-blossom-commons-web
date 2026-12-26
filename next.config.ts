@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
       // (Dec 14, 2026). Browsers keep any #section on the old link; components/vision/OldPlanLinks.tsx
       // maps ids that changed. Old /plan#… links are forwarded in components/plan/MovedSections.tsx.
       { source: "/connected-community", destination: "/vision#healthcare", permanent: true },
-      { source: "/chelan", destination: "/vision#why-chelan", permanent: true },
+      { source: "/chelan", destination: "/why-chelan", permanent: true },
       // Temporary (307): Andy and the owner may still change where these land.
       { source: "/plan/neighborhoods", destination: "/vision", permanent: false },
       { source: "/plan/village-and-chelan", destination: "/vision", permanent: false },

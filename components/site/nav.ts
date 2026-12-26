@@ -16,6 +16,8 @@ export const mainNav = [
 
 export const partnerLink = { href: "/partners", label: "Partner with Us" } as const;
 
+export const whyChelanLink = { href: "/why-chelan", label: "Why Chelan?" } as const;
+
 export const footerColumns = [
   {
     title: "Explore",
@@ -44,6 +46,8 @@ export const footerColumns = [
     title: "Connect",
     items: [
       partnerLink,
+      // For potential partners (owner, Dec 22, 2026). Not in the header, which is full at 1300px.
+      whyChelanLink,
       { href: "/contact", label: "Contact" },
       { href: "/privacy", label: "Privacy" },
       { href: "/terms", label: "Terms" },

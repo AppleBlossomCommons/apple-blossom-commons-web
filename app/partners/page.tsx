@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { PartnerInquiryForm } from "@/components/partners/PartnerInquiryForm";
 import { buttonClass } from "@/components/site/buttons";
 import { JumpLink } from "@/components/site/JumpLink";
 import { eyebrow } from "@/components/site/layout";
+import { whyChelanLink } from "@/components/site/nav";
 import { districts } from "@/lib/districts";
 import hero from "@/public/images/partners/partners-hero-land.jpg";
 
@@ -92,6 +94,9 @@ export default function PartnersPage() {
         <Reveal kind="fade" className="flex flex-col gap-[0.75em]">
           <p className={lead}>{invitation}</p>
           <p className="mt-1 max-w-[640px] sm:text-xl">{structures}</p>
+          <Link href={whyChelanLink.href} className={`mt-4 self-start ${buttonClass("secondary", "md")}`}>
+            {whyChelanLink.label}
+          </Link>
         </Reveal>
       </section>
 

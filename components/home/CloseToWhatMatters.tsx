@@ -28,7 +28,8 @@ import nearbyWalmart from "@/public/images/home/nearby-walmart.jpg";
 // `name` and `detail` set out over the photo (owner's layout, Dec 15, 2026): the place's name, then
 // the rest of its sentence after the verb ("offers the", "provides", "offers"), first letter capitalized.
 // Andy hasn't seen the shortened lines; screen readers get the whole sentences.
-const nearby: NearbyPlace[] = [
+// Also on Why Chelan? (app/why-chelan/page.tsx).
+export const nearbyPlaces: NearbyPlace[] = [
   {
     line: "Lake Chelan Health Hospital offers the reassurance of nearby hospital and emergency medical services.",
     name: "Lake Chelan Health Hospital",
@@ -62,7 +63,7 @@ export function CloseToWhatMatters() {
       <h2 id="nearby-title" className="mb-8 px-2 text-section leading-none sm:mb-10 sm:px-0">
         Close to what matters most
       </h2>
-      <NearbyPhotos places={nearby} />
+      <NearbyPhotos places={nearbyPlaces} />
       <ChapterDetails chapters={[chapterPart("a-day-in-the-life", "healthcare-close-to-home").chapter]} className="mt-8 sm:mt-10" />
     </section>
   );
