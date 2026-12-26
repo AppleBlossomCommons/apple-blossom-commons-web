@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
       // The story pages' first addresses, before they were renamed (owner decision, Nov 22, 2026).
       { source: "/plan/living-and-care", destination: "/vision", permanent: true },
       { source: "/plan/village-and-outdoors", destination: "/vision", permanent: true },
+      // How Can I Participate? became Contact (owner decision, Dec 24, 2026). Browsers keep #update-list.
+      { source: "/participate", destination: "/contact", permanent: false },
       // No districts index page: the header's The Plan menu (was "Districts") lists the ten pages
       // (owner decision, Oct 28, 2026); /plan is the district map.
       { source: "/districts", destination: "/plan", permanent: true },

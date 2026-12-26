@@ -36,17 +36,16 @@ import visionTechnology from "@/public/images/plan/vision-technology.webp";
 
 /** The pictures a film line can name. All are already published on the site. */
 const PHOTOS: Record<string, { src: StaticImageData; focus?: string }> = {
-  // "Technology should quietly support dignity." Neighborhoods' technology picture (a robot with a
+  // "We envision intelligent homes…" Neighborhoods' technology picture (a robot with a
   // face), also in "A day in the life"; still waiting on Andy's sign-off (docs/17).
   technology: { src: visionTechnology, focus: "object-[40%_50%]" },
-  // "Care that fits into life, rather than life revolving around care." A check-up at home.
+  // "…its proximity to established healthcare facilities." A check-up at home.
   care: { src: stepHealthcare },
-  // "The freedom to go somewhere should not depend on owning a car." The neighborhood shuttle.
+  // "Growing older should not necessarily mean losing the freedom to go places." The neighborhood shuttle.
   mobility: { src: stepMobility },
-  // "A place to meet an old friend or make a new one." The photo card for Vision Book p. 23.
+  // "A place where everyday activities naturally create opportunities for human connection." Friends on a terrace.
   friends: { src: stepSavored },
-  // "Inspired by the beauty of Chelan. Designed around people. Envisioned for generations."
-  // The picture of the "A neighborhood that grows with you" card.
+  // "Embracing the Beauty of Chelan…" The cottage lane, also the first photo on Our Vision.
   legacy: { src: stepNeighborhood },
 };
 

@@ -28,31 +28,65 @@
           "stat": "99%",
           "title": "A valley people choose.",
           "text": "The county grows almost entirely because people move here: families in their 30s and people around retirement, who arrive as fast as working-age adults, unlike anywhere else we compared. Most come from elsewhere in Washington, led by the Seattle area.",
-          "statLabel": null
+          "statLabel": "of the county’s growth since 2020 from people moving here",
+          "reports": [
+            "chelan-today",
+            "who-chooses-chelan"
+          ],
+          "responds": [
+            0
+          ]
         },
         {
           "stat": "40 mi",
           "title": "A growing generation, with care far away.",
           "text": "One in five residents is 65 or older and the number keeps rising, but most senior housing and care is about 40 miles away. Needing more help usually means leaving the valley.",
-          "statLabel": null
+          "statLabel": "to most senior housing and care",
+          "reports": [
+            "growing-older-by-the-lake",
+            "care-close-by"
+          ],
+          "responds": [
+            1
+          ]
         },
         {
           "stat": "Next door",
           "title": "A strong place to build care.",
           "text": "A hospital campus sits next door, specialists are choosing to practice here, and virtual care already reaches the region. What’s missing is a neighborhood that brings homes and care together.",
-          "statLabel": null
+          "statLabel": "a hospital campus with 24-hour emergency care",
+          "reports": [
+            "care-close-by"
+          ],
+          "responds": [
+            2
+          ]
         },
         {
-          "stat": "Decades",
+          "stat": "~1,000",
           "title": "Proven lessons from elsewhere.",
           "text": "Similar communities in lake and mountain towns did best when they started small, connected homes to care from the start and grew patiently over decades.",
-          "statLabel": null
+          "statLabel": "residents today at a community that opened in one building in 1961",
+          "reports": [
+            "learning-from-others"
+          ],
+          "responds": [
+            3
+          ]
         },
         {
-          "stat": "Year-round",
+          "stat": "6% → 3%",
           "title": "An economy that needs more year-round life.",
           "text": "Farms, care, public service and visitors keep the valley going, but work follows the seasons and homes are hard to afford on local wages. A village that grows with demand can serve neighbors in every season.",
-          "statLabel": null
+          "statLabel": "unemployment from late winter to summer",
+          "reports": [
+            "chelan-today",
+            "village-economy"
+          ],
+          "responds": [
+            4,
+            5
+          ]
         },
         {
           "stat": null,
@@ -62,6 +96,11 @@
           "highlight": true
         }
       ],
+      "closing": {
+        "photo": "/images/home/step-neighborhood.jpg",
+        "alt": "Illustrative concept of two friends walking a wide, level path past cottages, garden beds and a small terrace, with a caregiver and a neighbor in a wheelchair behind them and the lake beyond.",
+        "textSide": "right"
+      },
       "charts": [
         {
           "id": "r0-twelve-numbers",
@@ -334,6 +373,11 @@
           "highlight": true
         }
       ],
+      "closing": {
+        "photo": "/images/plan/village-harvest-square.webp",
+        "alt": "Illustrative concept of Harvest Square: a stone plaza with a round fountain and fire pits, where a couple sits by the fire and a woman walks past, framed by low timber pavilions and golden hills.",
+        "textSide": "left"
+      },
       "charts": [
         {
           "id": "r1-jobs-by-sector",
@@ -761,6 +805,11 @@
           "highlight": true
         }
       ],
+      "closing": {
+        "photo": "/images/plan/preserve-green-space.webp",
+        "alt": "Illustrative concept of open, golden hillside with sagebrush, yellow wildflowers and scattered ponderosa pines, where an older couple sits on a stone and wood bench and a father and daughter fly a kite beside a winding path that leads to a few modern stone-and-glass homes.",
+        "textSide": "right"
+      },
       "charts": [
         {
           "id": "r2-growth-from-moves",
@@ -1253,6 +1302,11 @@
           "text": "One community near the lake designed for walking, with homes for every stage of life, care a short walk away, and a village, parks and trails close by."
         }
       ],
+      "closing": {
+        "photo": "/images/plan/heritage-courtyard.webp",
+        "alt": "Illustrative concept of a sunny garden courtyard enclosed by a low modern residence, where an older woman with a walker strolls the curving path with a younger visitor and an older man rests on a bench beside raised beds of lavender, with pines, hills and the lake beyond.",
+        "textSide": "right"
+      },
       "charts": [
         {
           "id": "r3-65plus-growth",
@@ -1514,6 +1568,11 @@
           "text": "Senior neighborhoods beside the hospital campus, clinics and therapy in the Wellness District, and technology that gives caregivers more time for people."
         }
       ],
+      "closing": {
+        "photo": "/images/research/report-04-closing.jpg",
+        "alt": "Illustrative concept of nursing care: a nurse kneels beside an older woman in an armchair by a large window, holding her hand, in a bedroom with a quilted bed, wildflowers and a view of a garden and pines.",
+        "textSide": "right"
+      },
       "charts": [
         {
           "id": "r4-distance-to-care",
@@ -1768,6 +1827,11 @@
           "text": "A first phase sized to real demand, homes connected to care from the start, affordable homes as good neighbors, and growth over decades beside the lake."
         }
       ],
+      "closing": {
+        "photo": "/images/research/library-hero-lake.jpg",
+        "alt": "Lake Chelan on a clear summer day, seen over green hillsides and vineyards, with mountains beyond.",
+        "textSide": "left"
+      },
       "charts": [
         {
           "id": "r5-growth-over-decades",
@@ -2031,6 +2095,11 @@
           "text": "Everyday services and health care first, then wine, food and gathering places as neighbors and visitors arrive, with no storefronts built ahead of demand."
         }
       ],
+      "closing": {
+        "photo": "/images/plan/village-neighborhood-shops.webp",
+        "alt": "Illustrative concept of a neighborhood shop: a small dark-sided timber and stone corner store with its doors open, a fruit stand, bench and bistro table on the porch, and homes in the same style down a level path.",
+        "textSide": "right"
+      },
       "charts": [
         {
           "id": "r6-three-customer-groups",

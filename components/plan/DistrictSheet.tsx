@@ -112,7 +112,7 @@ export function DistrictSheet({
                     <DistrictRoundel district={d} />
                     <span className="flex flex-col gap-0.5 pt-px">
                       <span className="text-[17px] font-bold leading-snug">{d.name}</span>
-                      <span className="text-base leading-[1.45]">{d.sheetDescription}</span>
+                      <span className="text-base leading-normal">{d.sheetDescription}</span>
                     </span>
                   </button>
                   {on && (

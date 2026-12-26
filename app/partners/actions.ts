@@ -1,8 +1,8 @@
 "use server";
 
 import { districts } from "@/lib/districts";
-import { OPERATOR_SECTORS, PARTNER_FOLLOW_UPS, PARTNER_TYPES, type FormState, type PartnerType } from "@/lib/forms/options";
-import { EMAIL, EMAIL_ERROR, pick, pickMany, send, text } from "@/lib/forms/submit";
+import { OPERATOR_SECTORS, PARTNER_ERRORS, PARTNER_FOLLOW_UPS, PARTNER_TYPES, type FormState, type PartnerType } from "@/lib/forms/options";
+import { EMAIL, EMAIL_ERROR, pickMany, send, text } from "@/lib/forms/submit";
 
 const DISTRICT_NAMES = districts.map((d) => d.name);
 
@@ -21,24 +21,23 @@ export async function submitPartnerInquiry(_prev: FormState, data: FormData): Pr
     phone: text(data, "phone", 40),
     organization: text(data, "organization", 160),
     message: text(data, "message", 5000),
-    heard: text(data, "heard", 200),
     consent: data.get("consent") ? "yes" : "",
   };
   if (type) {
     for (const field of PARTNER_FOLLOW_UPS[type]) {
       if (field.name === "districts") values.districts = pickMany(data, "districts", DISTRICT_NAMES);
-      else if (field.name === "sector") values.sector = pick(text(data, "sector"), OPERATOR_SECTORS);
+      else if (field.name === "sector") values.sector = pickMany(data, "sector", OPERATOR_SECTORS)[0] ?? ""; // blank when not chosen
       else values[field.name] = text(data, field.name, 200);
     }
   }
 
   const errors: Record<string, string> = {};
-  if (!type) errors.type = "Please choose the option that best describes you.";
+  if (!type) errors.type = PARTNER_ERRORS.type;
   if (!values.name) errors.name = "Please add your name.";
   if (!values.email) errors.email = "Please add your email.";
   else if (!EMAIL.test(values.email as string)) errors.email = EMAIL_ERROR;
-  if (!values.message) errors.message = "Please tell us a little about what you have in mind.";
-  if (!values.consent) errors.consent = "Please confirm we may contact you about this inquiry.";
+  if (!values.message) errors.message = PARTNER_ERRORS.message;
+  if (!values.consent) errors.consent = "Please check this box so we can reply to you.";
   if (Object.keys(errors).length) return { status: "invalid", errors, values };
 
   return send(data, { form: "partner-inquiry", receivedAt: new Date().toISOString(), fields: { ...values, consent: true } }, values);

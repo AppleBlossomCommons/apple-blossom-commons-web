@@ -57,22 +57,22 @@ typography:
     fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.32
   body-sm:
     fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.32
   ui:
     fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 500
-    lineHeight: 1.5
+    lineHeight: 1.32
   caption:
     fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1.32
   label:
     fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
     fontSize: "0.6875rem"
@@ -219,7 +219,7 @@ Motion explains space and never decorates. One ease-out curve, short interface t
 ### Accents
 - **Orange** (`orange`): primary buttons (hearth text, `orange-hover` on hover) and the next-district arrow. Never text.
 - **Sky, lime, pink, lavender** (`sky`, `lime`, `pink`, `lavender`): fills only, with hearth text on top. Lime marks a sent form; all four color the map districts and placeholder imagery. Never text.
-- **Soft tints** (`tint-sky`, `tint-pink`, `tint-lime`, `tint-butter`): the pale colors of the home page cards, for large surfaces and chips: the Site Tour intro (sky) and closing card (pink), and its landmark chips in turn. Hearth and muted text both pass 4.5:1 on all four. Added Oct 28, 2026.
+- **Soft tints** (`tint-sky`, `tint-pink`, `tint-lime`, `tint-butter`): the pale colors of the home page cards, for large surfaces and chips: the Site Tour landmark buttons, in turn. Hearth and muted text both pass 4.5:1 on all four. Added Oct 28, 2026.
 - **Gold** (`gold`): selection only: the selected district (outline, roundel, list row tint, active map tool), the current page, form focus, the tour route. Never text.
 - **Lake-deep** (`lake-deep`): links (hearth on hover), the global focus ring, the King County chart bar.
 - **Sage-deep** (`sage-deep`): the logo mark and the Chelan County chart bar. Never text.
@@ -245,7 +245,7 @@ Each district has its own color from the July 2026 masterplan (Andy's request, N
 - **Display** (600, clamp 40–64px, line-height 1.04, tracking -0.015em): the Home headline only. Placeholder page titles use a smaller clamp (36–56px, line-height 1.06). The direction allows up to about 88px; the build caps at 64px so the plan keeps the first viewport.
 - **Headline** (600, clamp 30–40px, line-height 1.25): section headings (h2).
 - **Title** (600, 26px): doorway titles in the ruled doorway list. **Title small** (22px) for district names and mobile menu items.
-- **Body** (400, 18px, line-height 1.6): all running text, measured at 38–60ch (supporting paragraphs mostly 56–60ch). Body small (16px) for district summaries and the footer blurb.
+- **Body** (400, 18px, line-height 1.32): all running text, measured at 38–60ch (supporting paragraphs mostly 56–60ch). Body small (16px) for district summaries and the footer blurb.
 - **UI** (500 for actions, 15px): buttons, main nav, fact lines. Utility nav at 13px. Caption (14px) for segmented control, map tags, popover details.
 - **Label** (700, 12–13px, uppercase, tracking 0.08em): small labels such as "ABOUT US", map corner labels (Today / Planned), district family labels set beneath the district name.
 - **Chip** (500, 11–12px): source chips.

@@ -63,7 +63,7 @@ export function VisionDistrictMap({
                 onPointerLeave={() => setActive(null)}
                 onFocus={() => setActive(d.key)}
                 onBlur={() => setActive(null)}
-                className={`flex items-center gap-2.5 rounded-chip px-2 py-1.5 text-[17px] font-bold leading-snug transition-colors duration-200 motion-reduce:transition-none ${
+                className={`flex min-h-11 items-center gap-2.5 rounded-chip px-2 py-1.5 lg:min-h-0 text-[17px] font-bold leading-snug transition-colors duration-200 motion-reduce:transition-none ${
                   active === d.key ? "bg-sand" : ""
                 }`}
               >

@@ -5,15 +5,12 @@ import {
   AboutTheData,
   CloserLook,
   ExtraSections,
-  ForYou,
-  KeyFindings,
-  MoreFromLibrary,
+  Findings,
+  Planned,
   ReportHeader,
   ReportLead,
-  Responds,
-  WhatsNext,
 } from "@/components/research/ReportSections";
-import { allReportSlugs, getReport } from "@/lib/research";
+import { allReportSlugs, getReport, isOverview } from "@/lib/research";
 
 // One summary page per report (docs/15, section 4), built from data/research.json.
 // Every slug is prebuilt (Cache Components needs at least one, even when nothing is published), but
@@ -53,14 +50,16 @@ async function ReportBody({ params }: { params: PageProps<"/research/[slug]">["p
     <>
       <ReportHeader report={report} />
       <ReportLead report={report} />
-      <KeyFindings report={report} />
-      <CloserLook report={report} />
-      <ExtraSections report={report} />
-      <Responds report={report} />
-      <ForYou report={report} />
-      <WhatsNext report={report} />
+      <Findings report={report} />
+      {/* Report 0 sums up the other six, so its charts and details stay in those reports (docs/16, section 1). */}
+      {!isOverview(report) && (
+        <>
+          <CloserLook report={report} />
+          <ExtraSections report={report} />
+        </>
+      )}
+      <Planned report={report} />
       <AboutTheData report={report} />
-      <MoreFromLibrary report={report} />
     </>
   );
 }

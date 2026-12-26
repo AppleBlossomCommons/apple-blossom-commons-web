@@ -89,6 +89,8 @@ The warmth comes from the heading, not the label: the page title is "Research Li
 
 ## 4. Report pages (/research/[slug])
 
+**Updated Dec 24, 2026 (owner asked for simpler pages):** the page is now header (one button, the PDF), lead, findings as one ruled list, the charts, any extra section, the closing finding on a full photo (`closing` in the JSON), "What we found" beside "What's planned", and "About the data" with the sources in a panel that opens, two "Read next" links and the update list. "What this means for you", "What comes next", the `responds` intro and the "More from the library" cards are off the page; their text stays in `data/research.json` and in the PDFs. The table below is the original plan.
+
 Same template for all four. Section headings below are fixed copy; everything else comes from the JSON. [Generate the pages with `generateStaticParams` from the JSON, honoring the draft rule in section 0.4.]
 
 **Metadata:** title = `title`; description = `metaDescription`; Open Graph image = `cover.photo`.

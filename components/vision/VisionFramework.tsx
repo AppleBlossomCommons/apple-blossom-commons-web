@@ -15,13 +15,15 @@ import shops from "@/public/images/plan/village-neighborhood-shops.webp";
  *
  * Real text in an ordered list, so it reads in order on phones and to screen readers. The group is
  * seamless (docs/04, rule 10): no gaps or outlines, neighboring fills differ, only the outer
- * corners are rounded. His disclaimer stays in view under it. The photos are decorative.
+ * corners are rounded. His disclaimer stays in view under it. The four parts are photos filling
+ * their cards, with white text on a dark fade like the district heroes (owner, Dec 22, 2026), so they
+ * stand apart from the plain bands. The photos are decorative.
  */
-const parts: { id: string; href: string; photo: StaticImageData; fill: string }[] = [
-  { id: "residential", href: "#beautiful-homes", photo: cottages, fill: "bg-tint-butter" },
-  { id: "senior", href: "#aging-in-place", photo: courtyard, fill: "bg-linen" },
-  { id: "healthcare", href: "#healthcare", photo: therapy, fill: "bg-tint-butter" },
-  { id: "commercial", href: "#complete-community", photo: shops, fill: "bg-linen" },
+const parts: { id: string; href: string; photo: StaticImageData; focus: string }[] = [
+  { id: "residential", href: "#beautiful-homes", photo: cottages, focus: "object-[38%_50%]" },
+  { id: "senior", href: "#aging-in-place", photo: courtyard, focus: "object-[38%_50%]" },
+  { id: "healthcare", href: "#healthcare", photo: therapy, focus: "object-[50%_50%]" },
+  { id: "commercial", href: "#complete-community", photo: shops, focus: "object-[50%_50%]" },
 ];
 
 /** The step from one row to the next: a round arrow sitting on the seam. */
@@ -64,27 +66,27 @@ export function VisionFramework() {
         <li className="relative">
           <Step />
           <ul className="grid sm:grid-cols-2 lg:grid-cols-4">
-            {parts.map((p, i) => {
+            {parts.map((p) => {
               const row = frameworkRow(p.id);
-              // Phones: a small photo beside the text, so the whole picture stays short. Two by two on tablets, the fills go checkerboard; four in a row on wide screens.
-              const fill = i === 2 ? "bg-tint-butter sm:max-lg:bg-linen" : i === 3 ? "bg-linen sm:max-lg:bg-tint-butter" : p.fill;
               return (
-                <li key={p.id} className={`group relative flex sm:flex-col ${fill}`}>
-                  <div className="relative w-[34%] shrink-0 overflow-hidden sm:aspect-[2/1] sm:w-auto">
-                    <Image src={p.photo} alt="" fill placeholder="blur" sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 34vw" className="object-cover" />
-                  </div>
-                  <div className="flex grow flex-col gap-1.5 px-4 py-5 sm:px-5 sm:pb-6 sm:pt-4 lg:pb-7">
-                    <h3 className="flex items-start justify-between gap-3 text-[20px] leading-[1.15] sm:text-[21px]">
-                      {/* The whole card is the link (its ::after covers it). The focus ring sits inside, since the group clips its edges. */}
+                <li key={p.id} className="group relative isolate flex min-h-[220px] flex-col justify-end overflow-hidden text-white sm:min-h-[280px] lg:min-h-[320px]">
+                  <Image src={p.photo} alt="" fill placeholder="blur" sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw" className={`-z-20 object-cover ${p.focus}`} />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(59_47_42/0.86)_0%,rgb(59_47_42/0.8)_38%,rgb(59_47_42/0.68)_56%,rgb(59_47_42/0)_86%)] xl:bg-[linear-gradient(to_top,rgb(59_47_42/0.86)_0%,rgb(59_47_42/0.76)_32%,rgb(59_47_42/0.6)_47%,rgb(59_47_42/0)_74%)]"
+                  />
+                  <div className="flex flex-col gap-1.5 px-5 pb-6">
+                    <h3 className="flex items-end justify-between gap-3 text-[22px] leading-[1.15]">
+                      {/* The whole card is the link (its ::after covers it). The focus ring sits inside, since the group clips its edges, and is white to show on the photo. */}
                       <a
                         href={p.href}
-                        className="text-hearth no-underline outline-none after:absolute after:inset-0 after:content-[''] hover:text-hearth focus-visible:after:outline-2 focus-visible:after:-outline-offset-6 focus-visible:after:outline-lake-deep"
+                        className="text-white no-underline outline-none after:absolute after:inset-0 after:content-[''] hover:text-white focus-visible:after:outline-2 focus-visible:after:-outline-offset-6 focus-visible:after:outline-white"
                       >
                         {row.name}
                       </a>
-                      <ArrowRight className="mt-0.5 size-5 shrink-0 text-sage-deep transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1" />
+                      <ArrowRight className="mb-0.5 size-5 shrink-0 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1" />
                     </h3>
-                    <p className="text-[17px] leading-[1.4] sm:text-lg">{row.detail}</p>
+                    <p className="text-lg leading-lead">{row.detail}</p>
                   </div>
                 </li>
               );
@@ -95,7 +97,7 @@ export function VisionFramework() {
         <Band id="community" fill="bg-orange" strong />
       </ol>
 
-      <p className="mt-6 max-w-[88ch] text-base text-muted">{VISION_FRAMEWORK.disclaimer}</p>
+      <p className="mt-6 max-w-[72ch] text-base leading-lead text-muted">{VISION_FRAMEWORK.disclaimer}</p>
     </section>
   );
 }

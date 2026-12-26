@@ -28,6 +28,14 @@
 
 ## Decisions waiting on the owner or Andy
 
+- **Privacy page (`/privacy`), drafted Dec 24, 2026.** Written from what the site does today. The owner approved the text on Dec 24, 2026. Andy and an attorney still need to approve it before launch. To confirm:
+  - Chelan Village, LP is the right legal name for whoever runs the site and holds the messages.
+  - Someone will act on requests to see, correct or delete information, and to stop updates.
+  - How long messages are kept. The draft gives no period.
+  - Whether Washington's My Health My Data Act applies, since the site covers senior living and care and people may mention health in a message. The draft asks them not to.
+  - Update the page before adding analytics, a newsletter or email service, or Partner Access.
+- **Terms page (`/terms`)** is still a placeholder.
+
 - The email address(es) that receive partner inquiries.
 - The sign-in service and file storage for Partner Access.
 - Confidentiality acknowledgement wording.
@@ -68,7 +76,7 @@ From `14-plan-vision-content.md`, section 11.
 Raised while building it:
 
 - **"Meals worth sharing"** drops "and orchards" from the pack's "food from the valley's own farms and orchards", to follow the no-orchards decision above. Owner to confirm, or restore it if the valley's orchards are fine to mention.
-- **Two FAQ wordings:** The Plan asks "Is it only for people 55 and older? Will there be entrance fees?" and its care answer includes nursing care, as in `docs/14`. The Participate FAQ still says "Is senior living 55+?" and leaves out nursing care. Pick one wording for both pages.
+- **Two FAQ wordings:** The Plan asks "Is it only for people 55 and older? Will there be entrance fees?" and its care answer includes nursing care, as in `docs/14`. The Participate FAQ still says "Is senior living 55+?" and leaves out nursing care. Pick one wording for both pages. *Dec 24, 2026: the Participate FAQs are archived, so this only matters if they come back.*
 - **Image alt text:** `docs/14` gives alt text only for the five village images. The pillar and Heritage Grove alt texts in `lib/place-images.ts` are drafts; rewrite each one to match the chosen picture, especially the stock photos.
 - **Image credits:** licensed stock needs its source and license recorded (`docs/14`, 8.3). There is no image-credits list yet.
 - **Village images show people (Nov 13, 2026):** the five village pictures in `public/images/plan/` are AI renderings with a few people in them, against the `docs/14` §8 no-people rule for AI images. The owner chose to publish them for now; Andy still needs to approve, or they get regenerated without people. They were also 1264 × 848 and were upscaled to 1600 × 1067, so a larger export would look sharper. Vintner's Walk has faint lettering on a shop window. A sixth, `village-neighborhood-shops.webp` (Dec 16, 2026, district page only), has no people; it was upscaled from 1248 × 832.
@@ -76,7 +84,7 @@ Raised while building it:
 - **More Plan images with people (Nov 13, 2026):** `vision-home` and `vision-care` are AI images with people, published under the same owner decision as the village images. `vision-care` was planned as licensed stock; it is AI, so it carries the "Illustrative concept" label. Both were upscaled from 1264 × 848 to 2400 × 1600.
 - **Fitness photo:** `heritage-fitness.webp` is a stock photo (older couple boxing), not the AI studio image `docs/14` planned. Its source and license are not recorded yet.
 - **Care-level images with people (Nov 22, 2026):** `heritage-assisted`, `heritage-memory-care` and `heritage-nursing` are AI images with people (Gemini), not the licensed stock `docs/14` §8.3 planned. Published under the same owner decision as the village images; Andy still needs to approve. Upscaled from 1264 × 848 to 1600 × 1067; originals in `reference/plan-image-originals/`. The nursing image shows a small red car through the window on the left ("no cars" rule).
-- **Technology pillar image held:** `vision-technology.webp` shows a robot with a face keeping a resident company and a self-driving shuttle outside. `docs/14` §10 leaves out "robots with faces", and CLAUDE.md says technology never replaces human care. The owner chose to publish it (Nov 13, 2026); Andy still to approve.
+- **Technology pillar image held:** `vision-technology.webp` shows a robot with a face keeping a resident company and a self-driving shuttle outside. `docs/14` §10 leaves out "robots with faces", and CLAUDE.md says technology never replaces human care. The owner chose to publish it (Nov 13, 2026); Andy still to approve. Since Dec 22, 2026 it is also on Our Vision, in "Creating an intelligent and connected community" (owner request).
 
 - **"Illustrative concept" label removed (Nov 22, 2026):** owner decision to stop showing the label on AI images site-wide (Plan photo cards and district place cards); it was distracting. The alt text still begins "Illustrative concept of …". `docs/14` §8 and `docs/10-content-v2.md` still ask for the label; Andy should confirm. The 3D model and map disclaimer ("Illustrative interpretation of the July 2026 masterplan") is separate and unchanged.
 

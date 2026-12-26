@@ -105,6 +105,12 @@ No copy changes in this pack beyond the rules in CLAUDE.md. Keep the "(planning 
 
 ## How Can I Participate? (/participate)
 
+*Superseded Dec 24, 2026 (owner):* How Can I Participate? was replaced by **Contact** (`/contact`), with one form instead of two.
+- **Removed the same day (owner):** "How the plan is reviewed" and the note about official comments. The site does not point people to public hearings or comment periods.
+- **Archived:** the FAQs (`components/contact/Faqs.tsx`, shown nowhere), because too many answers were "It's too early to say".
+- **Dropped:** the five "I'm a…" doorways, the sections for families and community groups, and the topic, role and interest questions.
+- `/participate` forwards to `/contact`. The rest of this section is the old copy, for reference.
+
 ### Intro
 - **Heading:** How can I participate?
 - **Text:** Apple Blossom Commons will take shape over many years, and the people of Chelan should have a voice in it. Here's how to learn more, share your views or get involved.
@@ -195,7 +201,7 @@ I'm a Chelan neighbor · I'm thinking about living here · I'm helping a parent 
 
 ## Forms
 
-All three forms send to **andyhyeung@gmail.com** and **appleblossomcommons@gmail.com**, store submissions, use spam protection (a hidden honeypot field plus rate limiting; no puzzle CAPTCHA), and show a confirmation on screen. Each has the privacy line: "We'll only use your information to respond and to send updates you asked for. We don't sell or share it."
+Both forms (Contact and the partner inquiry, since Dec 24, 2026) send to **andyhyeung@gmail.com** and **appleblossomcommons@gmail.com** through Gmail (`docs/07`, "Form email"; Gmail's Sent folder keeps a copy), use spam protection (a hidden honeypot field plus rate limiting; no puzzle CAPTCHA), and show a confirmation on screen. Each has the privacy line: "We'll only use your information to respond and to send updates you asked for. We don't sell or share it."
 
 **1. Partner inquiry (/partners)**
 - Fields: Name* · Organization · Email* · Phone · I am a…* [Investor / Operator or brand partner / Strategic land buyer or developer / Community organization / Other] · What are you interested in?* (short text) · Districts of interest (checkboxes, optional) · How did you hear about us?
@@ -204,13 +210,19 @@ All three forms send to **andyhyeung@gmail.com** and **appleblossomcommons@gmail
 - Auto-reply email subject: We received your inquiry, Apple Blossom Commons
 - Auto-reply body: Thank you for your interest in Apple Blossom Commons. We've received your inquiry and will reply within a few business days. — Chelan Village, LP
 
-**2. Feedback (/participate#neighbors)**
+**Contact (/contact), since Dec 24, 2026; replaces forms 2 and 3 below**
+- Fields: Share your thoughts (optional) · Name (optional) · Email (needed for a reply or updates) · Checkbox: Send me updates about the plan
+- Rules: a message or the checkbox is required; the checkbox requires an email. "Join the update list" links (`/contact#update-list`) arrive with the box ticked.
+- Button: Send
+- Confirmation: for a message, "Thank you for sharing your views. Every comment is read."; with the box ticked, "Thank you for sharing your views. We'll also send you updates as plans take shape."; for the box alone, "You're on the list. We'll be in touch as plans take shape."
+
+**2. Feedback (/participate#neighbors)** (retired)
 - Fields: Name (optional) · Email (optional, needed for a reply) · Topic [General / Traffic and roads / Housing / Parks and open space / Senior living and care / Community group / Other] · Your comments* · Checkbox: Add me to the update list
 - Button: Send feedback
 - Confirmation: Thank you for sharing your views. Every comment is read.
 - Note under the form: Comments sent here go to Chelan Village, LP. To comment as part of the public review process, speak at a public hearing or send a written comment during the official comment period.
 
-**3. Update list (/participate#update-list)**
+**3. Update list (/participate#update-list)** (retired)
 - Fields: Name* · Email* · I'm interested as a… [Neighbor / Future resident / Family member / Other] · Interested in (optional checkboxes): Active adult homes · Independent living · Assisted living or memory care · Family homes · Parks and trails
 - Button: Join the update list
 - Confirmation: You're on the list. We'll be in touch as plans take shape.

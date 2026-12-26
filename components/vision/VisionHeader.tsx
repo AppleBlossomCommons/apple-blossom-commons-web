@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { chapterEyebrow } from "@/components/site/layout";
+import { Unbroken } from "@/components/vision/Unbroken";
 import { quoteFrom, VISION_OPENING } from "@/lib/developer-vision";
 import cottageLane from "@/public/images/home/step-neighborhood.jpg";
 
@@ -8,7 +9,8 @@ import cottageLane from "@/public/images/home/step-neighborhood.jpg";
  * visitor has it before scrolling. Every word is Andy's, from his Complete Developer Vision
  * (lib/developer-vision.ts): the cover's label, headline and subhead, then the sentence that says
  * what the vision is and the one that says what it means for a person. The framework
- * (VisionFramework) follows as the same vision in one picture.
+ * (VisionFramework) follows as the same vision in one picture. On phones the photo comes right
+ * under the headline, so the first screen isn't all text (owner, Dec 22, 2026).
  */
 const { blocks, headline, label, subhead } = VISION_OPENING;
 
@@ -40,7 +42,7 @@ export function VisionHeader() {
         ))}
       </h1>
       <div className="mt-7 grid items-center gap-x-14 gap-y-7 lg:mt-9 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
-        <div className="relative order-last aspect-[3/2] overflow-hidden rounded-[clamp(16px,1.6vw,24px)] lg:aspect-[16/11]">
+        <div className="relative aspect-[3/2] overflow-hidden rounded-[clamp(16px,1.6vw,24px)] lg:order-last lg:aspect-[16/11]">
           <Image
             src={cottageLane}
             alt="On a flower-lined lane between single-storey cottages, two older friends walk with coffee, a care aide pushes a smiling resident in a wheelchair, and neighbors tend raised garden beds, with a café, the lake and golden hills beyond."
@@ -53,8 +55,10 @@ export function VisionHeader() {
         </div>
         <div className="flex flex-col gap-5">
           <p className="font-display text-[20px] font-semibold leading-snug text-muted sm:text-[22px]">{subhead}</p>
-          <p className="text-[21px] leading-lead sm:text-[25px]">{statement}</p>
-          <p className="border-l-[3px] border-sage-deep pl-4 text-xl leading-lead">{meaning}</p>
+          <p className="text-[21px] leading-lead sm:text-[25px]">
+            <Unbroken>{statement}</Unbroken>
+          </p>
+          <p className="text-xl leading-lead">{meaning}</p>
         </div>
       </div>
     </section>

@@ -7,6 +7,7 @@ import wellnessStill from "@/public/images/districts/wellness-district-still.jpg
 import preserveStill from "@/public/images/districts/orchard-preserve-still.jpg";
 import discoveryStill from "@/public/images/districts/discovery-commons-still.jpg";
 import harvestStill from "@/public/images/districts/harvest-crossing-still.jpg";
+import orchardGroveCottages from "@/public/images/plan/orchard-cottage-homes.webp";
 import heritageStill from "@/public/images/districts/heritage-grove-still.jpg";
 
 /**
@@ -28,6 +29,20 @@ const stills: Record<string, StaticImageData> = {
   "harvest-crossing": harvestStill,
   "heritage-grove": heritageStill,
 };
+
+/**
+ * Districts with no clip yet whose hero cycles through photos (components/district/HeroSlideshow.tsx):
+ * the photo it opens on, the first of the district's `heroPlaces`. Remove the entry once the clip's
+ * still is in `stills`; the clip then takes the hero over by itself.
+ */
+const photoStills: Record<string, StaticImageData> = {
+  "orchard-grove": orchardGroveCottages, // owner, Dec 23, 2026: temporary, until there is a good drone clip
+};
+
+/** The picture a district hero opens on, for the page transition; undefined when it is a flat color. */
+export function districtHeroStill(slug: string): StaticImageData | undefined {
+  return stills[slug] ?? photoStills[slug];
+}
 
 /**
  * Bump a clip's version after re-uploading it: upload.mjs keeps the same address and browsers may

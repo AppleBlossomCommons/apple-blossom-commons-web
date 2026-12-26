@@ -269,6 +269,13 @@
           "text": "Ideas being explored include home and grounds maintenance, shared meals made with local food, group hikes and outings, and pet-friendly homes."
         }
       ],
+      "heroPlaces": [
+        "Cottage homes",
+        "Senior townhomes",
+        "Apartments",
+        "The Recreation Center",
+        "Everyday life, taken care of"
+      ],
       "masterplanMaps": [
         {
           "id": "overview",

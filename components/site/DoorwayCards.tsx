@@ -13,7 +13,7 @@ import siteFromAbove from "@/public/images/home/build-with-us-site.jpg";
 
 export type Doorway = {
   href: string;
-  /** Small line above the title. Optional: the About Us cards have none. */
+  /** Small line above the title. Optional: the Plan and Research Library cards may have none. */
   audience?: string;
   title: string;
   text: string;
@@ -31,11 +31,11 @@ export type Doorway = {
 // Copy from docs/10-content-v2.md, Home section 6 "Doorways". Image notes from the Phase 1 handoff.
 const homeDoorways: Doorway[] = [
   {
-    href: "/participate",
+    href: "/contact",
     audience: "For neighbors",
     title: "Have a say.",
-    text: "Learn how the plan is reviewed and share your views.",
-    cta: "How Can I Participate?",
+    text: "Share your views on the plan, whatever they are.",
+    cta: "Contact us",
     image: "Stock photo (people): two neighbors talking over a garden fence",
     fill: "#DDF1FC",
     // EXPERIMENT: AI image with people, not yet allowed by docs/10-content-v2.md (needs sign-off).
@@ -43,11 +43,11 @@ const homeDoorways: Doorway[] = [
     focus: "object-[50%_55%]",
   },
   {
-    href: "/participate#update-list",
+    href: "/contact#update-list",
     audience: "For future residents",
     title: "Be the first to know.",
     text: "Join the update list for news as homes and care options take shape.",
-    cta: "How Can I Participate?",
+    cta: "Join the update list",
     image: "AI image, no people · Illustrative concept: cottage front door with a wreath and blossoms",
     fill: "#FFE1ED",
     // AI image of a building. docs/10-content-v2.md asks for an "Illustrative concept" label on these;
@@ -81,7 +81,7 @@ type Props = {
 
 /**
  * Three audience doorways. They end Home and every district page (content pack, Districts).
- * About Us passes its own cards and a visible heading.
+ * About Us shows the same cards under its own visible heading; other pages can pass their own cards.
  */
 export function DoorwayCards({ id, doorways = homeDoorways, heading }: Props) {
   const reduce = usePrefersReducedMotion();
@@ -105,7 +105,8 @@ export function DoorwayCards({ id, doorways = homeDoorways, heading }: Props) {
           Find your way in
         </h2>
       )}
-      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] overflow-hidden rounded-card">
+      {/* Tablets: two across, and a last odd card takes the full row, so the group keeps its four corners. */}
+      <ul className="grid overflow-hidden rounded-card sm:max-lg:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))]">
         {doorways.map((d, i) => (
           <motion.li
             key={d.href}
@@ -114,7 +115,7 @@ export function DoorwayCards({ id, doorways = homeDoorways, heading }: Props) {
             initial="hidden"
             whileInView="shown"
             viewport={revealViewport}
-            className="flex"
+            className="flex sm:max-lg:last:odd:col-span-2"
           >
             <MotionLink
               href={d.href}

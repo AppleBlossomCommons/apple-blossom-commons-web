@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import type { LocatorDistrict } from "@/components/district/DistrictLocator";
 import { HeroMiniCarousel, type HeroPhoto } from "@/components/district/HeroMiniCarousel";
 import { HeroPhotos, useHeroPhotoStage } from "@/components/district/HeroPhotos";
+import { HeroSlideshow } from "@/components/district/HeroSlideshow";
 import { HeroVideo } from "@/components/home/HeroVideo";
 import { useParallax } from "@/components/motion/useParallax";
 import { PlaceholderLabel } from "@/components/site/ImagePlaceholder";
@@ -59,6 +60,10 @@ export type DistrictHeroProps = {
  * hero, with white text on a dark fade and the illustrative-interpretation note in HTML (the
  * note burned into the clip sits under the hero text).
  *
+ * Districts with photos but no clip yet (Orchard Grove, Dec 23, 2026) cycle through the photos across
+ * the whole hero instead (HeroSlideshow.tsx), with the same white text and dark fade. The card then
+ * holds only the mini-map.
+ *
  * Bottom right, on laptops and up: a mini-map of the masterplan with this district highlighted
  * (owner request, Dec 15, 2026), linking to the full map. Phones and tablets skip it: the text
  * takes the width there, and "At a glance" has the same map further down.
@@ -91,6 +96,9 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
   }, []);
 
   const video = districtVideo(slug);
+  // No clip yet, but photos: they fill the hero.
+  const slideshow = !video && photos.length > 0;
+  const onPicture = !!video || slideshow;
   // The photos leave the card for the hero's right half (HeroPhotos), unless motion is reduced.
   const offParam = useQueryParam("hero-photos") === "off";
   const handover = !!video?.photosAt && photos.length > 0 && !reduce && !offParam;
@@ -108,7 +116,7 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
     <section
       ref={ref}
       aria-labelledby="district-title"
-      className={`relative isolate flex h-(--district-hero-h) [--mini-w:clamp(280px,24vw,480px)] flex-col justify-end overflow-hidden px-[clamp(20px,4.5vw,64px)] pb-[clamp(28px,4.5vw,64px)] ${video ? "text-white" : "text-hearth"}`}
+      className={`relative isolate flex h-(--district-hero-h) [--mini-w:clamp(280px,24vw,480px)] flex-col justify-end overflow-hidden px-[clamp(20px,4.5vw,64px)] pb-[clamp(28px,4.5vw,64px)] ${onPicture ? "text-white" : "text-hearth"}`}
     >
       {video ? (
         <>
@@ -121,17 +129,21 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
             still={<NextImage src={video.still} alt="" fill preload sizes="100vw" placeholder="blur" className="object-cover" />}
           />
           {handover && <HeroPhotos photos={photos} stage={stage} />}
-          {/* The same dark fade as the Home hero: white text at 4.5:1 or better over the bright sky and fields.
-              On wide screens it eases off to the right of the text block (which ends by 64px + 760px), so the
-              district painted on the land keeps its color there (owner, Dec 15, 2026: overlay too subtle).
-              With `shortFade` it eases off sooner, just past the text's longest line. */}
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(59_47_42/0.8)_0%,rgb(59_47_42/0.74)_40%,rgb(59_47_42/0.62)_65%,rgb(59_47_42/0)_95%)] lg:bg-[linear-gradient(to_top,rgb(59_47_42/0.74)_0%,rgb(59_47_42/0.66)_30%,rgb(59_47_42/0.5)_55%,rgb(59_47_42/0)_85%)] ${video.shortFade ? "lg:[mask-image:linear-gradient(to_right,black_0,black_720px,rgb(0_0_0/0.1)_920px)]" : "lg:[mask-image:linear-gradient(to_right,black_0,black_860px,rgb(0_0_0/0.3)_1240px)]"}`}
-          />
         </>
+      ) : slideshow ? (
+        <HeroSlideshow photos={photos} frameStyle={{ y, background: districtImage(color) }} />
       ) : (
         <motion.div style={{ y, background: districtImage(color) }} aria-hidden="true" className="absolute inset-x-0 -bottom-[10%] -top-[10%] -z-10" />
+      )}
+      {/* The same dark fade as the Home hero: white text at 4.5:1 or better over the bright sky and fields.
+          On wide screens it eases off to the right of the text block (which ends by 64px + 760px), so the
+          district painted on the land keeps its color there (owner, Dec 15, 2026: overlay too subtle).
+          With `shortFade` it eases off sooner, just past the text's longest line. */}
+      {onPicture && (
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(59_47_42/0.8)_0%,rgb(59_47_42/0.74)_40%,rgb(59_47_42/0.62)_65%,rgb(59_47_42/0)_95%)] lg:bg-[linear-gradient(to_top,rgb(59_47_42/0.74)_0%,rgb(59_47_42/0.66)_30%,rgb(59_47_42/0.5)_55%,rgb(59_47_42/0)_85%)] ${video?.shortFade ? "lg:[mask-image:linear-gradient(to_right,black_0,black_720px,rgb(0_0_0/0.1)_920px)]" : "lg:[mask-image:linear-gradient(to_right,black_0,black_860px,rgb(0_0_0/0.3)_1240px)]"}`}
+        />
       )}
 
       <motion.div {...part(3)} className="absolute left-4 top-4">
@@ -140,7 +152,7 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
         </BackToMapLink>
       </motion.div>
       {/* Fills the hero: the wrapper's transform makes it the label's positioning box. */}
-      {!video && (
+      {!onPicture && (
         <motion.div {...part(3)} aria-hidden="true" className="pointer-events-none absolute inset-0">
           <PlaceholderLabel style={{ top: 76 }}>Image slot · Illustrative concept: {name}, eye-level render from the 3D model</PlaceholderLabel>
         </motion.div>
@@ -151,7 +163,7 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
         <motion.p {...part(1)} className="flex items-center gap-2.5 text-[17px] font-bold">
           <span
             aria-hidden="true"
-            className={`size-3 rounded-[3px] ${video ? "shadow-[0_0_0_1.5px_white]" : "shadow-[0_0_0_1.5px_var(--hearth)]"}`}
+            className={`size-3 rounded-[3px] ${onPicture ? "shadow-[0_0_0_1.5px_white]" : "shadow-[0_0_0_1.5px_var(--hearth)]"}`}
             style={{ background: color }}
           />
           District {n} · {familyLabel}
@@ -162,12 +174,16 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
         <motion.p {...part(2)} className="max-w-[600px] text-[clamp(19px,1.6vw,22px)] leading-lead">
           {summary}
         </motion.p>
-        {video && (
+        {onPicture && (
           <motion.p {...part(3)} className="text-[15px] leading-snug text-white/90">
             Illustrative interpretation of the July 2026 masterplan. Not a survey or final design.
-            <br />
             {/* Owner request, Dec 18, 2026: on every district drone clip. */}
-            Some land shown in the drone video and on the masterplan is not owned by Chelan Village, LP.
+            {video && (
+              <>
+                <br />
+                Some land shown in the drone video and on the masterplan is not owned by Chelan Village, LP.
+              </>
+            )}
           </motion.p>
         )}
       </div>
@@ -189,7 +205,7 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
             districtKey={districtKey}
             districts={districts}
             viewBox={viewBox}
-            photos={handover ? [] : photos}
+            photos={handover || slideshow ? [] : photos}
           />
         </motion.div>
       </motion.div>

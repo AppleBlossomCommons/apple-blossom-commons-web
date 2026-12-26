@@ -56,6 +56,9 @@ const modes: { id: TourMode; label: string }[] = [
   { id: "ground", label: "On the ground" },
 ];
 
+/** The landmark buttons take the soft tints in turn; the one playing now is gold. */
+const chipTints = ["bg-tint-pink", "bg-tint-lime", "bg-tint-sky", "bg-tint-butter"];
+
 /** How long the districts layer takes to fade in or out (none under reduced motion). */
 const FADE_MS = 450;
 
@@ -88,11 +91,12 @@ function frameAt(v: HTMLVideoElement, t: number): Promise<void> {
 const ILLUSTRATIVE = "Illustrative interpretation of the July 2026 masterplan. Not a survey or final design.";
 
 /**
- * The Site Tour stage (docs/13 §5, §7, §8, §10): full-bleed sand, the current clip's heading, a
- * large video with custom controls, and a side column with the map, the From above / On the ground
- * switch, the clip's landmarks and the mode's clips. Full screen shows the video with the map in its
- * top-right corner. Below 1100px everything stacks: video, then the column. Only the selected clip loads,
- * and it plays muted. Aerial clips with a districts version get a Show districts switch.
+ * The Site Tour stage (docs/13 §7, §8, §10), laid out like a video page (owner request, Dec 24,
+ * 2026): on full-bleed sand, a large video with custom controls, then the clip's title, description
+ * and "In this clip" moments under it. The side column holds the map, the From above / On the ground
+ * switch and the mode's clips. Full screen shows the video with the map in its top-right corner.
+ * Below 1100px everything stacks: video, title, moments, map, clips, notes. Only the selected clip
+ * loads, and it plays muted. Aerial clips with a districts version get a Show districts switch.
  */
 export function TourExperience({
   tours,
@@ -365,23 +369,8 @@ export function TourExperience({
   const columnHeading = "text-[1.0625rem] font-bold leading-snug";
 
   return (
-    <section aria-label="Tour player" className="bg-sand px-5 py-10 sm:px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter) sm:py-14">
-      <div className="mx-auto max-w-[1600px]">
-        <div ref={stageTopRef}>
-          <h2 className="text-[28px] leading-[1.08] sm:text-[clamp(30px,2.6vw,40px)]">{tour.title}</h2>
-          <p id="tour-clip-description" className="mt-2 max-w-[64ch] text-muted">
-            {tour.subtitle}
-          </p>
-          <p className="mt-3 flex flex-wrap items-center gap-2 text-[0.9375rem] tabular text-muted">
-            <KindTag kind={tour.kind} />
-            {tour.districtsVideo && <DistrictsTag />}
-            <span>{fmt(tour.duration)}</span>
-            <span aria-hidden="true">·</span>
-            <span>
-              Clip {index + 1} of {n}
-            </span>
-          </p>
-        </div>
+    <section aria-label="Tour player" className="bg-sand px-4 py-4 sm:px-6 sm:py-6 lg:px-(--wide-gutter)">
+      <div ref={stageTopRef}>
         <p className="sr-only" aria-live="polite">
           {hash ? `Showing clip ${index + 1} of ${n}: ${tour.title}` : ""}
         </p>
@@ -389,14 +378,14 @@ export function TourExperience({
         <div
           ref={stageRef}
           data-fullscreen={isFullscreen || undefined}
-          className="group/stage relative mt-6 grid gap-8 data-fullscreen:flex data-fullscreen:flex-col data-fullscreen:bg-map-frame data-fullscreen:p-4 min-[1100px]:grid-cols-[minmax(0,1fr)_300px] min-[1100px]:gap-7 xl:grid-cols-[minmax(0,1fr)_340px] sm:mt-7"
+          className="group/stage relative grid gap-8 data-fullscreen:flex data-fullscreen:flex-col data-fullscreen:bg-map-frame data-fullscreen:p-4 min-[1100px]:grid-cols-[minmax(0,1fr)_340px] min-[1100px]:grid-rows-[auto_1fr] min-[1100px]:gap-x-6 xl:grid-cols-[minmax(0,1fr)_400px]"
         >
-          {/* Main: the player and the notes */}
+          {/* Main: the player, then the title and moments under it */}
           <div className="min-w-0 group-data-fullscreen/stage:flex group-data-fullscreen/stage:min-h-0 group-data-fullscreen/stage:flex-1 group-data-fullscreen/stage:flex-col">
             <div className="flex min-w-0 flex-col gap-3 group-data-fullscreen/stage:min-h-0 group-data-fullscreen/stage:flex-1">
               <div
-                // Capped so the title and controls still fit on screen.
-                className={`relative w-full overflow-hidden rounded-card bg-map-frame max-h-[min(72vh,calc(100dvh-17rem))] group-data-fullscreen/stage:aspect-auto group-data-fullscreen/stage:max-h-none group-data-fullscreen/stage:flex-1 ${frameShape}`}
+                // Capped so the controls and the title below still fit on screen.
+                className={`relative w-full overflow-hidden rounded-card bg-map-frame max-h-[calc(100dvh-13rem)] group-data-fullscreen/stage:aspect-auto group-data-fullscreen/stage:max-h-none group-data-fullscreen/stage:flex-1 ${frameShape}`}
               >
                 <video
                   ref={cleanRef}
@@ -510,6 +499,22 @@ export function TourExperience({
                 )}
               </div>
 
+              <div className="mt-2 group-data-fullscreen/stage:hidden sm:mt-3">
+                <h2 className="text-[26px] leading-[1.1] sm:text-[clamp(28px,2.2vw,36px)]">{tour.title}</h2>
+                <p className="mt-2.5 flex flex-wrap items-center gap-2 text-[0.9375rem] tabular text-muted">
+                  <KindTag kind={tour.kind} />
+                  {tour.districtsVideo && <DistrictsTag />}
+                  <span>{fmt(tour.duration)}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    Clip {index + 1} of {n}
+                  </span>
+                </p>
+                <p id="tour-clip-description" className="mt-2.5 max-w-[64ch]">
+                  {tour.subtitle}
+                </p>
+              </div>
+
               {tour.districtsVideo && (
                 // The line every districts render carries (CLAUDE.md rule 3), as text under the player.
                 <p id="tour-districts-note" className="text-[0.875rem] leading-snug text-muted">
@@ -517,21 +522,36 @@ export function TourExperience({
                 </p>
               )}
 
-            </div>
-
-            <p className="mt-6 max-w-[80ch] text-[0.875rem] leading-relaxed text-muted group-data-fullscreen/stage:hidden">
-              {mode === "above"
-                ? "Filmed by drone on October 28, 2026. Flight paths are worked out from landmarks matched between the footage and the map, so the drone's position and the direction it faces are approximate. Clips play without sound."
-                : "Filmed September 27, 2026. Routes are matched to the footage by hand; between pinned moments the map marker's position is approximate. Clips play without sound."}
-            </p>
-
-            <div className="mt-6 group-data-fullscreen/stage:hidden">
-              <DistrictLegend districts={mapDistricts} shown={mapDistrictsShown} />
+              {tour.landmarks.length > 0 && (
+                // The clip's moments as buttons, close to the video and its progress bar.
+                <div className="mt-3 group-data-fullscreen/stage:hidden">
+                  <h3 className={columnHeading}>In this clip</h3>
+                  <ol aria-label="Landmarks in this clip" className="mt-2.5 flex flex-wrap gap-2">
+                    {tour.landmarks.map((l, i) => (
+                      <li key={`${l.t}-${l.label}`}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setActivated(true);
+                            seek(l.t);
+                          }}
+                          aria-current={i === activeLandmark ? "time" : undefined}
+                          className={`inline-flex min-h-11 items-center gap-2.5 rounded-chip px-4 py-2 text-left text-[0.9375rem] leading-snug transition-[background-color,filter,scale] duration-150 ease-out hover:brightness-[0.96] active:scale-[0.97] aria-[current=time]:bg-gold ${chipTints[i % chipTints.length]}`}
+                        >
+                          <span className="font-bold tabular">{fmt(l.t)}</span>
+                          <span className="sr-only">, </span>
+                          <span>{l.label}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
             </div>
           </div>
 
-          {/* Side column: the map, the mode switch, this clip's landmarks and the clip list (which scrolls inside on wide screens). */}
-          <aside aria-label="Map and clips" className="min-w-0">
+          {/* Side column: the map, the mode switch and the clip list (which scrolls inside on wide screens). */}
+          <aside aria-label="Map and clips" className="min-w-0 min-[1100px]:row-span-2">
             <div className="flex flex-col gap-6 rounded-card bg-linen p-4 sm:p-5 group-data-fullscreen/stage:bg-transparent group-data-fullscreen/stage:p-0">
               {/*
                * The map, at the top of the column. In full screen it moves to the video's top-right
@@ -585,6 +605,12 @@ export function TourExperience({
                 )}
               </div>
 
+              {mapDistrictsShown && (
+                <div className="group-data-fullscreen/stage:hidden">
+                  <DistrictLegend districts={mapDistricts} shown={mapDistrictsShown} />
+                </div>
+              )}
+
               {/* From above / On the ground */}
               <div role="group" aria-label="Choose how to see the land" className="grid shrink-0 grid-cols-2 group-data-fullscreen/stage:hidden gap-1 rounded-full bg-sand p-1">
                 {modes.map((m) => (
@@ -602,31 +628,6 @@ export function TourExperience({
                 ))}
               </div>
 
-              {tour.landmarks.length > 0 && (
-                <div className="shrink-0 group-data-fullscreen/stage:hidden">
-                  <h2 className={columnHeading}>In this clip</h2>
-                  <ol aria-label="Landmarks in this clip" className="mt-2 flex flex-col gap-0.5">
-                    {tour.landmarks.map((l, i) => (
-                      <li key={`${l.t}-${l.label}`}>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setActivated(true);
-                            seek(l.t);
-                          }}
-                          aria-current={i === activeLandmark ? "time" : undefined}
-                          className="flex min-h-11 w-full items-baseline gap-3 rounded-[10px] px-3 py-2 text-left text-[0.9375rem] leading-snug transition-colors duration-150 ease-out hover:bg-sand aria-[current=time]:bg-gold"
-                        >
-                          <span className="w-9 shrink-0 font-bold tabular">{fmt(l.t)}</span>
-                          <span className="sr-only">, </span>
-                          <span>{l.label}</span>
-                        </button>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              )}
-
               <div className="flex min-h-0 flex-1 flex-col group-data-fullscreen/stage:hidden">
                 <h2 className={columnHeading}>
                   All clips <span className="font-normal text-muted">· {n}</span>
@@ -637,6 +638,13 @@ export function TourExperience({
               </div>
             </div>
           </aside>
+
+          {/* Notes: under the moments on wide screens, last on phones. */}
+          <p className="max-w-[80ch] text-[0.875rem] leading-relaxed text-muted group-data-fullscreen/stage:hidden">
+            {mode === "above"
+              ? "Filmed by drone on October 28, 2026. Flight paths are worked out from landmarks matched between the footage and the map, so the drone's position and the direction it faces are approximate. Clips play without sound."
+              : "Filmed September 27, 2026. Routes are matched to the footage by hand; between pinned moments the map marker's position is approximate. Clips play without sound."}
+          </p>
         </div>
       </div>
     </section>

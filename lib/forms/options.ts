@@ -3,26 +3,6 @@
  * components (to draw them) and the server actions (to check what comes back).
  */
 
-export const FEEDBACK_TOPICS = [
-  "General",
-  "Traffic and roads",
-  "Housing",
-  "Parks and open space",
-  "Senior living and care",
-  "Community group",
-  "Other",
-] as const;
-
-export const UPDATE_LIST_ROLES = ["Neighbor", "Future resident", "Family member", "Other"] as const;
-
-export const UPDATE_LIST_INTERESTS = [
-  "Active adult homes",
-  "Independent living",
-  "Assisted living or memory care",
-  "Family homes",
-  "Parks and trails",
-] as const;
-
 /**
  * Partner inquiry (/partners#inquiry): "Which best describes you?" (docs/07, owner decision Oct 22,
  * 2026). "Technology innovator or entrepreneur" added Dec 13, 2026 because the Vision Book (p. 31)
@@ -39,6 +19,25 @@ export const PARTNER_TYPES = [
 
 export type PartnerType = (typeof PARTNER_TYPES)[number];
 
+/**
+ * A short line under each choice, so everyone in the page's "We welcome" list can tell which one is
+ * theirs (Dec 24, 2026). The kinds of organization are from that list.
+ */
+export const PARTNER_TYPE_HINTS: Record<PartnerType, string> = {
+  Investor: "Long-term investment",
+  "Operator or brand partner": "Care, hospitality, restaurants or retail",
+  "Strategic land buyer or developer": "Homes, cottages or a land purchase",
+  "Technology innovator or entrepreneur": "AI, robotics or mobility",
+  "Community organization": "Education or civic life",
+  Other: "Infrastructure, research or anything else",
+};
+
+/** Checked in the browser as each part of the form opens the next, and again on the server. */
+export const PARTNER_ERRORS = {
+  type: "Please choose the option that best describes you.",
+  message: "Please add a sentence or two about what you have in mind.",
+} as const;
+
 export const OPERATOR_SECTORS = ["Senior living", "Healthcare", "Hospitality", "Retail", "Other"] as const;
 
 /**
@@ -47,23 +46,20 @@ export const OPERATOR_SECTORS = ["Senior living", "Healthcare", "Hospitality", "
  * are drawn as checkboxes and a select; the rest are one-line text fields.
  */
 export const PARTNER_FOLLOW_UPS: Record<PartnerType, { name: string; label: string; note?: string }[]> = {
-  Investor: [
-    { name: "focus", label: "Investment focus", note: "for example senior housing, hospitality or mixed-use" },
-    { name: "size", label: "Typical investment size" },
-    { name: "timeline", label: "Timeline" },
-  ],
+  // None: investors go straight from their message to contact details (owner, Dec 24, 2026).
+  Investor: [],
   "Operator or brand partner": [
     { name: "sector", label: "Sector" },
-    { name: "markets", label: "Current markets" },
-    { name: "product", label: "Product or brand of interest" },
+    { name: "markets", label: "Where you operate now" },
+    { name: "product", label: "What you would bring here", note: "for example a clinic, hotel or restaurant" },
   ],
   "Strategic land buyer or developer": [
-    { name: "productType", label: "Product type" },
-    { name: "acreage", label: "Acreage range" },
-    { name: "districts", label: "Districts of interest" },
+    { name: "productType", label: "What you would build", note: "for example cottages, apartments or shops" },
+    { name: "acreage", label: "How many acres you need", note: "a range is fine" },
+    { name: "districts", label: "Districts that interest you" },
   ],
   "Technology innovator or entrepreneur": [{ name: "field", label: "What you work on" }],
-  "Community organization": [{ name: "topic", label: "Topic" }],
+  "Community organization": [{ name: "topic", label: "What your organization does" }],
   Other: [],
 };
 
@@ -76,6 +72,7 @@ export const HONEYPOT_FIELD = "company";
 /** What a form action returns to its form. */
 export type FormState =
   | { status: "idle" }
-  | { status: "sent" }
+  /** `message`: the confirmation to show, for forms whose thanks depend on what was sent. */
+  | { status: "sent"; message?: string }
   | { status: "invalid"; errors: Record<string, string>; values: Record<string, string | string[]> }
   | { status: "failed"; message: string; values: Record<string, string | string[]> };

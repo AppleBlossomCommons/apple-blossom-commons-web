@@ -34,7 +34,7 @@ export function RuleList({
       {items.map((item, i) => (
         <Reveal key={item.title} as="li" kind="card" index={i} className="flex flex-col gap-2 border-t-[3px] border-sage-deep pt-4 sm:pt-5">
           <Title className="text-[23px] leading-[1.1] tracking-[-0.015em] sm:text-[26px]">{item.title}</Title>
-          <p className="leading-[1.45]">
+          <p>
             <ConceptText text={item.text} />
           </p>
           {item.extra}

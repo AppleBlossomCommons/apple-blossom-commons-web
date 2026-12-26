@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { memo } from "react";
 import { fmt } from "@/lib/tour-core";
 import type { Tour } from "@/lib/tours";
@@ -29,7 +30,8 @@ export function DistrictsTag() {
 }
 
 /**
- * The ruled list of all clips (docs/13 §7, §10): an <ol> of buttons in the side column. The
+ * The list of all clips (docs/13 §7, §10): an <ol> of buttons in the side column, each with its
+ * poster and running time, like the list beside a video. The
  * selected row has a gold tint and aria-current. Memoized so it doesn't redraw as the video plays.
  */
 export const TourList = memo(function TourList({
@@ -42,21 +44,22 @@ export const TourList = memo(function TourList({
   onSelect: (index: number) => void;
 }) {
   return (
-    <ol>
+    <ol className="flex flex-col gap-1">
       {tours.map((t, i) => (
-        <li key={t.id} className="border-t border-hearth/12 first:border-t-0">
+        <li key={t.id}>
           <button
             type="button"
             onClick={() => onSelect(i)}
             aria-current={i === current ? "true" : undefined}
-            className="group flex min-h-14 w-full items-baseline gap-3 rounded-[10px] px-2.5 py-3 text-left transition-colors duration-150 ease-out hover:bg-sand aria-[current=true]:bg-gold/40"
+            className="group flex w-full items-start gap-3 rounded-[12px] p-2 text-left transition-colors duration-150 ease-out hover:bg-sand aria-[current=true]:bg-gold/40"
           >
-            <span className="w-6 shrink-0 text-[0.9375rem] font-bold tabular text-muted group-aria-[current=true]:text-hearth">
-              {String(t.order).padStart(2, "0")}
+            <span className="relative aspect-video w-[136px] shrink-0 overflow-hidden rounded-[8px] bg-map-frame">
+              {/* Decorative: the title beside it names the clip. */}
+              <Image src={t.poster} alt="" fill sizes="136px" className="object-cover" />
             </span>
             <span className="flex min-w-0 flex-col gap-1.5">
-              <span className="font-bold leading-snug">{t.title}</span>
-              <span className="flex items-center gap-2 text-[0.9375rem] tabular text-muted group-aria-[current=true]:text-hearth">
+              <span className="text-[0.9375rem] font-bold leading-snug">{t.title}</span>
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.875rem] tabular text-muted group-aria-[current=true]:text-hearth">
                 <KindTag kind={t.kind} />
                 {t.districtsVideo && <DistrictsTag />}
                 {fmt(t.duration)}

@@ -15,7 +15,7 @@ export function MigrationEvidence() {
   return (
     <section
       aria-labelledby="evidence-title"
-      className="bg-sand px-[clamp(16px,4vw,56px)] py-[clamp(56px,7vw,96px)] lg:px-(--frame-gutter)"
+      className="px-[clamp(16px,4vw,56px)] py-[clamp(56px,7vw,96px)] lg:px-(--frame-gutter)"
     >
       <div className="grid items-center gap-x-16 gap-y-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <div className="flex min-w-0 flex-col gap-5">
@@ -27,8 +27,8 @@ export function MigrationEvidence() {
             Net migration rates for the same age band over 2010 to 2020 run in opposite directions. No public dataset
             links a mover’s age to the county they left, so this shows a pattern, not a proven flow.
             <sup className="text-[0.7em] leading-none">
-              <a href="#evidence-source" aria-label="Footnote 1: source" className="pl-0.5 pr-1 font-semibold text-lake-deep hover:text-hearth">
-                1
+              <a href="#evidence-source" aria-label="Footnote 2: source" className="pl-0.5 pr-1 font-semibold text-lake-deep hover:text-hearth">
+                2
               </a>
             </sup>
           </p>
@@ -42,7 +42,7 @@ export function MigrationEvidence() {
         <MigrationChart />
       </div>
       <p id="evidence-source" className="mt-9 max-w-[80ch] text-[0.9375rem] leading-normal text-muted">
-        1. Source: {source.title}.
+        2. Source: {source.title}.
       </p>
     </section>
   );

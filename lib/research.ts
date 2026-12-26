@@ -9,8 +9,12 @@ export type Finding = {
   statLabel: string | null;
   title: string;
   text: string;
-  /** The closing finding, shown full width in a soft panel. */
+  /** The closing finding, shown full width on a photo. */
   highlight?: boolean;
+  /** Report 0 only: slugs of the reports behind this finding, as listed in its PDF (page 2). */
+  reports?: string[];
+  /** Report 0 only: positions in `responds.rows` of the plans that answer this finding. */
+  responds?: number[];
 };
 
 type ChartBase = {
@@ -120,8 +124,7 @@ export type ExtraSection = {
   id: string;
   heading: string;
   intro: string;
-  /** `href` links an item to another page (Report 0 links each report). */
-  items: { title: string; text: string; href?: string }[];
+  items: { title: string; text: string }[];
   concept?: boolean;
 };
 
@@ -142,6 +145,8 @@ export type Report = {
   metaDescription: string;
   lead: string;
   findings: Finding[];
+  /** The photo behind the closing finding. `textSide` keeps the words off the people on wide screens. */
+  closing: { photo: string; alt: string; textSide: "left" | "right" };
   charts: Chart[];
   extraSections: ExtraSection[];
   responds: { intro: string; rows: RespondsRow[]; note: string };

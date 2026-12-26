@@ -1,10 +1,10 @@
 /**
- * Server-side helpers shared by every form action (app/participate/actions.ts,
+ * Server-side helpers shared by every form action (app/contact/actions.ts,
  * app/partners/actions.ts). Kept out of those files because a "use server" file may only export
  * async actions.
  */
 import { headers } from "next/headers";
-import { allowSubmission, deliver, DeliveryNotConfigured, type Submission } from "@/lib/forms/deliver";
+import { allowSubmission, deliver, type Submission } from "@/lib/forms/deliver";
 import { HONEYPOT_FIELD, type FormState } from "@/lib/forms/options";
 
 export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -13,10 +13,6 @@ export const EMAIL_ERROR = "Please check the email address, for example name@exa
 
 /** A trimmed text field, cut to `max` characters. */
 export const text = (data: FormData, name: string, max = 200) => String(data.get(name) ?? "").trim().slice(0, max);
-
-/** One of the allowed choices, or the first one if something else came back. */
-export const pick = <T extends readonly string[]>(value: string, options: T): T[number] =>
-  (options as readonly string[]).includes(value) ? value : options[0];
 
 /** Only the values that are among the allowed choices. */
 export const pickMany = (data: FormData, name: string, options: readonly string[]) =>
@@ -43,7 +39,7 @@ export async function send(data: FormData, submission: Submission, values: Recor
     await deliver(submission);
     return { status: "sent" };
   } catch (error) {
-    if (!(error instanceof DeliveryNotConfigured)) console.error("[forms] delivery failed", error);
-    return { status: "failed", message: "Sorry, we couldn't send this right now. Please try again later.", values };
+    console.error("[forms] delivery failed:", error instanceof Error ? error.message : error);
+    return { status: "failed", message: "Sorry, this wasn't sent. Your answers are still on this page, so you can try again.", values };
   }
 }

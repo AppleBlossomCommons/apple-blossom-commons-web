@@ -54,6 +54,18 @@
       "url": null,
       "ownerCheck": "Confirm the record is still current and name it before launch (docs/03)."
     },
+    "berk-tourism-2026-02": {
+      "label": "Chelan County tourism study",
+      "shortLabel": "Tourism study",
+      "dateLabel": "Feb 2026",
+      "title": "Chelan County Tourism Impact Assessment, BERK Consulting for Chelan County, February 2026",
+      "date": "2026-02",
+      "geography": "Chelan County, WA",
+      "method": "Visitor spending, jobs and overnight visitors are Tourism Economics estimates for 2024; visits to each town are estimated from mobile phone location data (Placer.ai).",
+      "tier": "High",
+      "access": "public",
+      "url": null
+    },
     "uw-apl-migration-2010-2020": {
       "label": "UW–Madison Applied Population Lab",
       "shortLabel": "UW–Madison APL",

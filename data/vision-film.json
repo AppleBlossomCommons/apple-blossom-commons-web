@@ -1,30 +1,24 @@
 {
   "_meta": {
-    "asOf": "2026-12-14",
-    "note": "The words of the Home hero film ('The vision in one minute'), laid over the drone film as real text. Every line is the Vision Book's wording, unchanged (Reference edition, Dec 2026; 'page' is the PDF page, for checking only and never shown). Section labels: 'Independence' and 'Belonging' are the book's (p. 2), 'Our legacy' is the book's (p. 33); 'The vision' and 'Why Chelan?' are ours ('Why Chelan?' stands for the book's 'Beauty', owner decision Dec 14, 2026). 'start' is the second of the film each line appears, on screen; the shot changes in scripts/home-video/prepare.mjs are timed to these, so change both together. 'length' is the film's length. '{siteAcres}' is filled from data/key-facts.json. 'phrases' appear one at a time, 'at' seconds after the line starts. 'Honor those…' (p. 29) moved from Belonging to Why Chelan? on Dec 15, 2026 (owner). 'Beauty and dignity should not depend on the price of a home.' (p. 21) was cut the same day (owner), its time given to the three photo lines before it so there is more time to read and look. 'photo' (experiment, Dec 14, 2026, Andy's feedback) names a picture shown with the line (components/home/FilmPhotos.tsx); pictures go with the three Independence lines after the first and with the two lines about friends and legacy (owner, Dec 15, 2026); from the first picture on, the film stays dimmed. 'highlight' (experiment, Andy's request, Dec 14, 2026) lists words or phrases of the line shown in yellow; each must appear in the line exactly as written.",
-    "script": "Claude outputs/home-vision-film-proposal-2026-12-14.md"
+    "asOf": "2026-12-23",
+    "note": "The words of the Home hero film ('The vision in one minute'), laid over the drone film as real text. Since Dec 23, 2026 (owner) every line is from Andy's Complete Developer Vision (data/developer-vision.json), whole and word for word, so Home and Our Vision tell the same story; before that they were Vision Book lines (docs/17, section 3). 'from' says where: 'cover' (the headline, subhead and slogan), 'opening' (the first section's paragraphs) or a section's id; lib/vision-film-check.ts stops the build if a line isn't there. 'eyebrow' is the document's own title, shown above the first section's lines in place of its label. Labels: 'Our vision' and 'Our legacy' are also Our Vision's; 'Why Chelan?' is ours; 'Independence' and 'Belonging' are in the document's framework. 'start' is the second of the film each line appears. The lines at 0:11, 0:17 and 0:27 start on a shot change (scripts/home-video/prepare.mjs); from the first photo on the film is dimmed, so later lines are timed for reading instead (about 3 words a second, plus 1.5 seconds). 'length' is the film's length. '{siteAcres}' is filled from data/key-facts.json. 'phrases' appear one at a time, 'at' seconds after the line starts. 'photo' names a picture shown with the line (components/home/FilmPhotos.tsx). 'highlight' lists words of the line shown in yellow; each must appear in the line exactly as written, and the first line's one word at a time (it arrives word by word)."
   },
   "title": "The vision in one minute",
   "length": 67.5,
   "sections": [
-    { "id": "vision", "label": "The vision" },
+    { "id": "vision", "label": "Our vision", "eyebrow": "Master Plan Vision & Community Legacy" },
     { "id": "chelan", "label": "Why Chelan?" },
     { "id": "independence", "label": "Independence" },
     { "id": "belonging", "label": "Belonging" },
     { "id": "legacy", "label": "Our legacy" }
   ],
   "lines": [
-    { "section": "vision", "start": 0, "page": 1, "text": "Embracing the beauty of Chelan. Envisioning a future for generations.", "highlight": ["generations"] },
-    {
-      "section": "vision",
-      "start": 5,
-      "page": 1,
-      "text": "A {siteAcres}-acre master-planned vision for healthy living, active aging, technology-assisted independence and lasting connections."
-    },
+    { "section": "vision", "start": 0, "from": "cover", "text": "{siteAcres} acres. One connected community. A lifetime of possibilities.", "highlight": ["One", "connected", "community"] },
+    { "section": "vision", "start": 5, "from": "cover", "text": "A Community for Healthy Living, Active Aging, and Lasting Connections." },
     {
       "section": "vision",
       "start": 11,
-      "page": 1,
+      "from": "cover",
       "phrases": [
         { "text": "Inspired by Nature.", "at": 0 },
         { "text": "Guided by Humanity.", "at": 1.5 },
@@ -32,14 +26,23 @@
       ],
       "highlight": ["Nature", "Humanity", "Technology"]
     },
-    { "section": "chelan", "start": 17, "page": 2, "text": "There is something extraordinary about Chelan.", "highlight": ["extraordinary"] },
-    { "section": "chelan", "start": 20.5, "page": 4, "text": "The intention is to reveal and celebrate what makes Chelan special, not to replace it.", "highlight": ["special"] },
-    { "section": "chelan", "start": 27, "page": 29, "text": "Honor those who have shaped Chelan. Welcome those who will help shape its future.", "highlight": ["Honor", "Welcome"] },
-    { "section": "independence", "start": 33, "page": 10, "text": "Imagine growing older without growing limited.", "highlight": ["without growing limited"] },
-    { "section": "independence", "start": 36.5, "page": 12, "text": "Technology should quietly support dignity.", "highlight": ["dignity"], "photo": "technology" },
-    { "section": "independence", "start": 42.5, "page": 13, "text": "Care that fits into life, rather than life revolving around care.", "highlight": ["fits into life"], "photo": "care" },
-    { "section": "independence", "start": 49, "page": 14, "text": "The freedom to go somewhere should not depend on owning a car.", "highlight": ["freedom"], "photo": "mobility" },
-    { "section": "belonging", "start": 56, "page": 23, "text": "A place to meet an old friend or make a new one.", "highlight": ["old friend", "new one"], "photo": "friends" },
-    { "section": "legacy", "start": 61.5, "page": 33, "text": "Inspired by the beauty of Chelan. Designed around people. Envisioned for generations.", "highlight": ["Chelan", "people", "generations"], "photo": "legacy" }
+    { "section": "chelan", "start": 17, "from": "discovering-chelan", "text": "Our intention is not to change what makes Chelan special, but to discover, connect and enhance its existing qualities through thoughtful master planning.", "highlight": ["what makes Chelan special"] },
+    { "section": "independence", "start": 27, "from": "opening", "text": "A community where people can continue to live independently, actively and meaningfully throughout the different seasons of their lives.", "highlight": ["independently, actively and meaningfully"] },
+    { "section": "independence", "start": 35, "from": "technology-assisted-living", "text": "We envision intelligent homes that can adapt to preferences and evolving needs.", "highlight": ["intelligent homes"], "photo": "technology" },
+    { "section": "independence", "start": 41, "from": "healthcare", "text": "One of the most compelling advantages of Apple Blossom Commons is its proximity to established healthcare facilities.", "highlight": ["healthcare"], "photo": "care" },
+    { "section": "independence", "start": 48.5, "from": "neighborhood-mobility", "text": "Growing older should not necessarily mean losing the freedom to go places.", "highlight": ["freedom"], "photo": "mobility" },
+    { "section": "belonging", "start": 54.5, "from": "complete-community", "text": "A place where everyday activities naturally create opportunities for human connection.", "highlight": ["human connection"], "photo": "friends" },
+    {
+      "section": "legacy",
+      "start": 60.5,
+      "from": "legacy",
+      "phrases": [
+        { "text": "Embracing the Beauty of Chelan.", "at": 0 },
+        { "text": "Reimagining the Future of Community Living.", "at": 1.5 },
+        { "text": "Creating a Legacy for Generations.", "at": 3.5 }
+      ],
+      "highlight": ["Beauty of Chelan", "Community Living", "Generations"],
+      "photo": "legacy"
+    }
   ]
 }

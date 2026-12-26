@@ -14,6 +14,10 @@ const READING_LINE = 0.35;
  * glides there (lib/smooth-scroll.ts) and moves focus to it. On phones the row scrolls sideways
  * and keeps the current chapter in view.
  *
+ * Kept quieter than the site header it sits under (owner, Dec 22, 2026): one 44px row of plain
+ * text, with a sage underline on the current chapter instead of the header's filled pill. The
+ * weight never changes, so the names don't shift as you scroll. Its height is --page-sticky.
+ *
  * While it is on the page, html gets a taller scroll-padding-top (app/globals.css, html:has(...)),
  * so a chapter lands below the row, not under it, for jumps from here and for plain #links.
  */
@@ -50,14 +54,20 @@ export function ChapterNav({ items }: { items: Item[] }) {
     };
   }, [items]);
 
-  // Keep the current chapter in view in the row (phones), without moving the page.
+  // Keep the current chapter in view in the row (phones), without moving the page. Again when the
+  // screen changes size, as when a phone is turned.
   useEffect(() => {
-    const ul = list.current;
-    const link = ul?.querySelector<HTMLElement>(`[data-id="${active}"]`);
-    if (!ul || !link || ul.scrollWidth <= ul.clientWidth) return;
-    const left = link.offsetLeft - (ul.clientWidth - link.offsetWidth) / 2;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    ul.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
+    const center = () => {
+      const ul = list.current;
+      const link = ul?.querySelector<HTMLElement>(`[data-id="${active}"]`);
+      if (!ul || !link || ul.scrollWidth <= ul.clientWidth) return;
+      const left = link.offsetLeft - (ul.clientWidth - link.offsetWidth) / 2;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      ul.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
+    };
+    center();
+    window.addEventListener("resize", center);
+    return () => window.removeEventListener("resize", center);
   }, [active]);
 
   return (
@@ -68,7 +78,7 @@ export function ChapterNav({ items }: { items: Item[] }) {
     >
       <ul
         ref={list}
-        className="flex gap-1 overflow-x-auto px-[clamp(8px,3vw,40px)] py-2 [scrollbar-width:none] lg:justify-between lg:px-(--frame-gutter) [&::-webkit-scrollbar]:hidden"
+        className="flex gap-1 overflow-x-auto px-[clamp(8px,3vw,40px)] lg:gap-6 [scrollbar-width:none] lg:justify-between lg:px-(--frame-gutter) [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item) => (
           <li key={item.id} className="shrink-0">
@@ -82,7 +92,7 @@ export function ChapterNav({ items }: { items: Item[] }) {
                 setActive(item.id);
                 void jumpTo(`#${item.id}`);
               }}
-              className="flex min-h-11 items-center whitespace-nowrap rounded-[10px] px-3 lg:px-2 min-[1400px]:px-3 text-[0.9375rem] text-hearth no-underline transition-colors duration-150 hover:bg-sand hover:text-hearth aria-[current=location]:bg-sand aria-[current=location]:font-bold sm:text-base"
+              className="relative flex h-11 items-center whitespace-nowrap px-3 text-[0.9375rem] text-muted no-underline transition-colors duration-150 after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-full after:bg-transparent after:transition-colors after:duration-150 hover:text-hearth focus-visible:-outline-offset-2 aria-[current=location]:text-hearth aria-[current=location]:after:bg-sage-deep lg:-mx-2 lg:px-2 lg:after:inset-x-2"
             >
               {item.label}
             </a>

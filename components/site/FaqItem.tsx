@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 /**
  * One question in an FAQ accordion: a native <details> disclosure, so it works with the keyboard
  * and without JavaScript. The + turns into × when open (200ms; instant with reduced motion).
- * Used by the Participate FAQs and the Life Plan questions on The Plan.
+ * Used by the archived FAQs (components/contact/Faqs.tsx).
  */
 export function FaqItem({ question, children, open = false }: { question: string; children: ReactNode; open?: boolean }) {
   return (

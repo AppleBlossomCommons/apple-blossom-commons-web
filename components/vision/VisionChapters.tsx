@@ -1,13 +1,15 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { NearbyPhotos } from "@/components/home/NearbyPhotos";
 import { buttonClass } from "@/components/site/buttons";
+import { ArrowRight } from "@/components/site/icons";
 import { DistrictLink } from "@/components/transitions/TransitionLinks";
 import { DayCards } from "@/components/vision/DayCards";
+import { HomesAndCare } from "@/components/vision/HomesAndCare";
+import { Unbroken } from "@/components/vision/Unbroken";
 import { VisionDistrictMap } from "@/components/vision/VisionDistrictMap";
 import { VisionText } from "@/components/vision/VisionText";
-import { listAfter, phrase, placeOf, say, sentencesOf, sentenceWith, VISION_OPENING, quoteFrom, visionSection } from "@/lib/developer-vision";
+import { listAfter, phrase, placeOf, say, sentencesOf, sentenceWith, visionSection } from "@/lib/developer-vision";
 import { PLAN_ANDY_BOUNDS } from "@/lib/district-image";
 import { getDistrictByKey, PLAN_DISCLAIMER } from "@/lib/districts";
 import { planDistricts } from "@/lib/plan-props";
@@ -20,9 +22,6 @@ import dayMorning from "@/public/images/home/day-0800-morning-blinds.jpg";
 import dayVideo from "@/public/images/home/day-0900-video-visit.jpg";
 import heritageGarden from "@/public/images/home/heritage-garden-raised-beds.jpg";
 import lakeView from "@/public/images/home/lake-chelan-view.jpg";
-import nearbyCvch from "@/public/images/home/nearby-cvch.jpg";
-import nearbyHospital from "@/public/images/home/nearby-hospital.jpg";
-import nearbyWalmart from "@/public/images/home/nearby-walmart.jpg";
 import neighborsFence from "@/public/images/home/neighbors-garden-fence.jpg";
 import porch from "@/public/images/home/porch-every-chapter.jpg";
 import healthcareHome from "@/public/images/home/step-healthcare.jpg";
@@ -44,6 +43,7 @@ import marketHall from "@/public/images/plan/village-market-hall.webp";
 import tastingCourtyard from "@/public/images/plan/village-tasting-courtyard.webp";
 import vintnersWalk from "@/public/images/plan/village-vintners-walk.webp";
 import visionHome from "@/public/images/plan/vision-home.webp";
+import helperRobot from "@/public/images/plan/vision-technology.webp";
 import shuttle from "@/public/images/plan/wellness-electric-shuttle.webp";
 import homeCare from "@/public/images/plan/wellness-medical-assisted-living.webp";
 
@@ -102,24 +102,38 @@ type WordsProps = {
   children?: ReactNode;
 };
 
-/** Lines from a section in the document's order, whatever order they're given in. The limits get a sage rule. */
+/** Lines from a section in the document's order, whatever order they're given in. Only the limits get a sage rule at their side, so it always means a caution (owner, Dec 22, 2026). */
 function Lines({ id, lead, limits }: Pick<WordsProps, "id" | "lead" | "limits">) {
   const lines = [...lead, ...(limits ? [limits] : [])].sort((a, b) => placeOf(id, a) - placeOf(id, b));
   return (
     <div data-preview className={`flex max-w-[680px] flex-col gap-5 ${leadClass}`}>
       {lines.map((l) => (
         <p key={l} className={l === limits ? "border-l-[3px] border-sage-deep pl-4 text-lg sm:text-lg" : undefined}>
-          {l}
+          <Unbroken>{l}</Unbroken>
         </p>
       ))}
     </div>
   );
 }
 
+/** A bulleted list of phrases from a section. */
+function Bullets({ labelledBy, items, className }: { labelledBy: string; items: string[]; className: string }) {
+  return (
+    <ul aria-labelledby={labelledBy} className={`gap-y-3 text-lg leading-lead ${className}`}>
+      {items.map((item) => (
+        <li key={item} className="flex gap-3">
+          <span aria-hidden="true" className="mt-[0.5em] size-2 shrink-0 rounded-full bg-sage-deep" />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function SectionHeading({ id, className = "text-section leading-[1.03]" }: { id: string; className?: string }) {
   return (
     <h2 id={`${id}-title`} className={className}>
-      {visionSection(id).title}
+      <Unbroken>{visionSection(id).title}</Unbroken>
     </h2>
   );
 }
@@ -142,6 +156,20 @@ function Words({ id, lead, limits, headingClass, children }: WordsProps) {
   );
 }
 
+/** A section's heading on the left and its words on the right, so a section with no photo beside it still fills the row. */
+function Wide({ id, lead, limits, children }: WordsProps) {
+  return (
+    <div className="grid items-start gap-x-16 gap-y-6 lg:grid-cols-2">
+      <SectionHeading id={id} />
+      <div className="flex flex-col gap-6">
+        <Lines id={id} lead={lead} limits={limits} />
+        {children}
+        <FullText id={id} />
+      </div>
+    </div>
+  );
+}
+
 /** A section with a photo beside its words. The photo stays in view while the full text is open. */
 function Split({ photo, flip = false, ground, ...words }: WordsProps & { photo: Photo; flip?: boolean; ground: string }) {
   return (
@@ -151,6 +179,34 @@ function Split({ photo, flip = false, ground, ...words }: WordsProps & { photo: 
           <Picture photo={photo} sizes="(min-width: 1024px) 45vw, 100vw" className={`aspect-[3/2] ${round} lg:aspect-[5/4]`} />
         </div>
         <Words {...words} />
+      </div>
+    </section>
+  );
+}
+
+/**
+ * A section whose preview runs on across the full width under its photo (`wide`). Opening it moves
+ * the full text up beside the photo, right under the heading, so the heading never floats alone
+ * above a gap (owner, Dec 22, 2026). The photo then stays in view, as in Split.
+ */
+function Beside({ id, photo, aspect, lead, children, wide }: { id: string; photo: Photo; aspect: string; lead: string[]; children?: ReactNode; wide: ReactNode }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className={`bg-linen ${room} ${pad}`}>
+      <div className="group/beside grid gap-x-16 lg:grid-cols-2 lg:has-open:grid-rows-[auto_1fr]">
+        <div className="flex flex-col gap-6 self-center group-has-open/beside:self-start">
+          <SectionHeading id={id} />
+          <Lines id={id} lead={lead} />
+          {children}
+        </div>
+        <div className="mt-8 self-center lg:mt-0 lg:group-has-open/beside:sticky lg:group-has-open/beside:top-[calc(96px+var(--page-sticky))] lg:group-has-open/beside:row-span-2 lg:group-has-open/beside:self-start">
+          <Picture photo={photo} sizes="(min-width: 1024px) 45vw, 100vw" className={`aspect-[3/2] ${round} ${aspect}`} />
+        </div>
+        <div data-preview className="lg:col-span-2">
+          {wide}
+        </div>
+        <div className="mt-7 lg:col-start-1 lg:group-has-open/beside:mt-6">
+          <FullText id={id} />
+        </div>
       </div>
     </section>
   );
@@ -184,8 +240,10 @@ function Opened({ id, bold, text }: { id: string; bold: string; text: string }) 
 
 /* Chapter 2: Possibilities of Chelan ----------------------------------------------------------- */
 
-const names = VISION_OPENING.blocks;
-
+/**
+ * The hospital, clinic and Walmart photos that cycled under this section moved to the "Why Chelan?"
+ * page for partners (owner, Dec 22, 2026). They are also on the Wellness District page.
+ */
 export function PossibilitiesOfChelan() {
   return (
     <Chapter id="why-chelan">
@@ -199,30 +257,6 @@ export function PossibilitiesOfChelan() {
           "Our intention is not to change what makes Chelan special, but to discover, connect and enhance its existing qualities through thoughtful master planning.",
         ]}
       />
-      <div className={`bg-sand pb-[clamp(56px,7vw,96px)] ${pad}`}>
-        <NearbyPhotos
-          places={[
-            {
-              name: quoteFrom(names, "Lake Chelan Health Hospital"),
-              photo: nearbyHospital,
-              alt: "Aerial view of the Lake Chelan Health Hospital campus, a low building with landscaped lawns, with the town of Chelan, Lake Chelan and the mountains beyond.",
-              focus: "object-[45%_50%]",
-            },
-            {
-              name: quoteFrom(names, "Columbia Valley Community Health (CVCH)"),
-              photo: nearbyCvch,
-              alt: "Aerial view of the Columbia Valley Community Health clinic in Chelan, a low gray building among autumn trees, with homes on the hillside, Lake Chelan and the mountains beyond.",
-              focus: "object-[72%_50%]",
-            },
-            {
-              name: quoteFrom(names, "Walmart Supercenter"),
-              photo: nearbyWalmart,
-              alt: "Aerial view of the Walmart Supercenter in Chelan, with red autumn trees along its parking lot and dry hills and mountains beyond.",
-              focus: "object-[35%_50%]",
-            },
-          ]}
-        />
-      </div>
     </Chapter>
   );
 }
@@ -254,16 +288,26 @@ export function MasterPlanning() {
 
 const continuumStart = "Our master plan seeks to accommodate a broad continuum of residential living and care:";
 /** One photo for each kind of home and care the sentence lists, in its order. */
-const continuumPhotos: StaticImageData[] = [detachedHomes, cottageDoor, visionHome, harvestTownhomes, independent, assisted, memoryCare, nursing, fitness, homeCare];
+const continuumPhotos: Photo[] = [
+  { src: detachedHomes, alt: "Illustrative concept of a single-storey stone and glass home, where a mother and son kick a ball with their dog in the backyard while the father sets the table on the terrace." },
+  { src: cottageDoor, alt: "Illustrative concept of a dark timber residence with a wide wooden front door, a wreath, stone steps and a blossoming branch.", focus: "object-[50%_62%]" },
+  { src: visionHome, alt: "Illustrative concept of a single-storey cottage: an older couple laughs over coffee at a small table on the covered porch, with lavender and golden hills beyond." },
+  { src: harvestTownhomes, alt: "Illustrative concept of a row of two-storey stone and charcoal townhomes on a planted lane, with neighbors at their doors and pine-covered hills beyond." },
+  { src: independent, alt: "Illustrative concept of a three-storey residence of pale stone and glass with balconies, where an older couple walks along a level path past lavender." },
+  { src: assisted, alt: "Illustrative concept of a caregiver and an older woman laughing over a cup of tea in a bright living room with a stone fireplace." },
+  { src: memoryCare, alt: "Illustrative concept of an older man pointing to a photo in an album as a caregiver listens beside him on the sofa." },
+  { src: nursing, alt: "Illustrative concept of a nurse kneeling beside an older woman in an armchair by a large window, holding her hand, in a bedroom with a view of pines." },
+  { src: fitness, alt: "An older woman in boxing gloves smiles as she spars with an older man holding training pads in a brick-walled gym." },
+  { src: homeCare, alt: "Illustrative concept of a nurse kneeling to talk with a smiling older woman by the window of a sunny living room, while two neighbors share tea behind them." },
+];
 
 export function AgingInPlace() {
   const continuum = listAfter("aging-in-place", continuumStart);
   if (continuum.length !== continuumPhotos.length) throw new Error("The continuum of homes and care needs one photo each.");
-  const homes = visionSection("beautiful-homes");
   const mobilityCaption = visionSection("neighborhood-mobility").blocks.find((b) => b.kind === "caption")?.text;
   return (
     <Chapter id="who-is-it-for">
-      {/* One section in two parts: opening its text also hides the limits under the grid. */}
+      {/* One section in two parts: opening its text also hides the limits under the list. */}
       <div data-vision-section>
       <Split
         ground="bg-sand"
@@ -283,56 +327,41 @@ export function AgingInPlace() {
         <p id="continuum-title" className="mb-7 max-w-[24em] font-display text-[24px] font-semibold leading-[1.2] sm:text-[28px]">
           {phrase("aging-in-place", continuumStart)}
         </p>
-        <ol aria-labelledby="continuum-title" className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-5">
-          {continuum.map((item, i) => (
-            <li key={item} className="flex flex-col gap-3">
-              {/* Decorative: the words under it are the item. */}
-              <Picture photo={{ src: continuumPhotos[i], alt: "" }} sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 46vw" className="aspect-[4/3] rounded-card" />
-              <p className="font-bold leading-snug first-letter:uppercase">{item}</p>
-            </li>
-          ))}
-        </ol>
-        {/* After the grid, as in the document: the sentence that sets the limits of the care listed above. */}
+        <HomesAndCare
+          labelledBy="continuum-title"
+          items={continuum.map((name, i) => ({ name, photo: continuumPhotos[i].src, alt: continuumPhotos[i].alt, focus: continuumPhotos[i].focus }))}
+        />
+        {/* After the list, as in the document: the sentence that sets the limits of the care listed above. */}
         <div className="mt-10">
           <Lines id="aging-in-place" lead={[]} limits="Specialized facilities would require qualified operators, licensing, funding and approvals; no care arrangement is represented as currently available through the project." />
         </div>
       </div>
       </div>
 
-      <section id="beautiful-homes" aria-labelledby="beautiful-homes-title" className={`bg-linen ${room} ${pad}`}>
-        <div className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-2">
-          <div className="flex flex-col gap-6">
-            <h2 id="beautiful-homes-title" className="text-section leading-[1.03]">
-              {homes.title}
-            </h2>
-            <p data-preview className={`max-w-[680px] ${leadClass}`}>
-              {say("beautiful-homes", "Beautiful community living should accommodate people with different aspirations, lifestyles and financial circumstances.")}
+      <Beside
+        id="beautiful-homes"
+        photo={{ src: porch, alt: "An older woman reads with a young girl on a cottage porch, with a blossoming tree and golden hills beyond.", focus: "object-[40%_60%]" }}
+        aspect="lg:aspect-[16/10]"
+        lead={["Beautiful community living should accommodate people with different aspirations, lifestyles and financial circumstances."]}
+        wide={
+          <>
+            <ul className="mb-10 mt-10 grid gap-x-10 gap-y-7 sm:mt-14 lg:grid-cols-3">
+              {[
+                ["For longtime residents of Chelan and Manson,", "we hope to create opportunities to downsize without leaving the community they love."],
+                ["For retirees seeking a new chapter,", "we hope to offer an attractive alternative to conventional retirement communities."],
+                ["For households with more modest resources,", "we seek housing choices that allow them to participate in the same welcoming community."],
+              ].map(([bold, rest]) => (
+                <li key={bold} className="border-t-[3px] border-sage-deep pt-4 text-xl leading-lead">
+                  <Opened id="beautiful-homes" bold={bold} text={`${bold} ${rest}`} />
+                </li>
+              ))}
+            </ul>
+            <p className="max-w-[680px] border-l-[3px] border-sage-deep pl-4 text-lg">
+              {say("beautiful-homes", "We will seek to evaluate these options without promising specific prices or unit counts.")}
             </p>
-          </div>
-          <Picture
-            photo={{ src: porch, alt: "An older woman reads with a young girl on a cottage porch, with a blossoming tree and golden hills beyond.", focus: "object-[40%_60%]" }}
-            sizes="(min-width: 1024px) 45vw, 100vw"
-            className={`aspect-[3/2] ${round} lg:aspect-[16/10]`}
-          />
-        </div>
-        <ul data-preview className="mb-10 mt-10 grid gap-x-10 gap-y-7 sm:mt-14 lg:grid-cols-3">
-          {[
-            ["For longtime residents of Chelan and Manson,", "we hope to create opportunities to downsize without leaving the community they love."],
-            ["For retirees seeking a new chapter,", "we hope to offer an attractive alternative to conventional retirement communities."],
-            ["For households with more modest resources,", "we seek housing choices that allow them to participate in the same welcoming community."],
-          ].map(([bold, rest]) => (
-            <li key={bold} className="border-t-[3px] border-sage-deep pt-4 text-xl leading-lead">
-              <Opened id="beautiful-homes" bold={bold} text={`${bold} ${rest}`} />
-            </li>
-          ))}
-        </ul>
-        <p data-preview className="max-w-[680px] border-l-[3px] border-sage-deep pl-4 text-lg">
-          {say("beautiful-homes", "We will seek to evaluate these options without promising specific prices or unit counts.")}
-        </p>
-        <div className="mt-7">
-          <FullText id="beautiful-homes" />
-        </div>
-      </section>
+          </>
+        }
+      />
 
       <Pair
         ground="bg-sand"
@@ -372,9 +401,9 @@ export function AgingInPlace() {
             sizes="(min-width: 1440px) 1240px, 100vw"
             className={`aspect-[3/2] ${round} lg:aspect-[21/9]`}
           />
-          <figcaption className="mt-3 text-base text-muted">{mobilityCaption}</figcaption>
+          <figcaption className="mt-3 text-base leading-lead text-muted">{mobilityCaption}</figcaption>
         </figure>
-        <Words
+        <Wide
           id="neighborhood-mobility"
           lead={["We envision pedestrian-first residential neighborhoods complemented by intelligent, low-speed electric transportation.", "Growing older should not necessarily mean losing the freedom to go places."]}
           limits="Staffed electric carts could precede autonomous trials; accessible boarding, weather, emergency stopping, human assistance, insurance and regulatory requirements would guide implementation."
@@ -386,12 +415,13 @@ export function AgingInPlace() {
 
 /* Chapter 5: Imagine a day ---------------------------------------------------------------------- */
 
-const dayPhotos: (Photo & { when: string })[] = [
-  { when: "Imagine waking up", src: dayMorning, alt: "An older man stretches on the edge of his bed as the window shades rise on a view of pines and the lake.", focus: "object-[50%_45%]" },
-  { when: "After breakfast", src: dayVideo, alt: "An older woman talks with her clinician by video on a tablet in a bright living room overlooking the lake.", focus: "object-[50%_45%]" },
-  { when: "Later", src: shuttle, alt: "Illustrative concept of a resident stepping into a small electric shuttle outside a row of cottages.", focus: "object-[60%_60%]" },
-  { when: "After spending time with friends", src: marketHall, alt: "Illustrative concept of an older woman choosing apples at a produce stand in an open-air market hall.", focus: "object-[50%_50%]" },
-  { when: "In the evening", src: savored, alt: "Two old friends laugh and hold hands over glasses of wine and a plate of bread and cheese on a stone terrace under a vine-covered pergola, with the lake beyond.", focus: "object-[50%_45%]" },
+/** One photo for each paragraph of the day, in its order. */
+const dayPhotos: Photo[] = [
+  { src: dayMorning, alt: "An older man stretches on the edge of his bed as the window shades rise on a view of pines and the lake.", focus: "object-[50%_45%]" },
+  { src: dayVideo, alt: "An older woman talks with her clinician by video on a tablet in a bright living room overlooking the lake.", focus: "object-[50%_45%]" },
+  { src: shuttle, alt: "Illustrative concept of a resident stepping into a small electric shuttle outside a row of cottages.", focus: "object-[60%_60%]" },
+  { src: marketHall, alt: "Illustrative concept of an older woman choosing apples at a produce stand in an open-air market hall.", focus: "object-[50%_50%]" },
+  { src: savored, alt: "Two old friends laugh and hold hands over glasses of wine and a plate of bread and cheese on a stone terrace under a vine-covered pergola, with the lake beyond.", focus: "object-[50%_45%]" },
 ];
 
 const helps = [
@@ -402,7 +432,6 @@ const helps = [
   "discover events",
   "communicate with loved ones",
 ];
-const helpFills = ["bg-tint-sky", "bg-tint-butter", "bg-tint-lime", "bg-tint-pink", "bg-tint-sky", "bg-tint-butter"];
 
 export function ImagineADay() {
   const day = visionSection("imagine-a-day");
@@ -414,58 +443,56 @@ export function ImagineADay() {
       <DayCards
         id="imagine-a-day"
         title={day.title}
-        cards={dayPhotos.map(({ when, src, alt, focus }, i) => {
+        cards={dayPhotos.map(({ src, alt, focus }, i) => {
           const [opening, ...rest] = sentencesOf(paragraphs[i]);
           return {
             photo: src,
             alt,
             focus,
-            when: phrase("imagine-a-day", when),
             opening,
             rest: rest.join(" "),
             // The document's caption belongs to its picture of the cart.
-            caption: when === "Later" ? caption : undefined,
+            caption: src === shuttle ? caption : undefined,
             closing: i === dayPhotos.length - 1 ? paragraphs[i + 1] : undefined,
           };
         })}
       />
 
-      <section id="connected-community" aria-labelledby="connected-community-title" className={`bg-linen ${room} ${pad}`}>
-        <div className="grid items-start gap-x-16 gap-y-8 lg:grid-cols-2">
-          <div className="flex flex-col gap-6">
-            <SectionHeading id="connected-community" />
-            <Lines
-              id="connected-community"
-              lead={[
-                "The future of technology-assisted living extends beyond the boundaries of an individual residence.",
-                "A personal AI assistant could become an intuitive interface between the resident and the neighborhood.",
-              ]}
-            />
-          </div>
-          <div data-preview className="flex flex-col gap-5">
-            <p id="helps-title" className="font-display text-[22px] font-semibold leading-snug">
-              {phrase("connected-community", "With appropriate consent and privacy safeguards, it could help")}
-            </p>
-            <ul aria-labelledby="helps-title" className={`grid grid-cols-2 overflow-hidden sm:grid-cols-3 ${round}`}>
-              {helps.map((h, i) => (
-                <li key={h} className={`flex min-h-[120px] items-end p-4 text-lg font-bold leading-snug sm:min-h-[150px] sm:p-5 ${helpFills[i]}`}>
-                  {phrase("connected-community", h)}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <div className="mt-9 flex flex-col gap-6">
-          <Lines
-            id="connected-community"
-            lead={[
-              "Our aspiration is not simply to develop smart homes. It is to create the physical and digital foundations of an intelligent community that progressively adapts to residents' needs - a community where technology serves people, rather than requiring people to adapt their lives around it.",
-            ]}
-            limits="The platform must remain accessible to people who do not use smartphones or wish to share personal information."
+      {/* "The platform must remain accessible…" is only in the full text (owner, Dec 22, 2026); the consent line stays in the preview. */}
+      <Beside
+        id="connected-community"
+        photo={{
+          src: helperRobot,
+          alt: "Illustrative concept of a bright cottage living room: an older woman with a cup of tea smiles at a helper robot, while a small shuttle waits outside the window.",
+          focus: "object-[50%_60%]",
+        }}
+        aspect=""
+        lead={[
+          "The future of technology-assisted living extends beyond the boundaries of an individual residence.",
+          "A personal AI assistant could become an intuitive interface between the resident and the neighborhood.",
+        ]}
+        wide={
+          <p className="mt-9 max-w-[1000px] text-[22px] leading-lead sm:text-[26px]">
+            <Unbroken>
+              {say(
+                "connected-community",
+                "Our aspiration is not simply to develop smart homes. It is to create the physical and digital foundations of an intelligent community that progressively adapts to residents' needs - a community where technology serves people, rather than requiring people to adapt their lives around it.",
+              )}
+            </Unbroken>
+          </p>
+        }
+      >
+        <div data-preview className="flex flex-col gap-4">
+          <p id="helps-title" className="font-display text-[22px] font-semibold leading-snug">
+            {phrase("connected-community", "With appropriate consent and privacy safeguards, it could help")}
+          </p>
+          <Bullets
+            labelledBy="helps-title"
+            items={helps.map((h) => phrase("connected-community", h))}
+            className="grid sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-3 sm:gap-x-8"
           />
-          <FullText id="connected-community" />
         </div>
-      </section>
+      </Beside>
     </Chapter>
   );
 }
@@ -507,17 +534,18 @@ export function CompleteCommunity() {
             <Picture key={p.alt} photo={p} sizes="33vw" className="aspect-[3/4] sm:aspect-[4/3]" />
           ))}
         </div>
-        <Words
+        <Wide
           id="chelan-wine-village"
           lead={["A place where the pleasures of living in Chelan can be experienced, shared and celebrated throughout the year."]}
         >
           <DistrictLink
             district={{ slug: wine.slug, color: wine.color }}
-            className="inline-flex min-h-11 items-center self-start font-bold text-hearth underline decoration-sage-deep decoration-2 underline-offset-4 hover:text-hearth"
+            className="group/link inline-flex min-h-11 items-center gap-2 self-start font-bold text-hearth underline decoration-sage-deep decoration-2 underline-offset-4 hover:text-hearth"
           >
-            Explore {wine.name}&nbsp;<span aria-hidden="true">→</span>
+            Explore {wine.name}
+            <ArrowRight className="size-5 text-sage-deep transition-transform duration-200 ease-out motion-safe:group-hover/link:translate-x-1" />
           </DistrictLink>
-        </Words>
+        </Wide>
       </section>
 
       <Split
@@ -576,7 +604,9 @@ export function ResponsibleDevelopment() {
       />
 
       <section id="strategic-collaboration" aria-labelledby="strategic-collaboration-title" className={`bg-linen ${room} ${pad}`}>
-        <div className="grid items-start gap-x-16 gap-y-8 lg:grid-cols-2">
+        {/* The welcome box spans both rows, so the text on the left runs on beside it with no gap, while
+            phones and screen readers still get everything in the document's order. */}
+        <div className="grid items-start gap-x-16 gap-y-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
           <div className="flex flex-col gap-6">
             <SectionHeading id="strategic-collaboration" />
             <Lines
@@ -586,32 +616,25 @@ export function ResponsibleDevelopment() {
               ]}
             />
           </div>
-          <div data-preview className={`bg-sand ${round} p-6 sm:p-9`}>
+          <div data-preview className={`bg-sand ${round} p-6 sm:p-9 lg:col-start-2 lg:row-span-2 lg:row-start-1`}>
             <p id="welcome-title" className="mb-5 font-display text-[24px] font-semibold leading-none sm:text-[28px]">
               {phrase("strategic-collaboration", "We welcome")}
             </p>
-            <ul aria-labelledby="welcome-title" className="flex flex-col gap-3 text-lg leading-snug">
-              {partners.map((p) => (
-                <li key={p} className="flex gap-3">
-                  <span aria-hidden="true" className="mt-[0.5em] size-2 shrink-0 rounded-full bg-sage-deep" />
-                  {p}
-                </li>
-              ))}
-            </ul>
+            <Bullets labelledBy="welcome-title" items={partners} className="flex flex-col" />
           </div>
-        </div>
-        <div className="mt-9 flex flex-col gap-6">
-          <Lines
-            id="strategic-collaboration"
-            lead={[
-              "Through collaboration, we hope to attract the expertise, resources, innovation and investment necessary to transform the potential of the land into a meaningful living community.",
-            ]}
-            limits="Each project must establish its own market feasibility, capital requirements, approvals and operating responsibilities."
-          />
-          <Link href="/partners" className={`self-start ${buttonClass("primary", "lg")}`}>
-            Partner with Us
-          </Link>
-          <FullText id="strategic-collaboration" />
+          <div className="flex flex-col gap-6 lg:col-start-1 lg:row-start-2">
+            <Lines
+              id="strategic-collaboration"
+              lead={[
+                "Through collaboration, we hope to attract the expertise, resources, innovation and investment necessary to transform the potential of the land into a meaningful living community.",
+              ]}
+              limits="Each project must establish its own market feasibility, capital requirements, approvals and operating responsibilities."
+            />
+            <Link href="/partners" className={`self-start ${buttonClass("primary", "lg")}`}>
+              Partner with Us
+            </Link>
+            <FullText id="strategic-collaboration" />
+          </div>
         </div>
       </section>
 
@@ -619,11 +642,13 @@ export function ResponsibleDevelopment() {
         <h2 id="vision-to-reality-title" className="text-section leading-[1.03]">
           {s.title}
         </h2>
-        <p className={`mt-6 max-w-[760px] ${leadClass}`}>{opening}</p>
+        <p className={`mt-6 max-w-[760px] ${leadClass}`}>
+          <Unbroken>{opening}</Unbroken>
+        </p>
         <ol className="mt-10 grid gap-x-10 gap-y-9 sm:mt-12 lg:grid-cols-3">
           {sentencesOf(steps).map((step, i, all) => (
-            <li key={step} className="relative flex flex-col gap-4">
-              <div aria-hidden="true" className="relative flex items-center">
+            <li key={step} className="relative flex items-start gap-4 lg:flex-col">
+              <div aria-hidden="true" className="relative flex shrink-0 items-center lg:w-full">
                 <span className="tabular relative z-[1] flex size-10 items-center justify-center rounded-full bg-orange text-lg font-bold">{i + 1}</span>
                 {i < all.length - 1 && <span className="absolute -right-10 left-10 top-1/2 hidden h-[3px] -translate-y-1/2 bg-sage-deep lg:block" />}
               </div>
@@ -653,16 +678,17 @@ export function ResponsibleDevelopment() {
             </div>
           ))}
         </div>
-        <p className="mt-9 max-w-[760px] border-l-[3px] border-sage-deep pl-4 text-xl leading-lead">{closing}</p>
+        <p className="mt-9 max-w-[760px] text-xl leading-lead">{closing}</p>
       </section>
 
       <section id="new-model" aria-labelledby="new-model-title" className={`bg-linen ${room} ${pad}`}>
-        <Words
+        {/* "No funding, partnership or public endorsement is assumed." follows the collaboration it limits, in the full text only (owner, Dec 22, 2026). */}
+        <Wide
           id="new-model"
           lead={[
-            "Chelan presents an opportunity to explore how these strengths can be combined with emerging technologies and thoughtful development. Apple Blossom Commons could offer a demonstration of how master planning, healthcare accessibility, diverse housing, intelligent mobility, AI, robotics and community-oriented design work together to support healthy aging.",
+            "Across the country, communities face the challenges of aging populations, housing costs, healthcare accessibility, caregiver shortages, transportation limitations and social isolation.",
+            "Apple Blossom Commons could offer a demonstration of how master planning, healthcare accessibility, diverse housing, intelligent mobility, AI, robotics and community-oriented design work together to support healthy aging.",
           ]}
-          limits="No funding, partnership or public endorsement is assumed."
         />
       </section>
     </Chapter>
@@ -683,10 +709,12 @@ export function LegacyForGenerations() {
       />
       {/* The document's own last words. */}
       <div className={`bg-tint-sky py-[clamp(56px,7vw,104px)] text-center ${pad}`}>
-        <p className="text-xl">{blocks[4]}</p>
-        <p className="mx-auto mt-4 flex max-w-[22em] flex-col gap-1 font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[clamp(32px,3.4vw,48px)]">
+        <p className="text-xl leading-lead">{blocks[4]}</p>
+        <p className="mx-auto mt-4 flex max-w-[22em] flex-col gap-3 font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] sm:gap-1 sm:text-[clamp(32px,3.4vw,48px)]">
           {sentencesOf(blocks[5]).map((t) => (
-            <span key={t}>{t} </span>
+            <span key={t} className="text-balance">
+              {t}{" "}
+            </span>
           ))}
         </p>
       </div>

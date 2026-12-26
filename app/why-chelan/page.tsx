@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { nearbyPlaces } from "@/components/home/CloseToWhatMatters";
+import { VisitorEconomy } from "@/components/evidence/VisitorEconomy";
 import { MigrationEvidence } from "@/components/home/MigrationEvidence";
 import { NearbyPhotos } from "@/components/home/NearbyPhotos";
 import { Reveal } from "@/components/motion/Reveal";
@@ -15,9 +16,10 @@ import lakeView from "@/public/images/home/lake-chelan-view.jpg";
 
 /**
  * Why Chelan? (owner approval, Dec 22, 2026): introduces Chelan to potential partners. Every
- * paragraph is Andy's, whole and word for word, read from the data files (docs/17, section 10):
+ * paragraph is Andy's, whole and word for word, read from the data files (docs/17, section 11):
  * the Vision Narrative's first chapter, Vision Book pp. 4 and 22, and one paragraph each from
- * sections 2 and 16 of his Complete Developer Vision. The migration section's words are ours.
+ * sections 2, 15 and 16 of his Complete Developer Vision. The words around the visitor and
+ * migration figures are ours.
  */
 export const metadata: Metadata = {
   title: whyChelanLink.label,
@@ -42,6 +44,7 @@ const foundation = fromVision("discovering-chelan", "Beyond its natural beauty,"
 // Kept beside `foundation`, which lists "regional infrastructure": capacity isn't assessed (CLAUDE.md).
 const capacity = fromVision("regional-infrastructure", "The region's hydropower resources,");
 const notPartners = fromNarrative("healthcare-close-to-home", "Apple Blossom Commons benefits from the presence of");
+const yearRound = fromVision("rooted-in-chelan", "At the same time, we welcome new permanent residents");
 
 const pad = "px-[clamp(16px,4vw,56px)] lg:px-(--frame-gutter)";
 const room = "py-[clamp(56px,7vw,96px)]";
@@ -109,9 +112,11 @@ export default function WhyChelanPage() {
         <p className="mt-7 max-w-[760px] text-lg leading-lead">{notPartners}</p>
       </section>
 
+      <VisitorEconomy closing={yearRound} />
+
       <MigrationEvidence />
 
-      <nav aria-label="Next step" className={`flex flex-col gap-3 pt-[clamp(56px,7vw,96px)] sm:flex-row ${pad}`}>
+      <nav aria-label="Next step" className={`flex flex-col gap-3 sm:flex-row ${pad}`}>
         <Link href={partnerLink.href} className={buttonClass("primary", "lg")}>
           {partnerLink.label}
         </Link>

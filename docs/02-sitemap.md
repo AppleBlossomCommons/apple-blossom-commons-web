@@ -59,9 +59,11 @@ The owner and Andy approved this as the starting structure. Page layouts and fin
 
 *Updated Dec 22, 2026 (owner):* **Our Vision's text is now Andy's Complete Developer Vision** (`docs/17`, section 9). Its sections follow the document's order, in eight chapters named in his words; the seven earlier addresses still work. Earlier text about one district moved to the Chelan Wine Village, Wellness District, Orchard Grove and Heritage Grove pages (`components/district/DistrictStories.tsx`), and the tour teaser came off. `/connected-community` now goes to `/vision#healthcare`.
 
-*Updated Dec 22, 2026 (owner approval):* **Why Chelan? is built at `/why-chelan`** and introduces Chelan to potential partners (`docs/17`, section 10). It is linked from Partner with Us (after "Who we're looking for") and the footer's Connect column. It is not in the header: the menu already has six items and a button. `/chelan` now goes to `/why-chelan` (this replaces the `/vision#why-chelan` target above); `/vision#why-chelan` itself still works. Still to add: a link from Our Vision's "Discovering the possibilities of Chelan" section.
+*Updated Dec 22, 2026 (owner approval):* **Why Chelan? is built at `/why-chelan`** and introduces Chelan to potential partners (`docs/17`, section 11). It is linked from Partner with Us (at the end of "Build a part of it with us") and the footer's Get involved column. Since Dec 26, 2026 it also has "Who visits Chelan", with figures from the county's 2026 tourism study. It is not in the header: the menu already has six items and a button. `/chelan` now goes to `/why-chelan` (this replaces the `/vision#why-chelan` target above); `/vision#why-chelan` itself still works. Still to add: a link from Our Vision's "Discovering the possibilities of Chelan" section.
 
-**Current header (Dec 14, 2026; supersedes the header lines above):** Our Vision · The Plan (menu: the ten district pages and "See the whole plan", was "Districts") · Site Tour · How Can I Participate? · About Us · Research, with Partner with Us as the button. Source of truth: `components/site/nav.ts`.
+*Updated Dec 24, 2026 (owner):* **How Can I Participate? became Contact** (`/contact`): one short form for thoughts and the update list. `/participate` forwards there (temporary, 307). The FAQs are archived. In the header, Contact comes last, after Research; the footer columns are now Explore, Get involved, About and Legal.
+
+**Header, Dec 14 to 24, 2026:** Our Vision · The Plan (menu: the ten district pages and "See the whole plan", was "Districts") · Site Tour · How Can I Participate? · About Us · Research, with Partner with Us as the button. Source of truth: `components/site/nav.ts`.
 
 ## District slugs (legend order)
 
@@ -73,7 +75,7 @@ The owner and Andy approved this as the starting structure. Page layouts and fin
 |---|---|---|---|---|
 | Home | The vision in brief; route each audience | All | The hero film, one question and answer per vision chapter, audience doorways | Public |
 | Our Vision | The whole vision, in seven chapters (Dec 14, 2026; took in Neighborhoods for a lifetime and The Village and Chelan) | All | Andy's Complete Developer Vision (Dec 22, 2026), whole, with his district map | Public |
-| Why Chelan? | Introduce Chelan to potential partners (Dec 22, 2026) | Investors, operators, land buyers | The Vision Narrative's first chapter, what is nearby (hospital, CVCH, Walmart), who is moving to Chelan | Public |
+| Why Chelan? | Introduce Chelan to potential partners (Dec 22, 2026) | Investors, operators, land buyers | The Vision Narrative's first chapter, what is nearby (hospital, CVCH, Walmart), who visits Chelan, who is moving to Chelan | Public |
 | The Plan | The ten districts on the masterplan map | All | Andy's district map and legend, each district linking to its page | Public |
 | District page (×10) | One district in depth | Varies | Role in the community, what's planned, map highlight, neighbors, related research, "see this from the road" tour clips (later) | Public |
 | Site Tour | Remote site visit | Investors, land buyers | Virtual Site Tour (see `06-virtual-site-tour.md`) | Public |

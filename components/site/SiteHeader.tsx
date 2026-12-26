@@ -38,7 +38,7 @@ const NAV_BREAKPOINT = 1300;
  * keeps the responsive clamp() padding, which can't be tweened directly.
  */
 // Phones under 420px: the wordmark scales with the screen (15–19px), the mark drops to 24px and
-// the gaps tighten, so logo, name and Menu fit on a 360px screen.
+// the gaps tighten, so logo, name and Menu fit on a 360px screen. Below that the name takes two lines.
 export function SiteHeader({ districts }: { districts: DistrictNavItem[] }) {
   const pathname = usePathname();
   const reduce = usePrefersReducedMotion();
@@ -98,7 +98,7 @@ export function SiteHeader({ districts }: { districts: DistrictNavItem[] }) {
           <Link
             href="/"
             onClick={goHome}
-            className="flex items-center gap-2.5 whitespace-nowrap rounded-[10px] text-hearth no-underline max-[419px]:gap-2"
+            className="flex items-center gap-2.5 whitespace-nowrap rounded-[10px] text-hearth no-underline max-[419px]:gap-2 max-[359px]:whitespace-normal"
           >
             <Logo size={28} className="max-[419px]:size-6" />
             <span
