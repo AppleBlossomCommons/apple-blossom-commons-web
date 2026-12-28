@@ -1,31 +1,45 @@
 import Link from "next/link";
 import { MigrationChart } from "@/components/evidence/MigrationChart";
-import { container, eyebrow } from "@/components/site/layout";
+import migration from "@/data/migration-65-69.json";
+import { sources } from "@/lib/districts";
 
-/** "Who is moving to Chelan" (approved homepage mockup; docs/03). Keeps the required caveat. */
+const source = sources[migration.source];
+
+/**
+ * Who is moving to Chelan (approved homepage mockup; docs/03), on Why Chelan? since Dec 22, 2026.
+ * The words are ours. The caveat is required wherever these figures appear, so it shows at every
+ * size, and the source sits in a footnote (public copy rules, CLAUDE.md).
+ */
 export function MigrationEvidence() {
   return (
-    <section aria-labelledby="evidence-title" className={`${container} flex flex-wrap items-center gap-x-[72px] gap-y-3.5 py-10 sm:gap-y-12 sm:py-[88px]`}>
-      <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-3.5 sm:gap-[18px]">
-        <p className={eyebrow}>Who is moving to Chelan</p>
-        <h2
-          id="evidence-title"
-          className="text-[1.75rem] leading-[1.12] [text-wrap:wrap] sm:max-w-[18ch] sm:text-[2.5rem] sm:leading-[1.1] sm:tracking-[-0.01em]"
-        >
-          Chelan County gained adults aged 65 to 69 while King County lost them.
-        </h2>
-        <p className="hidden max-w-[54ch] text-muted sm:block">
-          Net migration rates for the same age band over 2010 to 2020 run in opposite directions. No public dataset
-          links a mover’s age to the county they left, so this shows a pattern, not a proven flow.
-        </p>
-        <Link href="/research" className="hidden self-start font-semibold text-lake-deep underline hover:text-hearth sm:inline">
-          See the research summary →
-        </Link>
-      </div>
-      {/* 578px basis = the mockup's 520px content box plus its padding and border. */}
-      <div className="min-w-0 flex-[1_1_578px]">
+    <section
+      aria-labelledby="evidence-title"
+      className="bg-sand px-[clamp(16px,4vw,56px)] py-[clamp(56px,7vw,96px)] lg:px-(--frame-gutter)"
+    >
+      <div className="grid items-center gap-x-16 gap-y-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <div className="flex min-w-0 flex-col gap-5">
+          <h2 id="evidence-title" className="text-section leading-none">
+            Chelan County gained adults aged 65 to 69 while King County lost them.
+          </h2>
+          <p className="max-w-[54ch] text-lg leading-lead sm:text-xl">
+            Net migration rates for the same age band over 2010 to 2020 run in opposite directions. No public dataset
+            links a mover’s age to the county they left, so this shows a pattern, not a proven flow.
+            <sup className="text-[0.7em] leading-none">
+              <a href="#evidence-source" aria-label="Footnote 2: source" className="pl-0.5 pr-1 font-semibold text-lake-deep hover:text-hearth">
+                2
+              </a>
+            </sup>
+          </p>
+        </div>
         <MigrationChart />
       </div>
+      <p id="evidence-source" className="mt-9 max-w-[80ch] text-[0.9375rem] leading-normal text-muted">
+        2. Source: {source.title}. Read more in{" "}
+        <Link href="/research/who-chooses-chelan" className="font-semibold text-lake-deep underline hover:text-hearth">
+          Who Chooses Chelan
+        </Link>
+        .
+      </p>
     </section>
   );
 }

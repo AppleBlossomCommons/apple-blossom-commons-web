@@ -97,7 +97,7 @@ export function NavMenu({
         aria-controls={panelId}
         data-current={current || undefined}
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1 rounded-[10px] py-2.5 pl-3.5 pr-2.5 text-[1.0625rem] text-hearth transition-colors duration-150 hover:bg-sand aria-expanded:bg-sand data-current:bg-sand data-current:font-bold"
+        className="flex items-center gap-1 rounded-[10px] py-2.5 pl-(--nx) pr-[calc(var(--nx)_-_4px)] text-[1.0625rem] text-hearth transition-colors duration-150 hover:bg-sand aria-expanded:bg-sand data-current:bg-sand data-current:font-bold"
       >
         {label}
         <ChevronDown

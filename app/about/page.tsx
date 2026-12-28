@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { DoorwayCards } from "@/components/site/DoorwayCards";
 import { eyebrow } from "@/components/site/layout";
+import { whyChelanLink } from "@/components/site/nav";
 import andyPortrait from "@/public/images/about/andy-yeung-portrait.webp";
 import aboutHero from "@/public/images/research/library-hero-lake.jpg";
 import ourStoryAerial from "@/public/images/about/our-story-aerial.jpg";
@@ -111,7 +112,14 @@ export default function AboutPage() {
             It started with a view
           </Reveal>
           <Reveal kind="fade" className="flex max-w-[600px] flex-col gap-4 sm:text-xl">
-            <p>The land where Apple Blossom Commons will grow sits on open hillsides at the edge of town, looking out over the lake and the valley.</p>
+            <p>
+              The land where Apple Blossom Commons will grow sits on open hillsides at the edge of town, looking out over the lake and the valley.
+              Our{" "}
+              <Link href={whyChelanLink.href} className={inlineLink}>
+                {whyChelanLink.label}
+              </Link>{" "}
+              page has more about the town and what is nearby.
+            </p>
             <p>
               When Andy Yeung looked at it, he saw the start of a village. A place where retirees and young families could live side by side.
               Where a cup of coffee, a visit to the doctor and a walk among the trees could all be close to home. Where people could stay in the

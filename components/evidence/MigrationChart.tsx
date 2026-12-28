@@ -10,7 +10,7 @@ function formatRate(v: number) {
 
 /**
  * Diverging bar chart of net migration rates, drawn to scale from data/migration-65-69.json.
- * The largest bar fills 70% of its half of the track on desktop and 61% on phones, leaving
+ * The largest bar fills 70% of its half of the track on desktop and 48% on phones, leaving
  * room for the value label. Values are visible text, so the bars themselves are aria-hidden.
  */
 export function MigrationChart() {
@@ -19,7 +19,7 @@ export function MigrationChart() {
 
   return (
     <figure className="flex min-w-0 flex-col gap-3.5 sm:gap-[18px] sm:rounded-[8px] sm:bg-linen sm:p-7">
-      <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-y-3.5 rounded-[8px] bg-linen px-3.5 py-[18px] [--fill:0.61] sm:order-2 sm:grid-cols-[130px_minmax(0,1fr)] sm:gap-y-[18px] sm:border-0 sm:bg-transparent sm:p-0 sm:[--fill:0.7]">
+      <div className="grid grid-cols-[64px_minmax(0,1fr)] items-center gap-y-3.5 rounded-[8px] bg-linen px-3.5 py-[18px] [--fill:0.48] sm:order-2 sm:grid-cols-[130px_minmax(0,1fr)] sm:gap-y-[18px] sm:border-0 sm:bg-transparent sm:p-0 sm:[--fill:0.7]">
         {rows.map((r) => {
           const negative = r.value < 0;
           const width = `calc(50% * var(--fill) * ${Math.abs(r.value) / max})`;
@@ -52,7 +52,7 @@ export function MigrationChart() {
         })}
       </div>
 
-      <figcaption className="font-sans text-[0.65625rem] font-medium leading-normal text-muted sm:order-1 sm:text-[0.9375rem] sm:font-semibold sm:text-hearth">
+      <figcaption className="font-sans text-[0.8125rem] font-medium leading-normal text-muted sm:order-1 sm:text-[0.9375rem] sm:font-semibold sm:text-hearth">
         <span className="hidden sm:inline">{migration.title}</span>
         <span className="sm:hidden">
           {migration.titleShort}. {migration.caveatShort}
