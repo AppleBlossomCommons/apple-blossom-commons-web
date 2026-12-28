@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { buttonClass } from "@/components/site/buttons";
 import { ArrowRight } from "@/components/site/icons";
+import { whyChelanLink } from "@/components/site/nav";
 import { DistrictLink } from "@/components/transitions/TransitionLinks";
 import { DayCards } from "@/components/vision/DayCards";
 import { HomesAndCare } from "@/components/vision/HomesAndCare";
@@ -100,6 +101,8 @@ type WordsProps = {
   limits?: string;
   headingClass?: string;
   children?: ReactNode;
+  /** Shown last, under "Read the full section". */
+  after?: ReactNode;
 };
 
 /** Lines from a section in the document's order, whatever order they're given in. Only the limits get a sage rule at their side, so it always means a caution (owner, Dec 22, 2026). */
@@ -145,13 +148,14 @@ function FullText({ id }: { id: string }) {
 }
 
 /** A section's heading, opening lines, limits and full text. */
-function Words({ id, lead, limits, headingClass, children }: WordsProps) {
+function Words({ id, lead, limits, headingClass, children, after }: WordsProps) {
   return (
     <div className="flex flex-col gap-6">
       <SectionHeading id={id} className={headingClass} />
       <Lines id={id} lead={lead} limits={limits} />
       {children}
       <FullText id={id} />
+      {after}
     </div>
   );
 }
@@ -256,6 +260,16 @@ export function PossibilitiesOfChelan() {
           "The presence of a modern community hospital, established healthcare services, everyday shopping conveniences, recreation and regional infrastructure creates a compelling foundation for senior-friendly development.",
           "Our intention is not to change what makes Chelan special, but to discover, connect and enhance its existing qualities through thoughtful master planning.",
         ]}
+        // The label is ours (owner, Dec 28, 2026).
+        after={
+          <Link
+            href={whyChelanLink.href}
+            className="inline-flex items-center gap-2 self-start py-1 text-lg font-bold text-hearth underline decoration-sage-deep decoration-2 underline-offset-4 hover:text-hearth hover:decoration-hearth"
+          >
+            More about Chelan
+            <ArrowRight />
+          </Link>
+        }
       />
     </Chapter>
   );

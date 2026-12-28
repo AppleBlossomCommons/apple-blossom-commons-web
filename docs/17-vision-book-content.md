@@ -359,7 +359,7 @@ Replaced on Home: the Vision Book film lines (section 3), the Vision Narrative a
 | The future we imagine together | Heading. Dec 27, 2026: the section moved here from second place and got a heading | B, p. 33 |
 | | "Apple Blossom Commons is an approximately 150-acre master-planned vision…" and "This is a vision in the making…", just above the buttons. Photo `hero-still.jpg`. The whole chapter opens under "Read the full chapter" (`ChapterDetails.tsx`) | N, ch. 1 |
 | Next step | "Partner with Us", "Read our vision" | Ours |
-| Links from other pages (owner, Dec 28, 2026) | "More about Chelan" (Home, Wellness District); "Our Why Chelan? page has more about the town and what is nearby." (About Us) | Ours |
+| Links from other pages (owner, Dec 28, 2026) | "More about Chelan" (Home, Our Vision, Wellness District); "Our Why Chelan? page has more about the town and what is nearby." (About Us) | Ours |
 
 Left out because they repeat the lines above: the Complete Developer Vision's section 2. The section is whole on Our Vision.
 
