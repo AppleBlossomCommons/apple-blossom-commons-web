@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { buttonClass } from "@/components/site/buttons";
+import { whyChelanLink } from "@/components/site/nav";
 import { Unbroken } from "@/components/vision/Unbroken";
 import { quoteFrom, VISION_FRAMEWORK, VISION_OPENING } from "@/lib/developer-vision";
 import { chapterHref, HOME_CHAPTERS, VISION_PAGE } from "@/lib/home-chapters";
@@ -85,7 +86,8 @@ export function VisionBrief() {
                 <h3 className={question}>
                   {/* The whole row is the link (its ::after covers the row); the question names it. */}
                   <Link
-                    href={chapterHref(c.id)}
+                    // "Why Chelan?" has its own page since Dec 22, 2026 (link: owner, Dec 28, 2026).
+                    href={c.id === "why-chelan" ? whyChelanLink.href : chapterHref(c.id)}
                     className="text-lake-deep no-underline outline-none after:absolute after:-inset-x-3 after:inset-y-3 after:rounded-[18px] after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-lake-deep hover:text-lake-deep"
                   >
                     {c.label}
@@ -93,7 +95,7 @@ export function VisionBrief() {
                 </h3>
                 <p className="text-[1.125rem] leading-normal text-pretty sm:text-[1.25rem]">{c.answer && <Unbroken>{c.answer}</Unbroken>}</p>
                 <p aria-hidden="true" className="mt-1 font-bold text-hearth underline decoration-sage-deep decoration-2 underline-offset-4 group-hover:decoration-hearth">
-                  Read the chapter&nbsp;→
+                  {c.id === "why-chelan" ? "More about Chelan" : "Read the chapter"}&nbsp;→
                 </p>
               </div>
               <div className="relative aspect-[3/2] overflow-hidden rounded-[clamp(14px,1.6vw,22px)]">

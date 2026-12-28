@@ -344,8 +344,7 @@ Replaced on Home: the Vision Book film lines (section 3), the Vision Narrative a
 
 | Part | Text | Source |
 |---|---|---|
-| Opening | Label "Why Chelan?" | Ours |
-| | "The beauty of Chelan, the promise of tomorrow" (heading) | N, ch. 1 |
+| Opening | "Why Chelan?" (heading). Until Dec 28, 2026 it was the label over "The beauty of Chelan, the promise of tomorrow" (N, ch. 1), which the owner found too abstract; that title now shows only on "Read the full chapter" | Ours |
 | | "The intention is to reveal and celebrate what makes Chelan special, not to replace it." Photo `lake-chelan-view.jpg` fills the hero, with white text, like the district heroes (owner, Dec 28, 2026) | B, p. 4 |
 | Close to what matters most | Heading | B, p. 22 |
 | | Hospital, CVCH and Walmart in the slideshow (`NearbyPhotos.tsx`), as on Wellness District. It was three separate photos for a day; the owner brought it back because drone photos lose their detail when small. Screen readers get p. 22's whole sentences; the captions are shortened from them | B, p. 22 |
@@ -360,6 +359,7 @@ Replaced on Home: the Vision Book film lines (section 3), the Vision Narrative a
 | The future we imagine together | Heading. Dec 27, 2026: the section moved here from second place and got a heading | B, p. 33 |
 | | "Apple Blossom Commons is an approximately 150-acre master-planned vision…" and "This is a vision in the making…", just above the buttons. Photo `hero-still.jpg`. The whole chapter opens under "Read the full chapter" (`ChapterDetails.tsx`) | N, ch. 1 |
 | Next step | "Partner with Us", "Read our vision" | Ours |
+| Links from other pages (owner, Dec 28, 2026) | "More about Chelan" (Home, Wellness District); "Our Why Chelan? page has more about the town and what is nearby." (About Us) | Ours |
 
 Left out because they repeat the lines above: the Complete Developer Vision's section 2. The section is whole on Our Vision.
 

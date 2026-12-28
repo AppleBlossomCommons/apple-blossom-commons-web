@@ -94,7 +94,7 @@ export function SiteHeader({ districts }: { districts: DistrictNavItem[] }) {
         style={{ "--k": k } as React.CSSProperties}
         className="sticky top-0 z-30 h-16 p-[calc(var(--k)*8px)_calc(var(--k)*12px)]"
       >
-        <div className="flex h-full items-center gap-6 max-[419px]:gap-3 rounded-[calc(var(--k)*16px)] bg-linen [--hx:clamp(16px,3vw,40px)] lg:[--hx:var(--frame-gutter)] pl-[calc(16px_+_(1_-_var(--k))_*_(var(--hx)_-_16px))] pr-[calc(6px_+_(1_-_var(--k))_*_(var(--hx)_-_6px))] shadow-[0_10px_30px_-14px_rgb(59_47_42/calc(var(--k)*0.35)),0_0_0_1px_rgb(230_218_202/var(--k))]">
+        <div className="flex h-full items-center gap-6 max-[419px]:gap-3 nav:max-[1439px]:gap-4 rounded-[calc(var(--k)*16px)] bg-linen [--hx:clamp(16px,3vw,40px)] lg:[--hx:var(--frame-gutter)] pl-[calc(16px_+_(1_-_var(--k))_*_(var(--hx)_-_16px))] pr-[calc(6px_+_(1_-_var(--k))_*_(var(--hx)_-_6px))] shadow-[0_10px_30px_-14px_rgb(59_47_42/calc(var(--k)*0.35)),0_0_0_1px_rgb(230_218_202/var(--k))]">
           <Link
             href="/"
             onClick={goHome}
@@ -110,7 +110,8 @@ export function SiteHeader({ districts }: { districts: DistrictNavItem[] }) {
           </Link>
 
           <nav aria-label="Main" className="hidden nav:block">
-            <ul className="flex items-center gap-0.5 whitespace-nowrap">
+            {/* --nx: each link's side padding, 8px at 1300px growing to 14px at 1440px, so seven links fit (Dec 28, 2026). */}
+            <ul className="flex items-center gap-0.5 whitespace-nowrap [--nx:clamp(8px,4.3vw_-_48px,14px)]">
               {mainNav.map((item) => (
                 <li key={item.href}>
                   {"menu" in item ? (
@@ -119,7 +120,7 @@ export function SiteHeader({ districts }: { districts: DistrictNavItem[] }) {
                     <Link
                       href={item.href}
                       aria-current={isActive(item.href) ? "page" : undefined}
-                      className="block rounded-[10px] px-3.5 py-2.5 text-[1.0625rem] text-hearth no-underline transition-colors duration-150 hover:bg-sand hover:text-hearth aria-[current=page]:bg-sand aria-[current=page]:font-bold"
+                      className="block rounded-[10px] px-(--nx) py-2.5 text-[1.0625rem] text-hearth no-underline transition-colors duration-150 hover:bg-sand hover:text-hearth aria-[current=page]:bg-sand aria-[current=page]:font-bold"
                     >
                       {item.label}
                     </Link>

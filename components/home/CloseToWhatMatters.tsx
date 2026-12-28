@@ -1,5 +1,8 @@
+import Link from "next/link";
 import { ChapterDetails } from "@/components/home/ChapterDetails";
 import { type NearbyPlace, NearbyPhotos } from "@/components/home/NearbyPhotos";
+import { buttonClass } from "@/components/site/buttons";
+import { whyChelanLink } from "@/components/site/nav";
 import { chapterPart } from "@/lib/home-chapters";
 import nearbyCvch from "@/public/images/home/nearby-cvch.jpg";
 import nearbyHospital from "@/public/images/home/nearby-hospital.jpg";
@@ -65,6 +68,9 @@ export function CloseToWhatMatters() {
       </h2>
       <NearbyPhotos places={nearbyPlaces} />
       <ChapterDetails chapters={[chapterPart("a-day-in-the-life", "healthcare-close-to-home").chapter]} className="mt-8 sm:mt-10" />
+      <Link href={whyChelanLink.href} className={`mx-2 mt-8 sm:mx-0 ${buttonClass("secondary", "md")}`}>
+        More about Chelan
+      </Link>
     </section>
   );
 }

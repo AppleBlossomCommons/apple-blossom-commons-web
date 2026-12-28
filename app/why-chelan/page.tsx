@@ -104,6 +104,7 @@ export default function WhyChelanPage() {
   return (
     <>
       {/* The lake fills the hero, with white text over the district heroes' dark fade (owner, Dec 28, 2026).
+          The heading is the page's name; the Narrative chapter's title was too abstract (owner, same day).
           On phones the fade is as tall as the text (in px), so the lake above it stays bright. */}
       <section
         aria-labelledby="why-chelan-title"
@@ -120,12 +121,11 @@ export default function WhyChelanPage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(59_47_42/0.76)_0,rgb(59_47_42/0.7)_230px,rgb(59_47_42/0.62)_380px,rgb(59_47_42/0)_540px)] lg:bg-[linear-gradient(to_top,rgb(59_47_42/0.74)_0%,rgb(59_47_42/0.66)_30%,rgb(59_47_42/0.5)_55%,rgb(59_47_42/0)_85%)] lg:[mask-image:linear-gradient(to_right,black_0,black_860px,rgb(0_0_0/0.3)_1240px)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(59_47_42/0.76)_0,rgb(59_47_42/0.7)_140px,rgb(59_47_42/0.62)_250px,rgb(59_47_42/0)_420px)] lg:bg-[linear-gradient(to_top,rgb(59_47_42/0.74)_0%,rgb(59_47_42/0.66)_30%,rgb(59_47_42/0.5)_55%,rgb(59_47_42/0)_85%)] lg:[mask-image:linear-gradient(to_right,black_0,black_860px,rgb(0_0_0/0.3)_1240px)]"
         />
         <div className="flex max-w-[820px] flex-col gap-4">
-          <p className="text-[17px] font-bold">{whyChelanLink.label}</p>
           <h1 id="why-chelan-title" className="text-hero leading-[0.95] tracking-[-0.03em]">
-            {chapter.title}
+            {whyChelanLink.label}
           </h1>
           <p className="max-w-[600px] text-[clamp(19px,1.6vw,22px)] leading-lead">{closing}</p>
         </div>

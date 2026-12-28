@@ -9,7 +9,7 @@ The owner and Andy approved this as the starting structure. Page layouts and fin
 ```
 /                          Home: the hero film, "The vision in brief" (six questions and answers) + audience doorways
 ├── /vision                Our Vision: Andy's Complete Developer Vision in full, with a sticky chapter list
-├── /why-chelan            Why Chelan?: introduces Chelan to potential partners (linked from Partner with Us and the footer)
+├── /why-chelan            Why Chelan?: introduces Chelan to potential partners (in the header since Dec 28, 2026)
 ├── /plan                  The Plan: Andy's district map and legend (no 3D model)
 ├── /districts/[slug]      District page: one shared template, ten pages (no index page, see below)
 ├── /tour                  Virtual Site Tour (16 verified tours)
@@ -62,6 +62,8 @@ The owner and Andy approved this as the starting structure. Page layouts and fin
 *Updated Dec 22, 2026 (owner approval):* **Why Chelan? is built at `/why-chelan`** and introduces Chelan to potential partners (`docs/17`, section 11). It is linked from Partner with Us (at the end of "Build a part of it with us") and the footer's Get involved column. Since Dec 26, 2026 it also has "Who visits Chelan", with figures from the county's 2026 tourism study. Since Dec 27, 2026 (owner) "Close to what matters most" comes second, as the hook, and the vision text comes last. It is not in the header: the menu already has six items and a button. `/chelan` now goes to `/why-chelan` (this replaces the `/vision#why-chelan` target above); `/vision#why-chelan` itself still works. Still to add: a link from Our Vision's "Discovering the possibilities of Chelan" section.
 
 *Updated Dec 24, 2026 (owner):* **How Can I Participate? became Contact** (`/contact`): one short form for thoughts and the update list. `/participate` forwards there (temporary, 307). The FAQs are archived. In the header, Contact comes last, after Research; the footer columns are now Explore, Get involved, About and Legal.
+
+*Updated Dec 28, 2026 (owner):* **Why Chelan? joined the header**, second, and Research moved ahead of About Us. **Header now:** Our Vision · Why Chelan? · The Plan (menu) · Site Tour · Research · About Us · Contact, with Partner with Us as the button: the idea, the place, the plan, the land, the evidence, the people, then getting in touch. Links to Why Chelan? now also sit on Home (the "Why Chelan?" row of The vision in brief, which used to open Our Vision), About Us (Our story), Wellness District (under "Close to what matters most") and the Chelan Today and Who Chooses Chelan reports; in the footer it moved to Explore. This replaces "It is not in the header" above. Still to add: the link from Our Vision.
 
 **Header, Dec 14 to 24, 2026:** Our Vision · The Plan (menu: the ten district pages and "See the whole plan", was "Districts") · Site Tour · How Can I Participate? · About Us · Research, with Partner with Us as the button. Source of truth: `components/site/nav.ts`.
 
