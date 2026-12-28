@@ -13,6 +13,7 @@ import { visionSection } from "@/lib/developer-vision";
 import { chapterPart, narrativePart, VISION_PAGE } from "@/lib/home-chapters";
 import valley from "@/public/images/home/hero-still.jpg";
 import lakeView from "@/public/images/home/lake-chelan-view.jpg";
+import nearbyBallFields from "@/public/images/home/nearby-ball-fields.jpg";
 import nearbyAutoParts from "@/public/images/home/nearby-oreilly.jpg";
 
 /**
@@ -61,6 +62,17 @@ const autoParts: NearbyPlace = {
   focus: "object-[80%_50%]",
 };
 
+// Added by the owner on Dec 28, 2026; the words are ours. No proper name until the owner or Andy confirms
+// it, and nothing about public use. Photo: Andy's drone, DJI_0171 at 0:45.
+const ballFields: NearbyPlace = {
+  line: "Nearby ball fields offer a baseball field and open green space.",
+  name: "Nearby ball fields",
+  detail: "A baseball field and open green space",
+  photo: nearbyBallFields,
+  alt: "Aerial view of a baseball field with green lawns and red autumn trees, with the town of Chelan and the mountains beyond.",
+  focus: "object-[22%_50%]",
+};
+
 export default function WhyChelanPage() {
   return (
     <>
@@ -99,7 +111,7 @@ export default function WhyChelanPage() {
           Close to what matters most
         </Reveal>
         <div className="mt-8 lg:mt-10">
-          <NearbyPhotos places={[...nearbyPlaces, autoParts]} />
+          <NearbyPhotos places={[...nearbyPlaces, autoParts, ballFields]} />
         </div>
         <p className="mt-8 max-w-[760px] text-lg leading-lead sm:text-xl lg:mt-10">{notPartners}</p>
       </section>

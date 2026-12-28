@@ -350,6 +350,7 @@ Replaced on Home: the Vision Book film lines (section 3), the Vision Narrative a
 | Close to what matters most | Heading | B, p. 22 |
 | | Hospital, CVCH and Walmart in the slideshow (`NearbyPhotos.tsx`), as on Wellness District. It was three separate photos for a day; the owner brought it back because drone photos lose their detail when small. Screen readers get p. 22's whole sentences; the captions are shortened from them | B, p. 22 |
 | | O'Reilly Auto Parts, "Everyday car parts and supplies", in the same slideshow, on this page only. Photo `nearby-oreilly.jpg`: DJI_0186 at 0:53, cropped | Ours (owner request, Dec 28, 2026) |
+| | "Nearby ball fields", "A baseball field and open green space", in the same slideshow, on this page only. Photo `nearby-ball-fields.jpg`: DJI_0171 at 0:45. No proper name until it is confirmed (a 2012 state cleanup report lists Lake Chelan School District ball fields north of Apple Blossom Drive, which may be these), and nothing about public use | Ours (owner request, Dec 28, 2026) |
 | | "Apple Blossom Commons benefits from the presence of… Their presence does not establish a formal partnership…" | N, ch. 6 |
 | A place people already love to visit (`VisitorEconomy.tsx`, `data/visitor-economy.json`) | Heading, one short paragraph, three figures, source footnote with a link to Chelan Today (`data/sources.json`, `berk-tourism-2026-02`). Page numbers are in the data file | Ours (owner approval, Dec 26, 2026); figures from the Chelan County Tourism Impact Assessment, BERK Consulting, Feb 2026 |
 | | "At the same time, we welcome new permanent residents…" | V, section 15 |
@@ -362,6 +363,6 @@ Left out because they repeat the lines above: the Complete Developer Vision's se
 
 Left out of the visitor section on purpose: 30 visitors per resident (suggests crowding), tourism wages and residents' housing worries (they need more context than a short section allows), and the 4 million visits to the town (counted differently, locals included, so it can't sit beside 2.6 million). The study is not a tourism promotion strategy: never suggest the county endorses the plan, or that tourism figures show demand for homes or returns.
 
-**For Andy to confirm:** (1) using the Vision Narrative's text here; (2) the visitor and migration sections, whose words are ours; (3) the shortened photo captions, and O'Reilly Auto Parts, which the Vision Book doesn't name.
+**For Andy to confirm:** (1) using the Vision Narrative's text here; (2) the visitor and migration sections, whose words are ours; (3) the shortened photo captions, and O'Reilly Auto Parts and the ball fields, which the Vision Book doesn't name.
 
-**Still to add (owner, Dec 28, 2026):** Don Morse Memorial Park, once there is a photo we may use. None with an open license was found on Wikimedia Commons or Openverse.
+**Still to add (owner, Dec 28, 2026):** Don Morse Memorial Park, once there is a photo we may use. None with an open license was found on Wikimedia Commons or Openverse. Also Riverwalk Park and downtown Chelan: Joe Mabel's 2008 photos on Wikimedia Commons (CC BY-SA 3.0) may be used with a credit line, waiting for the owner's choice.
