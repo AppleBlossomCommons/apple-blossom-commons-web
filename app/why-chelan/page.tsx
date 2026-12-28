@@ -14,7 +14,9 @@ import { chapterPart, narrativePart, VISION_PAGE } from "@/lib/home-chapters";
 import valley from "@/public/images/home/hero-still.jpg";
 import lakeView from "@/public/images/home/lake-chelan-view.jpg";
 import nearbyBallFields from "@/public/images/home/nearby-ball-fields.jpg";
+import nearbyDowntown from "@/public/images/home/nearby-downtown.jpg";
 import nearbyAutoParts from "@/public/images/home/nearby-oreilly.jpg";
+import nearbyRiverwalk from "@/public/images/home/nearby-riverwalk.jpg";
 
 /**
  * Why Chelan? (owner approval, Dec 22, 2026): introduces Chelan to potential partners. Andy's
@@ -73,6 +75,31 @@ const ballFields: NearbyPlace = {
   focus: "object-[22%_50%]",
 };
 
+// Added by the owner on Dec 28, 2026; the words are ours. Joe Mabel's photos of Sept 7, 2008, from Wikimedia
+// Commons, cropped. Their license (CC BY-SA 3.0) requires the credit line under the slideshow.
+const riverwalk: NearbyPlace = {
+  line: "Riverwalk Park offers a waterfront boardwalk and walking paths.",
+  name: "Riverwalk Park",
+  detail: "A waterfront boardwalk and walking paths",
+  photo: nearbyRiverwalk,
+  alt: "A wooden boardwalk beside clear blue water at Riverwalk Park in Chelan, with a low bridge, trees and mountains beyond.",
+  focus: "object-[62%_50%]",
+};
+// The building is a hotel. It isn't named in the caption: the slide is about downtown.
+const downtown: NearbyPlace = {
+  line: "Downtown Chelan offers local shops, restaurants and places to stay.",
+  name: "Downtown Chelan",
+  detail: "Local shops, restaurants and places to stay",
+  photo: nearbyDowntown,
+  alt: "A tall gray hotel building with a gabled roof and an American flag in downtown Chelan, with flower baskets along its restaurant terrace.",
+  focus: "object-[42%_50%]",
+};
+const photoCredits = [
+  { title: "Chelan, WA - Riverwalk 02", href: "https://commons.wikimedia.org/wiki/File:Chelan,_WA_-_Riverwalk_02.jpg" },
+  { title: "Chelan, WA - Campbell’s", href: "https://commons.wikimedia.org/wiki/File:Chelan,_WA_-_Campbell%27s.jpg" },
+];
+const creditLink = "font-semibold text-lake-deep underline hover:text-hearth";
+
 export default function WhyChelanPage() {
   return (
     <>
@@ -111,7 +138,21 @@ export default function WhyChelanPage() {
           Close to what matters most
         </Reveal>
         <div className="mt-8 lg:mt-10">
-          <NearbyPhotos places={[...nearbyPlaces, autoParts, ballFields]} />
+          <NearbyPhotos places={[...nearbyPlaces, riverwalk, downtown, ballFields, autoParts]} />
+          <p className="mt-3 text-[0.9375rem] leading-normal text-muted">
+            Riverwalk Park and Downtown Chelan photos:{" "}
+            <a href={photoCredits[0].href} className={creditLink}>
+              {photoCredits[0].title}
+            </a>{" "}
+            and{" "}
+            <a href={photoCredits[1].href} className={creditLink}>
+              {photoCredits[1].title}
+            </a>{" "}
+            by Joe Mabel, 2008, cropped,{" "}
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/" className={creditLink}>
+              CC BY-SA 3.0
+            </a>
+          </p>
         </div>
         <p className="mt-8 max-w-[760px] text-lg leading-lead sm:text-xl lg:mt-10">{notPartners}</p>
       </section>

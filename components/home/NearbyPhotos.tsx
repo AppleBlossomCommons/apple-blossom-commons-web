@@ -45,6 +45,7 @@ export function NearbyPhotos({ places }: { places: NearbyPlace[] }) {
   const card = useRef<HTMLDivElement>(null);
 
   const cycling = !reduce && !paused;
+  const many = places.length > 4;
   const running = cycling && !held && visible;
 
   useEffect(() => {
@@ -111,7 +112,8 @@ export function NearbyPhotos({ places }: { places: NearbyPlace[] }) {
           ))}
         </div>
 
-        <div className="flex shrink-0 items-center gap-3">
+        {/* Seven places (Why Chelan?) have to fit on one line, on phones too, and leave room for the name. */}
+        <div className={`flex shrink-0 items-center ${many ? "gap-1 sm:gap-2" : "gap-3"}`}>
           {places.map((p, i) => {
             const on = i === index;
             return (
@@ -122,7 +124,7 @@ export function NearbyPhotos({ places }: { places: NearbyPlace[] }) {
                 aria-pressed={on}
                 onClick={() => setIndex(i)}
                 // A 44px-tall target around a thin bar.
-                className="group grid h-11 w-12 place-items-center sm:w-16"
+                className={`group grid h-11 w-12 place-items-center ${many ? "sm:w-10" : "sm:w-16"}`}
               >
                 <span className="relative block h-[3px] w-full overflow-hidden rounded-full bg-white/40 transition-colors group-hover:bg-white/60">
                   {on && (
@@ -148,7 +150,7 @@ export function NearbyPhotos({ places }: { places: NearbyPlace[] }) {
               type="button"
               onClick={() => setPaused((v) => !v)}
               aria-label={paused ? "Play the photos" : "Pause the photos"}
-              className="ml-1 grid size-11 place-items-center rounded-full bg-linen/90 text-hearth transition-colors hover:bg-linen"
+              className="ml-1 grid size-11 shrink-0 place-items-center rounded-full bg-linen/90 text-hearth transition-colors hover:bg-linen"
             >
               {paused ? <Play className="ml-0.5 size-4" /> : <Pause className="size-4" />}
             </button>
