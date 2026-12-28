@@ -36,22 +36,21 @@ export default function VisionPage() {
   return (
     <>
       <OldPlanLinks />
-      {/* No box of its own (`contents`), so the chapter list still sticks for the whole page. */}
-      <div className="contents">
-        {/* 1. The first screen, the same vision in one picture, then the opening section. */}
-        <VisionHeader />
-        <ChapterNav items={VISION_CHAPTERS} />
-        <VisionFramework />
-        <VisionOpening />
-        {/* 2 to 8, in the document's order */}
-        <PossibilitiesOfChelan />
-        <MasterPlanning />
-        <AgingInPlace />
-        <ImagineADay />
-        <CompleteCommunity />
-        <ResponsibleDevelopment />
-        <LegacyForGenerations />
-      </div>
+      {/* Keep these sections unwrapped: a `contents` wrapper has no position, so Next.js would scroll to
+          the doorway cards on arrival, and a boxed one would change where the chapter list sticks. */}
+      {/* 1. The first screen, the same vision in one picture, then the opening section. */}
+      <VisionHeader />
+      <ChapterNav items={VISION_CHAPTERS} />
+      <VisionFramework />
+      <VisionOpening />
+      {/* 2 to 8, in the document's order */}
+      <PossibilitiesOfChelan />
+      <MasterPlanning />
+      <AgingInPlace />
+      <ImagineADay />
+      <CompleteCommunity />
+      <ResponsibleDevelopment />
+      <LegacyForGenerations />
       <DoorwayCards />
     </>
   );
