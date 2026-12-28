@@ -334,24 +334,27 @@ Sentences over 100 characters are a step smaller, so they don't push the text up
 
 Replaced on Home: the Vision Book film lines (section 3), the Vision Narrative answers, and the two answers in our own words (section 6). For Andy to review: which lines were chosen, and the yellow keywords.
 
-## 11. Why Chelan? (built Dec 22, 2026; visitor section added Dec 26, 2026)
+## 11. Why Chelan? (built Dec 22, 2026; visitor section added Dec 26, reordered Dec 27, 2026)
 
 `app/why-chelan/page.tsx`, at `/why-chelan`: introduces Chelan to potential partners. The owner approved the plan on Dec 22, 2026. Andy's paragraphs are shown whole and read from the data files, never typed into the page; the build stops if one can't be found. The page as served was compared with the data files by script: all identical. **V** = Complete Developer Vision, **N** = Vision Narrative, **B** = Vision Book.
+
+**Order (owner, Dec 27, 2026):** the lake, what is nearby (photos first, as the hook), who visits, who moves here, the vision, then the partner link. The long vision text sits last because it is about Apple Blossom Commons rather than Chelan, and it ends on "inspire collaboration".
 
 | Part | Text | Source |
 |---|---|---|
 | Opening | Label "Why Chelan?" | Ours |
 | | "The beauty of Chelan, the promise of tomorrow" (heading) | N, ch. 1 |
 | | "The intention is to reveal and celebrate what makes Chelan special, not to replace it." Photo `lake-chelan-view.jpg` | B, p. 4 |
-| The valley and the vision (no heading of its own) | All five paragraphs, ending with "This is a vision in the making, not a representation of a completed, approved or funded development…", set off by a rule. Photo `hero-still.jpg` | N, ch. 1 |
 | Close to what matters most | Heading | B, p. 22 |
+| | Hospital, CVCH and Walmart photos (`NearbyPhotos.tsx`), as on Wellness District. Screen readers get p. 22's whole sentences; the captions on the photos are shortened from them | B, p. 22 |
 | | "Beyond its natural beauty…" | V, section 2, second paragraph |
 | | "The region's hydropower resources…" Sits right after the paragraph above, which lists "regional infrastructure" as an advantage: it says capacity is not assumed. Keep the two together | V, section 16, second paragraph |
-| | Hospital, CVCH and Walmart photos (`NearbyPhotos.tsx`), as on Wellness District. Screen readers get p. 22's whole sentences; the captions on the photos are shortened from them | B, p. 22 |
 | | "Apple Blossom Commons benefits from the presence of… Their presence does not establish a formal partnership…" | N, ch. 6 |
 | Who visits Chelan (`VisitorEconomy.tsx`, `data/visitor-economy.json`) | Label, heading "A place people already love to visit", two short paragraphs, four figures, link to the Chelan Today report, source footnote (`data/sources.json`, `berk-tourism-2026-02`). Page numbers are in the data file | Ours (owner approval, Dec 26, 2026); figures from the Chelan County Tourism Impact Assessment, BERK Consulting, Feb 2026 |
 | | "At the same time, we welcome new permanent residents…" | V, section 15 |
 | Who is moving to Chelan (`MigrationEvidence.tsx`) | Label, heading, explanation with the "a pattern, not a proven flow" caveat, link to the Who Chooses Chelan report, source footnote (`data/sources.json`, `uw-apl-migration-2010-2020`) | Ours (homepage mockup, Oct 16, 2026) |
+| The future we imagine together | Heading. Dec 27, 2026: the section moved here from second place and got a heading | B, p. 33 |
+| | All five paragraphs, ending with "This is a vision in the making, not a representation of a completed, approved or funded development…", set off by a rule, just above the partner button. Photo `hero-still.jpg` | N, ch. 1 |
 | Next step | "Partner with Us", "Read our vision" | Ours |
 
 Left out because they repeat the lines above: the first and third paragraphs of the Complete Developer Vision's section 2. The section is whole on Our Vision.

@@ -14,7 +14,7 @@ export function VisitorEconomy({ closing }: { closing: string }) {
   return (
     <section
       aria-labelledby="visitors-title"
-      className="bg-sand px-[clamp(16px,4vw,56px)] py-[clamp(56px,7vw,96px)] lg:px-(--frame-gutter)"
+      className="px-[clamp(16px,4vw,56px)] py-[clamp(56px,7vw,96px)] lg:px-(--frame-gutter)"
     >
       <div className="grid items-start gap-x-16 gap-y-9 lg:grid-cols-2">
         <div className="flex flex-col gap-5">
