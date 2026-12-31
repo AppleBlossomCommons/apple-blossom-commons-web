@@ -177,7 +177,7 @@ export default function AboutPage() {
               Andy Yeung
             </Reveal>
             <Reveal as="p" kind="fade" className="text-lg font-bold sm:text-xl">
-              Founder
+              Founder &amp; Visionary
             </Reveal>
           </div>
           <Reveal kind="fade" className="flex max-w-[600px] flex-col gap-4 sm:text-xl">
