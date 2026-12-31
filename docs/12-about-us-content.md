@@ -58,9 +58,8 @@ Words in [brackets] are notes for the builder, not copy. Everything about Andy n
 
 ## 4. Meet Andy [id="andy"; photo + text, side by side on desktop, stacked on mobile]
 
-- **Photo:** `andy-yeung-portrait` (4:5) on desktop; `andy-yeung-square` (1:1) on small screens if the layout needs it.
-- **Alt text:** Andy Yeung, founder of Apple Blossom Commons, standing on a hillside above Lake Chelan with mountains in the background.
-- **Caption (optional):** Andy, on a winter afternoon above the lake.
+- **Photo:** `public/images/about/andy-yeung-portrait.webp` (4:5, 1200 x 1500), cropped from the studio portrait the owner supplied Dec 30, 2026. Used at every screen size.
+- **Alt text:** Portrait of Andy Yeung, founder of Apple Blossom Commons, in glasses and a black jacket against a warm red and orange background.
 - **Name line:** Andy Yeung
 - **Title line:** Founder & Visionary
 - **Text:**
@@ -150,11 +149,11 @@ Rules from the Phase 1 pack still apply: AI images show **no people**, anything 
 
 **Andy's photo files** [put in `public/images/about/`]
 - `andy-yeung-portrait.webp` / `.jpg`: 1200 × 1500 (4:5). Main image.
-- `andy-yeung-square.webp` / `.jpg`: 800 × 800 (1:1). Small screens or a round avatar.
+- `andy-yeung-square.webp` / `.jpg`: 800 × 800 (1:1). From an earlier photo; not used on the site.
 
-[Use `next/image` with the WebP and explicit width and height. Not `priority` (it's below the fold). Suggested `object-position: 70% 30%` so Andy stays in frame if the box is cropped. Rounded corners to match the cards.]
+[Use `next/image` with the WebP and explicit width and height. Not `priority` (it's below the fold). Rounded corners to match the cards.]
 
-**Photo edits made:** cropped to Andy only (the second person is out of frame), and the winery logo on Andy's wine glass was digitally removed so no outside brand appears on the page. Nothing else was changed.
+**Photo edits made:** the Dec 30, 2026 portrait was cropped to 4:5 (from the bottom) and resized. Nothing else was changed.
 
 **AI prompts** (same template as the Phase 1 pack):
 - *Intro header:* "Photorealistic, a quiet orchard lane with rows of apple trees in spring bloom, a calm lake glimpsed between the trees, soft morning light. Pacific Northwest high-desert lake country, calm and quiet, shallow depth of field, soft film grain. No people, no animals, no text, no logos, no recognizable landmarks."
@@ -166,7 +165,7 @@ Rules from the Phase 1 pack still apply: AI images show **no people**, anything 
 
 1. **Approve the Meet Andy text and the "Founder & Visionary" title.**
 2. **Pull quote:** keep the 2023 quote, use the shorter version, write a new line in his own words, or drop it.
-3. **Photo:** OK with this photo, the crop and the logo removal? A wine glass fits Chelan's wine country, but if he'd rather have a photo without one, a new outdoor photo with the lake behind would work in the same slot.
+3. **Photo:** OK with the Dec 30, 2026 studio portrait and its crop?
 4. **Our story:** the page says the land was orchard country without naming the former owner. Name them only if Andy wants to and they agree.
 5. **Huy's section (4b):** Huy to approve the text, the portrait and the "Co-founder" title. Confirm how Apple Blossom Center Holdings relates to Chelan Village, LP, and which one owns the land.
 6. **Erik's section (4c):** Erik to approve the text (drafted from LinkedIn), confirm pronouns and what to say about their role in Apple Blossom Commons, and approve the portrait and the "Co-founder" title.
