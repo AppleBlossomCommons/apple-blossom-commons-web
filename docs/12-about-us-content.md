@@ -62,7 +62,7 @@ Words in [brackets] are notes for the builder, not copy. Everything about Andy n
 - **Alt text:** Andy Yeung, founder of Apple Blossom Commons, standing on a hillside above Lake Chelan with mountains in the background.
 - **Caption (optional):** Andy, on a winter afternoon above the lake.
 - **Name line:** Andy Yeung
-- **Title line:** Founder
+- **Title line:** Founder & Visionary
 - **Text:**
   Apple Blossom Commons began with Andy Yeung's vision of a community with a true village feel, a place that welcomes seniors and families alike.
 
@@ -164,7 +164,7 @@ Rules from the Phase 1 pack still apply: AI images show **no people**, anything 
 
 ## 9. Open items for Andy (before launch)
 
-1. **Approve the Meet Andy text and the "Founder" title.**
+1. **Approve the Meet Andy text and the "Founder & Visionary" title.**
 2. **Pull quote:** keep the 2023 quote, use the shorter version, write a new line in his own words, or drop it.
 3. **Photo:** OK with this photo, the crop and the logo removal? A wine glass fits Chelan's wine country, but if he'd rather have a photo without one, a new outdoor photo with the lake behind would work in the same slot.
 4. **Our story:** the page says the land was orchard country without naming the former owner. Name them only if Andy wants to and they agree.
