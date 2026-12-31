@@ -5,6 +5,8 @@ import { Reveal } from "@/components/motion/Reveal";
 import { DoorwayCards } from "@/components/site/DoorwayCards";
 import { eyebrow } from "@/components/site/layout";
 import andyPortrait from "@/public/images/about/andy-yeung-portrait.webp";
+import erikPortrait from "@/public/images/about/erik-hunter-portrait.webp";
+import huyPortrait from "@/public/images/about/huy-phung-portrait.webp";
 import aboutHero from "@/public/images/research/library-hero-lake.jpg";
 import ourStoryAerial from "@/public/images/about/our-story-aerial.jpg";
 import landToday from "@/public/images/home/vision-land-today.jpg";
@@ -14,7 +16,7 @@ import lakeView from "@/public/images/home/lake-chelan-view.jpg";
 import neighborhoodShops from "@/public/images/plan/village-neighborhood-shops.webp";
 
 // Copy from docs/12-about-us-content.md. Everything about Andy still needs his sign-off (section 9),
-// as does Huy's section from Huy (section 4b),
+// as do Huy's and Erik's sections from each of them (sections 4b and 4c),
 // and the optional pull quote and photo caption are left out until he approves them.
 export const metadata: Metadata = {
   title: "About Us",
@@ -190,11 +192,12 @@ export default function AboutPage() {
         className={`grid items-center gap-8 min-[900px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] min-[900px]:gap-20 ${sectionPad} pt-0 sm:pt-0`}
       >
         <Reveal kind="card" className="w-full max-w-[520px]">
-          {/* Portrait space. When Huy's photo arrives (4:5, 1200 x 1500), save it as
-              public/images/about/huy-phung-portrait.webp and replace this div with an <Image> like Andy's. */}
-          <div aria-hidden className="flex aspect-[4/3] w-full items-center justify-center rounded-card bg-sand min-[900px]:aspect-[4/5]">
-            <span className="font-display text-[72px] leading-none font-bold text-sage-deep sm:text-[96px]">HP</span>
-          </div>
+          <Image
+            src={huyPortrait}
+            alt="Portrait of Huy Phung, co-founder of Apple Blossom Commons, smiling in a checked shirt against a pale blue background."
+            sizes="(min-width: 900px) 40vw, (min-width: 560px) 520px, 100vw"
+            className="aspect-[4/5] h-auto w-full rounded-card object-cover"
+          />
         </Reveal>
         <div className="flex flex-col gap-5 sm:gap-6">
           <div className="flex flex-col gap-2">
@@ -225,18 +228,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Meet Erik: same layout as Andy's and Huy's sections. No bio has been supplied yet (docs/12, section 4c). */}
+      {/* Meet Erik: same layout as Andy's and Huy's sections. Text drafted from Erik's LinkedIn profile (docs/12, section 4c). */}
       <section
         id="erik"
         aria-labelledby="erik-title"
         className={`grid items-center gap-8 min-[900px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] min-[900px]:gap-20 ${sectionPad} pt-0 sm:pt-0`}
       >
         <Reveal kind="card" className="w-full max-w-[520px]">
-          {/* Portrait space. When Erik's photo arrives (4:5, 1200 x 1500), save it as
-              public/images/about/erik-hunter-portrait.webp and replace this div with an <Image> like Andy's. */}
-          <div aria-hidden className="flex aspect-[4/3] w-full items-center justify-center rounded-card bg-sand min-[900px]:aspect-[4/5]">
-            <span className="font-display text-[72px] leading-none font-bold text-sage-deep sm:text-[96px]">EH</span>
-          </div>
+          <Image
+            src={erikPortrait}
+            alt="Portrait of Erik Hunter, co-founder of Apple Blossom Commons, smiling in glasses, a navy jacket and a white shirt against a pale blue background."
+            sizes="(min-width: 900px) 40vw, (min-width: 560px) 520px, 100vw"
+            className="aspect-[4/5] h-auto w-full rounded-card object-cover"
+          />
         </Reveal>
         <div className="flex flex-col gap-5 sm:gap-6">
           <div className="flex flex-col gap-2">
@@ -247,7 +251,23 @@ export default function AboutPage() {
               Co-founder
             </Reveal>
           </div>
-          {/* Bio goes here, in the same <Reveal> text block Huy's section uses. */}
+          <Reveal kind="fade" className="flex max-w-[600px] flex-col gap-4 sm:text-xl">
+            <p>
+              Erik Hunter is a co-founder of Apple Blossom Commons, with 25 years of experience in business leadership and real
+              estate. That experience covers both sides of a long-term project: developing land and buildings, and leading the
+              teams that keep things running well.
+            </p>
+            <p>
+              In 2019 Erik founded Urban Property Investments, a real estate company working across the Pacific Northwest. Over
+              six years Erik led projects from purchase through development and renovation, including single-family homes,
+              apartment buildings and raw land, before selling the portfolio in 2025.
+            </p>
+            <p>
+              Erik&apos;s earlier career was in technology and travel, with six years at Microsoft in Redmond and London and more
+              than 13 years at Expedia Group, rising to vice president. Erik describes a love of building as the thread through
+              all of it, along with a belief in the right strategy and the right team.
+            </p>
+          </Reveal>
         </div>
       </section>
 

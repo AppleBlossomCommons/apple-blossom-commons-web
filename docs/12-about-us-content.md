@@ -78,7 +78,7 @@ Words in [brackets] are notes for the builder, not copy. Everything about Andy n
 
 ## 4b. Meet Huy [id="huy"; under Andy, same layout. Added Dec 24, 2026, owner request]
 
-- **Photo:** none yet. The page holds a 4:5 space showing his initials. When the photo arrives (1200 x 1500), save it as `public/images/about/huy-phung-portrait.webp` and use it there.
+- **Photo:** `public/images/about/huy-phung-portrait.webp` (4:5, 864 x 1080), cropped from the portrait the owner supplied Dec 30, 2026.
 - **Name line:** Huy Phung
 - **Title line:** Co-founder [owner; the supplied profile says "Manager, Apple Blossom Center Holdings"]
 - **Text:**
@@ -94,10 +94,17 @@ Words in [brackets] are notes for the builder, not copy. Everything about Andy n
 
 ## 4c. Meet Erik [id="erik"; under Huy, same layout. Added Dec 24, 2026, owner request]
 
-- **Photo:** none yet. The page holds a 4:5 space showing Erik's initials. When the photo arrives (1200 x 1500), save it as `public/images/about/erik-hunter-portrait.webp` and use it there.
+- **Photo:** `public/images/about/erik-hunter-portrait.webp` (4:5, 864 x 1080), cropped from the portrait the owner supplied Dec 30, 2026.
 - **Name line:** Erik Hunter
 - **Title line:** Co-founder
-- **Text:** none supplied yet, so the page shows only the name and title. Never invent facts about Erik.
+- **Text:**
+  Erik Hunter is a co-founder of Apple Blossom Commons, with 25 years of experience in business leadership and real estate. That experience covers both sides of a long-term project: developing land and buildings, and leading the teams that keep things running well.
+
+  In 2019 Erik founded Urban Property Investments, a real estate company working across the Pacific Northwest. Over six years Erik led projects from purchase through development and renovation, including single-family homes, apartment buildings and raw land, before selling the portfolio in 2025.
+
+  Erik's earlier career was in technology and travel, with six years at Microsoft in Redmond and London and more than 13 years at Expedia Group, rising to vice president. Erik describes a love of building as the thread through all of it, along with a belief in the right strategy and the right team.
+
+[Drafted Dec 30, 2026 from Erik's LinkedIn profile, at the owner's request; Erik to approve. The profile does not mention Apple Blossom Commons, so the text says nothing about Erik's work on it beyond the owner's "Co-founder" title. Left out: Erik's current employer (as in Huy's section), portfolio values and returns, team sizes and degree. It uses Erik's name instead of a pronoun, because the profile gives none. Never invent facts about Erik.]
 
 ---
 
@@ -161,8 +168,8 @@ Rules from the Phase 1 pack still apply: AI images show **no people**, anything 
 2. **Pull quote:** keep the 2023 quote, use the shorter version, write a new line in his own words, or drop it.
 3. **Photo:** OK with this photo, the crop and the logo removal? A wine glass fits Chelan's wine country, but if he'd rather have a photo without one, a new outdoor photo with the lake behind would work in the same slot.
 4. **Our story:** the page says the land was orchard country without naming the former owner. Name them only if Andy wants to and they agree.
-5. **Huy's section (4b):** Huy to approve the text and the "Co-founder" title, and supply a portrait. Confirm how Apple Blossom Center Holdings relates to Chelan Village, LP, and which one owns the land.
-6. **Erik's section (4c):** supply a bio and a portrait. Erik to approve the text and the "Co-founder" title.
+5. **Huy's section (4b):** Huy to approve the text, the portrait and the "Co-founder" title. Confirm how Apple Blossom Center Holdings relates to Chelan Village, LP, and which one owns the land.
+6. **Erik's section (4c):** Erik to approve the text (drafted from LinkedIn), confirm pronouns and what to say about their role in Apple Blossom Commons, and approve the portrait and the "Co-founder" title.
 7. **More people later?** The page is built so a "Our team" row can be added under Meet Andy if others should be introduced.
 
 ---
