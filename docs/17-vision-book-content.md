@@ -333,3 +333,38 @@ Sentences over 100 characters are a step smaller, so they don't push the text up
 - **Doorway cards** (`DoorwayCards.tsx`, every page that has them): on tablets the third card fills the second row, instead of leaving a gap beside it.
 
 Replaced on Home: the Vision Book film lines (section 3), the Vision Narrative answers, and the two answers in our own words (section 6). For Andy to review: which lines were chosen, and the yellow keywords.
+
+## 11. Why Chelan? (built Dec 22, 2026; visitor section added Dec 26, reordered and shortened Dec 27, hero and nearby photos Dec 28, 2026)
+
+`app/why-chelan/page.tsx`, at `/why-chelan`: introduces Chelan to potential partners. The owner approved the plan on Dec 22, 2026. Andy's paragraphs are shown whole and read from the data files, never typed into the page; the build stops if one can't be found. The page as served was compared with the data files by script: all identical. **V** = Complete Developer Vision, **N** = Vision Narrative, **B** = Vision Book.
+
+**Order (owner, Dec 27, 2026):** the lake, what is nearby (photos first, as the hook), who visits, who moves here, the vision, then the partner link. The long vision text sits last because it is about Apple Blossom Commons rather than Chelan, and it ends on "inspire collaboration".
+
+**Shortened (owner, Dec 27, 2026):** each point is made once. Off the page: "Beyond its natural beauty…" and "The region's hydropower resources…" (sections 2 and 16; both are whole on Our Vision, and the Narrative ch. 6 paragraph covers what is nearby), the 38% Seattle-area share, and the small labels above the two evidence headings. If the "regional infrastructure" paragraph ever comes back, bring the section 16 paragraph with it: it says capacity is not assumed.
+
+| Part | Text | Source |
+|---|---|---|
+| Opening | "Why Chelan?" (heading). Until Dec 28, 2026 it was the label over "The beauty of Chelan, the promise of tomorrow" (N, ch. 1), which the owner found too abstract; that title now shows only on "Read the full chapter" | Ours |
+| | "The intention is to reveal and celebrate what makes Chelan special, not to replace it." Photo `lake-chelan-view.jpg` fills the hero, with white text, like the district heroes (owner, Dec 28, 2026) | B, p. 4 |
+| Close to what matters most | Heading | B, p. 22 |
+| | Hospital, CVCH and Walmart in the slideshow (`NearbyPhotos.tsx`), as on Wellness District. It was three separate photos for a day; the owner brought it back because drone photos lose their detail when small. Screen readers get p. 22's whole sentences; the captions are shortened from them | B, p. 22 |
+| | O'Reilly Auto Parts, "Everyday car parts and supplies", in the same slideshow, on this page only. Photo `nearby-oreilly.jpg`: DJI_0186 at 0:53, cropped | Ours (owner request, Dec 28, 2026) |
+| | "Nearby ball fields", "A baseball field and open green space", in the same slideshow, on this page only. Photo `nearby-ball-fields.jpg`: DJI_0171 at 0:45. No proper name until it is confirmed (a 2012 state cleanup report lists Lake Chelan School District ball fields north of Apple Blossom Drive, which may be these), and nothing about public use | Ours (owner request, Dec 28, 2026) |
+| | "Riverwalk Park", "A waterfront boardwalk and walking paths", and "Downtown Chelan", "Local shops, restaurants and places to stay", in the same slideshow, on this page only. Photos `nearby-riverwalk.jpg` and `nearby-downtown.jpg` (Campbell's hotel, not named in the caption): "Chelan, WA - Riverwalk 02" and "Chelan, WA - Campbell's" by Joe Mabel, Sept 7, 2008, Wikimedia Commons, cropped. CC BY-SA 3.0: the credit line under the slideshow must stay while the photos are used | Ours (owner approval, Dec 28, 2026) |
+| | Slideshow order: Andy's three places, then Riverwalk Park, downtown, the ball fields and O'Reilly | Ours |
+| | "Apple Blossom Commons benefits from the presence of… Their presence does not establish a formal partnership…" | N, ch. 6 |
+| A place people already love to visit (`VisitorEconomy.tsx`, `data/visitor-economy.json`) | Heading, one short paragraph, three figures, source footnote with a link to Chelan Today (`data/sources.json`, `berk-tourism-2026-02`). Page numbers are in the data file | Ours (owner approval, Dec 26, 2026); figures from the Chelan County Tourism Impact Assessment, BERK Consulting, Feb 2026 |
+| | "At the same time, we welcome new permanent residents…" | V, section 15 |
+| Who is moving to Chelan (`MigrationEvidence.tsx`) | Heading, explanation with the "a pattern, not a proven flow" caveat, chart, source footnote with a link to Who Chooses Chelan (`uw-apl-migration-2010-2020`) | Ours (homepage mockup, Oct 16, 2026) |
+| The future we imagine together | Heading. Dec 27, 2026: the section moved here from second place and got a heading | B, p. 33 |
+| | "Apple Blossom Commons is an approximately 150-acre master-planned vision…" and "This is a vision in the making…", just above the buttons. Photo `hero-still.jpg`. The whole chapter opens under "Read the full chapter" (`ChapterDetails.tsx`) | N, ch. 1 |
+| Next step | "Partner with Us", "Read our vision" | Ours |
+| Links from other pages (owner, Dec 28, 2026) | "More about Chelan" (Home, Our Vision, Wellness District); "Our Why Chelan? page has more about the town and what is nearby." (About Us) | Ours |
+
+Left out because they repeat the lines above: the Complete Developer Vision's section 2. The section is whole on Our Vision.
+
+Left out of the visitor section on purpose: 30 visitors per resident (suggests crowding), tourism wages and residents' housing worries (they need more context than a short section allows), and the 4 million visits to the town (counted differently, locals included, so it can't sit beside 2.6 million). The study is not a tourism promotion strategy: never suggest the county endorses the plan, or that tourism figures show demand for homes or returns.
+
+**For Andy to confirm:** (1) using the Vision Narrative's text here; (2) the visitor and migration sections, whose words are ours; (3) the shortened photo captions, and O'Reilly Auto Parts, the ball fields, Riverwalk Park and downtown, which the Vision Book doesn't name.
+
+**Still to add (owner, Dec 28, 2026):** Don Morse Memorial Park, once there is a photo we may use. None with an open license was found on Wikimedia Commons or Openverse. A newer downtown photo from the owner or Andy could replace the 2008 one.

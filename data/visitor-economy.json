@@ -1,0 +1,21 @@
+{
+  "_meta": {
+    "asOf": "2026-12-26",
+    "note": "Figures for \"Who visits Chelan\" on /why-chelan (owner approval, Dec 26, 2026). All from the Chelan County Tourism Impact Assessment (BERK Consulting, Feb 2026); 'page' is the PDF page, for checking only. The wording is ours. Every visitor figure here counts overnight visitors (Tourism Economics: stayed the night or traveled more than 50 miles). The study's phone-location counts by town (Placer.ai, day visits included) are a different measure: never add or compare the two. The 38% Seattle-area share (PDF p. 34) used that measure and came off on Dec 27, 2026. These figures describe tourism, not demand for homes or returns. The study says it is not a tourism promotion strategy, so never suggest the county endorses the plan."
+  },
+  "source": "berk-tourism-2026-02",
+  "intro": {
+    "text": "People come to Chelan County for the lake, the wineries, the trails and the four seasons. In 2024 it welcomed nearly 2.6 million overnight visitors, about a third more than in 2019.",
+    "page": "27; 42 (1.94 million in 2019, 2.58 million in 2024: 133%)"
+  },
+  "figures": [
+    { "stat": "$675.5 million", "text": "spent by visitors in the county in 2024", "page": "39" },
+    { "stat": "1 in 9", "text": "jobs in the county supported by visitors", "page": "50 (6,700 jobs, direct and secondary)" },
+    { "stat": "Nearly 8 million", "text": "people live within about a three-hour drive of the county", "page": "26" }
+  ],
+  "care": {
+    "text": "Summer is Chelan’s busiest season, and neighbors say the peak months bring traffic and crowding.",
+    "page": "32; 95"
+  },
+  "method": "Overnight visitors stayed the night or traveled more than 50 miles. The study’s visitor counts are estimates."
+}

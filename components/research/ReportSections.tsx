@@ -6,6 +6,7 @@ import { ReportChart } from "@/components/research/charts/ReportChart";
 import { DownloadLink, DraftLabel } from "@/components/research/ReportCard";
 import { buttonClass } from "@/components/site/buttons";
 import { eyebrow } from "@/components/site/layout";
+import { whyChelanLink } from "@/components/site/nav";
 import { ConceptNote } from "@/components/site/Places";
 import { RuleList } from "@/components/site/RuleList";
 import { getDistrict } from "@/lib/districts";
@@ -292,6 +293,14 @@ export function AboutTheData({ report }: { report: Report }) {
                   </Link>
                 </li>
               ))}
+              {/* The two reports whose figures are on Why Chelan? (owner, Dec 28, 2026). */}
+              {(report.slug === "chelan-today" || report.slug === "who-chooses-chelan") && (
+                <li>
+                  <Link href={whyChelanLink.href} className={smallLink}>
+                    {whyChelanLink.label}
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
         )}

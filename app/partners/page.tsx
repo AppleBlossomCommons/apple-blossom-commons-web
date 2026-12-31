@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { PartnerInquiryForm } from "@/components/partners/PartnerInquiryForm";
 import { buttonClass } from "@/components/site/buttons";
 import { JumpLink } from "@/components/site/JumpLink";
 import { eyebrow } from "@/components/site/layout";
+import { whyChelanLink } from "@/components/site/nav";
 import { Unbroken } from "@/components/vision/Unbroken";
 import { listAfter, phrase, visionSection } from "@/lib/developer-vision";
 import { districts } from "@/lib/districts";
@@ -116,6 +118,9 @@ export default function PartnersPage() {
               <Unbroken>{b.text}</Unbroken>
             </p>
           ))}
+          <Link href={whyChelanLink.href} className={`mt-2 self-start ${buttonClass("secondary", "md")}`}>
+            {whyChelanLink.label}
+          </Link>
         </Reveal>
       </section>
 
