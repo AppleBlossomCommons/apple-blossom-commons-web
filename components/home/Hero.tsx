@@ -50,14 +50,13 @@ export function Hero() {
           }
         />
         {photos && <FilmPhotos line={line} />}
-        {/* The dark fade keeps the white text at 4.5:1 or better (3:1 for the headline), even over the
-            white rooftops. Narrow screens stack the text higher, so the fade there is taller and darker, and measured
-            in pixels: the words are about as tall on a short phone as on a long one. On the smallest
-            phones they fill the card, so it covers all of it. Wide screens
-            add a soft pool of the same brown behind the words only, so the view stays bright beside them. */}
+        {/* Laptops and up: the dark fade keeps the white text at 4.5:1 or better (3:1 for the headline), even
+            over the white rooftops, with a soft pool of the same brown behind the words only, so the view stays
+            bright beside them. Phones and tablets have a lighter fade (owner, Dec 31, 2026: the old one hid the
+            picture), so the letters carry a soft shadow too (--phone-fade, .on-picture in app/globals.css). */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(59_47_42/0.8)_0px,rgb(59_47_42/0.74)_240px,rgb(59_47_42/0.72)_500px,rgb(59_47_42/0)_max(95%,680px))] max-[359px]:bg-[linear-gradient(to_top,rgb(59_47_42/0.8),rgb(59_47_42/0.76))] lg:bg-[radial-gradient(ellipse_52%_62%_at_12%_62%,rgb(59_47_42/0.66)_0%,rgb(59_47_42/0.58)_50%,rgb(59_47_42/0)_100%),linear-gradient(to_top,rgb(59_47_42/0.74)_0%,rgb(59_47_42/0.66)_30%,rgb(59_47_42/0.5)_55%,rgb(59_47_42/0)_85%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-(image:--phone-fade) lg:bg-[radial-gradient(ellipse_52%_62%_at_12%_62%,rgb(59_47_42/0.66)_0%,rgb(59_47_42/0.58)_50%,rgb(59_47_42/0)_100%),linear-gradient(to_top,rgb(59_47_42/0.74)_0%,rgb(59_47_42/0.66)_30%,rgb(59_47_42/0.5)_55%,rgb(59_47_42/0)_85%)]"
         />
 
         <VisionFilm
@@ -69,7 +68,8 @@ export function Hero() {
               <Link href="/plan" data-intro-el="btn" className={buttonClass("primary", "lg")}>
                 Explore the plan
               </Link>
-              <Link href="/tour" data-intro-el="btn" className={buttonClass("onPhoto", "lg")}>
+              {/* Not on phones (owner, Dec 31, 2026), to leave the picture clear; the tour is in the menu. */}
+              <Link href="/tour" data-intro-el="btn" className={`${buttonClass("onPhoto", "lg")} max-sm:hidden`}>
                 Take the site tour
               </Link>
             </>

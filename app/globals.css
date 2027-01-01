@@ -111,6 +111,11 @@
    * goes on. The hero, its loading placeholder and the transition overlay all use this one value.
    */
   --district-hero-h: max(520px, calc(100svh - 64px - clamp(80px, 11svh, 120px)));
+  /*
+   * The brown fade behind the words on the Home and district heroes, on phones and tablets. Toned down
+   * Dec 31, 2026 (owner): it was 0.8 at the bottom and above 0.7 behind all the words.
+   */
+  --phone-fade: linear-gradient(to top, rgb(59 47 42 / 0.62) 0%, rgb(59 47 42 / 0.5) 35%, rgb(59 47 42 / 0.36) 62%, rgb(59 47 42 / 0) 88%);
   color-scheme: light;
 }
 
@@ -278,4 +283,22 @@
  */
 html[data-intro="hero"] [data-intro-el] {
   opacity: 0;
+}
+
+/*
+ * White words on a hero picture below laptop width, where the brown fade (--phone-fade) is light so the
+ * picture shows (owner, Dec 31, 2026). A dark edge and a soft glow on the letters make up the
+ * difference over bright grass and sky. Filled buttons don't take it.
+ */
+@media (width < 64rem) {
+  .on-picture {
+    text-shadow:
+      0 0 2px rgb(38 30 26 / 0.95),
+      0 1px 3px rgb(38 30 26 / 0.9),
+      0 0 10px rgb(38 30 26 / 0.75),
+      0 0 22px rgb(38 30 26 / 0.6);
+  }
+  .on-picture :is([class*="bg-orange"], [class*="bg-linen"]) {
+    text-shadow: none;
+  }
 }
