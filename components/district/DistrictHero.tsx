@@ -135,14 +135,15 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
       ) : (
         <motion.div style={{ y, background: districtImage(color) }} aria-hidden="true" className="absolute inset-x-0 -bottom-[10%] -top-[10%] -z-10" />
       )}
-      {/* The same dark fade as the Home hero: white text at 4.5:1 or better over the bright sky and fields.
-          On wide screens it eases off to the right of the text block (which ends by 64px + 760px), so the
+      {/* Laptops and up: the same dark fade as the Home hero, white text at 4.5:1 or better over the bright sky and fields.
+          It eases off to the right of the text block (which ends by 64px + 760px), so the
           district painted on the land keeps its color there (owner, Dec 15, 2026: overlay too subtle).
-          With `shortFade` it eases off sooner, just past the text's longest line. */}
+          With `shortFade` it eases off sooner, just past the text's longest line. Phones and tablets have
+          Home's lighter fade (--phone-fade), and the letters carry a soft shadow (.on-picture). */}
       {onPicture && (
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(59_47_42/0.8)_0%,rgb(59_47_42/0.74)_40%,rgb(59_47_42/0.62)_65%,rgb(59_47_42/0)_95%)] lg:bg-[linear-gradient(to_top,rgb(59_47_42/0.74)_0%,rgb(59_47_42/0.66)_30%,rgb(59_47_42/0.5)_55%,rgb(59_47_42/0)_85%)] ${video?.shortFade ? "lg:[mask-image:linear-gradient(to_right,black_0,black_720px,rgb(0_0_0/0.1)_920px)]" : "lg:[mask-image:linear-gradient(to_right,black_0,black_860px,rgb(0_0_0/0.3)_1240px)]"}`}
+          className={`pointer-events-none absolute inset-0 -z-10 bg-(image:--phone-fade) lg:bg-[linear-gradient(to_top,rgb(59_47_42/0.74)_0%,rgb(59_47_42/0.66)_30%,rgb(59_47_42/0.5)_55%,rgb(59_47_42/0)_85%)] ${video?.shortFade ? "lg:[mask-image:linear-gradient(to_right,black_0,black_720px,rgb(0_0_0/0.1)_920px)]" : "lg:[mask-image:linear-gradient(to_right,black_0,black_860px,rgb(0_0_0/0.3)_1240px)]"}`}
         />
       )}
 
@@ -159,7 +160,7 @@ export function DistrictHero({ slug, districtKey, n, name, familyLabel, color, s
       )}
 
       {/* lg: the text stops short of the mini-map (its width, --mini-w, plus a 40px gap). */}
-      <div className="flex max-w-[760px] flex-col gap-4 lg:max-w-[min(760px,calc(100%-var(--mini-w)-40px))]">
+      <div className={`${onPicture ? "on-picture" : ""} flex max-w-[760px] flex-col gap-4 lg:max-w-[min(760px,calc(100%-var(--mini-w)-40px))]`}>
         <motion.p {...part(1)} className="flex items-center gap-2.5 text-[17px] font-bold">
           <span
             aria-hidden="true"

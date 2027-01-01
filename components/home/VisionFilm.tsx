@@ -208,7 +208,7 @@ export function VisionFilm({
   const timing = { duration: reduce ? 0.2 : ARRIVE, ease: ease.out };
 
   return (
-    <div ref={frame} className="text-white">
+    <div ref={frame} className="on-picture text-white">
       {/* For screen readers: the heading and the whole script, in order. */}
       <h1 id="home-title" className="sr-only">
         {FILM.lines[0].text}
